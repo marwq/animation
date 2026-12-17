@@ -1,0 +1,1220 @@
+[
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[hushed, excited] What if your brainrots... came to life?",
+  "estStart": 0,
+  "estDur": 3.15
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[playful] Your Epic? A flying sock. With wings. [pause] And a smell.",
+  "estStart": 3.15,
+  "estDur": 4.44
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHANT",
+  "text": "[dramatic, sing-song] Calzino... VOLANTE!",
+  "estStart": 7.58,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[playful] Your Legendary? A fridge. That is also a T-rex. [pause] It's always hungry.",
+  "estStart": 8.91,
+  "estDur": 5.16
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHANT",
+  "text": "[huge, dramatic] Frigorifero... REX!",
+  "estStart": 14.07,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[deadpan] Your Rare? Pancakes. Shaped like a penguin. [pause] Nobody asked for this.",
+  "estStart": 15.4,
+  "estDur": 4.8
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[hushed] And your Mythic... just turned off the whole street.",
+  "estStart": 20.2,
+  "estDur": 3.87
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "ANCHOR",
+  "text": "[serious broadcaster] Breaking news. Our town has been overrun by... [pause] we honestly don't know what these are.",
+  "estStart": 24.07,
+  "estDur": 6.55
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[building] And every single one of them... makes money. [pause] Every. Second.",
+  "estStart": 30.63,
+  "estDur": 4.74
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[ominous] And somewhere up there... is the rarest one of all.",
+  "estStart": 35.36,
+  "estDur": 4.24
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "YOU",
+  "text": "[nervous] Okay. [pause] This is... technically... my fault.",
+  "estStart": 39.6,
+  "estDur": 3.58
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[deadpan] Let's go back.",
+  "estStart": 43.18,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "[storyteller] This is you. And this is your favorite game in the whole world: Brainrot Base.",
+  "estStart": 45.57,
+  "estDur": 5.75
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "A conveyor belt brings out the weirdest creatures ever made. You buy them. [pause] And they make you money. Every second.",
+  "estStart": 51.33,
+  "estDur": 8.07
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "YOU",
+  "text": "[excited, fast] Common, Rare, Epic, Legendary, Mythic... and SECRET. [pause] Nobody has ever gotten a Secret.",
+  "estStart": 59.4,
+  "estDur": 5.83
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "YOU",
+  "text": "[proud, then deflating] Three hundred days of playing. [pause] Still no Secret.",
+  "estStart": 65.23,
+  "estDur": 3.71
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "But there's a catch. Other players can steal your brainrots. [pause] So you lock your base. For sixty seconds. Then it opens again.",
+  "estStart": 68.94,
+  "estDur": 8.8
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "Your base is pretty good. Two Legendaries. One Mythic. [pause] And then... there's him.",
+  "estStart": 77.74,
+  "estDur": 5.83
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "CHANT",
+  "text": "[dramatic, sing-song] Scatolino... GATTOLINO!",
+  "estStart": 83.56,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "[amused] Scatolino. A box with a cat in it. [pause] Or a cat... that is a box. Nobody knows.",
+  "estStart": 84.89,
+  "estDur": 7.28
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "[warm] He makes one dollar a second. He was your very first brainrot. [pause] And you never sold him.",
+  "estStart": 92.17,
+  "estDur": 6.98
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "There's Dad. He does not understand the game. At all.",
+  "estStart": 99.15,
+  "estDur": 3.94
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "DAD",
+  "text": "[cheerful, confused] So you pay money... for a fake shark... that makes fake money... to buy more fake sharks?",
+  "estStart": 103.09,
+  "estDur": 7.38
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "YOU",
+  "text": "[patient] It's not a shark, Dad. It's a fridge that's a dinosaur.",
+  "estStart": 110.47,
+  "estDur": 4.3
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "DAD",
+  "text": "[beat, deadpan] Oh. That's much better.",
+  "estStart": 114.77,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "DAD",
+  "text": "[proud, nostalgic] In my day, a game was a stick. [pause] And we LOVED the stick.",
+  "estStart": 116.53,
+  "estDur": 5.53
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "There's Lulu. Your little sister. Six years old. Scatolino's number one fan.",
+  "estStart": 122.05,
+  "estDur": 4.66
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "LULU",
+  "text": "[tiny voice, singing] Sca-to-li-no! Sca-to-li-NO!",
+  "estStart": 126.72,
+  "estDur": 1.03
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "[deadpan] She made him a little bed. Out of a box. [pause] For a box.",
+  "estStart": 127.75,
+  "estDur": 5.53
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "At school, there's Mia. Your best friend. She thinks brainrots are the dumbest thing ever invented.",
+  "estStart": 133.27,
+  "estDur": 6.12
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "MIA",
+  "text": "[deadpan] A banana with legs is not a personality.",
+  "estStart": 139.39,
+  "estDur": 3.21
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "[whisper] She has eleven of them. [pause] She'd never admit it.",
+  "estStart": 142.6,
+  "estDur": 4.07
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "And then there's Chase. The number one thief on every server. If your base isn't locked... it's his.",
+  "estStart": 146.67,
+  "estDur": 7.15
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "CHASE",
+  "text": "[smug] Your base was open, bro. That's not stealing. [pause] That's a gift. W.",
+  "estStart": 153.82,
+  "estDur": 5.16
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "CHASE",
+  "text": "[laughing] And you still have a Scatolino? One dollar a second? [pause] That's an L, bro. That's a huge L.",
+  "estStart": 158.98,
+  "estDur": 7.35
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "YOU",
+  "text": "[defensive] He was my first one!",
+  "estStart": 166.33,
+  "estDur": 2.12
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "CHASE",
+  "text": "[smug] Exactly. Sell him.",
+  "estStart": 168.45,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "NARRATOR",
+  "text": "[building] But tonight, at midnight, there's an event. Lucky Hour. [pause] A thousand times more luck.",
+  "estStart": 169.84,
+  "estDur": 5.89
+ },
+ {
+  "scene": "SC 02",
+  "speaker": "YOU",
+  "text": "[whisper, determined] Tonight... I'm getting a Secret.",
+  "estStart": 175.73,
+  "estDur": 2.42
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "SYSTEM",
+  "text": "[cheerful] Lucky Hour has begun. Luck: times one thousand.",
+  "estStart": 179.15,
+  "estDur": 3.21
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "NARRATOR",
+  "text": "[hushed] And then... the conveyor belt... kept going.",
+  "estStart": 182.35,
+  "estDur": 3.45
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[whisper] That's... not supposed to do that.",
+  "estStart": 185.8,
+  "estDur": 2.78
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "CHANT",
+  "text": "[dramatic, sing-song] Scatolino... GATTOLINO!",
+  "estStart": 188.58,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, squeaky, curious] Sca-to-li-no?",
+  "estStart": 189.91,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[amazed whisper] Scatolino? You're... REAL?",
+  "estStart": 190.57,
+  "estDur": 1.69
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "NARRATOR",
+  "text": "One dollar. A real one. [pause] And then... another one.",
+  "estStart": 192.26,
+  "estDur": 4.37
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[gasp] He still makes money. In REAL LIFE!",
+  "estStart": 196.64,
+  "estDur": 2.85
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "CHANT",
+  "text": "[dramatic, sing-song] Pancakini... PINGUINO!",
+  "estStart": 199.48,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "CHANT",
+  "text": "[dramatic, sing-song] Calzino... VOLANTE!",
+  "estStart": 200.81,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "CHANT",
+  "text": "[huge, dramatic] Frigorifero... REX!",
+  "estStart": 202.14,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[ecstatic, building] Twenty-five a second! Three hundred! Two THOUSAND FIVE HUNDRED!",
+  "estStart": 203.46,
+  "estDur": 3.57
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "NARRATOR",
+  "text": "[deadpan] The sock found your sock drawer. [pause] He was home.",
+  "estStart": 207.04,
+  "estDur": 4.07
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[whisper-shout] No, no, no! Not my homework!",
+  "estStart": 211.11,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "NARRATOR",
+  "text": "[amused] Your Legendary ate your homework. [pause] For the first time in history, that excuse was true.",
+  "estStart": 213.59,
+  "estDur": 6.25
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[giddy whisper] Four thousand... five thousand... I'm RICH!",
+  "estStart": 219.85,
+  "estDur": 3.08
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "DAD",
+  "text": "[sleepy, muffled] Kiddo? What's that jingling?",
+  "estStart": 222.93,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[too fast] Nothing! Piggy bank! [pause] A very... big piggy bank.",
+  "estStart": 224.68,
+  "estDur": 4.01
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "NARRATOR",
+  "text": "[impressed] In ten minutes, you made more money than your dad makes in a month.",
+  "estStart": 228.69,
+  "estDur": 5.39
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "NARRATOR",
+  "text": "[serious] You should have unplugged it right there. [pause] You didn't.",
+  "estStart": 234.08,
+  "estDur": 4.07
+ },
+ {
+  "scene": "SC 03",
+  "speaker": "YOU",
+  "text": "[whisper] Just one more. Then I'll stop.",
+  "estStart": 238.15,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "DAD",
+  "text": "[cheerful] Kiddo, breakfast is— [pause] WHY IS THERE A PENGUIN MADE OF PANCAKES IN MY HALLWAY?",
+  "estStart": 241.64,
+  "estDur": 5.89
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "YOU",
+  "text": "[quick] Technically, he's a brainrot.",
+  "estStart": 247.53,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "DAD",
+  "text": "[nervous] Is it... dangerous?",
+  "estStart": 249.28,
+  "estDur": 1.69
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "YOU",
+  "text": "[shrugging] Only to food.",
+  "estStart": 250.97,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "DAD",
+  "text": "[beat, shrugging] Well. [pause] It does keep the milk cold.",
+  "estStart": 252.36,
+  "estDur": 3.35
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "LULU",
+  "text": "[squealing] SCATOLINO! He's real! He's REAL!",
+  "estStart": 255.71,
+  "estDur": 2.12
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, squeaky, happy] Sca-to-li-NO!",
+  "estStart": 257.83,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "LULU",
+  "text": "[whisper, serious] I'm gonna love you forever.",
+  "estStart": 258.49,
+  "estDur": 2.12
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "LULU",
+  "text": "[very polite] More tea, Mister Scatolino?",
+  "estStart": 260.61,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, squeaky, polite] Sca-to-li-no.",
+  "estStart": 262.36,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "NARRATOR",
+  "text": "[impressed] By lunchtime, you had a new gaming chair. A giant TV. [pause] And a hot tub. In your bedroom.",
+  "estStart": 263.03,
+  "estDur": 7.35
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "NARRATOR",
+  "text": "The belt was still running. One new brainrot. Every. Single. Minute.",
+  "estStart": 270.37,
+  "estDur": 4.3
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "NEIGHBOR",
+  "text": "[old, grumpy] Young man! Something with a light bulb on its back just ate my petunias!",
+  "estStart": 274.67,
+  "estDur": 5.39
+ },
+ {
+  "scene": "SC 04",
+  "speaker": "YOU",
+  "text": "[to himself] It's fine. I'll turn it off... after one more.",
+  "estStart": 280.06,
+  "estDur": 3.87
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "NARRATOR",
+  "text": "[proud] You came to school... rich.",
+  "estStart": 283.94,
+  "estDur": 2.42
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "YOU",
+  "text": "[showoff, loud] Pizza for EVERYBODY! On me!",
+  "estStart": 286.35,
+  "estDur": 2.12
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "KID",
+  "text": "[cheering] You're the GOAT!",
+  "estStart": 288.47,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "KID",
+  "text": "[desperate] How much for the toaster tiger?!",
+  "estStart": 289.86,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "YOU",
+  "text": "[businessman] For you? Fifty bucks. [pause] Next!",
+  "estStart": 292.35,
+  "estDur": 2.62
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "KID",
+  "text": "[hopeful] Can it do my homework?",
+  "estStart": 294.96,
+  "estDur": 2.12
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "YOU",
+  "text": "[honest] No. [pause] But it can EAT your homework.",
+  "estStart": 297.08,
+  "estDur": 3.35
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "NARRATOR",
+  "text": "By second period, half the school had a brainrot. [pause] And the other half wanted one.",
+  "estStart": 300.43,
+  "estDur": 6.25
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "MIA",
+  "text": "[deadpan] Okay. That's... [pause] actually incredible.",
+  "estStart": 306.68,
+  "estDur": 2.55
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "MIA",
+  "text": "[suspicious] But where do they come from? And when does it stop?",
+  "estStart": 309.24,
+  "estDur": 4.3
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "YOU",
+  "text": "[shrugging] It doesn't stop! That's the best part!",
+  "estStart": 313.54,
+  "estDur": 2.85
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "MIA",
+  "text": "[serious] Did you check where the belt goes?",
+  "estStart": 316.38,
+  "estDur": 2.85
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "YOU",
+  "text": "[cheerful] Out the window. Then... kind of everywhere.",
+  "estStart": 319.23,
+  "estDur": 3.15
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "MIA",
+  "text": "[dry] That's not a business plan. [pause] That's a disaster with a timer.",
+  "estStart": 322.37,
+  "estDur": 4.8
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "CHASE",
+  "text": "[slow, interested] Real brainrots... that make real money?",
+  "estStart": 327.17,
+  "estDur": 2.78
+ },
+ {
+  "scene": "SC 05",
+  "speaker": "CHASE",
+  "text": "[smiling] Bro. You have a base now. [pause] And bases... can be stolen.",
+  "estStart": 329.95,
+  "estDur": 5.1
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "NARRATOR",
+  "text": "The rules of the game came with them. Your house was a base now. [pause] And a base only stays locked... for sixty seconds.",
+  "estStart": 336.05,
+  "estDur": 9.46
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "CHASE",
+  "text": "[fake polite] Pizza delivery! [pause] For... your Legendary.",
+  "estStart": 345.52,
+  "estDur": 2.92
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "YOU",
+  "text": "[shouting] Get back here!",
+  "estStart": 348.44,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "CHASE",
+  "text": "[cheerful] Window cleaning! [pause] And pancake fishing.",
+  "estStart": 349.83,
+  "estDur": 2.62
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "CHASE",
+  "text": "[fake deep voice] I'm the plumber. [pause] Here to fix your... Legendary.",
+  "estStart": 352.45,
+  "estDur": 4.01
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "YOU",
+  "text": "[flat] Chase. Your mustache is upside down.",
+  "estStart": 356.45,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "NARRATOR",
+  "text": "You bought lasers. Alarms. A bigger lock. [pause] You stopped sleeping.",
+  "estStart": 358.94,
+  "estDur": 4.44
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "DAD",
+  "text": "[alarmed] Why is there a laser grid in the BATHROOM?!",
+  "estStart": 363.37,
+  "estDur": 3.57
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "YOU",
+  "text": "[from his room] Security!",
+  "estStart": 366.95,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "LULU",
+  "text": "[hopeful] Wanna play tea party with me and Scatolino?",
+  "estStart": 367.61,
+  "estDur": 3.21
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "YOU",
+  "text": "[distracted] Not now, Lulu. I have a base to protect.",
+  "estStart": 370.82,
+  "estDur": 3.57
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "NARRATOR",
+  "text": "[quiet] Every new brainrot was one more thing to protect. [pause] And one more thing to lose.",
+  "estStart": 374.39,
+  "estDur": 6.25
+ },
+ {
+  "scene": "SC 06",
+  "speaker": "ANCHOR",
+  "text": "[serious] Update. The snail with the light bulb has turned off every light in the city. [pause] And then on. [pause] And then off again.",
+  "estStart": 380.65,
+  "estDur": 9.3
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "CHASE",
+  "text": "[smooth] Trade offer. [pause] My Mythic... for your Scatolino.",
+  "estStart": 390.95,
+  "estDur": 3.65
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "YOU",
+  "text": "[surprised] For SCATOLINO? He makes one dollar a second!",
+  "estStart": 394.59,
+  "estDur": 3.21
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "CHASE",
+  "text": "[smooth] Exactly. [pause] W or L?",
+  "estStart": 397.8,
+  "estDur": 2.25
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "KID",
+  "text": "[crowd chanting] W! W! W!",
+  "estStart": 400.05,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "MIA",
+  "text": "[quiet, serious] It's an L. [pause] Trust me.",
+  "estStart": 401.45,
+  "estDur": 2.62
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "NARRATOR",
+  "text": "Forty thousand dollars a second. For a box. [pause] It was the easiest decision of your life.",
+  "estStart": 404.06,
+  "estDur": 6.62
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "YOU",
+  "text": "[quietly] ...Deal.",
+  "estStart": 410.68,
+  "estDur": 0.96
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, sad] Sca... to... li... no...",
+  "estStart": 411.65,
+  "estDur": 2.95
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "LULU",
+  "text": "[small, shaky] Where's Scatolino?",
+  "estStart": 414.6,
+  "estDur": 1.03
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "YOU",
+  "text": "[avoiding] I... traded him. For a Mythic. It's way better, Lulu.",
+  "estStart": 415.63,
+  "estDur": 4.24
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "LULU",
+  "text": "[crying] He wasn't a MYTHIC. He was MINE. [pause] He was OURS.",
+  "estStart": 419.86,
+  "estDur": 4.44
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "NARRATOR",
+  "text": "[deadpan] And the Mythic? [pause] It was a rental. One hour.",
+  "estStart": 424.3,
+  "estDur": 4.07
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "YOU",
+  "text": "[stunned] That's an L. [pause] That's a HUGE L.",
+  "estStart": 428.37,
+  "estDur": 3.35
+ },
+ {
+  "scene": "SC 07",
+  "speaker": "NARRATOR",
+  "text": "[soft] You traded your sister's best friend... for a snail you didn't even get to keep.",
+  "estStart": 431.72,
+  "estDur": 6.05
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "SYSTEM",
+  "text": "[alarmed] Warning. Secret brainrot spawning.",
+  "estStart": 438.77,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "CHANT",
+  "text": "[huge, dramatic, echoing] Spaghettone... DRAGONEEEE!",
+  "estStart": 440.53,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "YOU",
+  "text": "[awed whisper] A Secret. A REAL Secret.",
+  "estStart": 441.85,
+  "estDur": 2.12
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "NARRATOR",
+  "text": "One million dollars a second. [pause] And it was hungry.",
+  "estStart": 443.97,
+  "estDur": 4.07
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "DAD",
+  "text": "[sleepy, worried] Is the house supposed to be... making spaghetti noises?",
+  "estStart": 448.05,
+  "estDur": 3.87
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "ANCHOR",
+  "text": "[serious, then losing it] Breaking news. A giant spaghetti dragon is now sitting on City Hall. [pause] Experts say it smells... delicious.",
+  "estStart": 451.92,
+  "estDur": 7.28
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "NEIGHBOR",
+  "text": "[outraged] MY PETUNIAS ARE COVERED IN PARMESAN!",
+  "estStart": 459.2,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "NARRATOR",
+  "text": "You had all the money in the world. [pause] And the whole town was drowning in it.",
+  "estStart": 461.68,
+  "estDur": 6.62
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "MIA",
+  "text": "[urgent] You have to shut it down! How do you stop the belt in the game?",
+  "estStart": 468.3,
+  "estDur": 5.75
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "YOU",
+  "text": "[realizing, dread] ...Rebirth.",
+  "estStart": 474.05,
+  "estDur": 0.96
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "MIA",
+  "text": "[confused] Rebirth?",
+  "estStart": 475.02,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "YOU",
+  "text": "[quiet] You lose everything. The money. The base. Every single brainrot. [pause] Back to zero.",
+  "estStart": 475.68,
+  "estDur": 5.53
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "YOU",
+  "text": "[ashamed] Every time I said \"one more\"... there were ten more.",
+  "estStart": 481.21,
+  "estDur": 4.24
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "NARRATOR",
+  "text": "[soft] And in the room next door, a little girl was holding an empty box.",
+  "estStart": 485.45,
+  "estDur": 5.39
+ },
+ {
+  "scene": "SC 08",
+  "speaker": "NARRATOR",
+  "text": "And the computer was buried under a mountain of money.",
+  "estStart": 490.84,
+  "estDur": 3.94
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "NARRATOR",
+  "text": "[soft] Across town, in Chase's base... somebody very small decided to go home.",
+  "estStart": 494.77,
+  "estDur": 4.96
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "CHASE",
+  "text": "[confused] Wait. [pause] Where's the box?",
+  "estStart": 499.74,
+  "estDur": 2.25
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "CHASE",
+  "text": "[quietly] ...Huh. [pause] He's going home.",
+  "estStart": 501.99,
+  "estDur": 2.55
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "NARRATOR",
+  "text": "[warm] He didn't make a lot of money. He wasn't rare. He wasn't strong. [pause] But he knew the way home.",
+  "estStart": 504.55,
+  "estDur": 7.71
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "DAD",
+  "text": "[rallying] Okay, team! Operation: Dig To The Computer!",
+  "estStart": 512.25,
+  "estDur": 2.85
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "CHASE",
+  "text": "[awkward] Need help getting into a base? [pause] I'm kind of... a professional.",
+  "estStart": 515.1,
+  "estDur": 5.1
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "YOU",
+  "text": "[beat] ...Get in here.",
+  "estStart": 520.2,
+  "estDur": 1.69
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "LULU",
+  "text": "[small, determined] I'll help. [pause] Not for you. For the town.",
+  "estStart": 521.89,
+  "estDur": 3.71
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, squeaky, tired] Sca-to-li-no.",
+  "estStart": 525.6,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "YOU",
+  "text": "[emotional] You came back. [pause] Even after I... traded you.",
+  "estStart": 526.26,
+  "estDur": 4.01
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "LULU",
+  "text": "[whisper, hugging] He always comes back. [pause] That's his ability.",
+  "estStart": 530.27,
+  "estDur": 3.35
+ },
+ {
+  "scene": "SC 09",
+  "speaker": "NARRATOR",
+  "text": "[wonder] And his secret ability? [pause] He fits... anywhere.",
+  "estStart": 533.62,
+  "estDur": 3.65
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "DAD",
+  "text": "[heroic, straining] I got the noodle! [pause] I GOT THE NOODLE!",
+  "estStart": 538.26,
+  "estDur": 3.71
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "SYSTEM",
+  "text": "[calm] Rebirth? [pause] You will lose everything.",
+  "estStart": 541.97,
+  "estDur": 2.62
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "NARRATOR",
+  "text": "[slow] Eight hundred forty-seven million dollars. One Secret. The best base on any server. [pause] Gone.",
+  "estStart": 544.59,
+  "estDur": 5.89
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "YOU",
+  "text": "[quiet] I kept saying \"just one more.\" [pause] There's always one more.",
+  "estStart": 550.48,
+  "estDur": 4.44
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "YOU",
+  "text": "[firm, warm] Do it, buddy.",
+  "estStart": 554.92,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "SYSTEM",
+  "text": "[booming] Rebirth complete.",
+  "estStart": 556.31,
+  "estDur": 1.03
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "CHANT",
+  "text": "[fading, echoing] Spaghettone... Dragone...",
+  "estStart": 557.34,
+  "estDur": 1.63
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "NARRATOR",
+  "text": "[wonder] All over town, the belt rolled backward. [pause] Every brainrot. Every coin. Every single \"one more.\"",
+  "estStart": 558.96,
+  "estDur": 6.25
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "YOU",
+  "text": "[softly, breaking] Bye, buddy. [pause] Thanks for coming home.",
+  "estStart": 565.22,
+  "estDur": 2.98
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "LULU",
+  "text": "[crying out] SCATOLINO!",
+  "estStart": 568.2,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 10",
+  "speaker": "NARRATOR",
+  "text": "[soft] The base was empty. Zero dollars a second. [pause] And it was very, very quiet.",
+  "estStart": 568.86,
+  "estDur": 5.89
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "DAD",
+  "text": "[sighing, fond] You know... I kinda miss the fridge dinosaur.",
+  "estStart": 576.75,
+  "estDur": 3.51
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "NEIGHBOR",
+  "text": "[grudging] Young man. [pause] My petunias have never looked better. [pause] Must be the parmesan.",
+  "estStart": 580.26,
+  "estDur": 5.66
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "MIA",
+  "text": "[deadpan] So. Zero dollars. No base. No Secret.",
+  "estStart": 585.93,
+  "estDur": 2.85
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "YOU",
+  "text": "[small smile] Yeah. Total L.",
+  "estStart": 588.77,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "MIA",
+  "text": "[soft, a little embarrassed] For what it's worth... [pause] I'd have pressed it too.",
+  "estStart": 590.16,
+  "estDur": 4.37
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "CHASE",
+  "text": "[genuinely stunned] You rebirthed... with a SECRET? [pause] Bro. That's either the biggest L in history... or the biggest W.",
+  "estStart": 594.54,
+  "estDur": 7.58
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "SYSTEM",
+  "text": "[warm] Rebirth reward. Your very first brainrot.",
+  "estStart": 602.12,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, squeaky, happy] Sca-to-li-NO!",
+  "estStart": 604.6,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "LULU",
+  "text": "[joyful scream] He stayed! He STAYED!",
+  "estStart": 605.26,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "NARRATOR",
+  "text": "[warm] He wasn't rare. He made one dollar a second. [pause] And he was worth more than all of it.",
+  "estStart": 607.02,
+  "estDur": 7.35
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "YOU",
+  "text": "[gentle] Hey, Lulu... [pause] is there room at the tea party for one more?",
+  "estStart": 614.36,
+  "estDur": 5.46
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "LULU",
+  "text": "[considering, then smiling] Only if you wear a hat.",
+  "estStart": 619.83,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 11",
+  "speaker": "YOU",
+  "text": "[warm, smiling] Biggest W ever.",
+  "estStart": 622.31,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 12",
+  "speaker": "DAD",
+  "text": "[excited] Hey kiddo! What's \"Lucky Hour\"? The belt thingy is glowing!",
+  "estStart": 625.7,
+  "estDur": 3.94
+ },
+ {
+  "scene": "SC 12",
+  "speaker": "YOU",
+  "text": "[screaming] DAD! UNPLUG IT!",
+  "estStart": 629.64,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 12",
+  "speaker": "CHANT",
+  "text": "[tiny, squeaky] Spaghettino.",
+  "estStart": 631.03,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 12",
+  "speaker": "DAD",
+  "text": "[delighted whisper] ...Can we keep this one?",
+  "estStart": 631.69,
+  "estDur": 2.42
+ },
+ {
+  "scene": "SC 12",
+  "speaker": "NARRATOR",
+  "text": "[warm, playful] So... if one brainrot came to life... which one would YOU want? [pause] Tell me in the comments.",
+  "estStart": 634.11,
+  "estDur": 7.58
+ },
+ {
+  "scene": "SC 12",
+  "speaker": "NARRATOR",
+  "text": "[playful whisper] And whatever you do... [pause] always lock your base.",
+  "estStart": 641.69,
+  "estDur": 4.01
+ }
+]

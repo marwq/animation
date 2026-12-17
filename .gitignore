@@ -33,3 +33,7 @@ stats/out/*.mp4
 stats/out/audio/
 stats/out/*.log
 stats/out/*.txt
+brainrot/out/*.mp4
+brainrot/out/audio/
+brainrot/out/*.log
+brainrot/out/*.txt

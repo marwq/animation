@@ -1,0 +1,244 @@
+WHAT IF YOUR BRAINROTS CAME TO LIFE?
+ElevenLabs Eleven v4 · Text to Dialogue · voice-over script
+Generated from script/SCRIPT.md — edit the script, then run: node tools/build_vo.js
+Spoken words: 1441 · characters: 10696 · estimated runtime: ~10:55 (incl. silent visual beats)
+==============================================================================
+
+HOW TO USE (по-русски)
+- Модель: Eleven v4. Режим Text to Dialogue: каждая строка "SPEAKER: текст" = отдельный блок
+  с голосом этого персонажа (список голосов ниже). Имя спикера и двоеточие НЕ вставлять, только текст.
+- Теги в [квадратных скобках] оставляем — это интонация, они не произносятся.
+  КАПС = ударение, "..." и [pause] = паузы, тире "—" = оборванная фраза.
+- Один дубль (TAKE) = одна генерация. Файлы называть take01.mp3, take02a.mp3 ...
+- Проще всего: дать ключ API через форму (как в прошлый раз) — я сгенерирую всё сам и с таймингом слов.
+
+CAST
+  NARRATOR  (50 lines)  George · warm, playful storyteller, talks to the viewer as "you"
+  CHANT     (10 lines)  Titan · dramatic sing-song brainrot name announcer (meme style)
+  ANCHOR    ( 3 lines)  Daniel · TV news anchor — very serious, slowly losing it
+  YOU       (43 lines)  Liam · the hero, 12 — brainrot-obsessed gamer, excitable, greedy for "one more", then brave
+  DAD       (14 lines)  Chris · cheerful, clueless, dad-joke energy
+  LULU      (12 lines)  Jessica · little sister, 6 — tiny, sweet, fierce about Scatolino
+  MIA       (10 lines)  Laura · best friend — smart, dry, deadpan; secretly loves brainrots
+  CHASE     (14 lines)  Drew · the server thief — smug, smooth, "W or L?"
+  SYSTEM    ( 5 lines)  River · calm game announcer of Brainrot Base
+  SCATOLINO ( 6 lines)  Lily · the tiny box-cat brainrot — squeaky, only says its name
+  NEIGHBOR  ( 3 lines)  Bill · Mr. Grubb, old grumpy gardener
+  KID       ( 4 lines)  Charlie · random kid / cafeteria crowd
+
+==============================================================================
+
+=== TAKE 01 · SC 01 COLD OPEN — ГОРОД БРЕЙНРОТОВ · ~0:00–0:46 · 12 lines · 769 chars ===
+
+NARRATOR: [hushed, excited] What if your brainrots... came to life?
+NARRATOR: [playful] Your Epic? A flying sock. With wings. [pause] And a smell.
+CHANT: [dramatic, sing-song] Calzino... VOLANTE!
+NARRATOR: [playful] Your Legendary? A fridge. That is also a T-rex. [pause] It's always hungry.
+CHANT: [huge, dramatic] Frigorifero... REX!
+NARRATOR: [deadpan] Your Rare? Pancakes. Shaped like a penguin. [pause] Nobody asked for this.
+NARRATOR: [hushed] And your Mythic... just turned off the whole street.
+ANCHOR: [serious broadcaster] Breaking news. Our town has been overrun by... [pause] we honestly don't know what these are.
+NARRATOR: [building] And every single one of them... makes money. [pause] Every. Second.
+NARRATOR: [ominous] And somewhere up there... is the rarest one of all.
+YOU: [nervous] Okay. [pause] This is... technically... my fault.
+NARRATOR: [deadpan] Let's go back.
+
+=== TAKE 02a · SC 02 ЗНАКОМСТВО · ~0:46–2:59 · 12 lines · 1085 chars ===
+
+NARRATOR: [storyteller] This is you. And this is your favorite game in the whole world: Brainrot Base.
+NARRATOR: A conveyor belt brings out the weirdest creatures ever made. You buy them. [pause] And they make you money. Every second.
+YOU: [excited, fast] Common, Rare, Epic, Legendary, Mythic... and SECRET. [pause] Nobody has ever gotten a Secret.
+YOU: [proud, then deflating] Three hundred days of playing. [pause] Still no Secret.
+NARRATOR: But there's a catch. Other players can steal your brainrots. [pause] So you lock your base. For sixty seconds. Then it opens again.
+NARRATOR: Your base is pretty good. Two Legendaries. One Mythic. [pause] And then... there's him.
+CHANT: [dramatic, sing-song] Scatolino... GATTOLINO!
+NARRATOR: [amused] Scatolino. A box with a cat in it. [pause] Or a cat... that is a box. Nobody knows.
+NARRATOR: [warm] He makes one dollar a second. He was your very first brainrot. [pause] And you never sold him.
+NARRATOR: There's Dad. He does not understand the game. At all.
+DAD: [cheerful, confused] So you pay money... for a fake shark... that makes fake money... to buy more fake sharks?
+YOU: [patient] It's not a shark, Dad. It's a fridge that's a dinosaur.
+
+=== TAKE 02b · SC 02 ЗНАКОМСТВО · ~0:46–2:59 · 15 lines · 1023 chars ===
+
+DAD: [beat, deadpan] Oh. That's much better.
+DAD: [proud, nostalgic] In my day, a game was a stick. [pause] And we LOVED the stick.
+NARRATOR: There's Lulu. Your little sister. Six years old. Scatolino's number one fan.
+LULU: [tiny voice, singing] Sca-to-li-no! Sca-to-li-NO!
+NARRATOR: [deadpan] She made him a little bed. Out of a box. [pause] For a box.
+NARRATOR: At school, there's Mia. Your best friend. She thinks brainrots are the dumbest thing ever invented.
+MIA: [deadpan] A banana with legs is not a personality.
+NARRATOR: [whisper] She has eleven of them. [pause] She'd never admit it.
+NARRATOR: And then there's Chase. The number one thief on every server. If your base isn't locked... it's his.
+CHASE: [smug] Your base was open, bro. That's not stealing. [pause] That's a gift. W.
+CHASE: [laughing] And you still have a Scatolino? One dollar a second? [pause] That's an L, bro. That's a huge L.
+YOU: [defensive] He was my first one!
+CHASE: [smug] Exactly. Sell him.
+NARRATOR: [building] But tonight, at midnight, there's an event. Lucky Hour. [pause] A thousand times more luck.
+YOU: [whisper, determined] Tonight... I'm getting a Secret.
+
+=== TAKE 03 · SC 03 КОНВЕЙЕР · ~2:59–4:02 · 21 lines · 1154 chars ===
+
+SYSTEM: [cheerful] Lucky Hour has begun. Luck: times one thousand.
+NARRATOR: [hushed] And then... the conveyor belt... kept going.
+YOU: [whisper] That's... not supposed to do that.
+CHANT: [dramatic, sing-song] Scatolino... GATTOLINO!
+SCATOLINO: [tiny, squeaky, curious] Sca-to-li-no?
+YOU: [amazed whisper] Scatolino? You're... REAL?
+NARRATOR: One dollar. A real one. [pause] And then... another one.
+YOU: [gasp] He still makes money. In REAL LIFE!
+CHANT: [dramatic, sing-song] Pancakini... PINGUINO!
+CHANT: [dramatic, sing-song] Calzino... VOLANTE!
+CHANT: [huge, dramatic] Frigorifero... REX!
+YOU: [ecstatic, building] Twenty-five a second! Three hundred! Two THOUSAND FIVE HUNDRED!
+NARRATOR: [deadpan] The sock found your sock drawer. [pause] He was home.
+YOU: [whisper-shout] No, no, no! Not my homework!
+NARRATOR: [amused] Your Legendary ate your homework. [pause] For the first time in history, that excuse was true.
+YOU: [giddy whisper] Four thousand... five thousand... I'm RICH!
+DAD: [sleepy, muffled] Kiddo? What's that jingling?
+YOU: [too fast] Nothing! Piggy bank! [pause] A very... big piggy bank.
+NARRATOR: [impressed] In ten minutes, you made more money than your dad makes in a month.
+NARRATOR: [serious] You should have unplugged it right there. [pause] You didn't.
+YOU: [whisper] Just one more. Then I'll stop.
+
+=== TAKE 04 · SC 04 УТРО · ~4:02–4:44 · 14 lines · 766 chars ===
+
+DAD: [cheerful] Kiddo, breakfast is— [pause] WHY IS THERE A PENGUIN MADE OF PANCAKES IN MY HALLWAY?
+YOU: [quick] Technically, he's a brainrot.
+DAD: [nervous] Is it... dangerous?
+YOU: [shrugging] Only to food.
+DAD: [beat, shrugging] Well. [pause] It does keep the milk cold.
+LULU: [squealing] SCATOLINO! He's real! He's REAL!
+SCATOLINO: [tiny, squeaky, happy] Sca-to-li-NO!
+LULU: [whisper, serious] I'm gonna love you forever.
+LULU: [very polite] More tea, Mister Scatolino?
+SCATOLINO: [tiny, squeaky, polite] Sca-to-li-no.
+NARRATOR: [impressed] By lunchtime, you had a new gaming chair. A giant TV. [pause] And a hot tub. In your bedroom.
+NARRATOR: The belt was still running. One new brainrot. Every. Single. Minute.
+NEIGHBOR: [old, grumpy] Young man! Something with a light bulb on its back just ate my petunias!
+YOU: [to himself] It's fine. I'll turn it off... after one more.
+
+=== TAKE 05 · SC 05 БОГАЧ · ~4:44–5:36 · 16 lines · 836 chars ===
+
+NARRATOR: [proud] You came to school... rich.
+YOU: [showoff, loud] Pizza for EVERYBODY! On me!
+KID: [cheering] You're the GOAT!
+KID: [desperate] How much for the toaster tiger?!
+YOU: [businessman] For you? Fifty bucks. [pause] Next!
+KID: [hopeful] Can it do my homework?
+YOU: [honest] No. [pause] But it can EAT your homework.
+NARRATOR: By second period, half the school had a brainrot. [pause] And the other half wanted one.
+MIA: [deadpan] Okay. That's... [pause] actually incredible.
+MIA: [suspicious] But where do they come from? And when does it stop?
+YOU: [shrugging] It doesn't stop! That's the best part!
+MIA: [serious] Did you check where the belt goes?
+YOU: [cheerful] Out the window. Then... kind of everywhere.
+MIA: [dry] That's not a business plan. [pause] That's a disaster with a timer.
+CHASE: [slow, interested] Real brainrots... that make real money?
+CHASE: [smiling] Bro. You have a base now. [pause] And bases... can be stolen.
+
+=== TAKE 06 · SC 06 ОГРАБЛЕНИЯ · ~5:36–6:31 · 13 lines · 864 chars ===
+
+NARRATOR: The rules of the game came with them. Your house was a base now. [pause] And a base only stays locked... for sixty seconds.
+CHASE: [fake polite] Pizza delivery! [pause] For... your Legendary.
+YOU: [shouting] Get back here!
+CHASE: [cheerful] Window cleaning! [pause] And pancake fishing.
+CHASE: [fake deep voice] I'm the plumber. [pause] Here to fix your... Legendary.
+YOU: [flat] Chase. Your mustache is upside down.
+NARRATOR: You bought lasers. Alarms. A bigger lock. [pause] You stopped sleeping.
+DAD: [alarmed] Why is there a laser grid in the BATHROOM?!
+YOU: [from his room] Security!
+LULU: [hopeful] Wanna play tea party with me and Scatolino?
+YOU: [distracted] Not now, Lulu. I have a base to protect.
+NARRATOR: [quiet] Every new brainrot was one more thing to protect. [pause] And one more thing to lose.
+ANCHOR: [serious] Update. The snail with the light bulb has turned off every light in the city. [pause] And then on. [pause] And then off again.
+
+=== TAKE 07 · SC 07 ОБМЕН · ~6:31–7:19 · 14 lines · 721 chars ===
+
+CHASE: [smooth] Trade offer. [pause] My Mythic... for your Scatolino.
+YOU: [surprised] For SCATOLINO? He makes one dollar a second!
+CHASE: [smooth] Exactly. [pause] W or L?
+KID: [crowd chanting] W! W! W!
+MIA: [quiet, serious] It's an L. [pause] Trust me.
+NARRATOR: Forty thousand dollars a second. For a box. [pause] It was the easiest decision of your life.
+YOU: [quietly] ...Deal.
+SCATOLINO: [tiny, sad] Sca... to... li... no...
+LULU: [small, shaky] Where's Scatolino?
+YOU: [avoiding] I... traded him. For a Mythic. It's way better, Lulu.
+LULU: [crying] He wasn't a MYTHIC. He was MINE. [pause] He was OURS.
+NARRATOR: [deadpan] And the Mythic? [pause] It was a rental. One hour.
+YOU: [stunned] That's an L. [pause] That's a HUGE L.
+NARRATOR: [soft] You traded your sister's best friend... for a snail you didn't even get to keep.
+
+=== TAKE 08 · SC 08 SECRET · ~7:19–8:15 · 15 lines · 935 chars ===
+
+SYSTEM: [alarmed] Warning. Secret brainrot spawning.
+CHANT: [huge, dramatic, echoing] Spaghettone... DRAGONEEEE!
+YOU: [awed whisper] A Secret. A REAL Secret.
+NARRATOR: One million dollars a second. [pause] And it was hungry.
+DAD: [sleepy, worried] Is the house supposed to be... making spaghetti noises?
+ANCHOR: [serious, then losing it] Breaking news. A giant spaghetti dragon is now sitting on City Hall. [pause] Experts say it smells... delicious.
+NEIGHBOR: [outraged] MY PETUNIAS ARE COVERED IN PARMESAN!
+NARRATOR: You had all the money in the world. [pause] And the whole town was drowning in it.
+MIA: [urgent] You have to shut it down! How do you stop the belt in the game?
+YOU: [realizing, dread] ...Rebirth.
+MIA: [confused] Rebirth?
+YOU: [quiet] You lose everything. The money. The base. Every single brainrot. [pause] Back to zero.
+YOU: [ashamed] Every time I said "one more"... there were ten more.
+NARRATOR: [soft] And in the room next door, a little girl was holding an empty box.
+NARRATOR: And the computer was buried under a mountain of money.
+
+=== TAKE 09 · SC 09 ДОРОГА ДОМОЙ · ~8:15–8:58 · 12 lines · 713 chars ===
+
+NARRATOR: [soft] Across town, in Chase's base... somebody very small decided to go home.
+CHASE: [confused] Wait. [pause] Where's the box?
+CHASE: [quietly] ...Huh. [pause] He's going home.
+NARRATOR: [warm] He didn't make a lot of money. He wasn't rare. He wasn't strong. [pause] But he knew the way home.
+DAD: [rallying] Okay, team! Operation: Dig To The Computer!
+CHASE: [awkward] Need help getting into a base? [pause] I'm kind of... a professional.
+YOU: [beat] ...Get in here.
+LULU: [small, determined] I'll help. [pause] Not for you. For the town.
+SCATOLINO: [tiny, squeaky, tired] Sca-to-li-no.
+YOU: [emotional] You came back. [pause] Even after I... traded you.
+LULU: [whisper, hugging] He always comes back. [pause] That's his ability.
+NARRATOR: [wonder] And his secret ability? [pause] He fits... anywhere.
+
+=== TAKE 10 · SC 10 РЕБЁРТ · ~8:58–9:37 · 11 lines · 664 chars ===
+
+DAD: [heroic, straining] I got the noodle! [pause] I GOT THE NOODLE!
+SYSTEM: [calm] Rebirth? [pause] You will lose everything.
+NARRATOR: [slow] Eight hundred forty-seven million dollars. One Secret. The best base on any server. [pause] Gone.
+YOU: [quiet] I kept saying "just one more." [pause] There's always one more.
+YOU: [firm, warm] Do it, buddy.
+SYSTEM: [booming] Rebirth complete.
+CHANT: [fading, echoing] Spaghettone... Dragone...
+NARRATOR: [wonder] All over town, the belt rolled backward. [pause] Every brainrot. Every coin. Every single "one more."
+YOU: [softly, breaking] Bye, buddy. [pause] Thanks for coming home.
+LULU: [crying out] SCATOLINO!
+NARRATOR: [soft] The base was empty. Zero dollars a second. [pause] And it was very, very quiet.
+
+=== TAKE 11 · SC 11 ПОСЛЕ · ~9:37–10:26 · 13 lines · 815 chars ===
+
+DAD: [sighing, fond] You know... I kinda miss the fridge dinosaur.
+NEIGHBOR: [grudging] Young man. [pause] My petunias have never looked better. [pause] Must be the parmesan.
+MIA: [deadpan] So. Zero dollars. No base. No Secret.
+YOU: [small smile] Yeah. Total L.
+MIA: [soft, a little embarrassed] For what it's worth... [pause] I'd have pressed it too.
+CHASE: [genuinely stunned] You rebirthed... with a SECRET? [pause] Bro. That's either the biggest L in history... or the biggest W.
+SYSTEM: [warm] Rebirth reward. Your very first brainrot.
+SCATOLINO: [tiny, squeaky, happy] Sca-to-li-NO!
+LULU: [joyful scream] He stayed! He STAYED!
+NARRATOR: [warm] He wasn't rare. He made one dollar a second. [pause] And he was worth more than all of it.
+YOU: [gentle] Hey, Lulu... [pause] is there room at the tea party for one more?
+LULU: [considering, then smiling] Only if you wear a hat.
+YOU: [warm, smiling] Biggest W ever.
+
+=== TAKE 12 · SC 12 ФИНАЛ И АУТРО · ~10:26–10:55 · 6 lines · 351 chars ===
+
+DAD: [excited] Hey kiddo! What's "Lucky Hour"? The belt thingy is glowing!
+YOU: [screaming] DAD! UNPLUG IT!
+CHANT: [tiny, squeaky] Spaghettino.
+DAD: [delighted whisper] ...Can we keep this one?
+NARRATOR: [warm, playful] So... if one brainrot came to life... which one would YOU want? [pause] Tell me in the comments.
+NARRATOR: [playful whisper] And whatever you do... [pause] always lock your base.
+
+=== END ===
