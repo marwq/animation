@@ -708,12 +708,12 @@ const BR = {
   dresser: { x0: 1310, x1: 1560, top: 556, floor: 802 },
   posterB: { x: 1435, y: 318, w: 186, h: 246 },
   win: { x0: 1600, y0: 150, x1: 1890, y1: 600 },
-  plug: { x: 628, y: 736 },
+  plug: { x: 724, y: 740 },
   rug: { x: 1000, y: 948, rx: 400, ry: 72 },
   lamp: { x: 520, y: 40 },
   clock: { x: 772, y: 600 },
   backpack: { x: 600, y: 872 },
-  tower: { x: 760 },
+  tower: { x: 1150 },
   tv: { x: 330, y: 300, w: 560, h: 315 },
   tub: { x: 350, y: 1084, s: 0.95 },
   hole: { x: 780 },
@@ -933,16 +933,17 @@ function bedroomLayers(t, o = {}) {
       r += R(x0 + 12, dy, w - 24, dh, 4, FL('#3A2A20'));
       // the drawer box sides seen from above + the sock pile inside
       r += P(dP([[x0 + 12, dy], [x1 - 12, dy], [x1 - 6, f(fy)], [x0 + 6, f(fy)]]), O('#E8DCC4', 3));
-      const socks = [['#FF5A7A', '#FFFFFF'], ['#4AB8FF', '#FFE34A'], ['#5ADF8A', '#FFFFFF'], ['#C07AFF', '#FF9AD0'], ['#FFD84A', '#FF5A7A'], ['#FF9A3A', '#FFFFFF']];
+      // a sock = leg + heel + foot, striped (origin = top of the cuff); hanging ones flop over the drawer front
+      const sockD = 'M-11 0 h22 v40 q0 8 8 10 l14 4 q10 3 7 13 q-3 9 -13 6 l-26 -7 q-12 -4 -12 -16 Z';
+      const sock = (sx, sy, c1, c2, rot, sc = 1) => G(P(sockD, O(c1, 3)) + P('M-11 8 h22 M-11 18 h22', LN(4.5, c2)) + R(-12, -4, 24, 8, 3, O(c2, 2.5)), `translate(${f(sx)} ${f(sy)}) rotate(${f(rot)}) scale(${f(sc)})`);
+      const cols = [['#FF5A7A', '#FFFFFF'], ['#4AB8FF', '#FFE34A'], ['#5ADF8A', '#FFFFFF'], ['#C07AFF', '#FF9AD0'], ['#FFD84A', '#FF5A7A'], ['#FF9A3A', '#FFFFFF']];
+      // cuffs peeking up inside the drawer
       let pile = '';
-      socks.forEach(([c1, c2], i) => {
-        const sx = x0 + 34 + i * ((w - 68) / 5), sy = fy + 10 - 14 * op - 8 * hash(i * 3.1);
-        pile += G(P('M-14 6 Q-16 -14 0 -18 Q16 -14 14 6 Z', O(c1, 3)) + P('M-12 -6 Q0 -10 12 -6', LN(4, c2)), `translate(${f(sx)} ${f(sy)}) rotate(${f((hash(i) - 0.5) * 40)})`);
-      });
+      cols.forEach(([c1, c2], i) => { pile += sock(x0 + 40 + i * ((w - 80) / 5), fy - 4 - 10 * op - 6 * hash(i * 3.1), c1, c2, (hash(i) - 0.5) * 50, 0.7); });
       r += pile;
       r += G(R(-(w - 24) / 2, 0, w - 24, dh, 6, O('#FFF8EC', 3.5)) + R(-22, dh / 2 - 6, 44, 12, 6, O('#2FB8B0', 3)) + label(0, dh / 2 - 22), `translate(${(x0 + x1) / 2} ${f(fy)}) scale(${f(grow)})`);
-      // a sock dangling over the front
-      r += P(`M${x0 + 60} ${f(fy + 4)} Q${x0 + 48} ${f(fy + 34)} ${x0 + 56} ${f(fy + 62)} l18 4 l0 -58 Z`, O('#FF5A7A', 3)) + P(`M${x0 + 52} ${f(fy + 26)} l22 2`, LN(4, '#FFFFFF'));
+      // socks flopping over the front edge
+      r += sock(x0 + 52, fy + 2, '#FF5A7A', '#FFFFFF', -6) + sock(x1 - 70, fy + 2, '#4AB8FF', '#FFE34A', 4, 0.9) + sock(x0 + 150, fy + 2, '#5ADF8A', '#FFFFFF', 10, 0.8);
     } else {
       r += R(x0 + 12, dy, w - 24, dh, 6, O('#FFF8EC', 3.5)) + R(x0 + w / 2 - 22, dy + dh / 2 - 6, 44, 12, 6, O('#2FB8B0', 3)) + label((x0 + x1) / 2, dy + dh / 2 - 22);
       r += P(`M${x0 + 70} ${dy + dh} q-6 18 4 26 l14 -2 l-2 -24 Z`, O('#FF5A7A', 2.5));
@@ -1415,13 +1416,12 @@ function retroFridge(F, tn, o = {}) {
     g += G(R(-34, -26, 68, 52, 3, O('#FFFFFF', 3)) + R(-28, -20, 56, 40, 2, FL('#8AC8F0')) + CI(-8, -2, 8, FL('#FFFFFF')) + CI(10, 4, 6, FL('#FFD23A')) + CI(0, -26, 6, O('#5ACB5A', 2.5)), `translate(${F.x1 - 96} ${fz + 300}) rotate(5)`);
     g += P(dStar(F.x0 + 60, F.top + 110, 14) + dHeart(F.x0 + 130, F.top + 104, 12), O('#FFD23A', 3));
   }
-  // teeth marks: the bite out of the top-right corner (wall colour fill) + dents down the side
+  // teeth marks: a scalloped BITE out of the top-right corner (wall-colour fill, only the bite edge outlined) + dents down the side
   if (bite > 0.01) {
-    const bx = F.x1 + 4, by = F.top - 4, r = 78 * bite;
-    let bd = `M${f(bx - r)} ${f(by - 10)}`;
-    for (let i = 0; i < 5; i++) { const a0 = Math.PI + (i / 5) * Math.PI / 2, a1 = Math.PI + ((i + 1) / 5) * Math.PI / 2; const mx = bx + Math.cos((a0 + a1) / 2) * r * 0.78, my = by - Math.sin((a0 + a1) / 2) * r * 0.78; bd += ` Q${f(mx)} ${f(my)} ${f(bx + Math.cos(a1) * r)} ${f(by - Math.sin(a1) * r)}`; }
-    bd += ` L${f(bx + 20)} ${f(by + r + 10)} L${f(bx + 20)} ${f(by - 10)} Z`;
-    g += P(bd, { fill: C(o.wall || '#FFEFC2'), stroke: tn.line, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    const bx = F.x1 + 2, by = F.top - 2, r = 84 * bite;
+    let arc = `M${f(bx - r)} ${f(by - 6)}`;
+    for (let i = 0; i < 5; i++) { const a0 = Math.PI + (i / 5) * Math.PI / 2, a1 = Math.PI + ((i + 1) / 5) * Math.PI / 2; const mx = bx + Math.cos((a0 + a1) / 2) * r * 0.74, my = by - Math.sin((a0 + a1) / 2) * r * 0.74; arc += ` Q${f(mx)} ${f(my)} ${f(bx + Math.cos(a1) * r)} ${f(by - Math.sin(a1) * r)}`; }
+    g += P(arc + ` L${f(bx + 12)} ${f(by + r)} L${f(bx + 12)} ${f(by - 12)} L${f(bx - r)} ${f(by - 12)} Z`, { fill: C(o.wall || '#FFEFC2') }) + P(arc + ` L${f(bx + 1)} ${f(by + r + 1)}`, LN(5));
     let dents = '';
     for (let i = 0; i < 5; i++) dents += dP([[F.x1 - 2, F.top + 160 + i * 34], [F.x1 - 16, F.top + 170 + i * 34], [F.x1 - 2, F.top + 180 + i * 34]]);
     g += P(dents, O('#7EC4B0', 3));
@@ -1723,7 +1723,7 @@ function hallwayLayers(t, o = {}) {
   // ---------------- light
   let light = '';
   if (nite) {
-    light += cover({ fill: '#060A2A', opacity: 0.14 }) + darkRing(1000, 560, 1000, 560, '#02041A', 0.34, 6) + P(dP([[W.x0 + 6, W.y0 + 6], [W.x1 - 6, W.y0 + 6], [W.x1 - 60, 1040], [W.x0 - 420, 1040]]), { fill: 'url(#shBeamMoon)', opacity: 0.3 });
+    light += cover({ fill: '#060A2A', opacity: 0.12 }) + darkRing(1000, 560, 1000, 560, '#02041A', 0.26, 6) + P(dP([[W.x0 + 6, W.y0 + 6], [W.x1 - 6, W.y0 + 6], [W.x1 - 60, 1040], [W.x0 - 420, 1040]]), { fill: 'url(#shBeamMoon)', opacity: 0.3 });
     if (!(hdK > 0.01 || dc > 0.01)) light += pool((HD.x0 + HD.x1) / 2, HW.base + 30, 200, 30, '#8AD8FF', 0.25, 3);
     else light += glow((HD.x0 + HD.x1) / 2, (HD.top + HW.base) / 2, 300, 'blue', 0.6);
   } else if (morn) light += P(dP([[W.x0 + 6, W.y0 + 6], [W.x1 - 6, W.y0 + 6], [W.x1 - 100, 1040], [W.x0 - 520, 1040]]), { fill: 'url(#shBeamSun)', opacity: 0.3 }) + cover({ fill: '#FFB060', opacity: 0.05 });
@@ -2212,7 +2212,7 @@ FLOOR.luluRoom = 990;
 SPOTS.kitchen = {
   ceiling: KT.ceil, wallBase: KT.base, stand: { y: 990, s: 0.5 },
   seats: KSEAT,                                                            // dad / you / lulu (booster: hips higher) — H.seatPose(spot, size); draw before front
-  overShoulder: { x: KSEAT.you.x + 100, y: 884, s: 0.5 },                 // Dad standing behind YOUR chair peeking at the screen (feet hidden by the table): draw before front
+  overShoulder: { x: KSEAT.you.x + 128, y: 884, s: 0.5 },                 // Dad standing behind YOUR chair peeking at the screen (feet hidden by the table): draw before front
   table: { ...KT.table }, plates: { dad: { x: KSEAT.dad.x + 6, y: KT.table.top - 8 }, you: { x: KSEAT.you.x - 6, y: KT.table.top - 8 }, lulu: { x: KSEAT.lulu.x, y: KT.table.top - 8 } },
   fridge: { x0: KT.fridge.x0, x1: KT.fridge.x1, top: KT.fridge.top, floor: KT.fridge.floor, cx: (KT.fridge.x0 + KT.fridge.x1) / 2, inside: { x: (KT.fridge.x0 + KT.fridge.x1) / 2, y: KT.fridge.top + 420 }, handle: { x: KT.fridge.x1 - 32, y: KT.fridge.top + 300 } },
   rex: { x: 1330, y: 990, s: 0.5 },                                       // the fridge-rex standing next to the fridge (floor line)

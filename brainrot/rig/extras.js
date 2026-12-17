@@ -107,10 +107,11 @@ function coinSpill(...args) {
 // behind as a headboard (white heart), a white pillow, a blue dotted dish-towel blanket. Anchor = bottom centre · 240 × 52 (+ the
 // headboard to −150). occupied: true | 0..1 → two cardboard ears peep out from under the blanket (wiggle with t). part: 'back'
 // (headboard + inside + pillow) | 'front' (blanket + front wall) — draw a real Scatolino between them at SHOEBOX.bed (local), or
-// leave part out for the whole thing. empty: true flattens the blanket (nobody home)
-const SHOEBOX = { w: 240, h: 52, bed: [-20, -44], pillow: [-74, -76] };
+// leave part out for the whole thing. empty: true flattens the blanket (nobody home); blanket: false leaves it out — for
+// X.shoeboxBed({ part: 'back' }) + BR.scatolino({ pose: 'sleep', bed: false, at SHOEBOX.bed }) + X.shoeboxBed({ part: 'front', blanket: false })
+const SHOEBOX = { w: 240, h: 52, bed: [0, -48], pillow: [-74, -76] };
 function shoeboxBed(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { occupied: false, part: null, t: 0, empty: false, col: '#FF8FB1', rim: '#E85A8A', towel: '#7FB8FF', label: 'SHOES' });
+  const o = A(args, ['x', 'y', 's', 'rot'], { occupied: false, part: null, t: 0, empty: false, blanket: true, col: '#FF8FB1', rim: '#E85A8A', towel: '#7FB8FF', label: 'SHOES' });
   const occ = o.occupied === true ? 1 : clamp(+o.occupied || 0, 0, 1);
   let back = '', front = '';
   // the lid, standing up behind the box as a little headboard
@@ -119,7 +120,7 @@ function shoeboxBed(...args) {
   back += S.path(poly([[-120, -52], [120, -52], [110, -76], [-110, -76]], 4), ol(o.rim, 5));
   // pillow
   back += S.path('M-112 -74 Q-116 -102 -92 -104 L-46 -104 Q-26 -102 -28 -76 Q-30 -58 -54 -58 L-92 -58 Q-112 -58 -112 -74 Z', ol('#FFFFFF', 5)) + S.path('M-98 -92 Q-72 -86 -44 -92', ln(3, '#D8DCEA'));
-  if (occ > 0 && !o.empty) {
+  if (occ > 0 && !o.empty && o.blanket) {
     const up = 14 * occ, wig = Math.sin(o.t * 5) * 5 * occ;
     for (const [x, r] of [[-88, -12 + wig], [-56, 12 - wig]]) {
       const tf = `translate(${x} ${f(-80 - up)}) rotate(${f(r)})`;
@@ -131,7 +132,7 @@ function shoeboxBed(...args) {
   const bl = `M-114 -50 L-114 -70 Q-90 ${-84 - 6 * bump} -60 ${-90 - 12 * bump} Q20 ${-96 - 10 * bump} 112 -72 L112 -50 Z`;
   let dots = '';
   for (let i = 0; i < 10; i++) dots += S.circle(-100 + (i % 5) * 50 + (Math.floor(i / 5) % 2) * 24, -78 + Math.floor(i / 5) * 18, 5.5, { fill: '#FFFFFF', opacity: 0.85 });
-  front += clipped(bl, o.towel, dots, 5) + S.path(`M-106 -70 Q-84 ${-80 - 6 * bump} -60 ${-84 - 12 * bump} Q20 ${-90 - 10 * bump} 104 -68`, ln(4, '#FFFFFF', 0.75));
+  if (o.blanket) front += clipped(bl, o.towel, dots, 5) + S.path(`M-106 -70 Q-84 ${-80 - 6 * bump} -60 ${-84 - 12 * bump} Q20 ${-90 - 10 * bump} 104 -68`, ln(4, '#FFFFFF', 0.75));
   // the front wall
   front += clipped(poly([[-126, 0], [126, 0], [120, -54], [-120, -54]], 5), o.col, S.path('M-110 -12 L110 -12', ln(3.5, o.rim, 0.6)), 6);
   front += T(esc(o.label), 0, -16, 28, '#FFFFFF', { stroke: LINE, 'stroke-width': 5, 'paint-order': 'stroke', 'letter-spacing': 2 }) + S.circle(-94, -30, 5, { fill: '#FFFFFF', opacity: 0.8 }) + S.circle(94, -30, 5, { fill: '#FFFFFF', opacity: 0.8 });

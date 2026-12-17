@@ -129,7 +129,7 @@ curtains; the house across the street, a street lamp, a branch, the moon). The b
 | **`.window`** | {x0 1600, y0 150, x1 1890, y1 600, sill {1745, 600}, climb {1745, 604, s .5}} | Chase climbs in at `climb` (win 1) |
 | `.outside` | {x 1745, y 400, s .6, k .8} | the dragon's eye / Chase's fishing rod OUTSIDE: draw between bg and mid at k .8 |
 | `.sockDrawer` | {x 1435, y 611, inside {1435, 596}} | the sock brainrot nests at `inside` (drawer 1) |
-| `.plug` | {x 628, y 736, floor {558, 862}} | the socket (plug false → the plug lies at `floor`) |
+| `.plug` | {x 724, y 740, floor {654, 862}} | the wall socket left under the desk (plug false → the plug lies at `floor`); the PC tower is under the desk's right end (x 1150) |
 | `.clock` {772, 564} · `.backpack` {600, 872} · `.piggy` {1374, 548} · `.lamp` {520, 170} · `.siren` {1445, 496} · `.padlock` {1435, 786} · `.lasers` {x0 1594, x1 1896, y0 190, y1 560} | | |
 | `.roofHole` | {x 780, y 120, sky {780, −200}} | the dragon squeezing through / looking down |
 | `.door` | {x0 −350, x1 −100, top 236, stand {−225, 790, s .46}, exit {−225, 990, s .5}} | Lulu in the doorway (cam x −320) |
@@ -139,7 +139,7 @@ curtains; the house across the street, a street lamp, a branch, the moon). The b
 fills the frame `{zoom 4, x 10, y −190}` (Lucky Hour, REBIRTH?, the game); the belt pushing out of the screen `{zoom 2.2, x
 80, y −60}`; the window + belt leaving `{zoom 2, x 760, y −120}` (Chase climbing in, the dragon's eye); the sock drawer
 `{zoom 3, x 475, y 60}`; the desk clock 23:59 `{zoom 5, x −188, y 24}`; the keyboard hole `{zoom 3, x 10, y 42}`; the plug
-`{zoom 3, x −330, y 200}`; Lulu in the doorway `{x −320}`; the roof hole `{zoom .8, y −120}` (or tilt up `y −300`). Night
+`{zoom 3, x −236, y 200}`; Lulu in the doorway `{x −320}`; the roof hole `{zoom .8, y −120}` (or tilt up `y −300`). Night
 shots: keep `glow` on so YOU read in the dark; SC03: `flicker` 1 for ~1 s then `win` 0 → 1 while the belt comes out.
 
 ## 2. `luluRoom(t, o)` — the little sister's room (SC02, SC04, SC07, SC08, SC11)
@@ -199,7 +199,7 @@ on evening / night) · `chairs`.
 |---|---|---|
 | `FLOOR.kitchen` | 990 (s .5) | |
 | **`.seats`** | dad {790, hip 712} · you {1012, hip 712} · lulu {1232, hip 660 (booster)} — all s .48 | `H.seatPose(spot, size)`; draw before front |
-| `.overShoulder` | {x 1112, y 884, s .5} | Dad standing behind YOUR chair peeking at the screen — draw him BEFORE the seated YOU (and before front) |
+| `.overShoulder` | {x 1140, y 884, s .5} | Dad standing behind YOUR chair peeking at the screen — draw him BEFORE the seated YOU (and before front) |
 | `.table` / `.plates` | {x0 640, x1 1380, top 700, hem 884} / dad {796, 692} · you {1006, 692} · lulu {1232, 692} | |
 | **`.fridge`** | {x0 1500, x1 1770, top 150, floor 790, cx 1635, inside {1635, 570}, handle {1738, 450}} | Dad puts the milk into the fridge-rex next to it |
 | `.rex` | {x 1330, y 990, s .5} | the fridge-rex standing next to the fridge |

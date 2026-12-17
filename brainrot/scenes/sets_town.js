@@ -171,11 +171,14 @@ def('<pattern id="stnGrass" width="70" height="30" patternUnits="userSpaceOnUse"
 def('<pattern id="stnAsphalt" width="80" height="40" patternUnits="userSpaceOnUse"><circle cx="10" cy="8" r="2" fill="#fff" opacity="0.1"/><circle cx="52" cy="22" r="2.4" fill="#000" opacity="0.12"/><circle cx="30" cy="33" r="1.8" fill="#fff" opacity="0.1"/><circle cx="70" cy="6" r="1.6" fill="#000" opacity="0.1"/></pattern>');
 def('<pattern id="stnPave" width="96" height="48" patternUnits="userSpaceOnUse"><path d="M0 1 H96 M0 25 H96 M1 1 V25 M49 25 V48" stroke="#000" stroke-width="2.5" opacity="0.13"/><path d="M8 6 H38 M58 30 H88" stroke="#fff" stroke-width="2.5" opacity="0.18"/></pattern>');
 // coins: flat coin ground (ankle-deep) + river surface; gold = the kit's coin #FFC93C / rim #E0A21A
-const coinTile = (id, w, h, base, coins) => `<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><rect width="${w}" height="${h}" fill="${base}"/>` +
-  coins.map(([x, y, r, c]) => `<ellipse cx="${x}" cy="${y + 2}" rx="${r}" ry="${r * 0.55}" fill="#9A5E08"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.55}" fill="${c}" stroke="#7A4A06" stroke-width="1.6"/><ellipse cx="${x}" cy="${y}" rx="${r * 0.62}" ry="${r * 0.3}" fill="none" stroke="#E0A21A" stroke-width="1.6"/><path d="M${x - r * 0.5} ${y - r * 0.18} q${r * 0.3} ${-r * 0.22} ${r * 0.62} ${-r * 0.2}" stroke="#FFF4C4" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('') + '</pattern>';
+const coinTile = (id, w, h, base, coins, ptf = '') => `<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"${ptf ? ` patternTransform="${ptf}"` : ''}><rect width="${w}" height="${h}" fill="${base}"/>` +
+  coins.map(([x, y, r, c]) => `<ellipse cx="${x}" cy="${y + 2}" rx="${r}" ry="${r * 0.55}" fill="#9A5E08"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.55}" fill="${c}" stroke="#7A4A06" stroke-width="1.6"/><path d="M${x - r * 0.5} ${y - r * 0.18} q${r * 0.3} ${-r * 0.22} ${r * 0.62} ${-r * 0.2}" stroke="#FFF4C4" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('') + '</pattern>';
 const COIN_PTS = [[8, 8, 13, '#FFC93C'], [40, 6, 12, '#FFD45A'], [70, 10, 13, '#FFC93C'], [24, 22, 12, '#FFCF4A'], [56, 24, 13, '#FFC93C'], [86, 24, 12, '#FFD45A'], [6, 38, 12, '#FFD45A'], [38, 38, 13, '#FFC93C'], [70, 40, 12, '#FFCF4A'], [22, 52, 13, '#FFC93C'], [54, 54, 12, '#FFD45A'], [86, 54, 13, '#FFC93C']];
 const wrapPts = (pts, w, h) => pts.flatMap(([x, y, r, c]) => [[x, y, r, c], ...(x - r < 0 ? [[x + w, y, r, c]] : []), ...(x + r > w ? [[x - w, y, r, c]] : []), ...(y - r < 0 ? [[x, y + h, r, c]] : []), ...(y + r > h ? [[x, y - h, r, c]] : [])]);
 def(coinTile('stnCoin', 96, 64, '#D9921A', wrapPts(COIN_PTS, 96, 64)));
+def(coinTile('stnCoinL', 96, 64, '#D9921A', wrapPts(COIN_PTS, 96, 64), 'scale(1.9)'));
+// coin ground pattern ids by camera zoom (zoom-outs use the bigger tile: far fewer tiny shapes to rasterize)
+const coinPat = (cam) => ((cam && cam.zoom) < 0.8 ? 'stnCoinL' : 'stnCoin'), coinPatSm = (cam) => ((cam && cam.zoom) < 0.8 ? 'stnCoin' : 'stnCoinSm');
 def(coinTile('stnCoinSm', 48, 32, '#D9921A', wrapPts(COIN_PTS.map(([x, y, r, c]) => [x / 2, y / 2, r / 2, c]), 48, 32)));
 // school + rooms
 def('<pattern id="stnTerrazzo" width="150" height="90" patternUnits="userSpaceOnUse"><rect width="150" height="90" fill="#F4EEE2"/><g opacity="0.85"><circle cx="12" cy="14" r="3" fill="#FF8C5A"/><circle cx="48" cy="40" r="2.5" fill="#2FB3B0"/><circle cx="90" cy="12" r="3.2" fill="#9AA3B5"/><circle cx="120" cy="58" r="2.6" fill="#FF8C5A"/><circle cx="30" cy="72" r="2.8" fill="#9AA3B5"/><circle cx="70" cy="70" r="2.2" fill="#FFC93C"/><circle cx="140" cy="26" r="2.4" fill="#2FB3B0"/><circle cx="104" cy="82" r="2" fill="#2FB3B0"/><rect x="60" y="20" width="5" height="4" fill="#FF8C5A" transform="rotate(30 62 22)"/><rect x="132" y="80" width="5" height="4" fill="#9AA3B5"/></g></pattern>');
@@ -1013,8 +1016,9 @@ function streetLayers(t, cam, o) {
     // ankle-deep: coin ground over sidewalk + road with lumpy edges
     let edge = `M${f(vx0)} ${SL.sw0 + 4}`;
     for (let x = Math.floor(vx0 / 40) * 40; x <= vx1 + 40; x += 40) edge += `Q${f(x + 20)} ${f(SL.sw0 - 6 - 6 * hash(x * 0.11))} ${f(x + 40)} ${SL.sw0 + 2}`;
-    edge += `V${SL.vg}H${f(vx0)}Z`;
-    sl += G(P(edge, { fill: 'url(#stnCoinSm)' }) + R(vx0, SL.mid, vx1 - vx0, SL.vg - SL.mid, 0, { fill: 'url(#stnCoin)' }) + P(edge, { fill: 'none', stroke: LINE, 'stroke-width': 4 }) + (tint ? P(edge, { fill: '#1A2450', opacity: f(tint) }) : ''), null, { opacity: op(ca) });
+    edge += cr > 0.5 ? `V${SL.curb}H${f(vx0)}Z` : `V${SL.vg}H${f(vx0)}Z`;
+    const nearBand = cr > 0.5 ? R(vx0, SL.near, vx1 - vx0, SL.vg - SL.near, 0, { fill: `url(#${coinPat(cam)})` }) : R(vx0, SL.mid, vx1 - vx0, SL.vg - SL.mid, 0, { fill: `url(#${coinPat(cam)})` });
+    sl += G(P(edge, { fill: `url(#${coinPatSm(cam)})` }) + nearBand + P(edge, { fill: 'none', stroke: LINE, 'stroke-width': 4 }) + (tint ? P(edge, { fill: '#1A2450', opacity: f(tint) }) + R(vx0, SL.near, vx1 - vx0, SL.vg - SL.near, 0, { fill: '#1A2450', opacity: f(tint) }) : ''), null, { opacity: op(ca) });
     sl += R(vx0, SL.near - 4, vx1 - vx0, 14, 0, { fill: '#B87A12', opacity: op(ca * 0.5) });
   }
   // chaos debris on the road / far sidewalk
@@ -1357,7 +1361,7 @@ function townSquareLayers(t, cam, o) {
     let edge = `M${f(vx0 - 100)} ${py0 + 30}`;
     for (let x = Math.floor((vx0 - 100) / 40) * 40; x <= vx1 + 140; x += 40) edge += `Q${f(x + 20)} ${f(py0 + 18 - 8 * hash(x * 0.11))} ${f(x + 40)} ${py0 + 26}`;
     edge += `V${f(gyB)}H${f(vx0 - 100)}Z`;
-    m += G(P(edge, { fill: 'url(#stnCoinSm)' }) + R(vx0 - 100, 860, vx1 - vx0 + 300, gyB - 860, 0, { fill: 'url(#stnCoin)' }) + P(edge, { fill: 'none', stroke: LINE, 'stroke-width': 4 }) + (tint ? P(edge, { fill: '#1A2450', opacity: f(tint) }) : ''), null, { opacity: op(ca) });
+    m += G(P(edge, { fill: `url(#${coinPatSm(cam)})` }) + R(vx0 - 100, 860, vx1 - vx0 + 300, gyB - 860, 0, { fill: `url(#${coinPat(cam)})` }) + P(edge, { fill: 'none', stroke: LINE, 'stroke-width': 4 }) + (tint ? P(edge, { fill: '#1A2450', opacity: f(tint) }) : ''), null, { opacity: op(ca) });
     if (cf > 0) {
       let st = '';
       for (let k = 0; k < 40; k++) { const y = 700 + hash(k * 3.3) * 500, x = md(k * 233 + t * (160 + 120 * hash(k)), 4600) + Math.floor(vx0 / 4600) * 4600; for (const xx of [x, x + 4600]) if (xx > vx0 && xx < vx1) st += `M${f(xx)} ${f(y)}q30 -10 60 0t60 0`; }

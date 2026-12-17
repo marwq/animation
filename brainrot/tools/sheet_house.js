@@ -98,7 +98,7 @@ if (X.luluRoom) {
 }
 const KS = SP.kitchen || {};
 if (X.kitchen) {
-  tile('kitchen', 'kitchen · evening (default dinner = spaghetti): Dad peeks over YOUR shoulder, Lulu on the booster', (t) => L(X.kitchen, t, { time: 'evening' }, sit('you', KS.seats.you, { face: 'happy', armL: 40, armR: 40 }) + sit('lulu', KS.seats.lulu, { face: 'happy' }) + stand('dad', KS.overShoulder.x, KS.overShoulder.y, KS.overShoulder.s, { face: 'confused', turn: -0.3 }), ''));
+  tile('kitchen', 'kitchen · evening (default dinner = spaghetti): Dad peeks over YOUR shoulder, Lulu on the booster', (t) => L(X.kitchen, t, { time: 'evening' }, stand('dad', KS.overShoulder.x, KS.overShoulder.y, KS.overShoulder.s, { face: 'confused', turn: -0.3 }) + sit('you', KS.seats.you, { face: 'happy', armL: 40, armR: 40 }) + sit('lulu', KS.seats.lulu, { face: 'happy' }), ''));
   tile('kitchen_open', 'kitchen · morning, fridgeOpen 1 (breakfast): YOU at FLOOR, the rex spot', (t) => L(X.kitchen, t, { fridgeOpen: 1 }, sit('dad', KS.seats.dad, { face: 'happy' }), ref(900, FL.kitchen, 0.5, { face: 'amazed' }) + rot(KS.rex.x, KS.rex.y, 200, 'fridge-rex', '#E8F2F4')));
   tile('kitchen_quad', 'kitchen · fridge eaten / teethMarks (SC11) / night, coins .6 / day, meal false, pan to the back door', (t) => quad4([
     L(X.kitchen, t, { fridge: 'eaten' }, '', stand('dad', 1450, FL.kitchen, 0.5, { face: 'deadpan', armR: 60 })),
