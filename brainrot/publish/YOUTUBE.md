@@ -28,59 +28,59 @@ And every brainrot that rides out makes REAL money. Every. Second. 💰 A flying
 
 ⏱️ CHAPTERS
 0:00 What if your brainrots came to life?
-0:43 "This is technically my fault"
-0:57 Brainrot Base
-1:16 Lock your base!
-1:27 Meet Scatolino ($1/s)
-1:49 Dad doesn't get it
-2:10 Lulu, Scatolino's #1 fan
-2:24 Mia (secretly has 11)
-2:39 Chase, the base thief
-3:04 Lucky Hour: luck x1000
-3:25 The belt keeps going...
-3:31 Scatolino is REAL
-3:43 Real money every second
-4:00 The sock found the sock drawer
-4:05 The fridge ate my homework
-4:31 "Just one more"
-4:52 Why is there a pancake penguin?
-4:58 The fridge ate the fridge
-5:03 Lulu meets Scatolino
-5:17 A hot tub in my bedroom
-5:47 Rich at school
-5:55 Selling brainrots
-6:22 "A disaster with a timer"
-6:45 My house is a base now
-6:55 Chase's disguises
-7:21 Lasers, alarms, no sleep
-7:39 "Not now, Lulu"
-7:50 The snail vs the city lights
-8:01 Trade offer: W or L?
-8:24 "...Deal."
-8:31 "He was OURS"
-8:44 It was a rental
-8:51 SECRET brainrot spawning
-8:58 SPAGHETTONE DRAGONE
-9:17 A dragon on City Hall
-9:32 How do you stop it?
+0:48 "This is technically my fault"
+0:56 Brainrot Base
+1:22 Lock your base!
+1:33 Meet Scatolino ($1/s)
+1:56 Dad doesn't get it
+2:18 Lulu, Scatolino's #1 fan
+2:33 Mia (secretly has 11)
+2:48 Chase, the base thief
+3:13 Lucky Hour: luck x1000
+3:31 The belt keeps going...
+3:40 Scatolino is REAL
+3:49 Real money every second
+4:14 The sock found the sock drawer
+4:18 The fridge ate my homework
+4:47 "Just one more"
+4:51 Why is there a pancake penguin?
+5:01 The fridge ate the fridge
+5:07 Lulu meets Scatolino
+5:20 A hot tub in my bedroom
+5:46 Rich at school
+5:57 Selling brainrots
+6:24 "A disaster with a timer"
+6:44 My house is a base now
+6:53 Chase's disguises
+7:13 Lasers, alarms, no sleep
+7:25 "Not now, Lulu"
+7:39 The snail vs the city lights
+7:49 Trade offer: W or L?
+8:13 "...Deal."
+8:20 "He was OURS"
+8:34 It was a rental
+8:50 SECRET brainrot spawning
+8:53 SPAGHETTONE DRAGONE
+9:12 A dragon on City Hall
+9:31 How do you stop it?
 9:35 Rebirth = lose everything
-9:59 Scatolino walks home
-10:15 Operation: Dig To The Computer
-10:33 He came back
-10:46 He fits anywhere
-10:56 I GOT THE NOODLE
+9:58 Scatolino walks home
+10:21 Operation: Dig To The Computer
+10:39 He came back
+10:48 He fits anywhere
+10:55 I GOT THE NOODLE
 11:00 Rebirth?
-11:15 "Do it, buddy"
-11:24 The belt rolls backward
-11:36 "Thanks for coming home"
-11:55 The morning after
-12:14 Biggest L... or biggest W?
-12:24 Rebirth reward
-12:31 He stayed
-12:44 Room for one more
-12:57 Dad found Lucky Hour
-13:05 Can we keep this one?
-13:09 Which brainrot would YOU want?
+11:18 "Do it, buddy"
+11:26 The belt rolls backward
+11:37 "Thanks for coming home"
+11:54 The morning after
+12:18 Biggest L... or biggest W?
+12:26 Rebirth reward
+12:32 He stayed
+12:45 Room for one more
+12:56 Dad found Lucky Hour
+13:08 Can we keep this one?
+13:11 Which brainrot would YOU want?
 
 💬 If ONE brainrot came to life, which one would YOU want? Tell me in the comments!
 📦 Comment "Sca-to-li-NO!" if you made it to the end.
