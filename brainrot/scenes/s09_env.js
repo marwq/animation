@@ -252,6 +252,29 @@ function tunnel(t, u, o = {}) {
   return g;
 }
 
+// ================================================================ the brainrots asleep on the coin mountain (continuity with SC 08)
+// pull(i) 0..1 = how far each is sucked into the monitor at `to` (SC10 rebirth)
+const SLEEPERS = [['gommarello', 640, 0.3], ['pancakini', 760, 0.3], ['cactusko', 1010, 0.28], ['calzino', 1200, 0.3], ['tostapane', 1330, 0.3]];
+function mountainY(x, b = 1) {
+  const x0 = lerp(700, 520, b), x1 = lerp(1060, 1440, b), px = 880, py = lerp(860, 130, b);
+  if (x <= x0 || x >= x1) return 880;
+  const uu = x < px ? (x - x0) / (px - x0) : (x1 - x) / (x1 - px);
+  return 880 - (880 - py) * Math.pow(Math.sin(uu * Math.PI / 2), 1.5);
+}
+function sleepers(t, pull = () => 0, to = [970, 350]) {
+  let g = '';
+  for (const [i, [key, x, s]] of SLEEPERS.entries()) {
+    const pk = pull(i);
+    if (pk >= 1) continue;
+    const y0 = mountainY(x, 1) + 16;
+    const px = lerp(x, to[0], pk), py = lerp(y0, to[1], pk) - Math.sin(pk * Math.PI) * 80;
+    const p = { x: 0, y: 0, s, t: t + i, pose: key === 'calzino' ? 'curl' : 'idle', face: key === 'pancakini' || key === 'calzino' ? 'sleepy' : undefined, shadow: false, stink: 0.2 };
+    g += S.g(BR.draw(key, p), `translate(${f(px)} ${f(py)}) rotate(${f(pk * 540)}) scale(${f(1 - 0.85 * pk)})`);
+    if (pk === 0 && i % 2 === 0) g += K.T('z', x + 30 + 8 * Math.sin(t * 2 + i), y0 - 70 - ((t * 20 + i * 13) % 30), 30, '#FFFFFF', { opacity: 0.7 });
+  }
+  return g;
+}
+
 // ================================================================ memory cards (SC10 "just one more")
 function memoryCards(t, k, keys, o = {}) {
   if (k <= 0.01) return '';
@@ -265,6 +288,24 @@ function memoryCards(t, k, keys, o = {}) {
     g += S.g(B.card({ key, x: 0, y: 0, s, t: t + i, k: 1, rot: 8 * Math.sin(t + i) }), `translate(${f(x)} ${f(y)})`, { opacity: f(0.55 * ki) });
   });
   return g;
+}
+
+// rainbow rings + streaks rushing INTO a point (the rebirth pull), without darkening the frame (screen space)
+function pullRings(x, y, t, k = 1, R = 1300) {
+  if (k <= 0.01) return '';
+  const cols = ['#FF3D6E', '#FFB020', '#FFE14D', '#3DDC84', '#3D8BFF', '#A24BFF'];
+  let g = '';
+  for (let i = 0; i < 6; i++) {
+    const u = (t * 0.8 + i / 6) % 1, r = R * (1 - u);
+    g += S.ellipse(x, y, r, r * 0.72, { fill: 'none', stroke: cols[i], 'stroke-width': f(8 + 18 * (1 - u)), opacity: f(0.5 * k * Math.min(1, u * 4)) });
+  }
+  let d = '';
+  for (let i = 0; i < 18; i++) {
+    const a = hash(i * 3.1) * Math.PI * 2 + t * 0.6, ph = (t * 1.6 + hash(i * 7.3)) % 1, r0 = R * 0.9 * (1 - ph), len = 120 + 160 * hash(i);
+    d += `M${f(x + Math.cos(a) * r0)} ${f(y + Math.sin(a) * r0 * 0.72)} L${f(x + Math.cos(a) * (r0 + len))} ${f(y + Math.sin(a) * (r0 + len) * 0.72)}`;
+  }
+  g += S.path(d, ln(5, '#FFFFFF', 0.55 * k));
+  return g + S.circle(x, y, 40 + 10 * Math.sin(t * 12), { fill: '#FFFFFF', opacity: f(0.7 * k) });
 }
 
 // ================================================================ hearts rising (hug)
@@ -286,5 +327,5 @@ module.exports = {
   camAt, camLerp, camMove, withShake, rumble, toScr, whip, flash, fill, letterbox, edgeDark,
   bedroom, garage, street, exterior, porch, COIL_S, coilRing,
   rainFX, bokeh, twinkle, sparkStream, flashlight, beam, toySpade, flyingShovel,
-  opBanner, lossRow, chip, dragonTail, wiggle, tunnel, tunnelAt, memoryCards, hearts,
+  opBanner, lossRow, chip, dragonTail, wiggle, tunnel, tunnelAt, memoryCards, hearts, pullRings, sleepers, mountainY,
 };

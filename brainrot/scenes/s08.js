@@ -101,13 +101,13 @@ const tMoneyX = w1(11, 'money') - 0.25, tBaseX = w1(11, 'base') - 0.45;
 const tSingle = w(11, 'single'), tBrEnd = w1(11, 'brainrot');
 const tZero = w(11, 'zero');
 const tOne = w(12, 'one'), tTen = w(12, 'ten');
+// coin-pop rhythms of the brainrots that keep earning (street river, the buried bedroom)
+const EARN = { rex: CUT.drown + 0.3, sock: CUT.drown + 0.7, period: 0.8, pancake: CUT.buried + 0.4, toaster: CUT.buried + 1.0 };
 
 // ================================================================= small helpers
 const NV = { volume: false };
 const PJ = { pajamas: true, hood: 'down' };                // the hood is EMPTY in SC 08: Scatolino was traded away
 const rhythm = (t, t0, period = 1) => B.rhythmBump ? B.rhythmBump(t, t0, period) : 0;
-const vis = (cam, x, pad = 400) => { const p = toScr(cam, x, 500); return p.x > -pad * p.z && p.x < 1920 + pad * p.z; };
-const lerpCam = (a, b, u) => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), zoom: lerp(a.zoom, b.zoom, u) });
 function camPath(t, keys, easing = ease.inOut) { return K.camKeys(t, keys, easing); }
 
 // ================================================================= BEDROOM
@@ -115,10 +115,9 @@ const BD = H.SPOTS.bedroom, MON = BD.monitor;
 const BELT_PATH = BD.beltPath.map((p) => ({ x: p.x, y: p.y, w: p.w / 210 }));
 const BELT_GEO = B.beltGeom(BELT_PATH, 70);
 const SCREEN_RECT = { x: MON.x0, y: MON.y0, w: MON.w, h: MON.h };
-const EMPTY_BASE = [null, null, null, null, null, null, null, null];
 function gameScr(t, event, full = false) {
   if (!full) return cheapScr(t);
-  return (wd, ht) => B.gameScreen({ t, w: wd, h: ht, center: true, detail: 'lo', event, ...(full ? {} : { base: EMPTY_BASE, players: [], hero: false, belt: [] }) });
+  return (wd, ht) => B.gameScreen({ t, w: wd, h: ht, center: true, detail: 'lo', event });
 }
 // a cheap stand-in for the game's red SECRET screen (wide shots: the monitor is small)
 function cheapScr(t) {
@@ -154,7 +153,6 @@ function roomCritters(t, k = 1) {
   const sh = 4 * Math.sin(t * 47) * k;
   let o = BR.gommarello({ x: 1240 + sh, y: 996, s: 0.5, t, face: 'scared', pose: k > 0.5 ? 'scared' : 'idle' });
   o += BR.tostapane({ x: 1500 - sh, y: 1000, s: 0.5, t, pose: k > 0.5 ? 'scared' : 'idle', flip: true });
-  o += BR.pancakini({ x: 820 + sh, y: 1000, s: 0.5, t, face: k > 0.5 ? 'scared' : 'sleepy' });
   return o;
 }
 
@@ -203,7 +201,7 @@ function shSqueeze(t) {
     const x = MON.cx + (hash(i) - 0.5) * MON.w * 0.8 + Math.cos(a) * v * age, y = MON.cy + Math.sin(a) * v * age + 900 * age * age;
     glass += S.rect(x - 8, y - 8, 16, 16, 3, { fill: i % 3 ? '#BFF5FF' : '#FF5A7A', stroke: '#151515', 'stroke-width': 3, transform: `rotate(${f(age * 500 + i * 30)} ${f(x)} ${f(y)})` });
   }
-  let w_ = bedroom(t, cam, o, { belt: redBelt(t, { speed: 0, glass: 0.8 }) + drag + glass, standing: roomCritters(t, 1) });
+  let w_ = bedroom(t, cam, o, { belt: redBelt(t, { speed: 0, glass: 0.8 }) + drag + glass });
   if (t > tCrack) w_ += view(cam, E.specks(t, 640, 960, 60, 700, 14, '#E8DCC8', 4, 340, 5), 1);
   return w_ + B.chant({ line: A[1], rarity: 'secret', t, ...CHANT_POS, rays: false }) + smash(t, CUT.squeeze, 0.1, 0.5);
 }
@@ -368,10 +366,7 @@ function shSky(t) {
   const cam = camPath(t, [[CUT.sky, { x: -120, y: -300, zoom: 1.05 }], [CUT.land, { x: 360, y: -330, zoom: 1.0 }]], ease.inOut);
   const dx = lerp(-300, 1900, u);
   const drag = BR.spaghettone({ x: dx, y: 250 + 40 * Math.sin(t * 1.3), s: 0.19, t, pose: 'fly', flip: true, breath: 0.75 + 0.25 * Math.sin(t * 3), face: 'roar' });
-  // crowd brainrots on the roofs below going wild (cheap, small)
-  let wild = '';
-  for (let i = 0; i < 8; i++) wild += BR.crowd(i + 3, { x: 200 + i * 240 + ((t * 120 * (i % 2 ? 1 : -1)) % 200), y: 860 - (i % 3) * 6, s: 0.22, t, pose: 'walk', flip: i % 2 === 1 });
-  const inner = ST.skyline.compose(t, cam, { parmesan: 1, coins: 1, lights: ST.blink(t, { mode: 'random' }) }, { back: drag, after: wild });
+  const inner = ST.skyline.compose(t, cam, { parmesan: 1, coins: 1, lights: ST.blink(t, { mode: 'random' }) }, { back: drag });
   return news(t, inner + E.specks(t, 0, 1920, 0, 1080, 30, '#FFF7D6', 21, 160, 5), { headline: 'BREAKING: GIANT SPAGHETTI DRAGON OVER BRIGHTVALE', sub: 'LIVE: THE SKY ABOVE JUNIPER LANE', k: seg(t, CUT.sky - 0.1, CUT.sky + 0.7) });
 }
 // ---- 13. "sitting on City Hall." — it lands on the dome (THUMP), the plaza crowd looks up, the brainrots run wild
@@ -413,7 +408,7 @@ function shDelicious(t) {
   const cam = shakeAll(camPath(t, [[CUT.delicious, camAt(790, 480, 1.55)], [CUT.petunias, camAt(790, 470, 1.72)]], ease.inOut), t, [[tDel, 0.2, 5]]);
   const nk = seg(t, tNapkin, tNapkin + 0.3), fk = ease.outBack(seg(t, tFork, tFork + 0.35));
   const props = [{ svg: E.napkin(nk), layer: 'front' }];
-  const pose = { losingIt: 1, volume: false, props, armL: lerp(14, 100, fk), bendL: lerp(0, 80, fk), armR: lerp(14, 100, fk), bendR: lerp(0, 80, fk), headRot: 6 * Math.sin(t * 2),
+  const pose = { losingIt: 1, volume: false, props, armL: lerp(14, 128, fk), bendL: lerp(0, 22, fk), armR: lerp(14, 128, fk), bendR: lerp(0, 22, fk), headRot: 6 * Math.sin(t * 2),
     face: { name: 'love', mouth: t > A[5].b ? 'tongue' : undefined, eyes: { type: 'heart' }, fx: t > A[5].b ? ['hearts', 'sweat'] : ['hearts'] } };
   let inner = studio(t, cam, pose, { arms: false, energy: 0.6 });
   if (fk > 0.01) {
@@ -490,15 +485,21 @@ function miaPose(t, o = {}) {
 function streetWild(t, o = {}) {
   let road = floaters(t, [{ kind: 'car', x0: -400, lane: 0.2, col: '#3E7BD8', t0: CUT.drown }, { kind: 'bin', x0: 500, lane: 0.6, t0: CUT.drown, flow: 320 }, { kind: 'car', x0: 1500, lane: 0.75, col: '#FFB020', t0: CUT.drown, flip: true, sk: 0.9 },
     { kind: 'penguin', x0: 1100, lane: 0.45, t0: CUT.drown, flow: 420 }]);
-  if (o.rex !== false) road += BR.frigorifero({ x: 2050, y: 870, s: 0.34, t, pose: 'roar', open: 0.6 + 0.3 * Math.sin(t * 6), face: 'chomp', flip: true }) + ST.riverLip(2050, 860, 300, t, 0.12, 40);
+  if (o.rex !== false) {
+    const rx = { x: 2050, y: 870, s: 0.34, t, pose: 'roar', open: 0.6 + 0.3 * Math.sin(t * 6), face: 'chomp', flip: true };
+    road += BR.frigorifero(rx) + ST.riverLip(2050, 860, 300, t, 0.12, 40);
+    if (o.earn) { const a = BR.anchor('frigorifero', rx, 'card'); road += B.earner({ x: a.x, y: a.y - 20, t, perSec: 2500, t0: EARN.rex, period: EARN.period, s: 0.9, rarity: 'legendary' }); }
+  }
   let back = BR.ombrellino({ x: 3600 - (t - CUT.drown) * 160, y: 712, s: 0.3, t, pose: 'walk' }) + BR.cactusko({ x: 1700 + (t - CUT.drown) * 140, y: 712, s: 0.3, t, pose: 'walk', flip: true });
   back += BR.tostapane({ x: 2600 - (t - CUT.drown) * 200, y: 714, s: 0.3, t, pose: 'walk' });
-  const sock = BR.calzino({ x: 1500 + 300 * Math.sin(t * 1.4), y: 640, s: 0.42, t, pose: Math.sin(t * 1.4) < 0 ? 'dive' : 'fly', flip: Math.cos(t * 1.4) > 0, stink: 0.8 });
+  const so = { x: 1500 + 300 * Math.sin(t * 1.4), y: 640, s: 0.42, t, pose: Math.sin(t * 1.4) < 0 ? 'dive' : 'fly', flip: Math.cos(t * 1.4) > 0, stink: 0.8 };
+  let sock = BR.calzino(so);
+  if (o.earn) { const a = BR.anchor('calzino', so, 'card'); sock += B.earner({ x: a.x, y: a.y - 10, t, perSec: 300, t0: EARN.sock, period: EARN.period, s: 0.75, rarity: 'epic' }); }
   return { road, back, sock };
 }
 function shDrown(t) {
   const cam = camPath(t, [[CUT.drown, camAt(2500, 540, 0.66)], [tMiaStop + 0.2, camAt(1250, 560, 0.7)], [CUT.shut, camAt(1220, 565, 0.72)]], ease.inOut);
-  const W_ = streetWild(t);
+  const W_ = streetWild(t, { earn: true });
   const roofHero = actor('you', t, { x: 430, y: 206, s: 0.208, ...PJ, armL: 10, armR: 10, face: 'sad' }, { arms: false });
   const mia = actor('mia', t, miaPose(t, { ...NV, face: t > tMiaStop - 0.3 ? 'determined' : 'scared' }));
   const yard = E.streetRoofHole() + roofHero;
@@ -660,9 +661,12 @@ function shBuried(t) {
   const sp = [];
   for (let i = 0; i < 16; i++) { const u = i / 15; sp.push([-2600 + u * 5200, 160 * Math.sin(u * 4 + t * 0.8)]); }
   const coilBody = BR.spaghettone({ x: 1760, y: 420, s: 0.22, t, pose: 'fly', spine: sp, wings: false, face: 'sleepy' });
-  let critters = BR.pancakini({ x: 905, y: 420, s: 0.3, t, face: 'sleepy' }) + BR.gommarello({ x: 1110, y: 690, s: 0.32, t, seed: 2 }) + BR.tostapane({ x: 760, y: 760, s: 0.33, t, flip: true });
+  const pk = { x: 905, y: 420, s: 0.3, t, face: 'sleepy' }, tp = { x: 760, y: 760, s: 0.33, t, flip: true };
+  let critters = BR.pancakini(pk) + BR.gommarello({ x: 1110, y: 690, s: 0.32, t, seed: 2 }) + BR.tostapane(tp);
+  const a1 = BR.anchor('pancakini', pk, 'coin'), a2 = BR.anchor('tostapane', tp, 'coin');
+  const pops = B.earner({ x: a1.x, y: a1.y, t, perSec: 25, t0: EARN.pancake, period: 1, s: 0.7, counter: false }) + B.earner({ x: a2.x, y: a2.y, t, perSec: 5, t0: EARN.toaster, period: 1, s: 0.7, counter: false, seed: 3 });
   critters += BR.calzino({ x: 1010, y: 300, s: 0.28, t, pose: 'curl', stink: 0.3 }) + BR.cactusko({ x: 1230, y: 860, s: 0.3, t });
-  let w_ = bedroom(t, cam, o, { sky: coilBody, skyK: 0.8, standing: critters });
+  let w_ = bedroom(t, cam, o, { sky: coilBody, skyK: 0.8, standing: critters + pops });
   w_ += view(cam, E.specks(t, 600, 980, -200, 900, 16, '#FFF7D6', 57, 90, 6), 1);
   return w_;
 }
@@ -699,5 +703,5 @@ function captionY(t) {
 
 // the beats the sound sheet (audio/cues/gen_sc08.js) times its hits on — all derived from the voice
 const BEATS = { tFlip, tRed, tWake, tCrack, tBurst, tBolt, tBolt2, tRoar, tPeek, tCard, tMil, tSec, tHungry, tChomp, tSlurp, tLand, tSmell, tDel, tNapkin, tFork, tParm,
-  tMiaStop, tMoneyX, tBaseX, tSingle, tBrEnd, tZero, tOne, tTen, TEN0, FAN_N: FAN.length, MIA_STOP };
+  tMiaStop, tMoneyX, tBaseX, tSingle, tBrEnd, tZero, tOne, tTen, TEN0, FAN_N: FAN.length, MIA_STOP, EARN };
 module.exports = { scene, look, captionY, noCaptions, CUT, BEATS, SHOTS: SHOTS.map(([t0, fn]) => [t0, fn.name]) };

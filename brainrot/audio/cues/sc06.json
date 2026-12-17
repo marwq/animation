@@ -1,0 +1,1254 @@
+{
+ "scene": "SC 06",
+ "start": 404.56,
+ "end": 469.98,
+ "music": [
+  {
+   "start": 404.56,
+   "end": 409.82,
+   "mood": "brainrot",
+   "energy": 0.5,
+   "in": "swell",
+   "out": "cut"
+  },
+  {
+   "start": 409.82,
+   "end": 413.84,
+   "mood": "heist",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 413.84,
+   "end": 418.3,
+   "mood": "heist",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 418.3,
+   "end": 421.27,
+   "mood": "chase",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 421.27,
+   "end": 430.26,
+   "mood": "heist",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 430.26,
+   "end": 433.06,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 433.06,
+   "end": 437.288,
+   "mood": "montage",
+   "energy": 0.9,
+   "in": "cut",
+   "out": "tapestop"
+  },
+  {
+   "start": 437.288,
+   "end": 439.61,
+   "mood": "cold",
+   "energy": 0.3,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 439.61,
+   "end": 445.45,
+   "mood": "chaos",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 445.45,
+   "end": 450.9,
+   "mood": "homey",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "fade"
+  },
+  {
+   "start": 450.9,
+   "end": 459.47,
+   "mood": "tender",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 459.47,
+   "end": 467.93,
+   "mood": "news",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 467.93,
+   "end": 469.98,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 404.56,
+   "end": 418.3,
+   "name": "birds",
+   "gain_db": -12
+  },
+  {
+   "start": 418.3,
+   "end": 421.27,
+   "name": "town",
+   "gain_db": -12
+  },
+  {
+   "start": 421.27,
+   "end": 423.046,
+   "name": "birds",
+   "gain_db": -14
+  },
+  {
+   "start": 423.046,
+   "end": 424.99,
+   "name": "room",
+   "gain_db": -18
+  },
+  {
+   "start": 424.99,
+   "end": 433.06,
+   "name": "birds",
+   "gain_db": -14
+  },
+  {
+   "start": 433.06,
+   "end": 434.48,
+   "name": "laser_hum",
+   "gain_db": -14
+  },
+  {
+   "start": 434.48,
+   "end": 436.72,
+   "name": "room",
+   "gain_db": -20
+  },
+  {
+   "start": 436.72,
+   "end": 437.288,
+   "name": "night",
+   "gain_db": -16
+  },
+  {
+   "start": 437.288,
+   "end": 439.61,
+   "name": "room",
+   "gain_db": -20
+  },
+  {
+   "start": 439.61,
+   "end": 445.45,
+   "name": "laser_hum",
+   "gain_db": -16
+  },
+  {
+   "start": 439.61,
+   "end": 445.45,
+   "name": "night",
+   "gain_db": -22
+  },
+  {
+   "start": 445.45,
+   "end": 459.47,
+   "name": "room",
+   "gain_db": -20
+  },
+  {
+   "start": 459.47,
+   "end": 460.38,
+   "name": "room",
+   "gain_db": -26
+  },
+  {
+   "start": 460.38,
+   "end": 464.688,
+   "name": "night",
+   "gain_db": -16
+  },
+  {
+   "start": 464.688,
+   "end": 466.128,
+   "name": "town",
+   "gain_db": -20
+  },
+  {
+   "start": 466.128,
+   "end": 467.63,
+   "name": "night",
+   "gain_db": -16
+  },
+  {
+   "start": 467.63,
+   "end": 469.98,
+   "name": "room",
+   "gain_db": -28
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 418.3,
+   "end": 419.85,
+   "interval": 0.242,
+   "surface": "hard",
+   "gain_db": -8,
+   "pan": 0.25
+  },
+  {
+   "start": 418.3,
+   "end": 420.05,
+   "interval": 0.242,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": -0.35
+  },
+  {
+   "start": 425.74,
+   "end": 426.21,
+   "interval": 0.242,
+   "surface": "soft",
+   "gain_db": -12,
+   "pan": 0.4
+  },
+  {
+   "start": 436.72,
+   "end": 436.92,
+   "interval": 0.314,
+   "surface": "soft",
+   "gain_db": -16,
+   "pan": -0.1
+  },
+  {
+   "start": 439.61,
+   "end": 440.33,
+   "interval": 0.449,
+   "surface": "soft",
+   "gain_db": -14,
+   "pan": 0.1
+  },
+  {
+   "start": 452,
+   "end": 453.28,
+   "interval": 0.524,
+   "surface": "wood",
+   "gain_db": -18,
+   "pan": 0
+  }
+ ],
+ "sfx": [
+  [
+   404.56,
+   "pixel_wipe",
+   -2,
+   0,
+   "game pixel wipe onto the house"
+  ],
+  [
+   404.81,
+   "ui_pop",
+   -6,
+   0.35,
+   "GAME RULES card slides in"
+  ],
+  [
+   404.82,
+   "tap",
+   -8,
+   0.35,
+   "rule 1: YOUR HOUSE = A BASE"
+  ],
+  [
+   405.28,
+   "tap",
+   -8,
+   0.35,
+   "rule 2: LOCK LASTS 60 SECONDS"
+  ],
+  [
+   405.46,
+   "coin",
+   -16,
+   0.394,
+   "the fridge-rex earns on the lawn"
+  ],
+  [
+   406.16,
+   "coin",
+   -18,
+   -0.19,
+   "the penguin earns"
+  ],
+  [
+   406.22,
+   "tap",
+   -8,
+   0.35,
+   "rule 3: OPEN BASE = FREE LOOT"
+  ],
+  [
+   408.12,
+   "forcefield",
+   -2,
+   0,
+   "the pink BASE dome rises over the house"
+  ],
+  [
+   408.52,
+   "impact",
+   -6,
+   0,
+   "the dome locks on (white flash, shake)"
+  ],
+  [
+   408.54,
+   "ui_pop",
+   -6,
+   0,
+   "YOUR BASE plate pops"
+  ],
+  [
+   408.74,
+   "robux",
+   -10,
+   0,
+   "$2,826/s chip"
+  ],
+  [
+   410.12,
+   "squeak",
+   -14,
+   -0.459,
+   "the penguin pops up in the left window"
+  ],
+  [
+   410.52,
+   "thud",
+   -16,
+   0.467,
+   "the fridge-rex peeks in the right window"
+  ],
+  [
+   411.47,
+   "ui_pop",
+   -4,
+   0,
+   "LOCKED 0:60 sign pops over the door"
+  ],
+  [
+   411.57,
+   "metal_clank",
+   -10,
+   0,
+   "padlock clicks shut"
+  ],
+  [
+   412.72,
+   "beep",
+   -12,
+   0,
+   "0:60 pulse"
+  ],
+  [
+   412.79,
+   "rewind",
+   -8,
+   0.51,
+   "time-lapse ×20 fast-forward"
+  ],
+  [
+   413.09,
+   "countdown_tick",
+   -4,
+   0,
+   "0:03"
+  ],
+  [
+   413.34,
+   "countdown_tick",
+   -4,
+   0,
+   "0:02"
+  ],
+  [
+   413.59,
+   "countdown_tick",
+   -4,
+   0,
+   "0:01"
+  ],
+  [
+   413.84,
+   "countdown_final",
+   -2,
+   0,
+   "OPEN! (red flash, shake)"
+  ],
+  [
+   413.89,
+   "alarm_beep",
+   -10,
+   0,
+   "the lock sign blinks OPEN"
+  ],
+  [
+   413.94,
+   "bell",
+   0,
+   0.357,
+   "DING-"
+  ],
+  [
+   414.12,
+   "door_open",
+   -4,
+   -0.131,
+   "the hero opens the door"
+  ],
+  [
+   414.22,
+   "bell",
+   -3,
+   0.357,
+   "-DONG"
+  ],
+  [
+   414.46,
+   "jump",
+   -12,
+   0.284,
+   "Chase hops (fake polite)"
+  ],
+  [
+   416.614,
+   "paper",
+   -10,
+   0.248,
+   "pizza box lid opens"
+  ],
+  [
+   416.814,
+   "magic",
+   -16,
+   0.029,
+   "the pizza smell drifts into the house"
+  ],
+  [
+   417.16,
+   "monster_growl",
+   -6,
+   -0.08,
+   "the fridge-rex's stomach growls in the doorway"
+  ],
+  [
+   417.51,
+   "shock",
+   -8,
+   -0.08,
+   "the hero looks up (zoom lines)"
+  ],
+  [
+   418.3,
+   "whoosh",
+   -4,
+   0,
+   "cut: the chase down the street"
+  ],
+  [
+   418.45,
+   "thud",
+   -8,
+   -0.335,
+   "fridge-rex stomp #1"
+  ],
+  [
+   418.72,
+   "thud",
+   -10,
+   -0.226,
+   "fridge-rex stomp #2"
+  ],
+  [
+   418.99,
+   "thud",
+   -8,
+   -0.117,
+   "fridge-rex stomp #3"
+  ],
+  [
+   419.2,
+   "whoosh",
+   -10,
+   0.102,
+   "the fridge-rex overtakes Chase"
+  ],
+  [
+   419.26,
+   "thud",
+   -10,
+   -0.007,
+   "fridge-rex stomp #4"
+  ],
+  [
+   419.53,
+   "thud",
+   -8,
+   0.102,
+   "fridge-rex stomp #5"
+  ],
+  [
+   419.55,
+   "chomp",
+   0,
+   0.175,
+   "CHOMP! — the pizza box gone"
+  ],
+  [
+   419.65,
+   "skid",
+   -8,
+   0.139,
+   "Chase skids to a stop, empty hands"
+  ],
+  [
+   419.7,
+   "gulp",
+   -6,
+   0.248,
+   "gulp"
+  ],
+  [
+   419.8,
+   "thud",
+   -10,
+   0.211,
+   "fridge-rex stomp #6"
+  ],
+  [
+   420.5,
+   "monster_growl",
+   -4,
+   0.248,
+   "BURP! (the fridge-rex, satisfied)"
+  ],
+  [
+   420.7,
+   "crowd_laugh",
+   -18,
+   -0.262,
+   "heist #1 failed"
+  ],
+  [
+   420.8,
+   "pop",
+   -12,
+   0.248,
+   "burp bubble"
+  ],
+  [
+   421.42,
+   "squeak",
+   -8,
+   -0.102,
+   "squeegee squeak 1"
+  ],
+  [
+   421.66,
+   "shine",
+   -8,
+   -0.102,
+   "SQUEAK! — sparkling glass"
+  ],
+  [
+   421.77,
+   "squeak",
+   -11,
+   -0.102,
+   "squeegee squeak 2"
+  ],
+  [
+   422.12,
+   "squeak",
+   -8,
+   -0.102,
+   "squeegee squeak 3"
+  ],
+  [
+   422.47,
+   "squeak",
+   -11,
+   -0.102,
+   "squeegee squeak 4"
+  ],
+  [
+   423.046,
+   "swish",
+   -8,
+   0.248,
+   "the fishing line drops through the open sash"
+  ],
+  [
+   423.616,
+   "tap",
+   -4,
+   -0.044,
+   "tink! — the hook catches the butter hat"
+  ],
+  [
+   423.666,
+   "chick_peep",
+   -10,
+   -0.044,
+   "the penguin squeaks"
+  ],
+  [
+   423.88,
+   "whoosh_up",
+   0,
+   0.248,
+   "YOINK! — yanked out of the window"
+  ],
+  [
+   423.93,
+   "alarm",
+   -4,
+   0,
+   "base alarm"
+  ],
+  [
+   423.98,
+   "coins",
+   -6,
+   0.029,
+   "coins spill out of him"
+  ],
+  [
+   423.98,
+   "impact",
+   -4,
+   0,
+   "STOLEN! banner slams in"
+  ],
+  [
+   425.09,
+   "swish",
+   -10,
+   0.102,
+   "Chase reels the penguin in"
+  ],
+  [
+   425.39,
+   "chick_peep",
+   -14,
+   0.102,
+   "the penguin dangling on the hook"
+  ],
+  [
+   425.49,
+   "slide_down",
+   -4,
+   0.175,
+   "ZIIIP! — down the ladder"
+  ],
+  [
+   425.74,
+   "land",
+   -8,
+   0.211,
+   "lands on the lawn"
+  ],
+  [
+   425.79,
+   "whoosh",
+   -10,
+   0.394,
+   "runs off with the penguin"
+  ],
+  [
+   426.71,
+   "squeak",
+   -8,
+   0.284,
+   "plunger taps the porch"
+  ],
+  [
+   429.48,
+   "boing",
+   -14,
+   0.175,
+   "eyebrow wiggle on \"Legendary\""
+  ],
+  [
+   430.86,
+   "cricket",
+   -16,
+   0,
+   "deadpan silence"
+  ],
+  [
+   431.35,
+   "blink",
+   -10,
+   0,
+   "the \"?\" ring around the moustache"
+  ],
+  [
+   431.96,
+   "shock",
+   -12,
+   0,
+   "Chase looks down at it"
+  ],
+  [
+   432.33,
+   "squeak",
+   -6,
+   0,
+   "he twists the moustache 180°"
+  ],
+  [
+   432.71,
+   "sparkle",
+   -8,
+   0,
+   "fixed! (proud beam)"
+  ],
+  [
+   432.96,
+   "door_close",
+   2,
+   -0.4,
+   "SLAM! — the door in his face"
+  ],
+  [
+   432.98,
+   "impact",
+   -4,
+   0,
+   "shake"
+  ],
+  [
+   433.06,
+   "whoosh",
+   -6,
+   0,
+   "whip into the montage"
+  ],
+  [
+   433.16,
+   "money_counter",
+   -14,
+   -0.554,
+   "cash counter appears"
+  ],
+  [
+   433.36,
+   "laser_shot",
+   -2,
+   0.394,
+   "night-vision lasers shoot across the hall"
+  ],
+  [
+   433.61,
+   "ka_ching",
+   -4,
+   -0.044,
+   "LASER GRID −$50,000"
+  ],
+  [
+   433.66,
+   "laser_sweep",
+   -10,
+   0.394,
+   "beams sweep"
+  ],
+  [
+   433.66,
+   "slide_down",
+   -16,
+   -0.518,
+   "the cash counter rolls down"
+  ],
+  [
+   433.77,
+   "stamp",
+   -8,
+   0.066,
+   "BOUGHT! stamp"
+  ],
+  [
+   434.48,
+   "whoosh",
+   -8,
+   0,
+   "whip"
+  ],
+  [
+   434.55,
+   "pop",
+   -8,
+   0.175,
+   "the siren pops onto the dresser"
+  ],
+  [
+   434.65,
+   "ka_ching",
+   -4,
+   -0.044,
+   "ALARMS −$80,000"
+  ],
+  [
+   434.7,
+   "siren",
+   -6,
+   0.175,
+   "ALARMS — red beams sweep the room"
+  ],
+  [
+   434.7,
+   "slide_down",
+   -16,
+   -0.518,
+   "the cash counter rolls down"
+  ],
+  [
+   434.81,
+   "stamp",
+   -8,
+   0.066,
+   "BOUGHT! stamp"
+  ],
+  [
+   435.54,
+   "whoosh",
+   -8,
+   0,
+   "whip"
+  ],
+  [
+   435.7,
+   "fall_whistle",
+   -6,
+   0,
+   "a padlock bigger than the door drops"
+  ],
+  [
+   436.12,
+   "metal_hit",
+   2,
+   0,
+   "CLUNK!"
+  ],
+  [
+   436.14,
+   "boom",
+   -6,
+   0,
+   "shake + dust"
+  ],
+  [
+   436.17,
+   "ka_ching",
+   -4,
+   -0.044,
+   "MEGA LOCK −$250,000"
+  ],
+  [
+   436.22,
+   "metal_clank",
+   -6,
+   0,
+   "chains wrap the door"
+  ],
+  [
+   436.22,
+   "slide_down",
+   -16,
+   -0.518,
+   "the cash counter rolls down"
+  ],
+  [
+   436.33,
+   "stamp",
+   -8,
+   0.066,
+   "BOUGHT! stamp"
+  ],
+  [
+   436.72,
+   "step_soft",
+   -12,
+   -0.117,
+   "Chase sneaks onto the lawn"
+  ],
+  [
+   436.92,
+   "boing",
+   0,
+   0.029,
+   "BOING! — the trampoline trap"
+  ],
+  [
+   436.97,
+   "whoosh_up",
+   -6,
+   0.102,
+   "Chase flies into the sky"
+  ],
+  [
+   436.97,
+   "ka_ching",
+   -4,
+   -0.044,
+   "TRAMPOLINE TRAP −$9,999"
+  ],
+  [
+   437.02,
+   "slide_down",
+   -16,
+   -0.518,
+   "the cash counter rolls down"
+  ],
+  [
+   437.13,
+   "stamp",
+   -8,
+   0.066,
+   "BOUGHT! stamp"
+  ],
+  [
+   437.288,
+   "whoosh",
+   -10,
+   0,
+   "whip into the sleepless close-up"
+  ],
+  [
+   437.37,
+   "sparkle",
+   -10,
+   0.248,
+   "twinkle — gone"
+  ],
+  [
+   437.688,
+   "countdown_tick",
+   -22,
+   0.248,
+   "the desk clock ticks"
+  ],
+  [
+   438.488,
+   "gulp",
+   -8,
+   0,
+   "sip of the energy drink"
+  ],
+  [
+   438.688,
+   "countdown_tick",
+   -22,
+   0.248,
+   "the desk clock ticks"
+  ],
+  [
+   439.31,
+   "beep",
+   -8,
+   0.248,
+   "3:59 → 4:00 AM"
+  ],
+  [
+   439.33,
+   "metal_clank",
+   -4,
+   0,
+   "crunch — the can crushed in his fist"
+  ],
+  [
+   439.71,
+   "snore",
+   -18,
+   -0.335,
+   "Dad yawns, shuffling"
+  ],
+  [
+   440.33,
+   "laser_zap",
+   0,
+   0,
+   "ZAP! — Dad walks into the grid"
+  ],
+  [
+   440.35,
+   "shock",
+   -6,
+   0,
+   "Dad freezes, starfish"
+  ],
+  [
+   440.41,
+   "alarm",
+   -4,
+   0,
+   "the alarm goes off"
+  ],
+  [
+   442.54,
+   "impact",
+   -10,
+   0,
+   "smash zoom on \"BATHROOM\""
+  ],
+  [
+   443.38,
+   "door_open",
+   -8,
+   -0.481,
+   "the hero's door cracks open"
+  ],
+  [
+   444.82,
+   "door_close",
+   -8,
+   -0.481,
+   "and shuts again"
+  ],
+  [
+   445.12,
+   "cricket",
+   -18,
+   0.029,
+   "Dad, stuck, sighs (deadpan)"
+  ],
+  [
+   445.65,
+   "dishes",
+   -18,
+   -0.481,
+   "tea cups clink on the tray"
+  ],
+  [
+   446.96,
+   "squeak",
+   -10,
+   -0.262,
+   "Scatolino waves from her head (tea hat)"
+  ],
+  [
+   447.998,
+   "swish",
+   -12,
+   -0.19,
+   "palm up: \"not now\""
+  ],
+  [
+   448.248,
+   "typing",
+   -16,
+   0,
+   "he keeps clicking at the screens"
+  ],
+  [
+   451.3,
+   "dishes",
+   -20,
+   0,
+   "the teapot lowers"
+  ],
+  [
+   452.1,
+   "harp_down",
+   -12,
+   0,
+   "Scatolino looks back (hold)"
+  ],
+  [
+   453.53,
+   "pop",
+   -8,
+   -0.19,
+   "NEXT SPAWN 0:00 — a new brainrot on the bed"
+  ],
+  [
+   453.58,
+   "sparkle",
+   -12,
+   -0.19,
+   "spawn sparkle"
+  ],
+  [
+   454.78,
+   "coin",
+   -18,
+   0.394,
+   "the fridge-rex still earns"
+  ],
+  [
+   455.06,
+   "metal_clank",
+   -8,
+   -0.423,
+   "padlock #1 snaps on"
+  ],
+  [
+   455.3,
+   "metal_clank",
+   -9,
+   -0.306,
+   "padlock #2 snaps on"
+  ],
+  [
+   455.66,
+   "metal_clank",
+   -10,
+   -0.19,
+   "padlock #3 snaps on"
+  ],
+  [
+   455.94,
+   "metal_clank",
+   -11,
+   0.394,
+   "padlock #4 snaps on"
+  ],
+  [
+   459.17,
+   "tv_off",
+   -6,
+   0,
+   "cut to the news (TV switch)"
+  ],
+  [
+   459.47,
+   "tv_on",
+   -4,
+   0,
+   "CHANNEL 7 · UPDATE"
+  ],
+  [
+   459.57,
+   "dramatic",
+   -8,
+   0,
+   "news sting"
+  ],
+  [
+   460.38,
+   "whoosh",
+   -12,
+   0,
+   "live picture: the power plant"
+  ],
+  [
+   462.4,
+   "toggle",
+   0,
+   0.248,
+   "the snail flips the city OFF"
+  ],
+  [
+   462.42,
+   "powerdown",
+   -2,
+   0,
+   "every light dies (darkness spreads)"
+  ],
+  [
+   462.47,
+   "electric",
+   -6,
+   0.248,
+   "the snail's bulb blazes"
+  ],
+  [
+   465.12,
+   "toggle",
+   0,
+   0,
+   "ON"
+  ],
+  [
+   465.14,
+   "shine",
+   -6,
+   0,
+   "the whole town lights up (flash)"
+  ],
+  [
+   466.48,
+   "toggle",
+   0,
+   0.248,
+   "OFF again"
+  ],
+  [
+   466.5,
+   "powerdown",
+   -4,
+   0,
+   "dark again"
+  ],
+  [
+   466.55,
+   "electric",
+   -8,
+   0.248,
+   "the smug snail glows"
+  ],
+  [
+   467.93,
+   "powerdown",
+   -6,
+   0,
+   "the studio lights die too"
+  ],
+  [
+   468.48,
+   "toggle",
+   -6,
+   0,
+   "flicker on (hair sprung)"
+  ],
+  [
+   468.88,
+   "toggle",
+   -8,
+   0,
+   "off again"
+  ],
+  [
+   469.53,
+   "tv_off",
+   -4,
+   0,
+   "the picture collapses to a line → black"
+  ]
+ ]
+}

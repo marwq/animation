@@ -1,0 +1,1618 @@
+{
+ "scene": "SC 03",
+ "start": 205.52,
+ "end": 291.96,
+ "music": [
+  {
+   "start": 205.52,
+   "end": 211.9,
+   "mood": "install",
+   "energy": 0.75,
+   "in": "swell",
+   "out": "tapestop"
+  },
+  {
+   "start": 211.9,
+   "end": 214.06,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 214.06,
+   "end": 216.98,
+   "mood": "wonder",
+   "energy": 0.95,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 216.98,
+   "end": 220.86,
+   "mood": "mystery",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "sting"
+  },
+  {
+   "start": 220.86,
+   "end": 223.833,
+   "mood": "brainrot",
+   "energy": 0.65,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 223.833,
+   "end": 235.9,
+   "mood": "wonder",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 235.9,
+   "end": 238.76,
+   "mood": "brainrot",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 238.76,
+   "end": 247.36,
+   "mood": "tarantella",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 247.36,
+   "end": 254.52,
+   "mood": "rich",
+   "energy": 0.95,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 254.52,
+   "end": 258.08,
+   "mood": "tender",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 258.08,
+   "end": 264.58,
+   "mood": "chaos",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 264.58,
+   "end": 268.18,
+   "mood": "playful",
+   "energy": 0.4,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 268.18,
+   "end": 272.22,
+   "mood": "rich",
+   "energy": 0.75,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 272.22,
+   "end": 274.56,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 274.56,
+   "end": 279.32,
+   "mood": "playful",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 279.32,
+   "end": 283.48,
+   "mood": "rich",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 283.48,
+   "end": 291.96,
+   "mood": "mystery",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 205.52,
+   "end": 215.97,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 216.98,
+   "end": 283.48,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 284.77,
+   "end": 291.96,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 214.06,
+   "end": 215.97,
+   "name": "conveyor",
+   "gain_db": -10
+  },
+  {
+   "start": 215.97,
+   "end": 216.98,
+   "name": "conveyor",
+   "gain_db": -18
+  },
+  {
+   "start": 216.98,
+   "end": 264.58,
+   "name": "conveyor",
+   "gain_db": -14
+  },
+  {
+   "start": 268.18,
+   "end": 280.88,
+   "name": "conveyor",
+   "gain_db": -16
+  },
+  {
+   "start": 283.48,
+   "end": 284.77,
+   "name": "conveyor",
+   "gain_db": -18
+  },
+  {
+   "start": 284.77,
+   "end": 291.96,
+   "name": "conveyor",
+   "gain_db": -14
+  },
+  {
+   "start": 215.97,
+   "end": 216.98,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 283.48,
+   "end": 284.77,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 283.48,
+   "end": 284.77,
+   "name": "wind",
+   "gain_db": -22
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 258.08,
+   "end": 258.88,
+   "interval": 0.196,
+   "surface": "wood",
+   "gain_db": -8,
+   "pan": 0.3
+  },
+  {
+   "start": 274.56,
+   "end": 274.87,
+   "interval": 0.157,
+   "surface": "wood",
+   "gain_db": -10,
+   "pan": 0
+  },
+  {
+   "start": 235.75,
+   "end": 238.54,
+   "interval": 0.48,
+   "surface": "wood",
+   "gain_db": -14,
+   "pan": -0.2
+  },
+  {
+   "start": 252.62,
+   "end": 254.52,
+   "interval": 0.524,
+   "surface": "wood",
+   "gain_db": -14,
+   "pan": 0
+  }
+ ],
+ "sfx": [
+  [
+   205.52,
+   "riser",
+   -12,
+   0,
+   "tension into midnight (the clock close-up)"
+  ],
+  [
+   205.52,
+   "notify",
+   -4,
+   0,
+   "SYSTEM pop-up"
+  ],
+  [
+   205.64,
+   "alarm_beep",
+   -6,
+   0,
+   "the desk clock flips 23:59 → 00:00"
+  ],
+  [
+   205.66,
+   "electric",
+   -8,
+   0.2,
+   "the lights start to flicker"
+  ],
+  [
+   205.69,
+   "shine",
+   -10,
+   0.3,
+   "rainbow pulse from the monitor"
+  ],
+  [
+   205.73,
+   "typing",
+   -16,
+   0,
+   "the SYSTEM text types along"
+  ],
+  [
+   205.78,
+   "magic",
+   -6,
+   0,
+   "LUCKY HOUR banner + clovers"
+  ],
+  [
+   206.33,
+   "whoosh",
+   -10,
+   0,
+   "whip to the monitor"
+  ],
+  [
+   207.73,
+   "impact",
+   -2,
+   0,
+   "LUCK ×1000 chip slams"
+  ],
+  [
+   208.54,
+   "engine",
+   -8,
+   0.25,
+   "PC fan screaming (WHIRRR!)"
+  ],
+  [
+   208.55,
+   "level_up",
+   -8,
+   0,
+   "times one thousand"
+  ],
+  [
+   208.69,
+   "electric",
+   -14,
+   -0.3,
+   "lights flicker"
+  ],
+  [
+   209.07,
+   "cloth",
+   -12,
+   0,
+   "he cheers in his chair"
+  ],
+  [
+   209.16,
+   "electric",
+   -18,
+   -0.15,
+   "lights flicker"
+  ],
+  [
+   209.63,
+   "electric",
+   -14,
+   0,
+   "lights flicker"
+  ],
+  [
+   210.06,
+   "riser_long",
+   -6,
+   0,
+   "the glass bulges (riser into the breach)"
+  ],
+  [
+   210.1,
+   "electric",
+   -18,
+   0.15,
+   "lights flicker"
+  ],
+  [
+   210.57,
+   "electric",
+   -14,
+   0.3,
+   "lights flicker"
+  ],
+  [
+   210.6,
+   "powerdown",
+   -10,
+   0.25,
+   "the fan winds down, the flicker stops"
+  ],
+  [
+   211.9,
+   "glitch",
+   -4,
+   0,
+   "the game freezes"
+  ],
+  [
+   212.1,
+   "loading",
+   -14,
+   0,
+   "hung loading wheel"
+  ],
+  [
+   212.56,
+   "reverse_swell",
+   -6,
+   0,
+   "into the breach"
+  ],
+  [
+   212.64,
+   "magic",
+   -12,
+   0.05,
+   "ripples run over the glass like water"
+  ],
+  [
+   214.06,
+   "portal_open",
+   2,
+   0,
+   "the belt PUNCHES out of the monitor"
+  ],
+  [
+   214.06,
+   "glass",
+   -6,
+   0,
+   "the glass stretches like water"
+  ],
+  [
+   214.08,
+   "impact",
+   0,
+   0,
+   "white flash + rainbow shock rings"
+  ],
+  [
+   214.14,
+   "skid",
+   -8,
+   -0.5,
+   "his chair rolls back"
+  ],
+  [
+   214.16,
+   "whoosh_long",
+   -6,
+   -0.4,
+   "the chair rolls away"
+  ],
+  [
+   214.64,
+   "whoosh_long",
+   -4,
+   0.3,
+   "the belt races across the desk and the floor"
+  ],
+  [
+   214.74,
+   "sparkle",
+   -10,
+   0.3,
+   "sparkles at the front of the belt"
+  ],
+  [
+   215.26,
+   "slide_up",
+   -8,
+   0.65,
+   "up the ramp to the window"
+  ],
+  [
+   215.32,
+   "metal_clank",
+   -10,
+   0.7,
+   "the window sash flies up"
+  ],
+  [
+   215.64,
+   "shine",
+   -6,
+   0.7,
+   "flash as it leaves the window"
+  ],
+  [
+   215.97,
+   "whoosh_long",
+   -4,
+   0.3,
+   "out of the window, down the lawn, along the street"
+  ],
+  [
+   216.12,
+   "wind_gust",
+   -12,
+   0.3,
+   "night air"
+  ],
+  [
+   216.47,
+   "dog_bark",
+   -16,
+   -0.6,
+   "a dog barks somewhere"
+  ],
+  [
+   217.35,
+   "cloth",
+   -12,
+   -0.4,
+   "the headset slides off"
+  ],
+  [
+   219.76,
+   "gulp",
+   -10,
+   -0.4,
+   "gulp"
+  ],
+  [
+   219.88,
+   "pop",
+   -4,
+   0.05,
+   "a tiny box pops out of the screen"
+  ],
+  [
+   219.93,
+   "sparkle",
+   -10,
+   0.05,
+   "sparkles"
+  ],
+  [
+   220.43,
+   "squeak",
+   -14,
+   0.05,
+   "sniff sniff"
+  ],
+  [
+   220.81,
+   "dramatic",
+   -4,
+   0,
+   "CHANT banner: Scatolino..."
+  ],
+  [
+   222.14,
+   "orch_hit",
+   0,
+   0,
+   "GATTOLINO! (syllables slam)"
+  ],
+  [
+   223.18,
+   "sparkle",
+   -8,
+   0,
+   "the payoff detonates"
+  ],
+  [
+   223.873,
+   "jump_game",
+   -8,
+   0.1,
+   "he hops off the belt"
+  ],
+  [
+   224.423,
+   "land",
+   -14,
+   -0.1,
+   "lands on the keyboard"
+  ],
+  [
+   225.048,
+   "pop",
+   -12,
+   -0.2,
+   "curious \"?\""
+  ],
+  [
+   227.57,
+   "zoom_in",
+   -2,
+   -0.3,
+   "smash-zoom on REAL"
+  ],
+  [
+   227.64,
+   "sparkle",
+   -8,
+   0.2,
+   "boop on the fingertip"
+  ],
+  [
+   227.94,
+   "boing",
+   -12,
+   0.3,
+   "Scatolino hops for joy"
+  ],
+  [
+   229.6,
+   "coin",
+   -2,
+   0.25,
+   "Tink! the first real $1 coin pops"
+  ],
+  [
+   229.7,
+   "whoosh",
+   -18,
+   0.1,
+   "it arcs over"
+  ],
+  [
+   230.65,
+   "coin",
+   -6,
+   0,
+   "lands in his palm"
+  ],
+  [
+   230.7,
+   "whoosh",
+   -14,
+   0,
+   "cut to the palm"
+  ],
+  [
+   231.02,
+   "shine",
+   -4,
+   -0.1,
+   "the coin glints: \"A real one.\""
+  ],
+  [
+   232.48,
+   "squeak",
+   -12,
+   0.25,
+   "Scatolino scrunches up"
+  ],
+  [
+   233.58,
+   "coin",
+   -2,
+   0.25,
+   "Tink! another one"
+  ],
+  [
+   234.52,
+   "ui_pop",
+   -10,
+   0.25,
+   "his $1/s counter appears"
+  ],
+  [
+   234.58,
+   "robux",
+   -8,
+   -0.1,
+   "coin eyes"
+  ],
+  [
+   234.63,
+   "coins",
+   -8,
+   0,
+   "clinks on top of the first"
+  ],
+  [
+   235.58,
+   "coin",
+   -12,
+   0.2,
+   "Scatolino: +$1 (every second)"
+  ],
+  [
+   235.85,
+   "jump",
+   -12,
+   -0.2,
+   "he jumps for joy"
+  ],
+  [
+   236.58,
+   "coin",
+   -12,
+   0.2,
+   "Scatolino: +$1 (every second)"
+  ],
+  [
+   237.58,
+   "coin",
+   -12,
+   0.2,
+   "Scatolino: +$1 (every second)"
+  ],
+  [
+   237.65,
+   "zoom_in",
+   -4,
+   -0.3,
+   "smash-zoom, coin eyes"
+  ],
+  [
+   237.7,
+   "confetti",
+   -4,
+   0,
+   "confetti"
+  ],
+  [
+   238.58,
+   "coin",
+   -12,
+   0.2,
+   "Scatolino: +$1 (every second)"
+  ],
+  [
+   238.65,
+   "pop",
+   -4,
+   0.05,
+   "Pancakini pops out of the screen"
+  ],
+  [
+   238.7,
+   "sparkle",
+   -10,
+   0.05,
+   "blue ring"
+  ],
+  [
+   238.85,
+   "dramatic",
+   -4,
+   0,
+   "CHANT: Pancakini..."
+  ],
+  [
+   240.26,
+   "orch_hit",
+   0,
+   0,
+   "PINGUINO!"
+  ],
+  [
+   240.26,
+   "coins",
+   -4,
+   0.3,
+   "coin fountain"
+  ],
+  [
+   240.41,
+   "ui_pop",
+   -6,
+   0.65,
+   "RARE card flies in"
+  ],
+  [
+   240.705,
+   "jump_game",
+   -10,
+   0.4,
+   "he hops off the belt"
+  ],
+  [
+   241.125,
+   "land",
+   -12,
+   0.45,
+   "lands on the floor"
+  ],
+  [
+   241.398,
+   "pop",
+   -4,
+   0.05,
+   "the sock pops out"
+  ],
+  [
+   241.618,
+   "dramatic",
+   -4,
+   0,
+   "CHANT: Calzino..."
+  ],
+  [
+   241.768,
+   "whoosh_up",
+   -4,
+   0.2,
+   "takes off"
+  ],
+  [
+   242.268,
+   "slide_up",
+   -12,
+   0.4,
+   "loops over the room"
+  ],
+  [
+   242.54,
+   "orch_hit",
+   0,
+   0,
+   "VOLANTE!"
+  ],
+  [
+   242.54,
+   "coins",
+   -6,
+   0.2,
+   "coins rain off the sock"
+  ],
+  [
+   242.69,
+   "ui_pop",
+   -6,
+   0.65,
+   "EPIC card flies in"
+  ],
+  [
+   243.65,
+   "dramatic",
+   -2,
+   0,
+   "CHANT: Frigorifero..."
+  ],
+  [
+   243.7,
+   "glass",
+   -10,
+   0,
+   "the glass stretches around something BIG"
+  ],
+  [
+   243.8,
+   "boing",
+   -8,
+   0,
+   "squeezing out like jelly"
+  ],
+  [
+   244.46,
+   "fall_whistle",
+   -12,
+   -0.3,
+   "falling"
+  ],
+  [
+   244.54,
+   "whoosh_up",
+   -4,
+   -0.2,
+   "it jumps out of the screen, growing"
+  ],
+  [
+   245.06,
+   "sub_drop",
+   2,
+   -0.4,
+   "THUD — it lands"
+  ],
+  [
+   245.06,
+   "orch_hit",
+   2,
+   0,
+   "REX!"
+  ],
+  [
+   245.08,
+   "thud",
+   -2,
+   -0.4,
+   "the floor jumps"
+  ],
+  [
+   245.31,
+   "ui_pop",
+   -6,
+   0.65,
+   "LEGENDARY card"
+  ],
+  [
+   245.63,
+   "monster_roar",
+   -8,
+   -0.4,
+   "the rex roars (softened)"
+  ],
+  [
+   245.73,
+   "coins",
+   -2,
+   -0.4,
+   "coins fountain from its jaw"
+  ],
+  [
+   245.83,
+   "money_counter",
+   -10,
+   0,
+   "money rolling in"
+  ],
+  [
+   247.26,
+   "whoosh",
+   -10,
+   0.3,
+   "cut to Pancakini"
+  ],
+  [
+   247.31,
+   "coins",
+   -6,
+   0.2,
+   "his fountain"
+  ],
+  [
+   247.36,
+   "robux",
+   -4,
+   0.2,
+   "$25/s bumps"
+  ],
+  [
+   248.4,
+   "robux",
+   -8,
+   0.2,
+   "$25/s bumps"
+  ],
+  [
+   249.24,
+   "whoosh",
+   -6,
+   -0.2,
+   "whip to the flying sock"
+  ],
+  [
+   249.32,
+   "robux",
+   -4,
+   0,
+   "$300/s bumps"
+  ],
+  [
+   249.52,
+   "coins",
+   -8,
+   0,
+   "coins trailing off the sock"
+  ],
+  [
+   249.52,
+   "ka_ching",
+   2,
+   0,
+   "HUNDRED — ka-ching"
+  ],
+  [
+   250.32,
+   "monster_roar",
+   -12,
+   -0.4,
+   "the rex roars again"
+  ],
+  [
+   250.37,
+   "coins",
+   -2,
+   -0.3,
+   "coin geyser"
+  ],
+  [
+   250.72,
+   "robux",
+   -4,
+   -0.1,
+   "$2,500/s bump (zoom punch)"
+  ],
+  [
+   251.28,
+   "robux",
+   -4,
+   -0.1,
+   "bump"
+  ],
+  [
+   252.62,
+   "coins",
+   -8,
+   -0.66,
+   "coin rain"
+  ],
+  [
+   252.62,
+   "money_counter",
+   -8,
+   -0.7,
+   "CASH counter rolling"
+  ],
+  [
+   253.57,
+   "coins",
+   -8,
+   -0.01,
+   "coin rain"
+  ],
+  [
+   253.57,
+   "money_counter",
+   -10,
+   -0.7,
+   "CASH counter rolling"
+  ],
+  [
+   254.52,
+   "whoosh",
+   -10,
+   -0.4,
+   "the sock flies in, sniffing"
+  ],
+  [
+   255.23,
+   "slide_up",
+   -10,
+   0.3,
+   "the SOCKS drawer slides open"
+  ],
+  [
+   256.01,
+   "heart_pop",
+   -6,
+   0.2,
+   "heart: the sock drawer!"
+  ],
+  [
+   256.28,
+   "whoosh_down",
+   -6,
+   0.2,
+   "dives in"
+  ],
+  [
+   256.78,
+   "poof",
+   -12,
+   0.2,
+   "lands among the socks"
+  ],
+  [
+   257.02,
+   "harp_up",
+   -8,
+   0,
+   "\"He was home.\""
+  ],
+  [
+   257.44,
+   "blush",
+   -10,
+   0,
+   "happy little curl (hearts)"
+  ],
+  [
+   258.88,
+   "skid",
+   -8,
+   0.1,
+   "he skids to a stop"
+  ],
+  [
+   259.6,
+   "slide_up",
+   -4,
+   -0.2,
+   "the rex's tongue lashes out"
+  ],
+  [
+   259.86,
+   "splat",
+   -6,
+   -0.1,
+   "it sticks to the backpack"
+  ],
+  [
+   259.91,
+   "slide_down",
+   -6,
+   -0.3,
+   "pulled in"
+  ],
+  [
+   260.42,
+   "gulp",
+   2,
+   -0.4,
+   "GULP!"
+  ],
+  [
+   260.62,
+   "chomp",
+   -6,
+   -0.4,
+   "chomp"
+  ],
+  [
+   261.1,
+   "chomp",
+   -6,
+   -0.4,
+   "chomp"
+  ],
+  [
+   261.58,
+   "chomp",
+   -6,
+   -0.4,
+   "chomp"
+  ],
+  [
+   261.96,
+   "chomp",
+   -8,
+   -0.4,
+   "chomp"
+  ],
+  [
+   262.16,
+   "sad_trombone",
+   -10,
+   0.4,
+   "he clutches his head"
+  ],
+  [
+   262.44,
+   "chomp",
+   -8,
+   -0.4,
+   "chomp"
+  ],
+  [
+   262.92,
+   "chomp",
+   -8,
+   -0.4,
+   "chomp"
+  ],
+  [
+   263.45,
+   "monster_growl",
+   -6,
+   -0.3,
+   "BURP!"
+  ],
+  [
+   263.65,
+   "paper",
+   -6,
+   -0.3,
+   "paper scraps fly"
+  ],
+  [
+   264.58,
+   "paper",
+   -6,
+   0,
+   "the chewed notebook flutters down"
+  ],
+  [
+   265.48,
+   "thud",
+   -12,
+   0,
+   "lands on the floor"
+  ],
+  [
+   265.49,
+   "vhs_clunk",
+   -10,
+   0,
+   "sepia: \"in history\""
+  ],
+  [
+   266.66,
+   "pop",
+   -10,
+   0.4,
+   "EXCUSE note"
+  ],
+  [
+   267.48,
+   "stamp",
+   2,
+   0.4,
+   "TRUE! stamp"
+  ],
+  [
+   268.13,
+   "coins",
+   -6,
+   -0.3,
+   "stack: $4,000"
+  ],
+  [
+   268.17,
+   "rimshot",
+   -8,
+   0,
+   "ba-dum-tss"
+  ],
+  [
+   269.57,
+   "coins",
+   -6,
+   0.2,
+   "stack: $5,000"
+  ],
+  [
+   271.27,
+   "zoom_in",
+   -4,
+   0,
+   "smash-zoom"
+  ],
+  [
+   271.32,
+   "ka_ching",
+   2,
+   0,
+   "I'm RICH!"
+  ],
+  [
+   271.37,
+   "coins",
+   -2,
+   0,
+   "coins thrown in the air"
+  ],
+  [
+   272.08,
+   "toggle",
+   -10,
+   -0.4,
+   "the hallway light switches on"
+  ],
+  [
+   272.22,
+   "record_scratch",
+   -2,
+   0,
+   "Dad! (record scratch)"
+  ],
+  [
+   272.86,
+   "step_soft",
+   -16,
+   -0.4,
+   "slippers behind the door"
+  ],
+  [
+   273.41,
+   "step_soft",
+   -18,
+   -0.4,
+   "slippers behind the door"
+  ],
+  [
+   273.58,
+   "shock",
+   -4,
+   0,
+   "everybody freezes"
+  ],
+  [
+   273.7,
+   "blink",
+   -10,
+   0,
+   "\"!\" pops"
+  ],
+  [
+   273.78,
+   "blink",
+   -10,
+   0.262,
+   "\"!\" pops"
+  ],
+  [
+   273.86,
+   "blink",
+   -10,
+   -0.43,
+   "\"!\" pops"
+  ],
+  [
+   273.94,
+   "blink",
+   -10,
+   0.35,
+   "\"!\" pops"
+  ],
+  [
+   274.02,
+   "blink",
+   -10,
+   0.438,
+   "\"!\" pops"
+  ],
+  [
+   274.56,
+   "whoosh_long",
+   -4,
+   0,
+   "the hide whirlwind"
+  ],
+  [
+   274.66,
+   "poof",
+   -10,
+   -0.4,
+   "Pancakini onto a plate"
+  ],
+  [
+   274.76,
+   "door_close",
+   -10,
+   0.6,
+   "the sock drawer slams shut"
+  ],
+  [
+   274.84,
+   "whoosh",
+   -8,
+   0.4,
+   "zip"
+  ],
+  [
+   274.87,
+   "squeak",
+   -10,
+   0,
+   "Scatolino lands on his head, holding still"
+  ],
+  [
+   274.92,
+   "boing",
+   -8,
+   -0.1,
+   "the piggy bank held up"
+  ],
+  [
+   276.12,
+   "whoosh_long",
+   -10,
+   -0.5,
+   "slow pan to the corner"
+  ],
+  [
+   276.51,
+   "coin",
+   -12,
+   -0.5,
+   "it keeps jingling (+$2,500)"
+  ],
+  [
+   277.08,
+   "dramatic",
+   -6,
+   -0.4,
+   "the rex in a paper pig snout"
+  ],
+  [
+   277.48,
+   "squeak",
+   -4,
+   -0.3,
+   "\"oink.\""
+  ],
+  [
+   277.51,
+   "coin",
+   -12,
+   -0.5,
+   "it keeps jingling (+$2,500)"
+  ],
+  [
+   278.51,
+   "coin",
+   -12,
+   -0.5,
+   "it keeps jingling (+$2,500)"
+  ],
+  [
+   279.32,
+   "whoosh",
+   -6,
+   0,
+   "fast-forward"
+  ],
+  [
+   279.42,
+   "money_counter",
+   -6,
+   -0.6,
+   "money rolling"
+  ],
+  [
+   279.47,
+   "countdown_tick",
+   -14,
+   0.6,
+   "clock ticking 00:01 … 00:10"
+  ],
+  [
+   279.52,
+   "coins",
+   -6,
+   0,
+   "coins piling up"
+  ],
+  [
+   279.77,
+   "countdown_tick",
+   -14,
+   0.6,
+   "clock ticking 00:01 … 00:10"
+  ],
+  [
+   280.07,
+   "countdown_tick",
+   -14,
+   0.6,
+   "clock ticking 00:01 … 00:10"
+  ],
+  [
+   280.32,
+   "money_counter",
+   -6,
+   -0.6,
+   "money rolling"
+  ],
+  [
+   280.37,
+   "countdown_tick",
+   -14,
+   0.6,
+   "clock ticking 00:01 … 00:10"
+  ],
+  [
+   280.67,
+   "countdown_tick",
+   -14,
+   0.6,
+   "clock ticking 00:01 … 00:10"
+  ],
+  [
+   280.88,
+   "whoosh_long",
+   -6,
+   0.3,
+   "YOU · 10 MINUTES card"
+  ],
+  [
+   281.18,
+   "money_counter",
+   -6,
+   0.3,
+   "$1,695,600 rolling"
+  ],
+  [
+   281.73,
+   "ui_pop",
+   -6,
+   -0.5,
+   "DAD · 1 MONTH card"
+  ],
+  [
+   281.98,
+   "ka_ching",
+   -2,
+   0.3,
+   "the counter lands"
+  ],
+  [
+   282.72,
+   "sad_trombone",
+   -6,
+   -0.5,
+   "dad's tiny stack"
+  ],
+  [
+   283.48,
+   "whoosh_long",
+   -8,
+   0.3,
+   "the belt down the street"
+  ],
+  [
+   283.68,
+   "notify",
+   -8,
+   0.4,
+   "NEXT SPAWN 0:59"
+  ],
+  [
+   284.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   284.77,
+   "electric",
+   -14,
+   -0.2,
+   "the plug hums"
+  ],
+  [
+   285.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   285.53,
+   "heartbeat",
+   -8,
+   0.3,
+   "his hand reaches for the plug…"
+  ],
+  [
+   286.43,
+   "swish",
+   -8,
+   0.6,
+   "…and pulls back"
+  ],
+  [
+   286.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   287.02,
+   "whoosh",
+   -12,
+   0,
+   "cut to his face"
+  ],
+  [
+   287.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   287.68,
+   "shine",
+   -4,
+   0,
+   "coin eyes glint"
+  ],
+  [
+   288.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   289.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   289.76,
+   "reverse_swell",
+   -10,
+   0,
+   "push into the greedy grin"
+  ],
+  [
+   290.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   291.48,
+   "countdown_tick",
+   -18,
+   0.5,
+   "NEXT SPAWN ticking"
+  ],
+  [
+   291.66,
+   "shine",
+   -10,
+   0,
+   "fade to black"
+  ]
+ ]
+}

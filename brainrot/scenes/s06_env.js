@@ -275,6 +275,15 @@ function bigL(x, y, h, crack = 1, t = 0) {
   if (crack > 0) g += S.path('M-110 -600 L-80 -470 L-140 -380 L-90 -260 L-120 -150 M-40 -330 L-90 -300 M60 -150 L40 -90 L90 -40 L70 0', ln(7, '#5A0816', clamp(crack, 0, 1)));
   return S.g(g, tf(x, y, u));
 }
+// ground impact: a flattened shockwave ring + flying specks; k 0..1 over ~0.5 s, w = ring width
+function impact(x, y, k, w = 300, col = '#FFFFFF') {
+  if (k <= 0 || k >= 1) return '';
+  const u = ease.out(k);
+  let o = S.ellipse(x, y, w * (0.3 + 0.9 * u), w * 0.12 * (0.3 + 0.9 * u), { fill: 'none', stroke: col, 'stroke-width': f(14 * (1 - k)), opacity: f(0.9 * (1 - k)) });
+  let d = '';
+  for (let i = 0; i < 10; i++) { const a = Math.PI + (i / 9) * Math.PI, r = w * 0.6 * u * (0.6 + 0.5 * hash(i * 3.3)); const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * 0.55 + 300 * k * k; d += `M${f(px - 7)} ${f(py)}l7 -7l7 7l-7 7Z`; }
+  return o + S.path(d, { fill: col, stroke: LINE, 'stroke-width': 3, opacity: f(1 - k) });
+}
 // a small speech/chat bubble with text (screen space)
 function bubble(x, y, txt, k, col = '#FFFFFF', fg = LINE, size = 44, tail = 1) {
   if (k <= 0) return '';
@@ -286,5 +295,5 @@ function bubble(x, y, txt, k, col = '#FFFFFF', fg = LINE, size = 44, tail = 1) {
 module.exports = {
   LINE, tf, TS, TFS, pop, scl, fade, shakeAll, boing, camAt, toScr, camKeys, whip, smash, flashCol, zoomLines, streaks, letterbox, dim, tvSwitch, wash,
   clipRect, patched, chaseNoBox, chaseNoStache, stachePos, forceDome, rulesCard, ladder, trampoline, hookLine, smellLines, cctvGrid, buyTag, veins, pointer,
-  pointHand, polaroid, bigL, bubble,
+  pointHand, polaroid, bigL, bubble, impact,
 };

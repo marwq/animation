@@ -124,7 +124,7 @@ const io = (t, a, b) => ease.inOut(seg(t, a, b));
 
 // ================================================================ shared bits
 const CH = ST.SPOTS.chaseHouse;
-const BEDO = { time: 'night', storm: true, buried: 1, roofHole: 1 };
+const BEDO = { time: 'night', storm: true, buried: 1, roofHole: 1, clock: '00:49' };
 const POS = { dad: 330, you: 610, lulu: 870, mia: 1335, chase: 1590 };
 const sca = (o) => BR.scatolino(o);
 // a brainrot earning on its rhythm (small)
@@ -395,7 +395,7 @@ function pavement(t, top = 820) {
 function shotBrave(t) {
   const u = seg(t, C.brave, C.rain);
   const cam = camLerp(camAt(1020, 470, 0.86), camAt(1040, 450, 0.95), ease.inOut(u));
-  let o = E.exterior(t, cam, { time: 'storm', dragonCoil: 1, coins: 1, roofHole: 1, heroWindow: 'lit' }, { dragon: { eyeGlow: 0.6 } });
+  let o = E.exterior(t, cam, { time: 'storm', dragonCoil: 1, coins: 1, roofHole: 1, heroWindow: 'lit' }, { dragon: { eyeGlow: 0, face: 'sleepy' } });
   o += E.fill('#140C30', 0.2);
   o += pavement(t, 830);
   // a street lamp on the left
@@ -442,7 +442,7 @@ function shotArrive(t) {
   const x = lerp(pts[seg_][0], pts[seg_ + 1][0], w), y = lerp(pts[seg_][1], pts[seg_ + 1][1], w);
   const sitting = u >= 1;
   const me = sca({ x, y, s: 0.3, t, pose: sitting ? 'sit' : 'walk', flip: true, face: 'tired', wet: 0.95, shadow: true });
-  let o = E.exterior(t, cam, { time: 'storm', dragonCoil: 1, coins: 1, roofHole: 1, heroWindow: 'lit' }, { dragon: { eyeGlow: 0.4 }, chars: me });
+  let o = E.exterior(t, cam, { time: 'storm', dragonCoil: 1, coins: 1, roofHole: 1, heroWindow: 'lit' }, { dragon: { eyeGlow: 0, face: 'sleepy' }, chars: me });
   o += E.rainFX(t, 0.9, { n: 100, op: 0.38 });
   o += flash(t, BT.bolt, 0.3, 0.55, '#E8E4FF') + flash(t, BT.bolt + 0.12, 0.2, 0.35, '#FFFFFF');
   return o + E.edgeDark(0.4);
@@ -454,7 +454,7 @@ function team(t, o = {}) {
   const st = (name, x, pose = {}, act = {}) => actor(name, t, { x, y: 990, s: 0.5, t, ...pose }, act);
   let g = '';
   if (o.dad !== false) g += st('dad', POS.dad, { pajamas: true, shovel: true, ...(o.dadPose || {}) }, o.dadAct || {});
-  if (o.you !== false) g += st('you', POS.you, { pajamas: true, shovel: 'dig', ...(o.youPose || {}) }, o.youAct || {});
+  if (o.you !== false) g += st('you', POS.you, { pajamas: true, hood: 'down', shovel: 'dig', ...(o.youPose || {}) }, o.youAct || {});
   if (o.mia !== false) g += st('mia', POS.mia, { shovel: 'dig', view: 'side', ...(o.miaPose || {}) }, o.miaAct || {});
   return g;
 }
@@ -464,7 +464,7 @@ function shotTeam(t) {
   const up = ease.outBack(seg(t, BT.team - 0.25, BT.team + 0.1));
   const dad = { freeArms: true, armR: lerp(30, 165, up), bendR: 0, armL: 30, turn: 0.3, face: 'determined' };
   const chars = team(t, { dadPose: dad, youPose: { turn: -0.3, face: { name: 'determined', eyes: { look: [-0.6, 0] } } }, miaPose: { face: 'deadpan' } });
-  return E.bedroom(t, cam, BEDO, { chars }) + whip(t, C.team, 1, 0.12);
+  return E.bedroom(t, cam, BEDO, { mid: E.sleepers(t), chars }) + whip(t, C.team, 1, 0.12);
 }
 // 17 — "Operation: Dig To The Computer!" — the mission banner slams word by word; Dad points the shovel at the mountain
 function shotOp(t) {
@@ -474,8 +474,8 @@ function shotOp(t) {
   const charge = t > BT.op.comp + 0.25;
   let chars = '';
   if (!charge) chars = team(t, { dadPose: dad, youPose: { turn: -0.2, face: 'determined' }, miaPose: { face: 'deadpan' } });
-  else chars = digger('dad', t, POS.dad, 0, { pose: { pajamas: true }, dir: -1 }) + digger('you', t, POS.you, 0.4, { pose: { pajamas: true }, dir: -1 }) + digger('mia', t, POS.mia, 0.75, { pose: { view: 'side' }, dir: 1 });
-  let o = E.bedroom(t, cam, BEDO, { chars });
+  else chars = digger('dad', t, POS.dad, 0, { pose: { pajamas: true }, dir: -1 }) + digger('you', t, POS.you, 0.4, { pose: { pajamas: true, hood: 'down' }, dir: -1 }) + digger('mia', t, POS.mia, 0.75, { pose: { view: 'side' }, dir: 1 });
+  let o = E.bedroom(t, cam, BEDO, { mid: E.sleepers(t), chars });
   o += E.opBanner(t, BT.op, 960, 190, 0.92, seg(t, C.slide - 0.25, C.slide));
   return o;
 }
@@ -484,7 +484,7 @@ function shotSlide(t) {
   const cam = withShake(camMove(t, C.slide, C.chase, camAt(900, 600, 1.12), camAt(900, 640, 1.05)), t, BT.avalanche, 0.5, 14);
   const dug = t < BT.avalanche;
   let chars = '';
-  if (dug) chars = digger('dad', t, POS.dad, 0, { pose: { pajamas: true }, dir: -1 }) + digger('you', t, POS.you, 0.4, { pose: { pajamas: true }, dir: -1 }) + digger('mia', t, POS.mia, 0.75, { pose: { view: 'side' }, dir: 1 });
+  if (dug) chars = digger('dad', t, POS.dad, 0, { pose: { pajamas: true }, dir: -1 }) + digger('you', t, POS.you, 0.4, { pose: { pajamas: true, hood: 'down' }, dir: -1 }) + digger('mia', t, POS.mia, 0.75, { pose: { view: 'side' }, dir: 1 });
   else chars = team(t, { dadPose: { face: 'deadpan', shovel: true }, youPose: { face: 'oof', shovel: true }, miaPose: { face: 'deadpan', view: 'front', shovel: true } });
   const fk = ease.out(seg(t, BT.avalanche, BT.avalanche + 0.5));
   let near = '';
@@ -492,7 +492,7 @@ function shotSlide(t) {
     near += B.coinPile({ x: 940, y: 1000, w: 1500, h: 170, fill: fk, t, slide: 1, seed: 5 });
     near += B.coinFountain({ x: 960, y: 300, age: t - BT.avalanche, n: 40, power: 700, spread: 1.3, r: 18, floorY: 990, seed: 4 });
   }
-  return E.bedroom(t, cam, BEDO, { chars, near }) + whip(t, C.slide, 1, 0.1);
+  return E.bedroom(t, cam, BEDO, { mid: E.sleepers(t), chars, near }) + whip(t, C.slide, 1, 0.1);
 }
 // 19 — "Need help getting into a base?" — the window sash slides up, a flashlight beam sweeps the dark room, Chase crouches
 // on the sill with his hook (rain + storm behind him)
@@ -512,7 +512,7 @@ function shotChase(t) {
   let top = E.beam(bx, by, sweep, 1300, 16, seg(t, C.chase, C.chase + 0.25));
   if (t >= BT.rise - 0.2) chars += E.flashlight(hp[0], hp[1], sweep, 0.5);
   // diggers frozen in the beam, far left (Mia at the edge)
-  const o = E.bedroom(t, cam, { ...BEDO, win, curtains: 1 }, { chars, top });
+  const o = E.bedroom(t, cam, { ...BEDO, win, curtains: 1 }, { mid: E.sleepers(t), chars, top });
   return o + E.rainFX(t, 0.3, { n: 30, op: 0.25, splash: 0 }) + whip(t, C.chase, 1, 0.1);
 }
 // 20 — "I'm kind of... a professional." — he hops down (coins puff), the hook rope swings, a PRO tag pops
@@ -533,7 +533,7 @@ function shotPro(t) {
   let near = '';
   const lk = seg(t, BT.hopDown + 0.38, BT.hopDown + 0.9);
   if (lk > 0 && lk < 1) near += B.coinBurst({ x: POS.chase, y: 985, age: lk * 0.5, n: 10, power: 420, spread: 1.0, r: 12, seed: 9 });
-  let o = E.bedroom(t, cam, { ...BEDO, win: 1, curtains: 1 }, { chars, near });
+  let o = E.bedroom(t, cam, { ...BEDO, win: 1, curtains: 1 }, { mid: E.sleepers(t), chars, near });
   // the PRO tag over his head
   if (pro > 0) {
     const ht = CAST.headTop('chase', p);
@@ -548,11 +548,11 @@ function shotGetIn(t) {
   const cam = camMove(t, C.getIn, C.lulu, camAt(600, 610, 2.3), camAt(610, 600, 2.45));
   const nod = bump(t, BT.toss - 0.6, BT.toss - 0.15);
   const tk = seg(t, BT.toss, BT.toss + 0.55);
-  const pose = { x: POS.you, y: 990, s: 0.5, t, pajamas: true, shovel: true, turn: 0.35, headRot: 10 * nod, face: t > BT.toss - 0.7 ? { name: 'happy', mouth: 'smallSmile', eyes: { look: [0.8, 0] } } : { name: 'deadpan', eyes: { look: [0.8, 0] } } };
+  const pose = { x: POS.you, y: 990, s: 0.5, t, pajamas: true, hood: 'down', shovel: true, turn: 0.35, headRot: 10 * nod, face: t > BT.toss - 0.7 ? { name: 'happy', mouth: 'smallSmile', eyes: { look: [0.8, 0] } } : { name: 'deadpan', eyes: { look: [0.8, 0] } } };
   let chars = actor('you', t, pose, { arms: false, energy: 0.4 });
   if (tk > 0 && tk < 1) chars += E.flyingShovel(lerp(700, 1300, tk), 760 - Math.sin(tk * Math.PI) * 200, 0.5, 40 + tk * 540);
   VOL_OFF = true;
-  return E.bedroom(t, cam, BEDO, { chars }) + whip(t, C.getIn, 1, 0.1);
+  return E.bedroom(t, cam, BEDO, { mid: E.sleepers(t), chars }) + whip(t, C.getIn, 1, 0.1);
 }
 // 22 — "I'll help." — Lulu in the doorway, in her raincoat, the toy spade in her hand; she marches in
 function luluPose(t, o = {}) {
@@ -569,9 +569,9 @@ function shotLulu(t) {
   const cam = camMove(t, C.lulu, C.luluClose, camAt(80, 610, 1.15), camAt(40, 640, 1.25));
   const p = luluPose(t, { face: 'determined' });
   let chars = actor('lulu', t, p, { arms: false }) + spadeFor(p, t, 0);
-  chars += actor('you', t, { x: POS.you, y: 990, s: 0.5, t, pajamas: true, shovel: true, turn: -0.5, face: { name: 'amazed', eyes: { look: [-1, 0] } } });
+  chars += actor('you', t, { x: POS.you, y: 990, s: 0.5, t, pajamas: true, hood: 'down', shovel: true, turn: -0.5, face: { name: 'amazed', eyes: { look: [-1, 0] } } });
   chars = actor('dad', t, { x: POS.dad, y: 990, s: 0.5, t, pajamas: true, shovel: true, turn: -0.4, face: { name: 'happy', eyes: { look: [-1, 0] } } }) + chars;
-  return E.bedroom(t, cam, { ...BEDO, door: 1 }, { chars }) + whip(t, C.lulu, -1, 0.12);
+  return E.bedroom(t, cam, { ...BEDO, door: 1 }, { mid: E.sleepers(t), chars }) + whip(t, C.lulu, -1, 0.12);
 }
 // 23 — "Not for you. For the town." — chin up, looking away from her brother; the toy spade raised high (sparkle)
 function shotLuluClose(t) {
@@ -584,7 +584,7 @@ function shotLuluClose(t) {
   let top = '';
   if (raise > 0.3) { const hp = CAST.handPos('lulu', p, 1); top += E.twinkle(hp[0] + 20, hp[1] - 110, 30 * raise, t, 1) + E.twinkle(hp[0] - 40, hp[1] - 60, 18 * raise, t, 2); }
   VOL_OFF = true;
-  return E.bedroom(t, cam, { ...BEDO, door: 1 }, { chars, top }) + whip(t, C.luluClose, 1, 0.1);
+  return E.bedroom(t, cam, { ...BEDO, door: 1 }, { mid: E.sleepers(t), chars, top }) + whip(t, C.luluClose, 1, 0.1);
 }
 // 24 — five shovels (and a toy spade) in rhythm... then a tiny knock-knock from downstairs: everybody freezes
 function shotTeamDig(t) {
@@ -592,7 +592,7 @@ function shotTeamDig(t) {
   const frozen = t > BT.knock1 + 0.08;
   let chars = '';
   if (!frozen) {
-    chars += digger('dad', t, POS.dad, 0, { pose: { pajamas: true }, dir: -1 }) + digger('you', t, POS.you, 0.35, { pose: { pajamas: true }, dir: -1 });
+    chars += digger('dad', t, POS.dad, 0, { pose: { pajamas: true }, dir: -1 }) + digger('you', t, POS.you, 0.35, { pose: { pajamas: true, hood: 'down' }, dir: -1 });
     chars += digger('mia', t, POS.mia, 0.7, { pose: { view: 'side' }, dir: 1 }) + digger('chase', t, POS.chase, 0.15, { pose: { view: 'side', backpack: true }, dir: 1 });
     const c = (t * 2.6 + 0.5) % 1;
     const lp = { x: POS.lulu, y: 990, s: 0.5, t, armR: c > 0.5 ? 120 : 30, armL: 14, bodyY: c > 0.5 ? -8 : 8, face: 'determined' };
@@ -600,13 +600,13 @@ function shotTeamDig(t) {
   } else {
     const ex = { fx: ['exclaim'] };
     chars += actor('dad', t, { x: POS.dad, y: 990, s: 0.5, t, pajamas: true, shovel: true, turn: -0.5, face: { name: 'shocked', eyes: { look: [-1, 0] }, ...ex } });
-    chars += actor('you', t, { x: POS.you, y: 990, s: 0.5, t, pajamas: true, shovel: true, turn: -0.5, face: { name: 'shocked', eyes: { look: [-1, 0] }, ...ex } });
+    chars += actor('you', t, { x: POS.you, y: 990, s: 0.5, t, pajamas: true, hood: 'down', shovel: true, turn: -0.5, face: { name: 'shocked', eyes: { look: [-1, 0] }, ...ex } });
     const lp = { x: POS.lulu, y: 990, s: 0.5, t, turn: -0.5, armR: 30, face: { name: 'amazed', eyes: { look: [-1, 0] }, ...ex } };
     chars += actor('lulu', t, lp) + spadeFor(lp, t, 0);
     chars += actor('mia', t, { x: POS.mia, y: 990, s: 0.5, t, shovel: true, turn: -0.5, face: { name: 'shocked', eyes: { look: [-1, 0] } } });
     chars += actor('chase', t, { x: POS.chase, y: 990, s: 0.5, t, turn: -0.5, face: { name: 'shocked', eyes: { look: [-1, 0] } } });
   }
-  return E.bedroom(t, cam, { ...BEDO, door: 1 }, { chars }) + whip(t, C.teamDig, -1, 0.12);
+  return E.bedroom(t, cam, { ...BEDO, door: 1 }, { mid: E.sleepers(t), chars }) + whip(t, C.teamDig, -1, 0.12);
 }
 
 // ---------------------------------------------------------------- the knock
@@ -628,7 +628,7 @@ function shotMat(t) {
   let chars = spill(door) + me;
   // the hero's slippers + Lulu's light-up sneakers step into the doorway
   const st = seg(t, BT.door + 0.35, BT.door + 0.75);
-  if (st > 0) chars = actor('you', t, { x: 845, y: lerp(840, 872, st), s: 0.5, t, pajamas: true, ...AC.walkFront(t * 10, 1 - st) }) + actor('lulu', t, { x: 975, y: lerp(840, 874, st), s: 0.5, t }) + chars;
+  if (st > 0) chars = actor('you', t, { x: 845, y: lerp(840, 872, st), s: 0.5, t, pajamas: true, hood: 'down', ...AC.walkFront(t * 10, 1 - st) }) + actor('lulu', t, { x: 975, y: lerp(840, 874, st), s: 0.5, t }) + chars;
   return E.porch(t, cam, PORCH_O(door), chars) + E.rainFX(t, 0.5, { n: 50, op: 0.3, splash: 10, y0: 980, y1: 1070 }) + E.edgeDark(0.5) + whip(t, C.mat, -1, 0.12);
 }
 // 26 — "You came back. Even after I... traded you." — the hero kneels in the doorway, warm light behind him; push in
@@ -641,7 +641,7 @@ function shotCameBack(t) {
   const face = tears > 0.3 ? { name: 'sad', eyes: { look: [0.1, 0.7] }, fx: ['tears'] } : { name: 'sad', eyes: { look: [0.1, 0.7] } };
   let chars = spill(1);
   chars += actor('lulu', t, { x: 990, y: 862, s: 0.5, t, armL: 22, armR: 22, bendL: -120, bendR: -120, turn: -0.3, face: { name: 'amazed', eyes: { look: [-0.4, 0.6] } } }, { arms: false });
-  chars += actor('you', t, { x: 860, y: 878, s: 0.5, t, pajamas: true, ...kneel(k), armL: 20, armR: 30, bendR: -40, face }, { arms: false });
+  chars += actor('you', t, { x: 860, y: 878, s: 0.5, t, pajamas: true, hood: 'down', ...kneel(k), armL: 20, armR: 30, bendR: -40, face }, { arms: false });
   chars += sca({ x: MAT.x + 30, y: MAT.y + 8, s: 0.6, t, pose: 'sit', turn: 0.55, face: { name: 'tired', eye: { look: [-0.3, -1] } }, look: [-0.3, -1], wet: 1, crumple: 0.85, ears: 0.6 });
   VOL_OFF = true;
   return E.porch(t, cam, PORCH_O(1), chars) + E.rainFX(t, 0.35, { n: 40, op: 0.25, splash: 0 }) + E.edgeDark(0.6) + whip(t, C.cameBack, 1, 0.1);
@@ -656,7 +656,7 @@ function luluHug(t, o = {}) {
 function shotHug(t) {
   const cam = camMove(t, C.hug, C.card, camAt(930, 690, 2.3), camAt(935, 675, 2.6));
   let chars = spill(1);
-  chars += actor('you', t, { x: 800, y: 876, s: 0.5, t, pajamas: true, ...kneel(1), armL: 20, armR: 20, face: { name: 'happy', fx: ['tears'] } }, { arms: false });
+  chars += actor('you', t, { x: 800, y: 876, s: 0.5, t, pajamas: true, hood: 'down', ...kneel(1), armL: 20, armR: 20, face: { name: 'happy', fx: ['tears'] } }, { arms: false });
   const h = luluHug(t);
   chars += h.svg;
   const top = E.hearts(h.sx, h.sy - 70, t, C.hug + 0.3, 5, 1);
@@ -666,7 +666,7 @@ function shotHug(t) {
 // 28 — "And his secret ability? He fits... anywhere." — his card flies up, the ABILITY row flips ??? -> FITS ANYWHERE (NEW!)
 function shotCard(t) {
   const cam = camMove(t, C.card, C.house, camAt(1010, 680, 2.1), camAt(1020, 670, 2.25));
-  let chars = spill(1) + actor('you', t, { x: 800, y: 876, s: 0.5, t, pajamas: true, ...kneel(1), armL: 20, armR: 20, face: { name: 'amazed', eyes: { look: [0.8, -0.6] } } }, { arms: false });
+  let chars = spill(1) + actor('you', t, { x: 800, y: 876, s: 0.5, t, pajamas: true, hood: 'down', ...kneel(1), armL: 20, armR: 20, face: { name: 'amazed', eyes: { look: [0.8, -0.6] } } }, { arms: false });
   const h = luluHug(t, { face: { name: 'amazed', eyes: { look: [0.9, -0.5] } }, crying: 0.5 });
   chars += h.svg;
   let o = E.porch(t, cam, PORCH_O(1), chars);
@@ -697,7 +697,7 @@ function shotEye(t) {
   const sh = (n) => ({ name: 'shocked', eyes: { look: [1, -0.3] } });
   let chars = '';
   chars += actor('dad', t, { x: POS.dad, y: 990, s: 0.5, t, pajamas: true, turn: 0.5, armL: 40, armR: 40, face: sh() });
-  const yp = { x: POS.you, y: 990, s: 0.5, t, pajamas: true, turn: 0.5, armL: 25, armR: 25, bendL: -110, bendR: -110, face: sh() };
+  const yp = { x: POS.you, y: 990, s: 0.5, t, pajamas: true, hood: 'down', turn: 0.5, armL: 25, armR: 25, bendL: -110, bendR: -110, face: sh() };
   chars += actor('you', t, yp, { arms: false });
   const hl = CAST.handPos('you', yp, -1), hr = CAST.handPos('you', yp, 1);
   chars += sca({ x: (hl[0] + hr[0]) / 2, y: (hl[1] + hr[1]) / 2 + 22, s: 0.5, t, face: 'scared', look: [1, -0.4], shadow: false });
@@ -707,7 +707,7 @@ function shotEye(t) {
   // the noodle tail starts sliding in through the roof hole
   const ex = ease.out(seg(t, C.eye + 0.3, END));
   const tail = ex > 0.02 ? E.dragonTail(t, E.wiggle([[980, -700], [900, -250], [840, 60], [lerp(830, 760, ex), lerp(80, 260, ex)], [lerp(830, 700, ex), lerp(90, 380, ex)]], t, 14, 4), 0.22) : '';
-  return E.bedroom(t, cam, BEDO, { outside: outside + lid, mid: tail, chars }) + whip(t, C.eye, 1, 0.14);
+  return E.bedroom(t, cam, BEDO, { outside: outside + lid, mid: E.sleepers(t) + tail, chars }) + whip(t, C.eye, 1, 0.14);
 }
 
 // ---------------------------------------------------------------- router

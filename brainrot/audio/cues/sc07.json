@@ -1,0 +1,829 @@
+{
+ "scene": "SC 07",
+ "start": 469.98,
+ "end": 530.64,
+ "music": [
+  {
+   "start": 469.98,
+   "end": 479.27,
+   "mood": "mystery",
+   "energy": 0.4,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 479.27,
+   "end": 484.4,
+   "mood": "tarantella",
+   "energy": 0.9,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 484.4,
+   "end": 486.96,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 486.96,
+   "end": 493.7,
+   "mood": "rich",
+   "energy": 0.6,
+   "in": "swell",
+   "out": "tapestop"
+  },
+  {
+   "start": 493.7,
+   "end": 495.78,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 495.78,
+   "end": 500.213,
+   "mood": "tender",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "fade"
+  },
+  {
+   "start": 500.213,
+   "end": 512.8,
+   "mood": "sad",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 512.8,
+   "end": 514.79,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 514.79,
+   "end": 523.268,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "fade",
+   "out": "sting"
+  },
+  {
+   "start": 523.268,
+   "end": 530.64,
+   "mood": "sad",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 469.98,
+   "end": 484.4,
+   "name": "crowd",
+   "gain_db": -16
+  },
+  {
+   "start": 484.4,
+   "end": 486.96,
+   "name": "crowd",
+   "gain_db": -30
+  },
+  {
+   "start": 486.96,
+   "end": 500.213,
+   "name": "crowd",
+   "gain_db": -24
+  },
+  {
+   "start": 500.213,
+   "end": 512.66,
+   "name": "rain",
+   "gain_db": -20
+  },
+  {
+   "start": 500.213,
+   "end": 512.66,
+   "name": "room",
+   "gain_db": -24
+  },
+  {
+   "start": 512.66,
+   "end": 514.79,
+   "name": "room",
+   "gain_db": -28
+  },
+  {
+   "start": 514.79,
+   "end": 530.64,
+   "name": "town",
+   "gain_db": -24
+  },
+  {
+   "start": 525.66,
+   "end": 530.64,
+   "name": "wind",
+   "gain_db": -24
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 495.78,
+   "end": 499.15,
+   "interval": 0.571,
+   "surface": "hard",
+   "gain_db": -14,
+   "pan": 0.3
+  },
+  {
+   "start": 518.58,
+   "end": 519.84,
+   "interval": 0.286,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": -0.4
+  }
+ ],
+ "sfx": [
+  [
+   470.08,
+   "toggle",
+   0,
+   0,
+   "CLICK — the spotlight snaps on"
+  ],
+  [
+   470.1,
+   "shine",
+   -12,
+   0,
+   "warm light cone"
+  ],
+  [
+   470.13,
+   "skid",
+   -4,
+   0.394,
+   "SKRRT — Chase slides onto the stool"
+  ],
+  [
+   470.43,
+   "thud",
+   -12,
+   0.248,
+   "lands on the stool"
+  ],
+  [
+   471.77,
+   "whoosh_down",
+   -8,
+   0.102,
+   "the card comes down"
+  ],
+  [
+   472.02,
+   "slap",
+   2,
+   0.102,
+   "SLAP! — the Mythic card hits the table"
+  ],
+  [
+   472.04,
+   "impact",
+   -6,
+   0.102,
+   "tray jump + shake"
+  ],
+  [
+   472.12,
+   "shine",
+   -6,
+   0.102,
+   "mythic aura"
+  ],
+  [
+   473.21,
+   "pop",
+   -8,
+   -0.19,
+   "jelly pointer over Scatolino"
+  ],
+  [
+   473.26,
+   "ui_pop",
+   -6,
+   -0.19,
+   "SCATOLINO GATTOLINO · COMMON · $1/s"
+  ],
+  [
+   473.56,
+   "squeak",
+   -14,
+   -0.19,
+   "Scatolino, confused"
+  ],
+  [
+   474.49,
+   "shock",
+   -4,
+   0,
+   "the hero recoils"
+  ],
+  [
+   474.64,
+   "zoom_in",
+   -6,
+   0,
+   "smash-zoom + zoom lines"
+  ],
+  [
+   476.36,
+   "boing",
+   -14,
+   0,
+   "Scatolino hops"
+  ],
+  [
+   476.46,
+   "coin",
+   -6,
+   0.029,
+   "+$1 (one tiny coin)"
+  ],
+  [
+   476.94,
+   "ui_pop",
+   -12,
+   0,
+   "$1/s chip"
+  ],
+  [
+   477.14,
+   "blush",
+   -14,
+   0,
+   "Scatolino, proud"
+  ],
+  [
+   477.66,
+   "cloth",
+   -12,
+   0,
+   "Chase leans back, palms up"
+  ],
+  [
+   479.27,
+   "whoosh",
+   -6,
+   0,
+   "the TRADE window flies in"
+  ],
+  [
+   479.47,
+   "ui_pop",
+   -2,
+   0,
+   "TRADE window slams over the table"
+  ],
+  [
+   480.22,
+   "slide_down",
+   -10,
+   0,
+   "needle swings to L"
+  ],
+  [
+   480.32,
+   "cloth",
+   -14,
+   0,
+   "the cafeteria starts to stand"
+  ],
+  [
+   480.57,
+   "slide_up",
+   -10,
+   0,
+   "needle swings back to W"
+  ],
+  [
+   480.66,
+   "chat_pop",
+   -16,
+   -0.6,
+   "W bubble pops up"
+  ],
+  [
+   480.81,
+   "orch_hit",
+   -4,
+   0,
+   "the room erupts"
+  ],
+  [
+   480.83,
+   "stamp",
+   -2,
+   0,
+   "giant green W #1"
+  ],
+  [
+   480.86,
+   "crowd_cheer",
+   -4,
+   0,
+   "W! #1"
+  ],
+  [
+   480.88,
+   "chat_pop",
+   -18,
+   0.415,
+   "W bubble pops up"
+  ],
+  [
+   481.1,
+   "chat_pop",
+   -20,
+   0.231,
+   "W bubble pops up"
+  ],
+  [
+   481.32,
+   "chat_pop",
+   -16,
+   0.046,
+   "W bubble pops up"
+  ],
+  [
+   481.54,
+   "chat_pop",
+   -18,
+   -0.138,
+   "W bubble pops up"
+  ],
+  [
+   481.76,
+   "chat_pop",
+   -20,
+   -0.323,
+   "W bubble pops up"
+  ],
+  [
+   481.977,
+   "stamp",
+   -2,
+   0.357,
+   "giant green W #2"
+  ],
+  [
+   481.98,
+   "chat_pop",
+   -16,
+   -0.508,
+   "W bubble pops up"
+  ],
+  [
+   482.007,
+   "crowd_cheer",
+   -4,
+   0,
+   "W! #2"
+  ],
+  [
+   482.2,
+   "chat_pop",
+   -18,
+   0.508,
+   "W bubble pops up"
+  ],
+  [
+   482.35,
+   "stamp",
+   -2,
+   -0.321,
+   "giant green W #3"
+  ],
+  [
+   482.38,
+   "crowd_cheer",
+   0,
+   0,
+   "W! #3"
+  ],
+  [
+   482.42,
+   "chat_pop",
+   -20,
+   0.323,
+   "W bubble pops up"
+  ],
+  [
+   482.64,
+   "chat_pop",
+   -16,
+   0.138,
+   "W bubble pops up"
+  ],
+  [
+   482.86,
+   "chat_pop",
+   -18,
+   -0.046,
+   "W bubble pops up"
+  ],
+  [
+   483.08,
+   "chat_pop",
+   -20,
+   -0.231,
+   "W bubble pops up"
+  ],
+  [
+   483.52,
+   "whoosh",
+   -10,
+   0,
+   "whip to the trade window"
+  ],
+  [
+   483.57,
+   "stamp",
+   2,
+   0,
+   "the crowd's verdict: a giant W"
+  ],
+  [
+   483.62,
+   "applause",
+   -6,
+   0,
+   "applause"
+  ],
+  [
+   484.4,
+   "reverse_swell",
+   -10,
+   0,
+   "the room goes quiet around Mia"
+  ],
+  [
+   484.98,
+   "chat_pop",
+   -4,
+   -0.262,
+   "one red \"L\" bubble"
+  ],
+  [
+   485.03,
+   "buzzer_wrong",
+   -14,
+   -0.262,
+   "L"
+  ],
+  [
+   485.84,
+   "cloth",
+   -14,
+   -0.335,
+   "Mia pushes up her glasses"
+  ],
+  [
+   487.06,
+   "ka_ching",
+   -2,
+   0.248,
+   "$40,000/s"
+  ],
+  [
+   487.11,
+   "coins",
+   -4,
+   0.248,
+   "coin fountain from the Mythic panel"
+  ],
+  [
+   487.16,
+   "money_counter",
+   -6,
+   0.211,
+   "the cash counter rolls"
+  ],
+  [
+   488.26,
+   "coins",
+   -8,
+   0.321,
+   "coin rain"
+  ],
+  [
+   489.62,
+   "coin",
+   -14,
+   0,
+   "+$1 (tiny plink)"
+  ],
+  [
+   489.92,
+   "chick_peep",
+   -16,
+   0,
+   "Scatolino looks up at you"
+  ],
+  [
+   491.42,
+   "heartbeat",
+   -10,
+   0,
+   "the finger drifts to ACCEPT"
+  ],
+  [
+   492.27,
+   "heartbeat",
+   -8,
+   0,
+   "the finger drifts to ACCEPT"
+  ],
+  [
+   493.12,
+   "heartbeat",
+   -6,
+   0,
+   "the finger drifts to ACCEPT"
+  ],
+  [
+   494.15,
+   "click",
+   0,
+   -0.08,
+   "ACCEPT pressed"
+  ],
+  [
+   494.51,
+   "confirm",
+   -4,
+   0,
+   "READY ticks on both offers"
+  ],
+  [
+   494.8,
+   "cloth",
+   -12,
+   0.248,
+   "Chase stands"
+  ],
+  [
+   495.05,
+   "whoosh_up",
+   -12,
+   0.102,
+   "scoops Scatolino off the table"
+  ],
+  [
+   495.11,
+   "achievement",
+   -8,
+   0,
+   "TRADE ACCEPTED! ribbon (then silence)"
+  ],
+  [
+   495.2,
+   "squeak",
+   -12,
+   0.175,
+   "Scatolino, startled"
+  ],
+  [
+   498.58,
+   "harp_down",
+   -12,
+   0,
+   "the tiny box looks back (hold)"
+  ],
+  [
+   499.25,
+   "coin",
+   -18,
+   0.248,
+   "the card pays out — nobody looks"
+  ],
+  [
+   499.75,
+   "coin",
+   -18,
+   0.248,
+   "the card pays out — nobody looks"
+  ],
+  [
+   500.213,
+   "whoosh",
+   -16,
+   0,
+   "cut home"
+  ],
+  [
+   504.2,
+   "paper",
+   -10,
+   -0.335,
+   "he pulls out the Mythic card"
+  ],
+  [
+   504.4,
+   "shine",
+   -10,
+   -0.335,
+   "mythic glint"
+  ],
+  [
+   508.38,
+   "thud",
+   -6,
+   0,
+   "Lulu stomps"
+  ],
+  [
+   509.15,
+   "cloth",
+   -12,
+   0,
+   "she grabs the empty shoe box and hugs it"
+  ],
+  [
+   512.7,
+   "whoosh",
+   -10,
+   0.102,
+   "the door swings"
+  ],
+  [
+   512.8,
+   "door_close",
+   4,
+   0.102,
+   "SLAM"
+  ],
+  [
+   512.82,
+   "impact",
+   -6,
+   0,
+   "the frame rattles"
+  ],
+  [
+   514.99,
+   "bubbles",
+   -16,
+   0.175,
+   "slime squelch: the snail glides out"
+  ],
+  [
+   515.28,
+   "boing",
+   -16,
+   0.248,
+   "eye stalks pop up"
+  ],
+  [
+   516.5,
+   "ui_pop",
+   -6,
+   0.175,
+   "RENTAL · 1 HOUR tag swings in"
+  ],
+  [
+   516.9,
+   "countdown_tick",
+   -14,
+   0.175,
+   "the hour drains"
+  ],
+  [
+   517.3,
+   "countdown_tick",
+   -14,
+   0.175,
+   "the hour drains"
+  ],
+  [
+   517.7,
+   "countdown_tick",
+   -14,
+   0.175,
+   "the hour drains"
+  ],
+  [
+   518.1,
+   "countdown_tick",
+   -14,
+   0.175,
+   "the hour drains"
+  ],
+  [
+   518.33,
+   "stamp",
+   0,
+   0.175,
+   "EXPIRED!"
+  ],
+  [
+   518.38,
+   "buzzer_wrong",
+   -8,
+   0.175,
+   "expired buzzer"
+  ],
+  [
+   518.58,
+   "bubbles",
+   -14,
+   0.248,
+   "slime trail squelch"
+  ],
+  [
+   518.68,
+   "whoosh",
+   -12,
+   0.321,
+   "the snail glides off"
+  ],
+  [
+   520.47,
+   "stamp",
+   -2,
+   0.35,
+   "red L stamp"
+  ],
+  [
+   520.52,
+   "buzzer_wrong",
+   -8,
+   0.35,
+   "L"
+  ],
+  [
+   521.74,
+   "fall_whistle",
+   -2,
+   0.248,
+   "a GIANT L falls from the sky"
+  ],
+  [
+   522.16,
+   "boom",
+   4,
+   0.248,
+   "BOOM — it lands on the lawn"
+  ],
+  [
+   522.19,
+   "rock_drop",
+   -6,
+   0.248,
+   "debris"
+  ],
+  [
+   522.83,
+   "sad_trombone",
+   -4,
+   0,
+   "HUGE L"
+  ],
+  [
+   523.93,
+   "music_box",
+   -8,
+   0.357,
+   "memory: Lulu + Scatolino at the tea party"
+  ],
+  [
+   523.98,
+   "camera_flash",
+   -16,
+   0.357,
+   "polaroid pops"
+  ],
+  [
+   526.04,
+   "wind_gust",
+   -16,
+   0,
+   "dusk wind"
+  ],
+  [
+   527.98,
+   "cricket",
+   -18,
+   0,
+   "crickets (fade toward midnight)"
+  ]
+ ]
+}

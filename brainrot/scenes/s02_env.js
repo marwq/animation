@@ -323,7 +323,12 @@ function thought(x, y, w, h, k, inner = '', tx = null, ty = null) {
   g += S.ellipse(0, 0, w * 0.5, h * 0.46, { fill: '#FFFFFF' });
   g += inner;
   let tail = '';
-  if (tx !== null) for (let i = 0; i < 3; i++) { const u = 0.62 + i * 0.13; const r = 26 - i * 7; tail += S.circle(lerp(x, tx, u) - x, lerp(y, ty, u) - y, r, ol('#FFFFFF', 6)); }
+  if (tx !== null) {
+    const dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const re = 1 / Math.hypot(ux / (w * 0.5), uy / (h * 0.46));   // the ellipse edge toward the head
+    const out = (w + h) * 0.08, ex = ux * (re + out), ey = uy * (re + out), L_ = Math.max(0, d - re - out - 20);
+    for (let i = 0; i < 3; i++) { const u = 0.2 + i * 0.32; const r = 30 - i * 8; tail += S.circle(ex + ux * L_ * u, ey + uy * L_ * u, r, ol('#FFFFFF', 6)); }
+  }
   return S.g(tail + g, tf(x, y, e));
 }
 // a cartoon shark (side view, facing left; centre)

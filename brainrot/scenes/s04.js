@@ -185,7 +185,7 @@ const PG_REST = { x: 1172, y: 786 };
 const PG_FOOT = { x: 1010, y: 912 };
 function dadBuried(t, o = {}) {
   const fl = o.flail ?? 1;
-  const p = { x: DAD_X, y: DAD_Y, s: 0.5, turn: o.turn ?? -0.25, armL: 140 + 20 * Math.sin(t * 13) * fl, armR: 140 - 20 * Math.sin(t * 13 + 1) * fl, bendL: 20, bendR: 20, lean: o.lean || 0, face: o.face || 'scream', ...(o.pose || {}) };
+  const p = { x: DAD_X, y: DAD_Y, s: 0.5, volume: o.volume ?? true, turn: o.turn ?? -0.25, armL: 140 + 20 * Math.sin(t * 13) * fl, armR: 140 - 20 * Math.sin(t * 13 + 1) * fl, bendL: 20, bendR: 20, lean: o.lean || 0, face: o.face || 'scream', ...(o.pose || {}) };
   let s = actor('dad', t, p, { arms: false });
   // his mug landed on his head, upside down, coffee dripping
   if (o.mug !== false) {
@@ -240,7 +240,7 @@ function shPenguin(t) {
   cam = shakeAll(cam, t, [[CUT.why, 0.25, 8], [tHallway, 0.4, 14], [tBonk, 0.25, 8]]);
   const bonked = t > tBonk;
   const yell = K.V.talking('DAD', t) ? (Math.floor(t * 9) % 3 ? 'scream' : 'O') : 'O';
-  const d = dadBuried(t, { face: bonked ? { name: 'dizzy' } : t < w(0, 'WHY') - 0.05 ? 'shocked' : { name: 'scared', mouth: yell, fx: ['sweat2'] }, flail: t < A[0].b ? 1 : 0.2 });
+  const d = dadBuried(t, { volume: !smashZ && t < tHallway - 0.5, face: bonked ? { name: 'dizzy' } : t < w(0, 'WHY') - 0.05 ? 'shocked' : { name: 'scared', mouth: yell, fx: ['sweat2'] }, flail: t < A[0].b ? 1 : 0.2 });
   const pg = penguinAt(t);
   let stand = syrup(t) + d.svg;
   let over = dadPile(t) + BR.pancakini(pg);
@@ -283,7 +283,7 @@ function shDanger(t) {
   let cam = camLerp(t, CUT.danger, CUT.food, camAt(1240, 620, 1.95), camAt(1250, 610, 2.2));
   cam = shakeAll(cam, t, [[tDangerous + 0.05, 0.3, 8]]);
   const flinch = ease.out(seg(t, tDangerous, tDangerous + 0.2));
-  const d = dadBuried(t, { face: { name: 'scared', fx: ['sweat'] }, flail: 0, turn: -0.5, lean: lerp(-4, -16, flinch), pose: { armL: lerp(30, 70, flinch), armR: lerp(30, 80, flinch), bendL: -40, bendR: -40, bodyY: 10 * flinch } });
+  const d = dadBuried(t, { volume: false, face: { name: 'scared', fx: ['sweat'] }, flail: 0, turn: -0.5, lean: lerp(-4, -16, flinch), pose: { armL: lerp(30, 70, flinch), armR: lerp(30, 80, flinch), bendL: -40, bendR: -40, bodyY: 10 * flinch } });
   const walkU = seg(t, CUT.danger + 0.1, tDangerous - 0.05);
   const px = lerp(PG_REST.x, PG_REST.x + 34, ease.inOut(walkU));
   const pg = { x: px, y: PG_REST.y - 10 * ease.inOut(walkU), s: 0.5, t, flip: true, pose: walkU > 0 && walkU < 1 ? 'waddle' : t > tDangerous + 0.45 ? 'wave' : 'stand', beak: bump(t, tDangerous, tDangerous + 0.5), face: t > tDangerous + 0.45 ? 'joy' : 'happy' };
@@ -335,7 +335,7 @@ function shFood(t) {
 // Dad with his mug and the milk (screen-left hand)
 function dadKitchen(t, o = {}) {
   const reach = o.reach || 0;
-  const p = { x: DADK.x, y: DADK.y, s: DADK.s, mug: o.sip ? 'sip' : true, turn: -0.5, armL: lerp(18, 84, reach), bendL: lerp(-70, -10, reach), face: o.face || 'deadpan', ...(o.pose || {}) };
+  const p = { x: DADK.x, y: DADK.y, s: DADK.s, volume: o.volume ?? true, mug: o.sip ? 'sip' : true, turn: -0.5, armL: lerp(18, 84, reach), bendL: lerp(-70, -10, reach), face: o.face || 'deadpan', ...(o.pose || {}) };
   let s = actor('dad', t, p, { arms: false });
   if (o.milk !== false) {
     const h = CAST.handPos('dad', p, -1);
@@ -359,7 +359,7 @@ function shMilk(t) {
   const placed = t > tPlace;
   const shrug = bump(t, tShrug, tShrug + 0.55);
   const rex = { ...REX, t, open: open * 0.62, face: open > 0.3 ? 'happy' : t > tCold ? 'satisfied' : 'happy' };
-  const d = dadKitchen(t, { reach, milk: !placed, sip: t > tSip && t < tSip + 0.6, pose: { bodyY: -8 * shrug, headRot: 6 * shrug }, face: shrug > 0.2 ? { name: 'deadpan', mouth: 'smallSmile' } : 'deadpan' });
+  const d = dadKitchen(t, { volume: false, reach, milk: !placed, sip: t > tSip && t < tSip + 0.6, pose: { bodyY: -8 * shrug, headRot: 6 * shrug }, face: shrug > 0.2 ? { name: 'deadpan', mouth: 'smallSmile' } : 'deadpan' });
   let stand = BR.frigorifero(rex);
   const m = BR.anchor('frigorifero', rex, 'mouth');
   if (placed && open > 0.15) stand += E.milk(m.x + 20, m.y + 230, 0.42, 0);
@@ -401,7 +401,7 @@ function shSqueal(t) {
 }
 // Lulu hugging Scatolino: arms crossed over him at her chest
 function luluHug(t, x, spin = 0, o = {}) {
-  const p = { x, y: 990, s: 0.5, armL: 22, armR: 22, bendL: -118, bendR: -118, turn: 0.75 * Math.sin(spin), rot: 5 * Math.sin(spin * 2), lift: o.lift || 0, face: o.face || { name: 'love' }, volume: o.volume ?? true };
+  const p = { x, y: 990, s: 0.5, armL: 22, armR: 22, bendL: -118, bendR: -118, turn: 0.75 * Math.sin(spin), rot: 5 * Math.sin(spin * 2), lift: o.lift || 0, face: o.face || { name: 'love' }, volume: o.volume ?? false };
   const c = CAST.toScreen('lulu', p, [0, -430]);
   const sca = { x: c[0] + 4, y: c[1] + 32, s: 0.5, t, face: o.scaFace || 'joy', shadow: false, turn: -0.2 * Math.sin(spin), lean: -4 * Math.sin(spin) };
   return { svg: actor('lulu', t, p, { arms: false }) + BR.scatolino(sca), pose: p, sca };
@@ -439,7 +439,7 @@ function shBed(t) {
     seated += BR.scatolino({ x: B_.sleep.x, y: B_.sleep.y, s: B_.sleep.s, t, pose: 'sleep', bed: false, blanket: false, peek, face: t > tForever + 0.3 ? 'love' : 'happy' });
   }
   const tuck = bump(t, tIn + 0.05, tIn + 0.7);
-  const lp = { x: 960, y: 990, s: 0.5, turn: 0.55, lean: 10 + 6 * tuck, armR: 40 + 40 * tuck, bendR: -20, armL: 20, bendL: -100, face: t > tForever ? { name: 'cute' } : { name: 'love' } };
+  const lp = { x: 960, y: 990, s: 0.5, volume: false, turn: 0.55, lean: 10 + 6 * tuck, armR: 40 + 40 * tuck, bendR: -20, armL: 20, bendL: -100, face: t > tForever ? { name: 'cute' } : { name: 'love' } };
   stand = actor('lulu', t, lp, { arms: false }) + stand;
   const over = hearts(t, 1160, 820, seg(t, tForever - 0.2, tForever + 0.3), 7, 220, 11, 0.6);
   return luluSet(t, cam, {}, { seated, stand, over }) + softFrame(0.9) + tint(0.06, '#FF8FC8');
@@ -450,7 +450,7 @@ const CUP = { x: 965, y: 800 };
 function teaParty(t, o = {}) {
   const pour = t > tPour - 0.1 && t < A[8].b + 0.3;
   const pk = ease.inOut(seg(t, tPour - 0.3, tPour + 0.1)) * (1 - ease.inOut(seg(t, A[8].b + 0.2, A[8].b + 0.5)));
-  const lp = luluSeat({ teaset: true, pour, freeArms: true, armR: lerp(155, 120, pk), bendR: lerp(-100, 40, pk), armL: 125, bendL: -95, turn: 0.45, face: o.luluFace || 'happy' });
+  const lp = luluSeat({ volume: !o.flat, teaset: true, pour, freeArms: true, armR: lerp(155, 120, pk), bendR: lerp(-100, 40, pk), armL: 125, bendL: -95, turn: 0.45, face: o.luluFace || 'happy' });
   const sca = { ...SCA_TEA, t, pose: 'sit', hat: 'tea', face: o.scaFace || 'polite', turn: -0.25, look: [-0.6, 0] };
   let seated = actor('lulu', t, lp, { arms: false }) + BR.scatolino(sca);
   let over = X.teacup({ x: CUP.x, y: CUP.y, s: 0.42 });
@@ -468,7 +468,7 @@ function shTea(t) {
 // ---- 15. "Sca-to-li-no." — polite close-up in the tiny hat, the teacup raised (pinky out)
 function shSca2(t) {
   const cam = camLerp(t, CUT.sca2, CUT.lunch, camAt(1005, 735, 4.0), camAt(1010, 738, 4.4));
-  const tp = teaParty(t, { scaFace: t > tSip2 ? { name: 'polite', eye: { type: 'happy' } } : undefined });
+  const tp = teaParty(t, { flat: true, scaFace: t > tSip2 ? { name: 'polite', eye: { type: 'happy' } } : undefined });
   const a = BR.anchor('scatolino', tp.sca, 'mouth');
   const raise = ease.out(seg(t, CUT.sca2 + 0.1, CUT.sca2 + 0.5));
   let over = X.teacup({ x: lerp(CUP.x, a.x - 30, raise), y: lerp(CUP.y, a.y + 24, raise), s: 0.32, rot: 18 * seg(t, tSip2, tSip2 + 0.3) * (1 - seg(t, tSip2 + 0.7, tSip2 + 1)) });
@@ -618,7 +618,7 @@ const shMinute = (t) => wordShot(t, 'MINUTE.', tMinute, 'cactusko', 3.0, -2, 3, 
 const GR = SPS.grubb.gate;
 function grubb(t, o = {}) {
   const shake = Math.sin(t * 22) * (o.shake ?? 1);
-  return actor('neighbor', t, { x: GR.x, y: GR.y, s: GR.s, petunias: true, eaten: 1, turn: o.turn ?? -0.35, rot: 2 * shake, bodyY: 4 * Math.abs(shake), face: o.face || { name: 'angry', fx: ['anger'], eyes: { look: [-0.6, -0.7] } }, ...(o.pose || {}) });
+  return actor('neighbor', t, { x: GR.x, y: GR.y, s: GR.s, volume: o.volume ?? false, petunias: true, eaten: 1, turn: o.turn ?? -0.35, rot: 2 * shake, bodyY: 4 * Math.abs(shake), face: o.face || { name: 'angry', fx: ['anger'], eyes: { look: [-0.6, -0.7] } }, ...(o.pose || {}) });
 }
 // ---- 26. "Young man!" — Grubb at his gate, shaking the pot of stems up at the hero's window
 function shYoung(t) {
@@ -656,7 +656,7 @@ function shAte(t) {
 
 // ---- the hero in the throne (front), the monitor + belt behind him
 function heroThrone(t, o = {}) {
-  return actor('you', t, H.seatPose(THRONE_SEAT, 1, { face: o.face, armL: o.armL ?? 30, armR: o.armR ?? 30, bendL: o.bendL ?? -20, bendR: o.bendR ?? -20, headRot: o.headRot || 0 }), o.act || {});
+  return actor('you', t, H.seatPose(THRONE_SEAT, 1, { volume: o.volume ?? true, face: o.face, armL: o.armL ?? 30, armR: o.armR ?? 30, bendL: o.bendL ?? -20, bendR: o.bendR ?? -20, headRot: o.headRot || 0 }), o.act || {});
 }
 // ---- 29. "It's fine." — lounging in the throne, he waves the shouting away
 function shFine(t) {
@@ -705,7 +705,7 @@ function shMore(t) {
 // ---- 32. coin eyes in the screen glow, a new Epic hopping past behind him — whip into school
 function shFace(t) {
   const cam = camLerp(t, CUT.face, END, camAt(880, 520, 2.5), camAt(880, 515, 2.75));
-  const seated = heroThrone(t, { face: { name: 'rich', eyes: { type: 'coin' }, mouth: 'bigGrin' }, armL: 30, armR: 30, bendL: -110, bendR: -110, act: { arms: false } });
+  const seated = heroThrone(t, { volume: false, face: { name: 'rich', eyes: { type: 'coin' }, mouth: 'bigGrin' }, armL: 30, armR: 30, bendL: -110, bendR: -110, act: { arms: false } });
   const items = [{ key: 'cactusko', u: Math.max(0.005, B.beltU(BED_GEO, t, tRide, 120)), s: 0.42, pose: 'belt', flip: true }];
   const ht = CAST.headTop('you', H.seatPose(THRONE_SEAT, 1, {}));
   const over = K.sparkles([[ht.x - 120, ht.y + 40, 26], [ht.x + 130, ht.y + 70, 22], [ht.x + 90, ht.y - 10, 18]], t);

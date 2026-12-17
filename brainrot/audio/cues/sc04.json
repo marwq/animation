@@ -1,0 +1,1324 @@
+{
+ "scene": "SC 04",
+ "start": 291.96,
+ "end": 346.6,
+ "music": [
+  {
+   "start": 291.96,
+   "end": 293.32,
+   "mood": "homey",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "scratch"
+  },
+  {
+   "start": 293.32,
+   "end": 297,
+   "mood": "chaos",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 297,
+   "end": 298.14,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 298.14,
+   "end": 301.7,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 301.7,
+   "end": 303.136,
+   "mood": "tarantella",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 303.136,
+   "end": 303.98,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 303.98,
+   "end": 306.84,
+   "mood": "homey",
+   "energy": 0.35,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 306.84,
+   "end": 307.77,
+   "mood": "wonder",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 307.77,
+   "end": 312.96,
+   "mood": "brainrot",
+   "energy": 0.7,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 312.96,
+   "end": 316.08,
+   "mood": "tender",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 316.08,
+   "end": 320.22,
+   "mood": "playful",
+   "energy": 0.4,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 320.22,
+   "end": 329.66,
+   "mood": "rich",
+   "energy": 0.9,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 329.66,
+   "end": 335.32,
+   "mood": "tarantella",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 335.32,
+   "end": 341.3,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 341.3,
+   "end": 344.94,
+   "mood": "mystery",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 344.94,
+   "end": 346.6,
+   "mood": "brainrot",
+   "energy": 0.75,
+   "in": "cut",
+   "out": "cut"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 291.96,
+   "end": 293.58,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 291.96,
+   "end": 293.58,
+   "name": "conveyor",
+   "gain_db": -18
+  },
+  {
+   "start": 291.96,
+   "end": 293.58,
+   "name": "birds",
+   "gain_db": -22
+  },
+  {
+   "start": 293.58,
+   "end": 301.7,
+   "name": "room",
+   "gain_db": -24
+  },
+  {
+   "start": 301.7,
+   "end": 306.84,
+   "name": "kitchen",
+   "gain_db": -20
+  },
+  {
+   "start": 306.84,
+   "end": 320.22,
+   "name": "room",
+   "gain_db": -24
+  },
+  {
+   "start": 306.84,
+   "end": 320.22,
+   "name": "birds",
+   "gain_db": -26
+  },
+  {
+   "start": 320.22,
+   "end": 321.8,
+   "name": "town",
+   "gain_db": -16
+  },
+  {
+   "start": 320.22,
+   "end": 321.8,
+   "name": "birds",
+   "gain_db": -18
+  },
+  {
+   "start": 321.8,
+   "end": 329.66,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 321.8,
+   "end": 329.66,
+   "name": "conveyor",
+   "gain_db": -18
+  },
+  {
+   "start": 329.66,
+   "end": 341.3,
+   "name": "town",
+   "gain_db": -16
+  },
+  {
+   "start": 329.66,
+   "end": 341.3,
+   "name": "birds",
+   "gain_db": -18
+  },
+  {
+   "start": 329.66,
+   "end": 341.3,
+   "name": "conveyor",
+   "gain_db": -16
+  },
+  {
+   "start": 341.3,
+   "end": 346.6,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 341.3,
+   "end": 346.6,
+   "name": "conveyor",
+   "gain_db": -14
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 306.89,
+   "end": 307.67,
+   "interval": 0.217,
+   "surface": "wood",
+   "gain_db": -20,
+   "pan": -0.4
+  },
+  {
+   "start": 320.32,
+   "end": 321.8,
+   "interval": 0.349,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": 0.4
+  }
+ ],
+ "sfx": [
+  [
+   291.96,
+   "chime",
+   -8,
+   0,
+   "sunrise: the coin-drunk bedroom"
+  ],
+  [
+   292.01,
+   "sparkle",
+   -14,
+   0.3,
+   "coin glints in the sunbeam"
+  ],
+  [
+   292.06,
+   "snore",
+   -12,
+   -0.5,
+   "the hero snoring in bed (Scatolino asleep on his head)"
+  ],
+  [
+   292.326,
+   "coin",
+   -16,
+   0.15,
+   "the sleeping penguin still pops coins"
+  ],
+  [
+   292.44,
+   "coin",
+   -18,
+   0.6,
+   "the hanging sock still pops coins"
+  ],
+  [
+   292.46,
+   "snore",
+   -18,
+   0.2,
+   "the penguin snoring on its coin heap"
+  ],
+  [
+   292.72,
+   "click",
+   -10,
+   -0.8,
+   "the door knob turns (O.S.)"
+  ],
+  [
+   293.16,
+   "door_open",
+   -4,
+   -0.8,
+   "Dad opens the door"
+  ],
+  [
+   293.28,
+   "coins",
+   2,
+   -0.7,
+   "the room empties itself through the door"
+  ],
+  [
+   293.32,
+   "whoosh_long",
+   -4,
+   -0.7,
+   "the coin wave"
+  ],
+  [
+   293.326,
+   "coin",
+   -16,
+   0.15,
+   "the sleeping penguin still pops coins"
+  ],
+  [
+   293.37,
+   "rumble",
+   -8,
+   -0.6,
+   "avalanche rumble"
+  ],
+  [
+   293.4,
+   "fall_whistle",
+   -12,
+   -0.8,
+   "Dad swept away"
+  ],
+  [
+   293.44,
+   "coin",
+   -18,
+   0.6,
+   "the hanging sock still pops coins"
+  ],
+  [
+   293.58,
+   "whoosh",
+   -6,
+   0.3,
+   "whip into the hallway"
+  ],
+  [
+   293.6,
+   "coins",
+   0,
+   -0.2,
+   "coins bursting out of the bedroom door"
+  ],
+  [
+   293.63,
+   "money_counter",
+   -10,
+   0,
+   "coin roar"
+  ],
+  [
+   293.68,
+   "whoosh_up",
+   -12,
+   0.2,
+   "the mug tumbling through the air"
+  ],
+  [
+   293.908,
+   "body_fall",
+   -2,
+   0.3,
+   "Dad slams into the coin heap"
+  ],
+  [
+   293.928,
+   "coins",
+   -4,
+   0.3,
+   "buried to the chest"
+  ],
+  [
+   293.988,
+   "pan_clang",
+   -8,
+   0.3,
+   "the mug lands upside down on his head"
+  ],
+  [
+   294.028,
+   "slip",
+   -8,
+   -0.6,
+   "the penguin belly-slides out of the bedroom on syrup"
+  ],
+  [
+   294.32,
+   "jump_game",
+   -10,
+   -0.1,
+   "it hops up the heap"
+  ],
+  [
+   294.62,
+   "boing",
+   -6,
+   0,
+   "pops up in Dad's face"
+  ],
+  [
+   295.48,
+   "boing",
+   -12,
+   0,
+   "the pancake stack wobbles"
+  ],
+  [
+   296.32,
+   "zoom_in",
+   -4,
+   0,
+   "smash zoom on \"HALLWAY?\""
+  ],
+  [
+   296.36,
+   "boom",
+   -6,
+   0,
+   "Dad screaming"
+  ],
+  [
+   296.9,
+   "coin",
+   -6,
+   -0.1,
+   "TING: +$25 pops out of the penguin"
+  ],
+  [
+   297.76,
+   "bonk",
+   -2,
+   0.1,
+   "BONK! on Dad's forehead"
+  ],
+  [
+   297.82,
+   "dizzy",
+   -8,
+   0.1,
+   "swirly eyes"
+  ],
+  [
+   298.14,
+   "cloth",
+   -14,
+   -0.4,
+   "the hero in his doorway, yawning"
+  ],
+  [
+   299.02,
+   "ui_pop",
+   -4,
+   0,
+   "PANCAKINI PINGUINO · RARE · $25/s nameplate"
+  ],
+  [
+   299.09,
+   "robux",
+   -10,
+   0,
+   "rarity bling"
+  ],
+  [
+   299.54,
+   "coin",
+   -12,
+   0,
+   "penguin +$25"
+  ],
+  [
+   300.073,
+   "squeak",
+   -14,
+   0.1,
+   "the penguin waddles closer"
+  ],
+  [
+   300.373,
+   "squeak",
+   -16,
+   0.1,
+   "waddle"
+  ],
+  [
+   300.92,
+   "shock",
+   -6,
+   0,
+   "the beak opens — Dad flinches"
+  ],
+  [
+   301.17,
+   "gulp",
+   -8,
+   0.2,
+   "Dad gulps"
+  ],
+  [
+   301.42,
+   "chick_peep",
+   -10,
+   -0.1,
+   "the penguin just waves"
+  ],
+  [
+   301.7,
+   "whoosh",
+   -10,
+   0.4,
+   "cut to the kitchen"
+  ],
+  [
+   301.72,
+   "dishes",
+   -10,
+   0.5,
+   "the fridge rattles open"
+  ],
+  [
+   301.9,
+   "chomp",
+   -8,
+   0.1,
+   "the rex gobbles the fridge contents"
+  ],
+  [
+   302.08,
+   "chomp",
+   -11,
+   0.1,
+   "the rex gobbles the fridge contents"
+  ],
+  [
+   302.26,
+   "chomp",
+   -8,
+   0.1,
+   "the rex gobbles the fridge contents"
+  ],
+  [
+   302.28,
+   "chomp",
+   -2,
+   0,
+   "CHOMP!"
+  ],
+  [
+   302.44,
+   "chomp",
+   -11,
+   0.1,
+   "the rex gobbles the fridge contents"
+  ],
+  [
+   302.7,
+   "blink",
+   -8,
+   0.2,
+   "the handle-eyebrow goes up: it looks at the fridge"
+  ],
+  [
+   302.88,
+   "slide_up",
+   -4,
+   0.3,
+   "the whole fridge sucked into its jaw"
+  ],
+  [
+   302.9,
+   "whoosh_up",
+   -10,
+   0.3,
+   "suction"
+  ],
+  [
+   303.076,
+   "gulp",
+   2,
+   0,
+   "GULP!"
+  ],
+  [
+   303.106,
+   "metal_clank",
+   -6,
+   0,
+   "the fridge clanks down inside"
+  ],
+  [
+   303.126,
+   "impact",
+   -6,
+   0,
+   "camera shake"
+  ],
+  [
+   303.416,
+   "monster_growl",
+   -12,
+   -0.1,
+   "the rex burps (BURP cloud)"
+  ],
+  [
+   303.516,
+   "pop",
+   -12,
+   -0.1,
+   "burp cloud pops"
+  ],
+  [
+   304.28,
+   "coin",
+   -14,
+   -0.1,
+   "the rex +$2,500"
+  ],
+  [
+   304.41,
+   "door_open",
+   -12,
+   -0.1,
+   "the rex opens its jaw like a fridge door"
+  ],
+  [
+   304.56,
+   "cloth",
+   -14,
+   0.3,
+   "Dad reaches in with the milk"
+  ],
+  [
+   304.93,
+   "tap",
+   -8,
+   0,
+   "the milk on the shelf"
+  ],
+  [
+   305.15,
+   "door_close",
+   -8,
+   0,
+   "the jaw shuts"
+  ],
+  [
+   305.2,
+   "magic",
+   -10,
+   0,
+   "frost puff"
+  ],
+  [
+   305.25,
+   "ui_pop",
+   -8,
+   0.1,
+   "COLD ✓ stamp"
+  ],
+  [
+   305.28,
+   "coin",
+   -14,
+   -0.1,
+   "the rex +$2,500"
+  ],
+  [
+   305.89,
+   "rimshot",
+   -6,
+   0,
+   "Dad shrugs"
+  ],
+  [
+   306.28,
+   "coin",
+   -14,
+   -0.1,
+   "the rex +$2,500"
+  ],
+  [
+   306.44,
+   "gulp",
+   -16,
+   0.3,
+   "Dad sips his coffee"
+  ],
+  [
+   307.42,
+   "shock",
+   -10,
+   0.3,
+   "Lulu sees him (\"!\")"
+  ],
+  [
+   307.77,
+   "zoom_in",
+   -6,
+   0,
+   "smash zoom on Lulu"
+  ],
+  [
+   307.82,
+   "heart_pop",
+   0,
+   0,
+   "heart-burst"
+  ],
+  [
+   307.87,
+   "sparkle",
+   -8,
+   0,
+   "heart eyes"
+  ],
+  [
+   308.98,
+   "whoosh",
+   -12,
+   -0.2,
+   "scoop + spin"
+  ],
+  [
+   309.58,
+   "whoosh",
+   -14,
+   0.2,
+   "spin"
+  ],
+  [
+   310.46,
+   "heart_pop",
+   -2,
+   0,
+   "hearts burst on \"REAL!\""
+  ],
+  [
+   310.48,
+   "stamp",
+   -6,
+   0.3,
+   "REAL! stamp"
+  ],
+  [
+   311.497,
+   "blush",
+   -10,
+   0,
+   "squished in the hug"
+  ],
+  [
+   311.647,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino +$1"
+  ],
+  [
+   312.647,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino +$1"
+  ],
+  [
+   313.01,
+   "jump_game",
+   -10,
+   0.2,
+   "he hops into the shoe-box bed"
+  ],
+  [
+   313.43,
+   "land",
+   -14,
+   0.3,
+   "lands in the bed"
+  ],
+  [
+   313.48,
+   "cloth",
+   -16,
+   0.3,
+   "tucked under the dish-towel blanket"
+  ],
+  [
+   314.34,
+   "music_box",
+   -12,
+   0,
+   "\"forever\" (hearts)"
+  ],
+  [
+   314.44,
+   "heart_pop",
+   -12,
+   0,
+   "hearts float up"
+  ],
+  [
+   316.08,
+   "whoosh",
+   -12,
+   0,
+   "whip to the tea party"
+  ],
+  [
+   316.15,
+   "coin",
+   -10,
+   0.2,
+   "his coin pops …"
+  ],
+  [
+   316.58,
+   "splash",
+   -20,
+   -0.2,
+   "the (imaginary) tea pours"
+  ],
+  [
+   317.03,
+   "glass",
+   -10,
+   0.2,
+   "… plink! into his teacup"
+  ],
+  [
+   318.959,
+   "dishes",
+   -16,
+   0.2,
+   "teacup raised (pinky out)"
+  ],
+  [
+   320.023,
+   "gulp",
+   -18,
+   0.2,
+   "polite sip"
+  ],
+  [
+   320.22,
+   "car_horn",
+   -10,
+   0.6,
+   "ZOOM BOX trucks at the curb"
+  ],
+  [
+   320.32,
+   "engine",
+   -16,
+   0.6,
+   "truck idling"
+  ],
+  [
+   320.34,
+   "notify",
+   -10,
+   -0.6,
+   "12:00 PM chip"
+  ],
+  [
+   322.14,
+   "impact",
+   -2,
+   0,
+   "the gold THRONE drops in"
+  ],
+  [
+   322.17,
+   "tada",
+   -8,
+   0,
+   "DELIVERED!"
+  ],
+  [
+   322.22,
+   "ka_ching",
+   -6,
+   0,
+   "paid"
+  ],
+  [
+   322.25,
+   "jump",
+   -10,
+   0.2,
+   "he jumps into it"
+  ],
+  [
+   322.65,
+   "land",
+   -8,
+   0,
+   "lands in the throne"
+  ],
+  [
+   323.46,
+   "whoosh_down",
+   -6,
+   -0.3,
+   "the giant TV drops onto the wall"
+  ],
+  [
+   323.71,
+   "thud",
+   -4,
+   -0.3,
+   "slam"
+  ],
+  [
+   323.94,
+   "tv_on",
+   -4,
+   -0.3,
+   "it switches on"
+  ],
+  [
+   324.09,
+   "stamp",
+   -8,
+   -0.1,
+   "999 INCH sticker"
+  ],
+  [
+   325.46,
+   "pop",
+   -6,
+   -0.4,
+   "the hot tub squeezes in"
+  ],
+  [
+   325.56,
+   "bubbles",
+   -12,
+   -0.4,
+   "bubbling"
+  ],
+  [
+   325.66,
+   "whoosh_up",
+   -8,
+   0,
+   "cannonball!"
+  ],
+  [
+   326.08,
+   "big_splash",
+   0,
+   -0.3,
+   "SPLASH!"
+  ],
+  [
+   326.33,
+   "squeak",
+   -14,
+   -0.2,
+   "the rubber duck"
+  ],
+  [
+   326.48,
+   "ka_ching",
+   -8,
+   -0.6,
+   "CASH counter pops in"
+  ],
+  [
+   326.58,
+   "coins",
+   -16,
+   0,
+   "light coin rain"
+  ],
+  [
+   326.68,
+   "money_counter",
+   -10,
+   -0.6,
+   "CASH rolling"
+  ],
+  [
+   327.68,
+   "money_counter",
+   -12,
+   -0.6,
+   "CASH rolling"
+  ],
+  [
+   328.58,
+   "bubbles",
+   -16,
+   -0.5,
+   "the hot tub bubbling"
+  ],
+  [
+   329.66,
+   "whoosh",
+   -10,
+   0.3,
+   "cut outside: the belt running down Juniper Lane"
+  ],
+  [
+   330.66,
+   "pop",
+   -16,
+   0.4,
+   "a rider bumps along"
+  ],
+  [
+   331.34,
+   "countdown_tick",
+   -10,
+   0,
+   "NEXT SPAWN 0:01"
+  ],
+  [
+   332.34,
+   "beep",
+   -8,
+   0,
+   "0:00"
+  ],
+  [
+   332.36,
+   "pop",
+   -4,
+   0,
+   "a Toaster Tiger pops out of the window"
+  ],
+  [
+   332.39,
+   "sparkle",
+   -8,
+   0,
+   "burst"
+  ],
+  [
+   332.44,
+   "ui_pop",
+   -10,
+   0.1,
+   "nameplate"
+  ],
+  [
+   333.59,
+   "orch_hit",
+   -4,
+   0,
+   "EVERY. (smash cut)"
+  ],
+  [
+   333.62,
+   "pop",
+   -6,
+   0,
+   "another brainrot pops out of the window"
+  ],
+  [
+   333.66,
+   "stamp",
+   -8,
+   0.4,
+   "EVERY. stamp"
+  ],
+  [
+   334.27,
+   "orch_hit",
+   -5,
+   0,
+   "SINGLE. (smash cut)"
+  ],
+  [
+   334.3,
+   "pop",
+   -6,
+   0,
+   "another brainrot pops out of the window"
+  ],
+  [
+   334.34,
+   "stamp",
+   -8,
+   0.4,
+   "SINGLE. stamp"
+  ],
+  [
+   334.91,
+   "orch_hit",
+   -6,
+   0,
+   "MINUTE. (smash cut)"
+  ],
+  [
+   334.94,
+   "pop",
+   -6,
+   0,
+   "another brainrot pops out of the window"
+  ],
+  [
+   334.98,
+   "stamp",
+   -8,
+   0.4,
+   "MINUTE. stamp"
+  ],
+  [
+   335.32,
+   "whoosh",
+   -12,
+   0.2,
+   "cut to Grubb at his gate"
+  ],
+  [
+   335.64,
+   "steam_hiss",
+   -14,
+   0.2,
+   "Grubb fuming"
+  ],
+  [
+   336.92,
+   "chomp",
+   -14,
+   -0.3,
+   "the snail munching petunias"
+  ],
+  [
+   337.38,
+   "toggle",
+   -4,
+   -0.2,
+   "the bulb switches ON"
+  ],
+  [
+   337.4,
+   "electric",
+   -10,
+   -0.2,
+   "buzz"
+  ],
+  [
+   337.43,
+   "shine",
+   -8,
+   -0.2,
+   "glow"
+  ],
+  [
+   337.5,
+   "ui_pop",
+   -8,
+   -0.2,
+   "LAMPADINA LUMACONA · MYTHIC nameplate"
+  ],
+  [
+   337.88,
+   "coin",
+   -14,
+   -0.2,
+   "the snail +$40K"
+  ],
+  [
+   339.54,
+   "shock",
+   -8,
+   0.2,
+   "Grubb: \"PETUNIAS!\" (red flash)"
+  ],
+  [
+   339.86,
+   "slide_up",
+   -8,
+   -0.4,
+   "SLURP — the last petunia"
+  ],
+  [
+   340.7,
+   "toggle",
+   -12,
+   -0.3,
+   "the bulb blinks on/off at Grubb"
+  ],
+  [
+   340.9,
+   "toggle",
+   -12,
+   -0.3,
+   "the bulb blinks on/off at Grubb"
+  ],
+  [
+   341.1,
+   "toggle",
+   -12,
+   -0.3,
+   "the bulb blinks on/off at Grubb"
+  ],
+  [
+   341.3,
+   "toggle",
+   -12,
+   -0.3,
+   "the bulb blinks on/off at Grubb"
+  ],
+  [
+   341.3,
+   "whoosh",
+   -12,
+   0,
+   "back in the throne"
+  ],
+  [
+   341.6,
+   "swish",
+   -12,
+   0.3,
+   "a dismissive wave"
+  ],
+  [
+   342.56,
+   "notify",
+   -4,
+   0,
+   "STOP THE BELT? dialog"
+  ],
+  [
+   342.94,
+   "tap",
+   -14,
+   -0.2,
+   "the cursor reaches TURN OFF"
+  ],
+  [
+   343.24,
+   "heartbeat",
+   -10,
+   0,
+   "the cursor trembles over TURN OFF"
+  ],
+  [
+   344.38,
+   "swish",
+   -10,
+   0.2,
+   "the cursor slides to ONE MORE"
+  ],
+  [
+   344.94,
+   "click",
+   0,
+   0.2,
+   "CLICK!"
+  ],
+  [
+   344.97,
+   "ka_ching",
+   -6,
+   0.2,
+   "ONE MORE"
+  ],
+  [
+   345.09,
+   "portal_open",
+   -12,
+   0,
+   "the glass ripples"
+  ],
+  [
+   345.19,
+   "pop",
+   -4,
+   0.1,
+   "a Cactusko rides out of the screen"
+  ],
+  [
+   345.24,
+   "sparkle",
+   -8,
+   0.1,
+   "burst"
+  ],
+  [
+   345.31,
+   "ui_pop",
+   -10,
+   0.1,
+   "CACTUSKO · EPIC nameplate"
+  ],
+  [
+   345.7,
+   "shine",
+   -6,
+   0,
+   "coin eyes"
+  ],
+  [
+   346.46,
+   "whoosh",
+   -6,
+   0.5,
+   "whip into school"
+  ]
+ ]
+}

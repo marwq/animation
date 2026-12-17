@@ -1,0 +1,1226 @@
+{
+ "scene": "SC 01",
+ "start": 0,
+ "end": 56.67,
+ "music": [
+  {
+   "start": 0,
+   "end": 2.21,
+   "mood": "mystery",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 2.21,
+   "end": 27.95,
+   "mood": "tarantella",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "tapestop"
+  },
+  {
+   "start": 27.95,
+   "end": 29.753,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 29.753,
+   "end": 37.29,
+   "mood": "news",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 37.29,
+   "end": 42.81,
+   "mood": "rich",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 42.81,
+   "end": 47.95,
+   "mood": "secret",
+   "energy": 0.55,
+   "in": "swell",
+   "out": "fade"
+  },
+  {
+   "start": 47.95,
+   "end": 53.42,
+   "mood": "brainrot",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "scratch"
+  },
+  {
+   "start": 53.42,
+   "end": 55.2,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 55.2,
+   "end": 56.67,
+   "mood": "brainrot",
+   "energy": 1,
+   "in": "cut",
+   "out": "cut"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 0,
+   "end": 30.753,
+   "name": "night",
+   "gain_db": -12
+  },
+  {
+   "start": 31.79,
+   "end": 37.29,
+   "name": "room",
+   "gain_db": -24
+  },
+  {
+   "start": 39.15,
+   "end": 42.81,
+   "name": "night",
+   "gain_db": -16
+  },
+  {
+   "start": 42.81,
+   "end": 53.42,
+   "name": "wind",
+   "gain_db": -16
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 3.56,
+   "end": 6.07,
+   "interval": 0.209,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": -0.05
+  },
+  {
+   "start": 7.13,
+   "end": 7.85,
+   "interval": 0.209,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": -0.05
+  },
+  {
+   "start": 7.85,
+   "end": 8.274,
+   "interval": 0.155,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": -0.5
+  },
+  {
+   "start": 40.47,
+   "end": 42.81,
+   "interval": 0.262,
+   "surface": "soft",
+   "gain_db": -10,
+   "pan": 0
+  }
+ ],
+ "sfx": [
+  [
+   0.05,
+   "wind_gust",
+   -16,
+   0,
+   "night street, dark"
+  ],
+  [
+   0.28,
+   "coin",
+   -6,
+   0.201,
+   "invisible hop #1: coins clink"
+  ],
+  [
+   0.55,
+   "coin",
+   -8,
+   0.143,
+   "invisible hop #2: coins clink"
+  ],
+  [
+   0.82,
+   "coin",
+   -6,
+   0.085,
+   "invisible hop #3: coins clink"
+  ],
+  [
+   0.95,
+   "blink",
+   -14,
+   -0.3,
+   "eyes blinking in the dark"
+  ],
+  [
+   1.09,
+   "coin",
+   -8,
+   0.027,
+   "invisible hop #4: coins clink"
+  ],
+  [
+   1.36,
+   "coin",
+   -6,
+   -0.03,
+   "invisible hop #5: coins clink"
+  ],
+  [
+   1.38,
+   "electric",
+   -10,
+   0,
+   "the lamps flicker on: the street is full of them"
+  ],
+  [
+   1.63,
+   "coin",
+   -8,
+   -0.088,
+   "invisible hop #6: coins clink"
+  ],
+  [
+   1.72,
+   "toggle",
+   -12,
+   0,
+   "...and off again"
+  ],
+  [
+   1.75,
+   "blink",
+   -14,
+   0.4,
+   "eyes blinking in the dark"
+  ],
+  [
+   1.9,
+   "coin",
+   -6,
+   -0.146,
+   "invisible hop #7: coins clink"
+  ],
+  [
+   2.16,
+   "toggle",
+   -2,
+   0,
+   "CLUNK: every lamp blazes"
+  ],
+  [
+   2.21,
+   "impact",
+   2,
+   0,
+   "the reveal: the street packed with brainrots"
+  ],
+  [
+   2.26,
+   "boing",
+   -10,
+   0.1,
+   "the cactus freezes mid-hop (\"!\")"
+  ],
+  [
+   2.33,
+   "whoosh_long",
+   -8,
+   0,
+   "fast pull-back"
+  ],
+  [
+   2.71,
+   "coins",
+   -12,
+   0,
+   "coins popping out of everything"
+  ],
+  [
+   2.76,
+   "whoosh",
+   -2,
+   0.6,
+   "the sock whooshes past the lens"
+  ],
+  [
+   2.96,
+   "chicken",
+   -14,
+   -0.5,
+   "a pizza-chicken clucks"
+  ],
+  [
+   3.56,
+   "whoosh",
+   -10,
+   -0.3,
+   "whip to the jogger"
+  ],
+  [
+   3.9,
+   "whoosh_down",
+   -10,
+   0.5,
+   "a bat-wing shadow sweeps over the road"
+  ],
+  [
+   3.95,
+   "ui_pop",
+   -6,
+   0,
+   "EPIC badge"
+  ],
+  [
+   4.75,
+   "whoosh_down",
+   -2,
+   0.6,
+   "the sock dive-bombs"
+  ],
+  [
+   5.28,
+   "squeak",
+   -6,
+   0,
+   "the jogger ducks (yelp)"
+  ],
+  [
+   5.65,
+   "zoom_in",
+   -6,
+   0.1,
+   "punch-in as it reaches him"
+  ],
+  [
+   6.07,
+   "swish",
+   -8,
+   0,
+   "cut: the wings close-up"
+  ],
+  [
+   6.19,
+   "sparkle",
+   -6,
+   0,
+   "twinkles on the wing tips"
+  ],
+  [
+   6.22,
+   "coin",
+   -12,
+   0,
+   "$300/s coin pop"
+  ],
+  [
+   6.39,
+   "swish",
+   -12,
+   -0.2,
+   "slow-mo flap"
+  ],
+  [
+   6.72,
+   "coin",
+   -12,
+   0,
+   "$300/s coin pop"
+  ],
+  [
+   7.09,
+   "swish",
+   -12,
+   0.2,
+   "slow-mo flap"
+  ],
+  [
+   7.5,
+   "poof",
+   -2,
+   -0.1,
+   "green stink cloud engulfs the jogger"
+  ],
+  [
+   7.65,
+   "slide_down",
+   -10,
+   -0.1,
+   "the jogger gags"
+  ],
+  [
+   7.85,
+   "whoosh",
+   -8,
+   -0.6,
+   "he bolts off screen holding his nose"
+  ],
+  [
+   8.274,
+   "whoosh_long",
+   -6,
+   -0.3,
+   "the sock loops the loop"
+  ],
+  [
+   8.394,
+   "dramatic",
+   -4,
+   0,
+   "CHANT banner: \"Calzino...\""
+  ],
+  [
+   9.31,
+   "orch_hit",
+   2,
+   0,
+   "VOLANTE! payoff detonation"
+  ],
+  [
+   9.41,
+   "coin",
+   -12,
+   -0.4,
+   "$300/s coin pop over the sock"
+  ],
+  [
+   9.51,
+   "ui_pop",
+   -4,
+   0.55,
+   "the EPIC card flies in"
+  ],
+  [
+   9.91,
+   "coin",
+   -12,
+   -0.4,
+   "$300/s coin pop over the sock"
+  ],
+  [
+   10.41,
+   "coin",
+   -12,
+   -0.4,
+   "$300/s coin pop over the sock"
+  ],
+  [
+   10.78,
+   "whoosh",
+   -12,
+   0.6,
+   "card out"
+  ],
+  [
+   10.91,
+   "coin",
+   -12,
+   -0.4,
+   "$300/s coin pop over the sock"
+  ],
+  [
+   11.13,
+   "whoosh",
+   -8,
+   0.3,
+   "whip to the ice-cream van"
+  ],
+  [
+   11.18,
+   "music_box",
+   -10,
+   -0.2,
+   "the van's jingle"
+  ],
+  [
+   11.27,
+   "rumble",
+   -10,
+   0.3,
+   "something big rises behind the van"
+  ],
+  [
+   11.51,
+   "ui_pop",
+   -6,
+   0,
+   "LEGENDARY badge"
+  ],
+  [
+   12.51,
+   "zoom_in",
+   -4,
+   0,
+   "snap-zoom on the fridge face"
+  ],
+  [
+   12.73,
+   "blink",
+   -8,
+   0,
+   "eyebrow (the handle) goes up"
+  ],
+  [
+   13.18,
+   "blink",
+   -8,
+   0,
+   "...and up again"
+  ],
+  [
+   13.63,
+   "thud",
+   -4,
+   0.2,
+   "fridge-rex stomp #1"
+  ],
+  [
+   14,
+   "thud",
+   -4,
+   0.2,
+   "fridge-rex stomp #2"
+  ],
+  [
+   14.37,
+   "thud",
+   -4,
+   0.2,
+   "fridge-rex stomp #3"
+  ],
+  [
+   14.47,
+   "monster_roar",
+   -4,
+   0.2,
+   "ROAR!"
+  ],
+  [
+   14.49,
+   "boom",
+   -6,
+   0,
+   "roar shake"
+  ],
+  [
+   15.868,
+   "whoosh",
+   -14,
+   0,
+   "ice cream #1 flies out of the serving window"
+  ],
+  [
+   16.159,
+   "chomp",
+   -4,
+   0.2,
+   "gulp #1"
+  ],
+  [
+   16.205,
+   "coin",
+   -6,
+   0.3,
+   "+$2,500"
+  ],
+  [
+   16.328,
+   "whoosh",
+   -14,
+   0,
+   "ice cream #2 flies out of the serving window"
+  ],
+  [
+   16.619,
+   "chomp",
+   -4,
+   0.2,
+   "gulp #2"
+  ],
+  [
+   16.665,
+   "coin",
+   -6,
+   0.3,
+   "+$2,500"
+  ],
+  [
+   16.788,
+   "whoosh",
+   -14,
+   0,
+   "ice cream #3 flies out of the serving window"
+  ],
+  [
+   17.07,
+   "whoosh",
+   -8,
+   -0.3,
+   "cut: low hero angle"
+  ],
+  [
+   17.079,
+   "chomp",
+   -4,
+   0.2,
+   "gulp #3"
+  ],
+  [
+   17.098,
+   "gulp",
+   -6,
+   0.2,
+   "the van is SOLD OUT"
+  ],
+  [
+   17.125,
+   "coin",
+   -6,
+   0.3,
+   "+$2,500"
+  ],
+  [
+   17.19,
+   "dramatic",
+   -2,
+   0,
+   "CHANT banner: \"Frigorifero...\""
+  ],
+  [
+   18.55,
+   "orch_hit",
+   3,
+   0,
+   "REX! payoff"
+  ],
+  [
+   18.57,
+   "monster_roar",
+   -6,
+   -0.3,
+   "it roars with the banner"
+  ],
+  [
+   18.85,
+   "ui_pop",
+   -4,
+   0.55,
+   "the LEGENDARY card"
+  ],
+  [
+   18.85,
+   "coin",
+   -12,
+   -0.4,
+   "$2,500/s coin pop"
+  ],
+  [
+   19.45,
+   "coin",
+   -12,
+   -0.4,
+   "$2,500/s coin pop"
+  ],
+  [
+   19.84,
+   "boing",
+   -2,
+   -0.5,
+   "BURP!"
+  ],
+  [
+   19.89,
+   "poof",
+   -8,
+   -0.5,
+   "burp cloud + the ice-cream stick spins out"
+  ],
+  [
+   20.09,
+   "ka_ching",
+   -6,
+   -0.3,
+   "+$2,500"
+  ],
+  [
+   20.45,
+   "slip",
+   -6,
+   0.3,
+   "it belly-slides on syrup"
+  ],
+  [
+   20.55,
+   "splat",
+   -12,
+   0.3,
+   "syrup"
+  ],
+  [
+   20.91,
+   "ui_pop",
+   -6,
+   0,
+   "RARE badge"
+  ],
+  [
+   21.61,
+   "zoom_in",
+   -8,
+   0,
+   "push-in on the pancake stack"
+  ],
+  [
+   22.68,
+   "boing",
+   -4,
+   0,
+   "it pops up onto its feet"
+  ],
+  [
+   23.31,
+   "chick_peep",
+   -8,
+   0,
+   "the proud wave"
+  ],
+  [
+   23.41,
+   "ui_pop",
+   -6,
+   -0.1,
+   "PANCAKINI PINGUINO nameplate"
+  ],
+  [
+   23.61,
+   "coin",
+   -12,
+   0.1,
+   "$25/s coin pop"
+  ],
+  [
+   24.21,
+   "coin",
+   -12,
+   0.1,
+   "$25/s coin pop"
+  ],
+  [
+   24.38,
+   "cricket",
+   -10,
+   -0.2,
+   "deadpan: the lonely penguin waving"
+  ],
+  [
+   24.75,
+   "slip",
+   -6,
+   0,
+   "it drops on its belly"
+  ],
+  [
+   24.83,
+   "whoosh_up",
+   -4,
+   0,
+   "...and slides straight at the camera"
+  ],
+  [
+   25.31,
+   "splat",
+   2,
+   0,
+   "SPLAT on the lens"
+  ],
+  [
+   25.33,
+   "bonk",
+   -4,
+   0,
+   "face on the glass"
+  ],
+  [
+   25.51,
+   "slide_down",
+   -8,
+   0,
+   "it slides down the lens"
+  ],
+  [
+   25.99,
+   "whoosh",
+   -10,
+   0,
+   "tilt up the power line"
+  ],
+  [
+   26.29,
+   "electric",
+   -16,
+   -0.2,
+   "the bulb hums"
+  ],
+  [
+   26.59,
+   "shine",
+   -4,
+   0,
+   "the bulb flares on \"Mythic\""
+  ],
+  [
+   26.64,
+   "ui_pop",
+   -6,
+   0,
+   "LAMPADINA LUMACONA nameplate + MYTHIC badge"
+  ],
+  [
+   27.65,
+   "chomp",
+   -6,
+   -0.1,
+   "it bites the wire"
+  ],
+  [
+   27.7,
+   "shock",
+   -6,
+   -0.1,
+   "sparks"
+  ],
+  [
+   27.95,
+   "toggle",
+   0,
+   0,
+   "CLICK."
+  ],
+  [
+   27.97,
+   "powerdown",
+   -4,
+   0,
+   "the whole street powers down"
+  ],
+  [
+   28.2,
+   "toggle",
+   -14,
+   -0.5,
+   "lamps going out down the street"
+  ],
+  [
+   28.45,
+   "toggle",
+   -14,
+   0,
+   "lamps going out down the street"
+  ],
+  [
+   28.75,
+   "toggle",
+   -14,
+   0.5,
+   "lamps going out down the street"
+  ],
+  [
+   29.14,
+   "toggle",
+   -8,
+   -0.3,
+   "the snail's bulb comes back on: the only light"
+  ],
+  [
+   29.753,
+   "static",
+   -16,
+   0.3,
+   "the shop-window TV glowing in the dark"
+  ],
+  [
+   30.43,
+   "tv_on",
+   -10,
+   0,
+   "BREAKING NEWS graphics"
+  ],
+  [
+   30.63,
+   "notify",
+   -8,
+   0,
+   "news sting"
+  ],
+  [
+   31.64,
+   "whoosh",
+   -10,
+   0,
+   "push into the TV"
+  ],
+  [
+   33.03,
+   "alarm_beep",
+   -14,
+   -0.3,
+   "the town map flashes red"
+  ],
+  [
+   33.64,
+   "paper",
+   -8,
+   -0.2,
+   "the anchor shuffles his papers"
+  ],
+  [
+   34.802,
+   "zoom_in",
+   -10,
+   0,
+   "anchor close-up"
+  ],
+  [
+   36,
+   "boing",
+   -6,
+   0.5,
+   "a bubblegum blob hops onto his shoulder"
+  ],
+  [
+   36.45,
+   "squeak",
+   -10,
+   0.3,
+   "it lands"
+  ],
+  [
+   36.8,
+   "pop",
+   -2,
+   0.5,
+   "its bubble POPS"
+  ],
+  [
+   37.45,
+   "stamp",
+   -4,
+   -0.6,
+   "panel 1 slams in"
+  ],
+  [
+   37.71,
+   "coin",
+   -10,
+   -0.6,
+   "its counter pops a coin"
+  ],
+  [
+   37.93,
+   "stamp",
+   -4,
+   -0.2,
+   "panel 2 slams in"
+  ],
+  [
+   38.19,
+   "coin",
+   -10,
+   -0.2,
+   "its counter pops a coin"
+  ],
+  [
+   38.33,
+   "stamp",
+   -4,
+   0.2,
+   "panel 3 slams in"
+  ],
+  [
+   38.59,
+   "coin",
+   -10,
+   0.2,
+   "its counter pops a coin"
+  ],
+  [
+   38.69,
+   "stamp",
+   -4,
+   0.6,
+   "panel 4 slams in"
+  ],
+  [
+   38.95,
+   "coin",
+   -10,
+   0.6,
+   "its counter pops a coin"
+  ],
+  [
+   39.05,
+   "coins",
+   -12,
+   0,
+   "all four pop coins"
+  ],
+  [
+   39.15,
+   "whoosh",
+   -8,
+   0,
+   "whip to the street"
+  ],
+  [
+   39.67,
+   "ka_ching",
+   2,
+   0,
+   "MONEY — every creature bursts"
+  ],
+  [
+   39.69,
+   "coins",
+   -2,
+   0,
+   "coin bursts everywhere"
+  ],
+  [
+   39.97,
+   "money_counter",
+   -8,
+   0,
+   "numbers rolling"
+  ],
+  [
+   40.47,
+   "coins",
+   0,
+   0,
+   "EVERY. — the coin rain pours"
+  ],
+  [
+   40.55,
+   "punch",
+   -6,
+   -0.4,
+   "EVERY. burst"
+  ],
+  [
+   41.35,
+   "impact",
+   0,
+   0,
+   "SECOND. — ankle-deep coins"
+  ],
+  [
+   41.37,
+   "ka_ching",
+   -2,
+   0,
+   "the cash counter slams in"
+  ],
+  [
+   41.45,
+   "money_counter",
+   -8,
+   0,
+   "counter rolling"
+  ],
+  [
+   41.75,
+   "coins",
+   -6,
+   0,
+   "jingling"
+  ],
+  [
+   42.45,
+   "money_counter",
+   -10,
+   0,
+   "counter rolling"
+  ],
+  [
+   42.81,
+   "whoosh_long",
+   -10,
+   0,
+   "tilt up to the moon"
+  ],
+  [
+   43.01,
+   "wind_gust",
+   -10,
+   0.2,
+   "wind high up"
+  ],
+  [
+   44.73,
+   "monster_growl",
+   -12,
+   -0.4,
+   "something long and noodly glides in"
+  ],
+  [
+   45.39,
+   "shine",
+   -6,
+   0,
+   "meatball eyes glint · SECRET ??? badge"
+  ],
+  [
+   46.71,
+   "rumble",
+   -6,
+   0,
+   "a deep rumble"
+  ],
+  [
+   47.95,
+   "wind_gust",
+   -12,
+   0,
+   "cut: the roof"
+  ],
+  [
+   48.35,
+   "squeak",
+   -10,
+   0,
+   "Scatolino peeks out of the hood"
+  ],
+  [
+   48.52,
+   "cloth",
+   -14,
+   0,
+   "his shoulders sag"
+  ],
+  [
+   49.83,
+   "zoom_in",
+   -10,
+   0,
+   "front close-up"
+  ],
+  [
+   51.29,
+   "blink",
+   -12,
+   0.3,
+   "Scatolino blinks at the camera"
+  ],
+  [
+   52.4,
+   "whoosh_long",
+   -8,
+   0,
+   "pull back to the whole chaos"
+  ],
+  [
+   52.55,
+   "coins",
+   -8,
+   0.4,
+   "coins burst from the streets"
+  ],
+  [
+   52.93,
+   "whoosh",
+   -4,
+   -0.6,
+   "the sock buzzes past the lens"
+  ],
+  [
+   53.42,
+   "record_scratch",
+   0,
+   0,
+   "FREEZE"
+  ],
+  [
+   54,
+   "vhs_clunk",
+   -4,
+   0,
+   "REWIND"
+  ],
+  [
+   54.05,
+   "rewind",
+   0,
+   0,
+   "the whole cold open rewinds"
+  ],
+  [
+   54.75,
+   "reverse_swell",
+   -6,
+   0,
+   "pulled back into the screen"
+  ],
+  [
+   55.2,
+   "impact",
+   3,
+   0,
+   "TITLE slam"
+  ],
+  [
+   55.22,
+   "orch_hit",
+   0,
+   0,
+   "WHAT IF YOUR BRAINROTS…"
+  ],
+  [
+   55.62,
+   "whoosh",
+   -6,
+   0,
+   "CAME TO LIFE? sash"
+  ],
+  [
+   55.65,
+   "coins",
+   -4,
+   0,
+   "coins burst behind the title"
+  ],
+  [
+   55.7,
+   "sparkle",
+   -8,
+   0,
+   "twinkles"
+  ],
+  [
+   56.52,
+   "whoosh",
+   -8,
+   0.3,
+   "white whip into SC 02"
+  ]
+ ]
+}

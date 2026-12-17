@@ -1,0 +1,1231 @@
+{
+ "scene": "SC 08",
+ "start": 530.64,
+ "end": 598.96,
+ "music": [
+  {
+   "start": 530.64,
+   "end": 533.549,
+   "mood": "secret",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 533.549,
+   "end": 538.94,
+   "mood": "secret",
+   "energy": 1,
+   "in": "swell",
+   "out": "fade"
+  },
+  {
+   "start": 538.94,
+   "end": 545.244,
+   "mood": "wonder",
+   "energy": 0.55,
+   "in": "fade",
+   "out": "sting"
+  },
+  {
+   "start": 545.244,
+   "end": 548.08,
+   "mood": "secret",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 548.08,
+   "end": 552.307,
+   "mood": "homey",
+   "energy": 0.3,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 552.307,
+   "end": 562.177,
+   "mood": "news",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 562.177,
+   "end": 564.94,
+   "mood": "tarantella",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 564.94,
+   "end": 571.44,
+   "mood": "chaos",
+   "energy": 0.65,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 571.44,
+   "end": 575.18,
+   "mood": "quest",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 575.18,
+   "end": 576.77,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 576.77,
+   "end": 588.448,
+   "mood": "sad",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "fade"
+  },
+  {
+   "start": 588.448,
+   "end": 592.98,
+   "mood": "tender",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "fade"
+  },
+  {
+   "start": 592.98,
+   "end": 598.96,
+   "mood": "secret",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 530.64,
+   "end": 534.94,
+   "name": "room",
+   "gain_db": -12
+  },
+  {
+   "start": 530.64,
+   "end": 534.94,
+   "name": "conveyor",
+   "gain_db": -6
+  },
+  {
+   "start": 534.94,
+   "end": 538.94,
+   "name": "wind",
+   "gain_db": -8
+  },
+  {
+   "start": 534.94,
+   "end": 538.94,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 538.94,
+   "end": 542.12,
+   "name": "room",
+   "gain_db": -14
+  },
+  {
+   "start": 538.94,
+   "end": 542.12,
+   "name": "conveyor",
+   "gain_db": -14
+  },
+  {
+   "start": 542.12,
+   "end": 545.244,
+   "name": "wind",
+   "gain_db": -10
+  },
+  {
+   "start": 542.12,
+   "end": 545.244,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 545.244,
+   "end": 548.08,
+   "name": "room",
+   "gain_db": -14
+  },
+  {
+   "start": 545.244,
+   "end": 548.08,
+   "name": "wind",
+   "gain_db": -16
+  },
+  {
+   "start": 548.08,
+   "end": 552.307,
+   "name": "room",
+   "gain_db": -16
+  },
+  {
+   "start": 552.307,
+   "end": 555.25,
+   "name": "wind",
+   "gain_db": -10
+  },
+  {
+   "start": 555.25,
+   "end": 557.37,
+   "name": "crowd",
+   "gain_db": -10
+  },
+  {
+   "start": 557.37,
+   "end": 562.177,
+   "name": "room",
+   "gain_db": -18
+  },
+  {
+   "start": 562.177,
+   "end": 564.94,
+   "name": "town",
+   "gain_db": -12
+  },
+  {
+   "start": 564.94,
+   "end": 567.707,
+   "name": "wind",
+   "gain_db": -10
+  },
+  {
+   "start": 564.94,
+   "end": 567.707,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 567.707,
+   "end": 575.18,
+   "name": "town",
+   "gain_db": -12
+  },
+  {
+   "start": 567.707,
+   "end": 575.18,
+   "name": "conveyor",
+   "gain_db": -16
+  },
+  {
+   "start": 575.18,
+   "end": 579.12,
+   "name": "wind",
+   "gain_db": -12
+  },
+  {
+   "start": 575.18,
+   "end": 579.12,
+   "name": "night",
+   "gain_db": -16
+  },
+  {
+   "start": 587,
+   "end": 588.448,
+   "name": "conveyor",
+   "gain_db": -10
+  },
+  {
+   "start": 584.82,
+   "end": 592.98,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 588.448,
+   "end": 592.98,
+   "name": "rain",
+   "gain_db": -10
+  },
+  {
+   "start": 592.98,
+   "end": 598.96,
+   "name": "wind",
+   "gain_db": -14
+  },
+  {
+   "start": 594.12,
+   "end": 598.96,
+   "name": "room",
+   "gain_db": -16
+  }
+ ],
+ "footsteps": [],
+ "sfx": [
+  [
+   530.52,
+   "error",
+   -4,
+   0,
+   "SYSTEM warn pop-up slams in"
+  ],
+  [
+   530.72,
+   "alarm",
+   -4,
+   0,
+   "WARNING alarm starts"
+  ],
+  [
+   530.74,
+   "click",
+   -8,
+   -0.292,
+   "the desk clock flips 23:59 -> 00:00"
+  ],
+  [
+   530.77,
+   "typing",
+   -14,
+   0,
+   "the warning types along"
+  ],
+  [
+   530.8,
+   "glitch",
+   -4,
+   0.1,
+   "the game screen glitches RED"
+  ],
+  [
+   531.58,
+   "impact",
+   -2,
+   0,
+   "hazard band WARNING! slams across"
+  ],
+  [
+   531.63,
+   "siren",
+   -4,
+   0,
+   "red siren beams sweep"
+  ],
+  [
+   531.68,
+   "rumble",
+   -6,
+   0,
+   "the whole house hums"
+  ],
+  [
+   531.8,
+   "shock",
+   -6,
+   -0.394,
+   "the hero bolts up in bed"
+  ],
+  [
+   531.85,
+   "boing",
+   -12,
+   -0.394,
+   "squash"
+  ],
+  [
+   532.05,
+   "squeak",
+   -12,
+   0.204,
+   "the brainrots in the room cower"
+  ],
+  [
+   532.64,
+   "alarm_beep",
+   -10,
+   0.2,
+   "the belt shudders red"
+  ],
+  [
+   533.549,
+   "glass",
+   -4,
+   0,
+   "the monitor glass bulges + shards"
+  ],
+  [
+   533.599,
+   "portal_open",
+   -6,
+   0,
+   "something huge pushes through the screen"
+  ],
+  [
+   533.669,
+   "dramatic",
+   0,
+   0,
+   "CHANT banner: \"Spaghettone...\""
+  ],
+  [
+   534.119,
+   "monster_growl",
+   -4,
+   -0.1,
+   "meatball eyes, noodle coils churning out"
+  ],
+  [
+   534.369,
+   "stone",
+   -4,
+   -0.2,
+   "the ceiling cracks"
+  ],
+  [
+   534.469,
+   "rock_drop",
+   -10,
+   -0.2,
+   "plaster dust"
+  ],
+  [
+   534.98,
+   "orch_hit",
+   3,
+   0,
+   "CHANT payoff: DRAGONEEEE! (rainbow detonation)"
+  ],
+  [
+   535.05,
+   "explosion",
+   2,
+   0,
+   "the roof bursts open"
+  ],
+  [
+   535.2,
+   "rock_drop",
+   -6,
+   -0.2,
+   "shingles + planks fly"
+  ],
+  [
+   535.45,
+   "monster_roar",
+   -4,
+   -0.2,
+   "the dragon rises out of the house"
+  ],
+  [
+   535.5,
+   "thunder",
+   -2,
+   0.394,
+   "lightning"
+  ],
+  [
+   535.95,
+   "rock_drop",
+   -10,
+   0.3,
+   "debris lands"
+  ],
+  [
+   537.48,
+   "riser",
+   -10,
+   0,
+   "it rears back"
+  ],
+  [
+   537.78,
+   "monster_roar",
+   2,
+   -0.2,
+   "ROOOAR!"
+  ],
+  [
+   537.88,
+   "sizzle",
+   -6,
+   -0.4,
+   "a cloud of parmesan snow"
+  ],
+  [
+   537.93,
+   "thunder",
+   -4,
+   -0.394,
+   "lightning"
+  ],
+  [
+   538.28,
+   "wind_gust",
+   -10,
+   -0.3,
+   "parmesan wind"
+  ],
+  [
+   539.04,
+   "whoosh_down",
+   -10,
+   -0.1,
+   "the head lowers through the hole"
+  ],
+  [
+   539.34,
+   "sparkle",
+   -12,
+   0,
+   "awe"
+  ],
+  [
+   539.94,
+   "monster_growl",
+   -16,
+   -0.1,
+   "a curious purr"
+  ],
+  [
+   540.74,
+   "level_up",
+   -2,
+   0.357,
+   "SECRET card slams in"
+  ],
+  [
+   540.81,
+   "shine",
+   -8,
+   0.357,
+   "rainbow rim"
+  ],
+  [
+   540.86,
+   "sparkle",
+   -10,
+   -0.1,
+   "star eyes"
+  ],
+  [
+   542.12,
+   "whoosh",
+   -10,
+   0,
+   "cut outside"
+  ],
+  [
+   542.27,
+   "money_counter",
+   -6,
+   0.54,
+   "the cash counter spins like crazy"
+  ],
+  [
+   542.43,
+   "ka_ching",
+   0,
+   0.16,
+   "$1,000,000/s counter pops"
+  ],
+  [
+   542.63,
+   "coins",
+   -6,
+   -0.292,
+   "coin fountain out of its mouth"
+  ],
+  [
+   543.13,
+   "coins",
+   -12,
+   0,
+   "coin rain over the neighbourhood"
+  ],
+  [
+   543.73,
+   "coin",
+   -8,
+   0.16,
+   "+$1M pop #1"
+  ],
+  [
+   544.73,
+   "coin",
+   -8,
+   0.16,
+   "+$1M pop #2"
+  ],
+  [
+   545.294,
+   "whoosh",
+   -8,
+   0.6,
+   "the head slides into the window"
+  ],
+  [
+   545.86,
+   "monster_growl",
+   -4,
+   0.5,
+   "hungry"
+  ],
+  [
+   546.11,
+   "rumble",
+   -6,
+   0,
+   "GRRRMBL... stomach rumble"
+  ],
+  [
+   547.01,
+   "riser",
+   -12,
+   0.5,
+   "the jaw opens wide"
+  ],
+  [
+   547.21,
+   "chomp",
+   2,
+   0.5,
+   "CHOMP!"
+  ],
+  [
+   547.24,
+   "glass",
+   -12,
+   0.5,
+   "the window rattles"
+  ],
+  [
+   547.31,
+   "shock",
+   -10,
+   -0.1,
+   "the hero flinches"
+  ],
+  [
+   548.18,
+   "rumble",
+   -14,
+   -0.3,
+   "the hallway hums, plaster dust"
+  ],
+  [
+   549.28,
+   "steam_hiss",
+   -18,
+   0,
+   "his mug steaming"
+  ],
+  [
+   550.49,
+   "whoosh_long",
+   -8,
+   0.6,
+   "the noodle tail slides past outside"
+  ],
+  [
+   550.74,
+   "bubbles",
+   -6,
+   0.6,
+   "SLUUURP!"
+  ],
+  [
+   550.94,
+   "slide_down",
+   -12,
+   0.6,
+   "noodle squelch"
+  ],
+  [
+   551.09,
+   "gulp",
+   -10,
+   -0.2,
+   "Dad gulps"
+  ],
+  [
+   552.257,
+   "tv_on",
+   -4,
+   0,
+   "NEWS: Channel 7 graphics in"
+  ],
+  [
+   552.407,
+   "whoosh_long",
+   -6,
+   -0.6,
+   "the dragon flies across the moon"
+  ],
+  [
+   552.907,
+   "sizzle",
+   -10,
+   0,
+   "parmesan breath"
+  ],
+  [
+   553.907,
+   "wind_gust",
+   -12,
+   0.4,
+   "parmesan snow over town"
+  ],
+  [
+   555.25,
+   "whoosh_down",
+   -6,
+   0,
+   "it drops onto the dome"
+  ],
+  [
+   555.8,
+   "boom",
+   0,
+   0,
+   "THUMP — landed on City Hall"
+  ],
+  [
+   555.85,
+   "rock_drop",
+   -8,
+   0,
+   "parmesan puff"
+  ],
+  [
+   555.92,
+   "crowd_gasp",
+   -6,
+   0,
+   "the plaza crowd looks up"
+  ],
+  [
+   556.3,
+   "monster_roar",
+   -10,
+   0,
+   "happy roar"
+  ],
+  [
+   556.6,
+   "coins",
+   -12,
+   0,
+   "the fountain spouts coins"
+  ],
+  [
+   557.37,
+   "whoosh",
+   -12,
+   0,
+   "cut to the studio"
+  ],
+  [
+   558.64,
+   "magic",
+   -14,
+   -0.2,
+   "he sniffs"
+  ],
+  [
+   559.68,
+   "heart_pop",
+   -6,
+   -0.2,
+   "heart eyes"
+  ],
+  [
+   560.87,
+   "cloth",
+   -8,
+   -0.2,
+   "tucks in a napkin"
+  ],
+  [
+   561.32,
+   "metal_clank",
+   -8,
+   -0.2,
+   "fork + knife raised"
+  ],
+  [
+   562.177,
+   "splash",
+   -10,
+   -0.4,
+   "a car floats past in the coin river"
+  ],
+  [
+   563.92,
+   "wind_gust",
+   -4,
+   0.2,
+   "the parmesan blast from above"
+  ],
+  [
+   564.02,
+   "sizzle",
+   -6,
+   0.2,
+   "PARMESAN!"
+  ],
+  [
+   564.17,
+   "zoom_in",
+   -10,
+   0,
+   "smash zoom on Grubb"
+  ],
+  [
+   565.14,
+   "coins",
+   -18,
+   0,
+   "a few coins rain on the roof"
+  ],
+  [
+   565.34,
+   "whoosh_long",
+   -14,
+   0.4,
+   "the dragon shadow crosses the moon"
+  ],
+  [
+   567.707,
+   "splash",
+   -8,
+   0,
+   "the coin river rushing"
+  ],
+  [
+   568.007,
+   "coin",
+   -12,
+   0.5,
+   "fridge-rex +$2,000 pop #1"
+  ],
+  [
+   568.107,
+   "skate_roll",
+   -10,
+   0.5,
+   "Mia's bike rolling in"
+  ],
+  [
+   568.207,
+   "chomp",
+   -10,
+   0.5,
+   "the fridge-rex chomping in the river"
+  ],
+  [
+   568.407,
+   "coin",
+   -14,
+   0.2,
+   "sock +$240 pop"
+  ],
+  [
+   568.607,
+   "whoosh",
+   -12,
+   0.2,
+   "the sock dives"
+  ],
+  [
+   568.807,
+   "coin",
+   -12,
+   0.5,
+   "fridge-rex +$2,000 pop #2"
+  ],
+  [
+   568.907,
+   "slide_up",
+   -12,
+   -0.3,
+   "the penguin surfing the river"
+  ],
+  [
+   569.107,
+   "chomp",
+   -12,
+   0.4,
+   "chomp"
+  ],
+  [
+   569.607,
+   "coin",
+   -12,
+   0.5,
+   "fridge-rex +$2,000 pop #3"
+  ],
+  [
+   569.907,
+   "splash",
+   -12,
+   -0.3,
+   "a bin bobbing"
+  ],
+  [
+   570.007,
+   "coin",
+   -14,
+   0.2,
+   "sock +$240 pop"
+  ],
+  [
+   570.407,
+   "coin",
+   -12,
+   0.5,
+   "fridge-rex +$2,000 pop #4"
+  ],
+  [
+   570.94,
+   "skid",
+   -6,
+   0.2,
+   "Mia brakes under the house"
+  ],
+  [
+   571.207,
+   "coin",
+   -12,
+   0.5,
+   "fridge-rex +$2,000 pop #5"
+  ],
+  [
+   574.03,
+   "blink",
+   -14,
+   -0.1,
+   "the belt highlighted"
+  ],
+  [
+   575.27,
+   "sub_drop",
+   -2,
+   0,
+   "the realization"
+  ],
+  [
+   575.42,
+   "reverse_swell",
+   -10,
+   0.4,
+   "the rainbow rebirth icon turns behind him"
+  ],
+  [
+   576.78,
+   "blink",
+   -14,
+   0.3,
+   "Mia's ?"
+  ],
+  [
+   579.12,
+   "whoosh",
+   -8,
+   0,
+   "whip"
+  ],
+  [
+   579.2,
+   "ka_ching",
+   -8,
+   0,
+   "$847,000,000"
+  ],
+  [
+   579.79,
+   "stamp",
+   -4,
+   0,
+   "✗"
+  ],
+  [
+   579.81,
+   "buzzer_wrong",
+   -8,
+   0,
+   "✗"
+  ],
+  [
+   580.02,
+   "whoosh",
+   -8,
+   0,
+   "whip"
+  ],
+  [
+   580.12,
+   "click",
+   -10,
+   0,
+   "YOUR BASE lock sign"
+  ],
+  [
+   580.71,
+   "stamp",
+   -4,
+   0,
+   "✗"
+  ],
+  [
+   580.73,
+   "buzzer_wrong",
+   -8,
+   0,
+   "✗"
+  ],
+  [
+   581.16,
+   "whoosh",
+   -8,
+   0,
+   "whip"
+  ],
+  [
+   581.21,
+   "paper",
+   -8,
+   -0.3,
+   "the cards fan in"
+  ],
+  [
+   581.41,
+   "paper",
+   -10,
+   0.3,
+   "the cards fan in"
+  ],
+  [
+   581.72,
+   "stamp",
+   -7,
+   -0.529,
+   "card 1 greys out ✗"
+  ],
+  [
+   582.016,
+   "stamp",
+   -9,
+   -0.317,
+   "card 2 greys out ✗"
+  ],
+  [
+   582.312,
+   "stamp",
+   -7,
+   -0.106,
+   "card 3 greys out ✗"
+  ],
+  [
+   582.608,
+   "stamp",
+   -9,
+   0.106,
+   "card 4 greys out ✗"
+  ],
+  [
+   582.904,
+   "stamp",
+   -7,
+   0.317,
+   "card 5 greys out ✗"
+  ],
+  [
+   583.2,
+   "stamp",
+   -9,
+   0.529,
+   "card 6 greys out ✗"
+  ],
+  [
+   583.513,
+   "money_counter",
+   -6,
+   0,
+   "the counter rolls down"
+  ],
+  [
+   584,
+   "powerdown",
+   -4,
+   0,
+   "$0"
+  ],
+  [
+   584.02,
+   "impact",
+   -8,
+   0,
+   "$0 lands"
+  ],
+  [
+   585.7,
+   "chat_pop",
+   -10,
+   0.4,
+   "the ghost of \"JUST ONE MORE!\""
+  ],
+  [
+   585.8,
+   "reverse_swell",
+   -14,
+   0.4,
+   "memory"
+  ],
+  [
+   586.93,
+   "pop",
+   -10,
+   0.05,
+   "brainrots #1-2 ride out"
+  ],
+  [
+   587,
+   "whoosh",
+   -10,
+   0,
+   "cut to the window"
+  ],
+  [
+   587.05,
+   "coins",
+   -12,
+   0.1,
+   "coins with them"
+  ],
+  [
+   587.15,
+   "pop",
+   -10,
+   0.11,
+   "brainrots #3-4 ride out"
+  ],
+  [
+   587.37,
+   "pop",
+   -10,
+   0.17,
+   "brainrots #5-6 ride out"
+  ],
+  [
+   587.4,
+   "impact",
+   -4,
+   0.4,
+   "×10"
+  ],
+  [
+   587.59,
+   "pop",
+   -10,
+   0.23,
+   "brainrots #7-8 ride out"
+  ],
+  [
+   587.81,
+   "pop",
+   -10,
+   0.29,
+   "brainrots #9-10 ride out"
+  ],
+  [
+   590.34,
+   "music_box",
+   -16,
+   0,
+   "a tiny music-box note"
+  ],
+  [
+   593.23,
+   "snore",
+   -6,
+   0,
+   "the dragon snoring around the house"
+  ],
+  [
+   593.88,
+   "rumble",
+   -14,
+   0,
+   "the house creaks under the coil"
+  ],
+  [
+   594.42,
+   "coins",
+   -12,
+   0,
+   "the coin mountain settles"
+  ],
+  [
+   594.52,
+   "coin",
+   -18,
+   0,
+   "the sleeping penguin still earns +$25"
+  ],
+  [
+   595.52,
+   "snore",
+   -14,
+   0.1,
+   "brainrots asleep on the mountain"
+  ],
+  [
+   595.52,
+   "coin",
+   -18,
+   0,
+   "the sleeping penguin still earns +$25"
+  ],
+  [
+   596.52,
+   "coin",
+   -18,
+   0,
+   "the sleeping penguin still earns +$25"
+  ],
+  [
+   596.72,
+   "coin",
+   -16,
+   0.3,
+   "one coin slides down"
+  ],
+  [
+   597.52,
+   "coin",
+   -18,
+   0,
+   "the sleeping penguin still earns +$25"
+  ],
+  [
+   597.72,
+   "snore",
+   -16,
+   0.2,
+   "snore"
+  ],
+  [
+   598.52,
+   "coin",
+   -18,
+   0,
+   "the sleeping penguin still earns +$25"
+  ]
+ ]
+}

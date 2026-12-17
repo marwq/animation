@@ -157,7 +157,7 @@ const tSpin = w(a[0], 'you') - 0.2;
 function drawYou(t) {
   const back = t < tSpin;
   const cam = back ? camKeys(t, [[C.you, camAt(930, 470, 1.6)], [tSpin, camAt(930, 470, 1.72)]], ease.out)
-    : camKeys(t, [[tSpin, camAt(880, 610, 1.85)], [C.monitor, camAt(880, 605, 1.95)]], ease.out);
+    : camKeys(t, [[tSpin, camAt(880, 640, 1.8)], [C.monitor, camAt(880, 635, 1.9)]], ease.out);
   const set = { time: 'evening', chair: back ? 'back' : 'front', screen: monitorGame(t) };
   let seated;
   if (back) seated = actor('you', t, H.seatPose(BRM.chair, 1, { headRot: 4 * Math.sin(t * 3) }));
@@ -169,8 +169,8 @@ function drawYou(t) {
   let g = bedroom(t, cam, set, seated);
   if (!back && t < tSpin + 0.3) g += streaks(t, 300, 800, 10, 3, '#FFFFFF', 0.5 * (1 - seg(t, tSpin, tSpin + 0.3)), 5000, 1);
   g += whip(t, tSpin, 1, 0.09);
-  // pixel reveal from the title card
-  if (t < C.you + 0.5) g += K.C.pixelWipe(seg(t, C.you, C.you + 0.45), 'reveal');
+  // SC 01 ends on full white (the title card → white): fade in from white
+  if (t < C.you + 0.3) g += K.C.whiteFlash(1 - ease.out(seg(t, C.you, C.you + 0.3)));
   return g;
 }
 function shYou(t) {
@@ -185,7 +185,7 @@ function shMonitor(t) {
   const tLogo = w(a[0], 'Brainrot') - 0.05;
   const cam = camKeys(t, [[C.monitor, camAt(960, 430, 1.55)], [tLogo - 0.1, camAt(968, 352, 3.7)], [C.game - 0.3, camAt(970, 350, 3.9)], [C.game, camAt(970, 350, 9)]], ease.inOut);
   const set = { time: 'evening', chair: 'back', screen: monitorGame(t) };
-  const seated = actor('you', t, H.seatPose(BRM.chair, 1, { headRot: -3 }));
+  const seated = actor('you', t, H.seatPose(BRM.chair, 1, { headRot: -3, volume: cam.zoom < 2.4 }));
   let g = bedroom(t, cam, set, seated);
   if (t < C.monitor + 0.12) g += whip(t, C.monitor, -1, 0.12);
   const kl = seg(t, tLogo, tLogo + 0.35);
@@ -212,7 +212,7 @@ function shBelt(t) {
     const r = RIDERS.find((q) => q[0] === key);
     const x = riderX(t, r), fh = B.fitHeight(key, 150, 130);
     const p = g2s(cam, x, BY - fh - 30);
-    g += B.nameplate({ key, x: p.x, y: p.y, s: 0.42 * p.z, t, k: seg(t, t0 - 0.1, t0 + 0.3), out: seg(t, C.buy - 0.35, C.buy - 0.1) });
+    g += B.nameplate({ key, x: p.x, y: p.y, s: 0.58 * p.z, t, k: seg(t, t0 - 0.1, t0 + 0.3), out: seg(t, C.buy - 0.35, C.buy - 0.1) });
   }
   // the spawn flash when the umbrella-flamingo pops out
   const te = RIDERS[1][2];
@@ -268,8 +268,13 @@ function shMoney(t) {
   g += fade(S.g(B.chunky('EVERY.', 0, 0, 150, '#FFFFFF'), tf(640, 300, pop(t, tEv - 0.04, 0.22), -6)) + S.g(B.chunky('SECOND.', 0, 0, 150, 'url(#bkTxtGold)'), tf(1250, 330, pop(t, tSec - 0.02, 0.22), 4)), wo);
   g += smash(t, tEv, 0.08, 0.35) + smash(t, tSec, 0.08, 0.35);
   // the beat: push into the CASH counter
-  const pk = ease.inOut(seg(t, a[1].b - 0.05, C.ladder));
-  if (pk > 0) g = sc(g, 330, 105, 1 + 1.15 * pk) + B.cashPop({ x: lerp(560, 700, pk), y: lerp(200, 430, pk), age: t - a[1].b - 0.1, text: '+$45,361', s: 1 + 1.2 * pk, life: 1.2, rise: 60 });
+  const pk = ease.out(seg(t, a[1].b - 0.05, a[1].b + 0.5));
+  if (pk > 0) {
+    const z = 1 + 1.3 * pk;
+    const fx = lerp(960, 280, pk), fy = lerp(540, 100, pk);
+    g = S.g(g, `translate(${f(lerp(960, 820, pk))} ${f(lerp(540, 380, pk))}) scale(${f(z)}) translate(${f(-fx)} ${f(-fy)})`);
+    g += B.cashPop({ x: 900, y: 560, age: t - a[1].b - 0.1, text: '+$45,361', s: 1.6, life: 1.2, rise: 60 });
+  }
   if (t > C.ladder - 0.1) g += whip(t, C.ladder, 1, 0.1);
   return g;
 }
@@ -484,7 +489,7 @@ function shTheory(t) {
 // ---- 14. "He makes one dollar a second." — the stage; "+$1" pops; push in on the tiny coin
 function shDollar(t) {
   const tD = w(a[8], 'dollar'), tS = w(a[8], 'second');
-  const cam = camKeys(t, [[C.dollar, { zoom: 1.0, x: 0, y: 0 }], [tD - 0.1, { zoom: 1.05, x: 0, y: -10 }], [tD + 0.35, camAt(STAGE.x + 10, STAGE.y - 380, 1.7)], [C.first, camAt(STAGE.x + 10, STAGE.y - 390, 1.8)]], ease.inOut);
+  const cam = camKeys(t, [[C.dollar, { zoom: 1.0, x: 0, y: 0 }], [tD - 0.1, { zoom: 1.05, x: 0, y: -10 }], [tD + 0.35, camAt(STAGE.x + 10, STAGE.y - 290, 1.55)], [C.first, camAt(STAGE.x + 10, STAGE.y - 295, 1.62)]], ease.inOut);
   let st = scatoStage(t, { face: 'proud' });
   const an = BR.anchor('scatolino', { x: STAGE.x, y: STAGE.y + 12, s: 3.5, t }, 'coin');
   st += B.perSec({ x: STAGE.x, y: an.y - 150, value: 1, t, s: 1.0, bump: Math.max(B.rhythmBump(t, tD, 99), B.rhythmBump(t, tS, 99)) });
@@ -526,16 +531,18 @@ function shNever(t) {
 
 // ---- kitchen helpers
 const DAD_P = { x: 800, y: 884, s: 0.5 };
+const TAB_BASE = [{ key: 'scatolino' }, { key: 'frigorifero' }, null, { key: 'lampadina' }, null, { key: 'pancakini' }, null, null];
 function dinner(t, cam, o = {}) {
   const set = { time: 'evening' };
-  const yp = H.seatPose(KIT.seats.you, 1, { turn: o.youTurn ?? 0.25, armL: 28, armR: 28, bendL: -122, bendR: -122, ...(o.you || {}) });
+  const NV = (cam.zoom || 1) >= 1.7 ? { volume: false } : {};   // big close-ups: flat rigs (the volume filter's cost grows with the on-screen area)
+  const yp = H.seatPose(KIT.seats.you, 1, { turn: o.youTurn ?? 0.25, armL: 28, armR: 28, bendL: -122, bendR: -122, ...NV, ...(o.you || {}) });
   let seated = actor('you', t, yp, { arms: false, ...(o.youAct || {}) });
   // the tablet in his hands
   const hp = CAST.handPos('you', yp, 1), hq = CAST.handPos('you', yp, -1);
   const tx = (hp[0] + hq[0]) / 2 + (o.tabDx || 0), ty = Math.min(hp[1], hq[1]) - 40 + (o.tabDy || 0);
-  seated += X.tablet({ x: tx, y: ty, s: o.tabS || 0.32, rot: o.tabRot || 0, landscape: true, screen: (w_, h_) => S.g(B.gameScreen({ t, w: h_, h: w_, detail: 'lo' }), `translate(0 ${f(h_)}) rotate(-90)`) });
-  seated += actor('lulu', t, H.seatPose(KIT.seats.lulu, 0.58, { turn: -0.3, ...(o.lulu || {}) }), o.luluAct || {});
-  const dad = actor('dad', t, { ...DAD_P, mug: true, lean: -6, turn: 0.4, ...(o.dad || {}) }, o.dadAct || {});
+  seated += X.tablet({ x: tx, y: ty, s: o.tabS || 0.32, rot: o.tabRot || 0, landscape: true, screen: (w_, h_) => S.g(B.gameScreen({ t, w: h_, h: w_, detail: 'lo', base: TAB_BASE, belt: [], players: [], hero: false, rebirthBtn: false, title: false }), `translate(0 ${f(h_)}) rotate(-90)`) });
+  seated += actor('lulu', t, H.seatPose(KIT.seats.lulu, 0.58, { turn: -0.3, ...NV, ...(o.lulu || {}) }), o.luluAct || {});
+  const dad = actor('dad', t, { ...DAD_P, mug: true, lean: -6, turn: 0.4, ...NV, ...(o.dad || {}) }, { energy: 0.55, ...(o.dadAct || {}) });
   return kitchen(t, cam, set, seated, dad, o.over || '');
 }
 const DAD_HEAD = (p = DAD_P) => CAST.headTop('dad', p);
@@ -565,7 +572,7 @@ function shShark(t) {
   const tM = w(l, 'money'), tSh = w(l, 'shark'), tF = w(l, 'fake', 1), tMore = w(l, 'more'), tShs = w(l, 'sharks');
   const cam = camKeys(t, [[C.shark, camAt(900, 470, 2.05)], [C.notShark, camAt(890, 455, 2.25)]], ease.inOut);
   let g = dinner(t, cam, { dad: { face: { name: 'confused', eyes: { look: [0.4, -0.5] }, fx: t > tMore ? ['sweat'] : [] }, lean: -3, headRot: 6 + 4 * Math.sin(t * 2) } });
-  const hd = toScr(cam, DAD_HEAD().x + 40, DAD_HEAD().y + 40);
+  const hd = toScr(cam, DAD_HEAD().x + 30, DAD_HEAD().y - 10);
   const k = seg(t, C.shark + 0.05, C.shark + 0.4);
   const P_ = [[-300, 20], [0, -120], [300, 10], [0, 140]];
   const ki = [seg(t, tM - 0.15, tM + 0.15), seg(t, tSh - 0.15, tSh + 0.15), seg(t, tF - 0.1, tF + 0.2), seg(t, tMore - 0.1, tMore + 0.2)];
@@ -577,7 +584,7 @@ function shShark(t) {
   if (ki[1] > 0) inner += E.shark(P_[1][0], P_[1][1], 0.72 * ease.outBack(ki[1]), { rot: Math.sin(t * 3) * 4 });
   if (ki[2] > 0) inner += S.g(E.fakeCoin(0, 0, 70), tf(P_[2][0], P_[2][1], ease.outBack(ki[2])));
   if (ki[3] > 0) for (let i = 0; i < 3; i++) inner += E.shark(P_[3][0] + (i - 1) * 170, P_[3][1] + (i % 2) * 20, 0.42 * ease.outBack(seg(t, tMore + i * 0.12, tMore + 0.3 + i * 0.12)), { rot: Math.sin(t * 4 + i) * 6 });
-  g += E.thought(1300, 380, 940, 580, k, inner, hd.x, hd.y);
+  g += E.thought(1440, 370, 820, 540, k, S.g(inner, 'scale(0.93)'), hd.x - 20, hd.y + 30);
   return g;
 }
 
@@ -642,10 +649,10 @@ function shStick(t) {
   const dp = { x: 860, y: 900, s: 0.36, armR: lerp(30, 160, raise), bendR: 0, armL: 30 + 120 * cheer, lift: jump(0), face: cheer > 0 ? { name: 'joy', eyes: { type: 'happy' } } : 'happy' };
   let chars = '';
   chars += K.draw.kid(5, { x: 520, y: 900, s: 0.5, turn: 0.4, armL: 20 + 140 * cheer, armR: 20 + 140 * cheer, lift: jump(1), face: cheer > 0 ? 'joy' : { name: 'happy', eyes: { look: [0.8, -0.3] } } });
-  chars += K.draw.kid(9, { x: 1200, y: 900, s: 0.5, turn: -0.4, armL: 20 + 140 * cheer, armR: 20 + 140 * cheer, lift: jump(2), face: cheer > 0 ? 'joy' : { name: 'amazed', eyes: { look: [-0.8, -0.3] } } });
+  chars += K.draw.kid(9, { x: 1250, y: 900, s: 0.5, turn: -0.4, armL: 20 + 140 * cheer, armR: 20 + 140 * cheer, lift: jump(2), face: cheer > 0 ? 'joy' : { name: 'amazed', eyes: { look: [-0.8, -0.3] } } });
   chars += actor('dad', t, dp, { arms: false });
   const hp = CAST.handPos('dad', dp, 1);
-  chars += E.stick(hp[0], hp[1], 330, lerp(-20, -80, raise) + 6 * Math.sin(t * 8) * cheer, 1);
+  chars += E.stick(hp[0], hp[1], 300, lerp(62, -82, raise) + 6 * Math.sin(t * 8) * cheer, 1);
   if (cheer > 0) { for (let i = 0; i < 6; i++) { const ph = ((t - tLov) * 0.9 + i / 6) % 1; chars += S.g(S.path('M0 12 C-30 -10 -18 -34 0 -18 C18 -34 30 -10 0 12 Z', ol('#FF5FA8', 4)), tf(860 + (hash(i) - 0.5) * 900, 700 - ph * 500, 1.6 * (1 - ph * 0.4))); } }
   g += view(cam, chars, 1);
   g += E.sepia(t, 1, '1991');
@@ -890,7 +897,7 @@ function shNoo(t) {
 // ---- 34–36. the voice call (split screen): "And you still have a Scatolino? ... That's a huge L." / "He was my first one!" / "Exactly. Sell him."
 function chaseCU(t, o = {}) {
   const cam = o.cam || ST.camAt(1010, 590, 2.1);
-  const pose = { x: 1000, y: 1000, s: 0.5, turn: -0.15, face: o.face, armL: o.armL, armR: o.armR, bendL: o.bendL, bendR: o.bendR, lean: o.lean, headRot: o.headRot, ...(o.pose || {}) };
+  const pose = { x: 1000, y: 1000, s: 0.5, turn: -0.15, volume: false, face: o.face, armL: o.armL, armR: o.armR, bendL: o.bendL, bendR: o.bendR, lean: o.lean, headRot: o.headRot, ...(o.pose || {}) };
   return ST.chaseHouse(t, { time: 'night' }, cam) + view(cam, actor('chase', t, pose, o.act || {}));
 }
 function shCall(t) {
@@ -900,7 +907,7 @@ function shCall(t) {
   // left: the hero
   const lcam = camKeys(t, [[C.call, camAt(1500, 600, 2.2)], [C.firstOne, camAt(1500, 590, 2.35)]], ease.linear);
   const heroFace = t > tL ? { name: 'sad', eyes: { look: [0.6, 0] }, fx: t > tHL ? ['sweat'] : [] } : { name: 'angry', eyes: { look: [0.6, 0] } };
-  const left = S.g(heroCU(t, { cam: lcam, headset: true, pose: { face: heroFace, turn: 0.1 } }), 'translate(-480 0)');
+  const left = S.g(heroCU(t, { cam: lcam, headset: true, pose: { face: heroFace, turn: 0.1, volume: false } }), 'translate(-480 0)');
   const right = S.g(chaseCU(t, { face: laugh ? { name: 'joy', eyes: { type: 'happy' } } : 'smug', headRot: laugh ? 6 * Math.sin(t * 22) : 0, pose: { turn: -0.25 } }), 'translate(480 0)');
   const idL = S.uid('s02cl'), idR = S.uid('s02cr');
   let g = S.clipDef(idL, S.rect(0, 0, 960, 1080)) + S.clipDef(idR, S.rect(960, 0, 960, 1080));
@@ -977,7 +984,7 @@ function shTonight(t) {
   const hs = seg(t, tT, tT + 0.6);
   const up = bump(t, tT - 0.1, tT + 0.7);
   const pose = { pajamas: true, headset: hs, armL: lerp(24, 120, up), armR: lerp(24, 120, up), bendL: lerp(-100, 60, up), bendR: lerp(-100, 60, up), face: { name: 'determined', eyes: t > tS ? { type: 'star' } : { look: [0, -0.1] } } };
-  let g = heroCU(t, { cam, time: 'night', pose, act: { arms: false }, glowCol: B.rainbowAt(t * 0.3), glow: 1.0, lightK: 0.5 });
+  let g = heroCU(t, { cam, time: 'night', pose, act: { arms: false }, glowCol: B.rainbowAt(t * 0.3), glow: 0.55, lightK: 0.5 });
   const hh = heroHead(cam);
   if (t > tS) g += B.twinkles([[hh.x - 120, hh.y - 40, 40 * bump(t, tS, tS + 0.6), t * 90], [hh.x + 110, hh.y - 50, 34 * bump(t, tS + 0.08, tS + 0.7), 0]], '#FFFFFF', 5);
   if (t < C.tonight + 0.2) g += S.rect(0, 0, 1920, 1080, 0, { fill: '#FFFFFF', opacity: f(0.7 * (1 - seg(t, C.tonight, C.tonight + 0.2))) });

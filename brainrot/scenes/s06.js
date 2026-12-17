@@ -429,7 +429,7 @@ function deskFront(t, o = {}) {
   for (let i = 0; i < 3; i++) g += can(1660 + i * 70, top + 6, 1.7, { crushed: true, rot: -20 + i * 22, col: '#5DE04A' });
   // clock
   const four = t > (o.tFour ?? Infinity);
-  g += S.rect(1190, top - 120, 220, 110, 16, ol('#1A1822', 6)) + T(four ? '4:00' : '3:59', 1294, top - 40, 70, '#FF3B4E', { 'font-family': 'Fredoka, sans-serif', 'font-weight': 700 }) + TF('AM', 1382, top - 86, 22, '#FF3B4E');
+  if (o.clock !== false) g += S.rect(1190, top - 120, 220, 110, 16, ol('#1A1822', 6)) + T(four ? '4:00' : '3:59', 1294, top - 40, 70, '#FF3B4E', { 'font-family': 'Fredoka, sans-serif', 'font-weight': 700 }) + TF('AM', 1382, top - 86, 22, '#FF3B4E');
   return g;
 }
 function shSleep(t) {
@@ -515,7 +515,7 @@ function shNotNow(t) {
   const eye = CAST.toScreen('you', hero, [0, -716]);
   wld += E.veins(eye[0], eye[1], hero.s, 0.8, t);
   wld += S.ellipse(960, 700, 520, 360, { fill: '#2EFFB0', opacity: 0.09 + 0.03 * Math.sin(t * 13) });
-  wld += deskFront(t, {});
+  wld += deskFront(t, { clock: false });
   o += view(cam, wld, 1);
   return o;
 }

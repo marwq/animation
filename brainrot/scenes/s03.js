@@ -623,7 +623,7 @@ function shM2500(t) {
   const m = BR.anchor('frigorifero', pose, 'mouth'), c = BR.anchor('frigorifero', pose, 'card');
   const hero = heroStand(t, { x: 820, ...ACT.floss(t), lift: 30 * Math.abs(Math.sin(t * 9)), face: { name: 'rich', eyes: { type: 'coin' } }, turn: -0.2 }, { arms: false });
   let standing = BR.frigorifero(pose) + hero;
-  let over = B.coinFountain({ x: m.x + 30, y: m.y, t, n: 60, power: 1100, spread: 0.75, r: 18, floorY: 1010, seed: 13 });
+  let over = B.coinFountain({ x: m.x + 30, y: m.y, t, n: 40, power: 1100, spread: 0.75, r: 18, floorY: 1010, seed: 13 });
   over += B.perSec({ x: m.x + 250, y: m.y - 150, value: 2500, t, s: 1.35, rarity: 'legendary', bump: Math.max(bump(t, T.thou, T.thou + 0.35), bump(t, T.five, T.five + 0.35), bump(t, T.hund, T.hund + 0.5)) });
   let o = roomShot(t, cam, { belt: roomBelt(t), standing, over });
   return o + whip(t, CUT.m2500, 1, 0.07);
@@ -634,7 +634,7 @@ function shDance(t) {
   const hero = heroStand(t, { ...ACT.floss(t * 1.1), lift: 34 * Math.abs(Math.sin(t * 6)), rot: 4 * Math.sin(t * 6), face: { name: 'rich', eyes: { type: 'coin' }, mouth: 'bigGrin' }, turn: 0.1 }, { arms: false });
   const c = cast(t, { hero, scaO: { pose: { pose: 'hop', hop: ((t * 1.5) % 1) } }, pancO: { pose: { pose: 'waddle' } } });
   let over = c.flying + c.over + beltGlow(t, 0.7);
-  over += B.coinRain({ t, density: 0.38, rect: [-80, -200, 2080, 1300], r: 22, seed: 5 });
+  over += B.coinRain({ t, density: 0.3, rect: [-80, -200, 2080, 1300], r: 22, seed: 5 });
   let o = roomShot(t, cam, { belt: roomBelt(t), standing: c.desk + c.standing, over });
   return o + whip(t, CUT.dance, -1, 0.07);
 }
@@ -827,7 +827,7 @@ function shHide(t) {
   // the piggy bank held up to the door
   const pig = H.piggyBank(ht.x - 6, ht.y + 300, 1.2, TN);
   let standing = wk > 0.05 ? '' : plateGag();
-  if (wk > 0.05) for (let i = 0; i < 4; i++) standing += S.g(actor('you', t, { x: 500 + i * 260, y: 990, s: 0.5, ...PJ, view: 'side', ...ACT.run(t * 20 + i) }, { arms: false }), null, { opacity: f(0.25 * wk) });
+  if (wk > 0.05) for (let i = 0; i < 2; i++) standing += S.g(actor('you', t, { x: 480 + i * 560, y: 990, s: 0.5, ...PJ, view: 'side', volume: false, ...ACT.run(t * 20 + i) }, { arms: false }), null, { opacity: f(0.3 * wk) });
   let o = roomShot(t, cam, { set: { drawer: 0 }, belt: roomBelt(t), standing: standing + hero + (wk > 0.05 ? '' : sca + pig) });
   if (wk > 0.05) o += E.speedStreaks(t, wk, '#FFFFFF', 18, 4);
   return o + smash(t, T.piggy, 0.08, 0.4) + whip(t, CUT.hide, 1, 0.08);
@@ -870,8 +870,8 @@ function shTen(t) {
   const rex = BR.frigorifero(REX_POSE(ts, { chomp: true }));
   const panc = BR.pancakini({ x: PANC_SPOT.x, y: PANC_SPOT.y, s: 0.5, t: ts, pose: 'waddle' });
   const cz = calzDraw(ts, { counter: false, trail: false });
-  let over = cz.body + B.coinRain({ t: tt, density: 0.3, r: 20, seed: 8, speed: 900 });
-  let o = roomShot(ts, cam, { set: { coins: 0.13 + 0.17 * u, coinsDepth: 50 + 30 * u }, belt: roomBelt(tt, { items: [] }), standing: P.back + hero + P.front + sc + panc + rex, over });
+  let over = cz.body + B.coinRain({ t: tt, density: 0.24, r: 20, seed: 8, speed: 900 });
+  let o = roomShot(ts, cam, { set: { coins: 0.13 }, belt: roomBelt(tt, { items: [] }), standing: P.back + hero + P.front + sc + panc + rex, over });
   o += E.clockPlate(1660, 130, clockAt(t), 0.8, seg(t, CUT.ten, CUT.ten + 0.25));
   // fast-forward badge
   o += S.g(S.rect(-90, -40, 180, 80, 20, ol('#2A1A4A', 6)) + S.path('M-56 -22 L-14 0 L-56 22 Z M-6 -22 L36 0 L-6 22 Z', ol('#FFFFFF', 4)) + TF('×8', 66, 14, 30, '#FFE14D'), tf(1660, 250, 0.8));
@@ -922,7 +922,7 @@ function shStreet(t) {
 // 36. the plug — "right there." ... his hand reaches toward it — and pulls back. "You didn't."
 function shPlug(t) {
   const cam = camMove(t, CUT.plug, CUT.greedy, [724, 760, 2.8], [724, 760, 3.2]);
-  let o = roomShot(t, cam, { belt: roomBelt(t), over: softLight(724, 740, 90, 70, rainbowAt(t * 0.5), 0.5, 3) });
+  let o = roomShot(t, cam, { belt: roomBelt(t), noChair: true, over: softLight(724, 740, 90, 70, rainbowAt(t * 0.5), 0.5, 3) });
   // the hand: in, hovers, back out
   const inK = ease.inOut(seg(t, T.didnt - 0.75, T.didnt - 0.15)), outK = ease.inOut(seg(t, T.didnt + 0.15, T.didnt + 0.8));
   const hx = lerp(2300, 1180, inK) + lerp(0, 900, outK);
@@ -976,4 +976,4 @@ function look(t) {
 }
 const captionY = (t) => 1010;
 
-module.exports = { scene, look, captionY, CUT, T, shotAt, _dbg: { roomShot, roomBelt, beltGlow, chantO, camMove, cast, riders } };
+module.exports = { scene, look, captionY, CUT, T, shotAt };
