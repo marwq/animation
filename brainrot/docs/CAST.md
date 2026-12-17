@@ -210,3 +210,7 @@ JS time is ≈ 0.3–1.1 ms per character. A family of four at s 0.5 ≈ 45 ms.
 * Lite humans (`kid`, `adult`) are flat by design (`volume` is forced off) — use them for crowds and backgrounds.
 * Hand props in the back view go to the `'back'` layer (hidden behind the body), by design.
 * `rig/extras.js` requires `looks8` lazily (looks5 requires extras.js — a load-order cycle): keep it that way.
+
+## Note for scene writers: the bedroom PC
+
+In the hero's bedroom the conveyor belt comes out of the **house set's built-in monitor** (`H.SPOTS.bedroom.monitor` / `beltPath`, see docs/SETS_HOUSE.md and docs/BRKIT.md), not `X.gamingPC`. `X.pcAnchors` only applies where a scene draws `X.gamingPC` itself.
