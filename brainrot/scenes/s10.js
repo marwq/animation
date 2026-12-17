@@ -427,7 +427,7 @@ const SGEO = B.beltGeom(STB, 90);
 const streetBelt = (t, items, rush = 0.8) => B.belt({ path: STB, geo: SGEO, t, width: 100, mode: 'lucky', reverse: true, rush, speed: 900, glow: 1, items });
 function shotAllTown(t) {
   const u = seg(t, C.allTown, C.belt);
-  const cam = camLerp(camAt(1500, 620, 1.05), camAt(1250, 610, 1.12), ease.inOut(u));
+  const cam = camLerp(camAt(1900, 650, 1.22), camAt(1650, 650, 1.28), ease.inOut(u));
   const rider = (key, x0, extra = {}) => ({ key, u: clamp((x0 - (t - C.allTown) * 900 - 1080 + 400) / SGEO.len, 0, 1), s: 0.38, ...extra });
   const items = [rider('pancakini', 1600, { pose: 'wave' }), rider('calzino', 2100), rider('tostapane', 2500), rider('frigorifero', 3100), rider('gommarello', 3600), rider('lampadina', 4300, { s: 0.3 })];
   return E.street(t, cam, { coins: 0.8, chaos: 1, belt: true, parmesan: 0.3 }, { road: streetBelt(t, items) }) + whip(t, C.allTown, -1, 0.12);
