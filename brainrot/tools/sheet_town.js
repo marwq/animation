@@ -63,6 +63,27 @@ const tile = (key, label, fn) => TILES.push([key, label, fn]);
   tile('sky_quad', 'skyline · cams.moon / power (snail spot) / hero / evening city', (t) => quad4([X.skyline(t, KC.moon, {}), X.skyline(t, KC.power, { lights: X.blink(t, { mode: 'flash' }) }) + `<g transform="${X.camTf(KC.power, K_.power.k)}">${mark(K_.power, 'power')}</g>`, X.skyline.compose(t, KC.hero, {}, { after: you(K_.roof, { pajamas: true, face: 'nervous' }) }), X.skyline(t, KC.city, { time: 'evening' })]));
 }
 
+// ---------------------------------------------------------------- school hall + rooms
+{
+  const H = SP.schoolHall, C = H.cams;
+  tile('hall_wide', 'schoolHall · crowd .8 · lines back/main · Mia at her locker', (t) => X.schoolHall.compose(t, C.wide, { crowd: 0.8 }, { back: you(H.miaLocker.mia, { face: 'deadpan' }) + line(H.lines.back.y), after: you({ x: 1200, y: 960 }) + line(960) }));
+  tile('hall_locker', 'schoolHall · lockerOpen .4 / 1 · cams.locker / keychains', (t) => quad4([X.schoolHall.compose(t, C.mia, { lockerOpen: 0.4 }, { back: you(H.miaLocker.mia) }), X.schoolHall(t, C.locker, { lockerOpen: 1 }), X.schoolHall(t, C.keychains, { lockerOpen: 1 }), X.schoolHall.compose(t, C.mia, { lockerOpen: 1, crowd: 0.5 }, { back: you(H.miaLocker.mia, { face: 'nervous' }) })]));
+  tile('hall_coins', 'schoolHall · coins 1 · crowd 1 · cams.long', (t) => X.schoolHall.compose(t, C.long, { coins: 1, crowd: 1 }, { after: you({ x: 900, y: 960 }) }));
+  tile('hall_quad', 'schoolHall · club poster / trophy / cafeteria doors / window', (t) => quad4([X.schoolHall(t, C.club, {}), X.schoolHall(t, C.trophy, { crowd: 0.5 }), X.schoolHall.compose(t, C.cafDoors, { crowd: 0.6 }, { after: you({ x: 3700, y: 960 }) }), X.schoolHall.compose(t, C.window, {}, { back: H.bench.seats.map((p) => you(p, { bodyY: 150 })).join('') })]));
+  const F = SP.cafeteria, FC = F.cams, sit = F.seatPose;
+  tile('caf_wide', 'cafeteria · crowd .8 · hero + Mia (table C) · Chase opposite (back) · chaseFar', (t) => X.cafeteria.compose(t, {}, ['', '', you(F.hero, { ...sit, face: 'happy' }) + you(F.mia, { ...sit, face: 'deadpan' }), you(F.chaseOpp, { ...F.chaseOpp.pose, view: 'back' })], you(F.chaseFar, { face: 'smug' }), FC.wide));
+  tile('caf_chant', 'cafeteria · stand 1 · chant 1 · pizza 1 (W! W! W!)', (t) => X.cafeteria.compose(t, { stand: 1, chant: 1, pizza: 1, hatches: 1 }, ['', '', you(F.heroStand, { face: 'excited', armL: 160, armR: 160 }) + you(F.mia, { ...sit, face: 'deadpan' })], F.ceiling.hatches.map((h) => mark(h, 'hatch')).join(''), FC.wide));
+  tile('caf_spot', 'cafeteria · spotlight 1 · cams.table', (t) => X.cafeteria.compose(t, { spotlight: 1, crowd: 0.8 }, ['', '', you(F.hero, { ...sit, face: 'nervous' }) + you(F.mia, { ...sit, face: 'deadpan' }), you(F.chaseOpp, { ...F.chaseOpp.pose, view: 'back' })], '', FC.table));
+  tile('caf_trade', 'cafeteria · view trade · chant 1 · spotlight .7 · card + window marks', (t) => X.cafeteria.compose(t, { view: 'trade', chant: 1, spotlight: 0.7 }, [you(F.trade.mia, { face: 'deadpan' }), you(F.trade.hero, { ...F.trade.hero.pose, view: 'side', flip: true, face: 'nervous' }) + you(F.trade.chase, { ...F.trade.chase.pose, view: 'side', face: 'smug' })], mark(F.trade.card, 'card') + mark(F.trade.window, 'trade window'), FC.trade));
+  tile('caf_quad', 'cafeteria · lunch line / ceiling hatches open / trade calm / card', (t) => quad4([X.cafeteria.compose(t, { crowd: 0.5 }, '', F.lunchLine.map((p) => you(p, { view: 'side', flip: true })).join(''), FC.line), X.cafeteria(t, { hatches: 1, pizza: 1 }, FC.ceiling), X.cafeteria.compose(t, { view: 'trade', crowd: 0.6 }, ['', you(F.trade.hero, { ...F.trade.hero.pose, view: 'side', flip: true }) + you(F.trade.chase, { ...F.trade.chase.pose, view: 'side' })], '', FC.trade), X.cafeteria.compose(t, { view: 'trade' }, '', mark(F.trade.card, 'card'), FC.card)]));
+  const G_ = SP.chaseHouse, GC = G_.cams;
+  tile('chase_night', 'chaseHouse · night · cage (inside spot) · shelves · Chase', (t) => X.chaseHouse.compose(t, {}, [mark(G_.cage.inside, 'inside') + G_.shelf.map((p) => mark(p)).join('')], you(G_.chase, { face: 'smug' }) + line(1000), GC.wide));
+  tile('chase_quad', 'chaseHouse · escaped / cams.cage / window night / day', (t) => quad4([X.chaseHouse.compose(t, { escaped: true }, [''], you(G_.chaseWindow, { view: 'side', flip: true, face: 'confused' }), GC.wide), X.chaseHouse(t, {}, GC.cage), X.chaseHouse(t, {}, GC.window), X.chaseHouse(t, { time: 'day' }, GC.window)]));
+  const N = SP.newsStudio, NC = N.cams;
+  tile('news', 'newsStudio · anchor spot behind the desk · screen rect', (t) => X.newsStudio.compose(t, {}, [you(N.anchor, { face: 'neutral' })], box(N.screen) + line(N.lowerThird.y0, '#FFE14D'), NC.wide));
+  tile('news_alert', 'newsStudio · alert 1 · cams.anchor / screen', (t) => quad4([X.newsStudio.compose(t, { alert: 1 }, [you(N.anchor, { face: 'shocked' })], '', NC.wide), X.newsStudio.compose(t, { alert: 1 }, [you(N.anchor)], '', NC.anchor), X.newsStudio(t, { alert: 0.6 }, NC.screen), X.newsStudio(t, {}, NC.map)]));
+}
+
 (async () => {
   const tiles = TILES.filter(([k]) => !ONLY || ONLY.some((o) => k.startsWith(o)));
   const ST = require('../rig/style');

@@ -199,7 +199,7 @@ function scaMouth(type, k, lw) {
   const st = (d, w = lw * 0.72) => S.path(d, ln(w, ink));
   const open = (d, tongue = true) => S.path(d, ol(SCA.mouth, lw * 0.7)) + (tongue ? S.path(d, { fill: 'none' }) : '');
   if (k > 0.04) { // squeak / speaking: an open oval that follows the syllables
-    const rx = 7 + 5 * k, ry = 3 + 11 * k;
+    const rx = 8 + 7 * k, ry = 3 + 15 * k;
     return nose + S.ellipse(0, my + 5 + ry * 0.55, rx, ry, ol(SCA.mouth, lw * 0.7)) + (k > 0.35 ? S.ellipse(0, my + 5 + ry * 1.05, rx * 0.62, ry * 0.42, { fill: SCA.tongue }) : '');
   }
   switch (type) {
@@ -227,7 +227,7 @@ function scatolino(...args) {
   // ---- expression
   let face = o.face;
   const autoFace = o.talk && !face ? scatolinoFace(t, o.speaker) : null;
-  if (!face) face = autoFace || (o.pose === 'walk' ? 'determined' : o.flat > 0.5 ? 'squish' : 'happy');
+  if (!face) face = autoFace || (o.pose === 'held' ? 'shocked' : o.flat > 0.5 ? 'squish' : 'happy');
   const fz = typeof face === 'string' ? { name: face } : face;
   const base = SCA_FACE[fz.name] || SCA_FACE.happy;
   const eye = { ...(base.eye || {}), ...(fz.eye || {}) };
@@ -331,7 +331,7 @@ function scatolino(...args) {
     top = rot2([top[0], top[1] - air], [B0[0], B0[1] - air], lean);
     let foot = Pp(lx, st.lift, lz + st.dz * fwd[1]);
     foot = [foot[0], foot[1] - air];
-    if (air > 0) foot = [top[0] + (foot[0] - top[0]) * 0.4, top[1] + 46];
+    if (air > 0 || pose === 'held') foot = [top[0] + (foot[0] - top[0]) * 0.4 + (pose === 'held' ? Math.sin(t * 7 + i) * 6 : 0), top[1] + 46];
     if (raised) {
       const sd = sx * (cam.c >= 0 ? 1 : -1);
       const wv = Math.sin(t * 9) * 16;
@@ -425,9 +425,11 @@ function scatolino(...args) {
     }
     if (fx.includes('bags') && lod) fc += S.path('M-66 -52 Q-46 -44 -26 -52 M26 -52 Q46 -44 66 -52', ln(3.5, '#8C6BB8', 0.75));
     if (fx.includes('tears')) for (const sx of [-1, 1]) fc += S.path(`M${sx * 46 - 9} -62 Q${sx * 46 - 12} -30 ${sx * 46 - 5} -6 L${sx * 46 + 9} -6 Q${sx * 46 + 8} -32 ${sx * 46 + 10} -62 Z`, { fill: '#8FD4FF', stroke: LINE, 'stroke-width': 3, opacity: 0.95 });
-    if (fy && flat > 0) fc = S.g(fc, `translate(0 ${f(-H / 2 * 0)}) scale(1 ${f3(1)})`);
+    // folded flat: the features squash less than the box and bulge over its edges (drawn unclipped)
+    let fcOut = '';
+    if (flat > 0.02) { const kx = fy ? 1 : clamp((W / 200) * 1.25, 0.55, 1), ky = fy ? clamp((H / 150) * 1.25, 0.5, 1) : 1; fcOut = S.g(fc, `translate(0 ${f(-H / 2)}) scale(${f3(kx)} ${f3(ky)}) translate(0 75)`); fc = ''; }
     inner += fc;
-    body += face4(C.fbl, C.fbr, C.ftr, C.ftl, cF, S.g(inner, mFront));
+    body += face4(C.fbl, C.fbr, C.ftr, C.ftl, cF, S.g(inner, mFront)) + (fcOut ? S.g(fcOut, mFront) : '');
   }
   // ---- ears: the front flaps, cut into cat ears (in the front plane, just behind the front edge)
   const earSpec = fz.ears || base.ears || [0, 0];
@@ -491,7 +493,7 @@ function scatolino(...args) {
   }
   const g = under + S.g(back + body + front + over, bodyT);
   let out = '';
-  if (o.shadow) out += S.ellipse(o.x, o.y, (W * 0.5 + 34) * SCA_K * o.s * (1 - Math.min(0.5, air / 300)), 13 * SCA_K * o.s, { fill: 'rgba(0,0,0,0.18)' });
+  if (o.shadow && pose !== 'held') out += S.ellipse(o.x, o.y, (W * 0.5 + 34) * SCA_K * o.s * (1 - Math.min(0.5, air / 300)), 13 * SCA_K * o.s, { fill: 'rgba(0,0,0,0.18)' });
   return out + place(o, g, SCA_K);
 }
 // little hats for the tea party etc. (p = top-centre point of the box, screen coords inside the authored group)
@@ -515,51 +517,57 @@ function scaHat(kind, p, lw, t, cam) {
   }
   return S.g(g, `translate(${f(p[0])} ${f(p[1] + 4)}) rotate(${f(tilt)})`);
 }
-// Lulu's shoe-box bed: the box (lid propped as a headboard), pillow, a dotted dish-towel blanket; Scatolino asleep under it
-// with only his ears out (peek 0..1 lifts his eyes over the blanket edge). bed:false → only the blanket lump + ears.
+// Lulu's shoe-box bed (≈ 240 hero units wide at s 1, front wall ≈ 53 tall, lid headboard up to ≈ 150 — the same box as
+// rig/extras.js X.shoeboxBed): pink box "SHOES", lid propped as a headboard, pillow, a dotted dish-towel blanket; Scatolino
+// asleep under it at his true size with only his ears out (peek 0..1 lifts his eyes over the edge). bed:false → only the
+// sleeping Scatolino + the blanket over him (≈ 170 wide); blanket:false → only him (ears + box, eyes when peeking), e.g.
+// between X.shoeboxBed({ part: 'back' }) and X.shoeboxBed({ part: 'front' }) (whose front part has its own blanket).
+const BED_K = 0.8;
 function scatolinoBed(o) {
-  const t = o.t || 0, lw = 9;
+  const t = o.t || 0, lw = 10;
   const peek = clamp(o.peek || 0, 0, 1);
   const breath = Math.sin(t * 2.2 + (o.seed || 0)) * 3;
+  const bed = o.bed !== false;
   let g = '';
-  const bw = 300, bh = 96;
-  if (o.bed !== false) {
-    // lid as headboard (behind), box back rim
-    g += S.path(poly([[-bw / 2 - 18, -bh - 4], [bw / 2 + 18, -bh - 4], [bw / 2 + 14, -bh - 118], [-bw / 2 - 14, -bh - 118]], 10), ol('#FF8FB1', lw));
-    g += S.path(`M${-bw / 2 - 18} ${-bh - 30} L${bw / 2 + 18} ${-bh - 30}`, ln(lw * 0.8)) + S.g(heart(0, 0, 14, '#FFFFFF', 4), `translate(${bw / 2 - 40} ${-bh - 76})`) + S.circle(bw / 2 - 80, -bh - 70, 6, { fill: '#FFFFFF', opacity: 0.8 }) + S.circle(bw / 2 - 4, -bh - 70, 6, { fill: '#FFFFFF', opacity: 0.8 });
-    g += S.path(poly([[-bw / 2, -bh], [bw / 2, -bh], [bw / 2 - 16, -bh - 26], [-bw / 2 + 16, -bh - 26]], 4), ol('#E85A8A', lw * 0.8));
-    // pillow
-    g += S.path('M-130 -118 Q-136 -150 -100 -152 L-20 -150 Q8 -148 4 -118 Q-2 -100 -40 -100 L-100 -100 Q-128 -100 -130 -118 Z', ol('#FFFFFF', lw * 0.8)) + S.path('M-112 -124 Q-60 -132 -14 -122', ln(3, '#D8DCEA'));
+  const bw = 300, bh = 66;
+  const ex = bed ? -48 : 0;                        // Scatolino's centre (bed units)
+  if (bed) {
+    g += S.path(poly([[-bw / 2 - 16, -bh - 4], [bw / 2 + 16, -bh - 4], [bw / 2 + 12, -bh - 120], [-bw / 2 - 12, -bh - 120]], 10), ol('#FF8FB1', lw));
+    g += S.path(`M${-bw / 2 - 16} ${-bh - 30} L${bw / 2 + 16} ${-bh - 30}`, ln(lw * 0.8)) + S.g(heart(0, 0, 13, '#FFFFFF', 4), `translate(${bw / 2 - 46} ${-bh - 76})`) + S.circle(bw / 2 - 84, -bh - 72, 6, { fill: '#FFFFFF', opacity: 0.8 }) + S.circle(bw / 2 - 8, -bh - 72, 6, { fill: '#FFFFFF', opacity: 0.8 });
+    g += S.path(poly([[-bw / 2, -bh], [bw / 2, -bh], [bw / 2 - 14, -bh - 22], [-bw / 2 + 14, -bh - 22]], 4), ol('#E85A8A', lw * 0.8));
+    g += S.path(`M${ex - 70} ${-bh - 22} Q${ex - 76} ${-bh - 52} ${ex - 44} ${-bh - 54} L${ex + 40} ${-bh - 52} Q${ex + 68} ${-bh - 50} ${ex + 64} ${-bh - 22} Q${ex + 58} ${-bh - 6} ${ex + 30} ${-bh - 6} L${ex - 44} ${-bh - 6} Q${ex - 68} ${-bh - 6} ${ex - 70} ${-bh - 22} Z`, ol('#FFFFFF', lw * 0.8)) + S.path(`M${ex - 56} ${-bh - 28} Q${ex} ${-bh - 36} ${ex + 50} ${-bh - 26}`, ln(3, '#D8DCEA'));
   }
-  // Scatolino under the blanket: the ears (+ eyes when peeking)
-  const ex = -62, ey = -156 - peek * 40 + breath * 0.4;
+  // Scatolino under the blanket, at his true size (authored in his own units, scaled into bed units)
+  const sk = SCA_K / BED_K;
+  const top = bed ? -bh - 30 : -40;                // blanket line
+  const sy0 = top + 34 - peek * 36 + breath * 0.3; // his box bottom
   let sc = '';
-  const earP = (sx) => { const bx = ex + sx * 52; return S.path(poly([[bx - 30, ey + 30], [bx + sx * 6, ey - 40 - breath * 0.6], [bx + 30, ey + 30]], 7), ol(SCA.front, lw)) + S.path(poly([[bx - 16, ey + 24], [bx + sx * 4, ey - 18], [bx + 16, ey + 24]], 4), { fill: SCA.ear }); };
+  const ey = -150;
+  const earP = (sx) => { const bx = sx * 52; return S.path(poly([[bx - 32, ey + 30], [bx + sx * 6, ey - 42 - breath * 0.6], [bx + 32, ey + 30]], 7), ol(SCA.front, lw / sk * 0.9)) + S.path(poly([[bx - 17, ey + 24], [bx + sx * 4, ey - 18], [bx + 17, ey + 24]], 4), { fill: SCA.ear }); };
   sc += earP(-1) + earP(1);
-  sc += S.path(poly([[ex - 84, ey + 20], [ex + 84, ey + 20], [ex + 84, ey + 110], [ex - 84, ey + 110]], 8), ol(SCA.front, lw));
+  sc += S.path(poly([[-96, ey + 22], [96, ey + 22], [96, 0], [-96, 0]], 8), ol(SCA.front, lw / sk * 0.9));
   if (peek > 0.15) {
     const k = clamp((peek - 0.15) / 0.5, 0, 1);
-    const bl = o.blink ?? blinkAt(t, 3.1, 3.3);
+    const blk = o.blink ?? blinkAt(t, 3.1, 3.3);
     const fz = o.face || (peek > 0.6 ? 'happy' : 'sleepy');
     const fd = SCA_FACE[typeof fz === 'string' ? fz : fz.name] || SCA_FACE.happy;
-    sc += S.g(scaEye(-1, { ...(fd.eye || {}) }, bl, lw, SCA.front, 1) + scaEye(1, { ...(fd.eye || {}) }, bl, lw, SCA.front, 1), `translate(${ex} ${f(ey + 128)}) scale(0.9)`, { opacity: f(k) });
+    sc += S.g(scaEye(-1, { ...(fd.eye || {}) }, blk, 9, SCA.front, 1) + scaEye(1, { ...(fd.eye || {}) }, blk, 9, SCA.front, 1), `translate(0 ${f(ey + 100 + 60)})`, { opacity: f(k) });
   }
-  g += sc;
+  g += S.g(sc, `translate(${ex} ${f(sy0)}) scale(${f3(sk)})`);
   // blanket (dish towel with dots) — the lump over him rises and falls
-  const top = -128 + (o.bed === false ? 0 : 0);
-  const bl = `M${-bw / 2 + 6} ${-bh + 10} L${-bw / 2 + 6} ${top + 26} Q${ex - 90} ${top - 2 + breath} ${ex} ${top - 12 + breath} Q${ex + 110} ${top - 4 + breath} ${bw / 2 - 10} ${top + 10} L${bw / 2 - 6} ${-bh + 10} Z`;
+  const L = bed ? -bw / 2 + 6 : -90, R = bed ? bw / 2 - 6 : 90, Lb = bed ? -bh + 6 : 0;
+  const crest = top - 10 + breath;
+  const bl = `M${L} ${Lb} L${L} ${top + 18} Q${ex - 70} ${f(crest + 6)} ${ex} ${f(crest)} Q${ex + 80} ${f(crest + 6)} ${R} ${top + 10} L${R} ${Lb} Z`;
   let dots = '';
-  for (let i = 0; i < 14; i++) dots += S.circle(-bw / 2 + 20 + (i % 7) * 42 + (Math.floor(i / 7) % 2) * 20, top + 18 + Math.floor(i / 7) * 34, 7, { fill: '#FFFFFF', opacity: 0.85 });
-  g += clipped(bl, '#7FB8FF', dots + S.path(`M${-bw / 2} ${top + 50} L${bw / 2} ${top + 50}`, ln(4, '#5A90D8', 0.5)), lw);
-  g += S.path(`M${-bw / 2 + 12} ${top + 34} Q${ex - 90} ${top + 6 + breath} ${ex} ${top - 4 + breath} Q${ex + 110} ${top + 4 + breath} ${bw / 2 - 16} ${top + 18}`, ln(6, '#FFFFFF', 0.75));
-  if (o.bed !== false) {
-    // box front
-    g += S.path(poly([[-bw / 2 - 6, 0], [bw / 2 + 6, 0], [bw / 2, -bh], [-bw / 2, -bh]], 6), ol('#FF8FB1', lw)) + S.path(`M${-bw / 2 + 20} -20 L${bw / 2 - 20} -20`, ln(4, '#E85A8A', 0.6));
-    g += T('SHOES', 0, -bh / 2 + 4, 40, '#FFFFFF', { stroke: LINE, 'stroke-width': 6, 'paint-order': 'stroke', 'letter-spacing': 2 }) + S.circle(-112, -bh / 2 - 8, 7, { fill: '#FFFFFF', opacity: 0.8 }) + S.circle(112, -bh / 2 - 8, 7, { fill: '#FFFFFF', opacity: 0.8 });
+  for (let i = 0; i < 12; i++) dots += S.circle(L + 18 + (i % 6) * ((R - L - 20) / 5) + (Math.floor(i / 6) % 2) * 18, top + 16 + Math.floor(i / 6) * 28, 6, { fill: '#FFFFFF', opacity: 0.85 });
+  if (o.blanket !== false) g += clipped(bl, '#7FB8FF', dots, lw) + S.path(`M${L + 6} ${top + 26} Q${ex - 70} ${f(crest + 16)} ${ex} ${f(crest + 10)} Q${ex + 80} ${f(crest + 16)} ${R - 6} ${top + 20}`, ln(5, '#FFFFFF', 0.75));
+  if (bed) {
+    g += S.path(poly([[-bw / 2 - 6, 0], [bw / 2 + 6, 0], [bw / 2, -bh], [-bw / 2, -bh]], 6), ol('#FF8FB1', lw));
+    g += T('SHOES', 0, -bh / 2 + 12, 34, '#FFFFFF', { stroke: LINE, 'stroke-width': 6, 'paint-order': 'stroke', 'letter-spacing': 2 }) + S.circle(-110, -bh / 2, 6, { fill: '#FFFFFF', opacity: 0.8 }) + S.circle(110, -bh / 2, 6, { fill: '#FFFFFF', opacity: 0.8 });
   }
-  if (peek < 0.5) g += zzz(ex + 70, ey - 50, t, 1 - peek * 2, 40);
-  let out = o.shadow !== false && o.bed !== false ? S.ellipse(o.x, o.y, 170 * SCA_K * 1.0 * o.s, 14 * o.s * SCA_K, { fill: 'rgba(0,0,0,0.16)' }) : '';
-  return out + place(o, g, SCA_K * 1.0);
+  if (peek < 0.5) g += zzz(ex + 60, top - 70, t, 1 - peek * 2, 32);
+  const out = o.shadow !== false && bed ? S.ellipse(o.x, o.y, 160 * BED_K * o.s, 12 * o.s * BED_K, { fill: 'rgba(0,0,0,0.16)' }) : '';
+  return out + place(o, g, BED_K);
 }
 
 // ====================================================================== PANCAKINI PINGUINO — the pancake-stack penguin (Rare)
@@ -624,13 +632,14 @@ function pancakini(...args) {
   pads.forEach((p, i) => {
     const { x, hw, top, bot } = p, mid = (top + bot) / 2;
     const d = `M${f(x - hw)} ${f(top)} Q${f(x)} ${f(top + E * 2)} ${f(x + hw)} ${f(top)} Q${f(x + hw + 8)} ${f(mid)} ${f(x + hw - 2)} ${f(bot)} Q${f(x)} ${f(bot + E * 2)} ${f(x - hw + 2)} ${f(bot)} Q${f(x - hw - 8)} ${f(mid)} ${f(x - hw)} ${f(top)} Z`;
-    let inner = '';
+    // fill, browned underside (an explicit lower-half shape: no clip path), bubbles, sheen, outline
+    g += S.path(d, { fill: PAN.side });
     if (lod) {
-      inner += S.path(`M${f(x - hw - 10)} ${f(mid + 4)} Q${f(x)} ${f(mid + 4 + E * 2)} ${f(x + hw + 10)} ${f(mid + 4)} L${f(x + hw + 10)} ${f(bot + 30)} L${f(x - hw - 10)} ${f(bot + 30)} Z`, { fill: PAN.sideDk });
-      inner += S.path(`M${f(x - hw * 0.8)} ${f(top + 9)} Q${f(x - hw * 0.4)} ${f(top + 15)} ${f(x - hw * 0.05)} ${f(top + 16)}`, ln(4, '#FFFFFF', 0.4));
-      for (let j = 0; j < 3; j++) inner += S.circle(x - hw * 0.55 + j * hw * 0.55 + hash(i * 7 + j) * 10, mid + 2 + hash(i * 3 + j) * 4, 2.4, { fill: PAN.rim, opacity: 0.5 });
+      g += S.path(`M${f(x - hw - 4)} ${f(mid + 4)} Q${f(x)} ${f(mid + 4 + E * 2)} ${f(x + hw + 4)} ${f(mid + 4)} Q${f(x + hw + 5)} ${f((mid + bot) / 2 + 2)} ${f(x + hw - 2)} ${f(bot)} Q${f(x)} ${f(bot + E * 2)} ${f(x - hw + 2)} ${f(bot)} Q${f(x - hw - 5)} ${f((mid + bot) / 2 + 2)} ${f(x - hw - 4)} ${f(mid + 4)} Z`, { fill: PAN.sideDk });
+      g += S.path(`M${f(x - hw * 0.8)} ${f(top + 9)} Q${f(x - hw * 0.4)} ${f(top + 15)} ${f(x - hw * 0.05)} ${f(top + 16)}`, ln(4, '#FFFFFF', 0.4));
+      for (let j = 0; j < 3; j++) g += S.circle(x - hw * 0.55 + j * hw * 0.55 + hash(i * 7 + j) * 10, mid + 2 + hash(i * 3 + j) * 4, 2.4, { fill: PAN.rim, opacity: 0.5 });
     }
-    g += clipped(d, PAN.side, inner, lw);
+    g += S.path(d, ol('none', lw));
   });
   // top face of the head pancake
   g += S.ellipse(topP.x, topP.top + 2, topP.hw - 1, E + 2, ol(PAN.top, lw));
@@ -1110,9 +1119,9 @@ function frigorifero(...args) {
     inn += S.rect(-60, iy0 + 6, 120, 22, 8, { fill: FRG.light, stroke: LINE, 'stroke-width': 4 });
     if (lod) inn += frgFood(iw - 110, iy0, iy1, lw, t);
     // food being eaten (behind the teeth)
-    if (o.food && eatK != null && eatK < 0.98) {
+    if (o.food && eatK != null && eatK >= 0.55 && eatK < 0.98) {
       const k = clamp(eatK, 0, 1);
-      const fx = lerp(dir * 420, 0, ease.inOut(clamp(k / 0.8, 0, 1))), fy = lerp(iy0 - 220, (iy0 + iy1) / 2, ease.inOut(clamp(k / 0.8, 0, 1)));
+      const fx = lerp(dir * 520, 0, ease.inOut(clamp(k / 0.8, 0, 1))), fy = lerp(iy0 - 260, (iy0 + iy1) / 2, ease.inOut(clamp(k / 0.8, 0, 1)));
       inn += S.g(o.food, `translate(${f(fx)} ${f(fy)}) scale(${f(lerp(1, 0.35, clamp((k - 0.5) / 0.4, 0, 1)))})`);
     }
     // the tongue resting on the bottom, flopping out as the jaw opens wide
@@ -1121,6 +1130,12 @@ function frigorifero(...args) {
     inn += S.path(`M-60 ${iy0 + 28} L${-iw / 2} ${iy1} L${iw / 2} ${iy1} L60 ${iy0 + 28} Z`, { fill: FRG.light, opacity: 0.22 });
     const cl = cid('fi');
     fr += S.clipDef(cl, S.rect(-iw / 2, iy0, iw, iy1 - iy0, 18)) + S.g(inn, null, { 'clip-path': `url(#${cl})` }) + S.rect(-iw / 2, iy0, iw, iy1 - iy0, 18, ol('none', lw * 0.8));
+  }
+  // the food on its way into the mouth (outside the fridge, not clipped yet)
+  if (o.food && eatK != null && eatK < 0.55) {
+    const k = clamp(eatK, 0, 1);
+    const fx = lerp(dir * 520, 0, ease.inOut(clamp(k / 0.8, 0, 1))), fy = lerp(iy0 - 260, (iy0 + iy1) / 2, ease.inOut(clamp(k / 0.8, 0, 1)));
+    fr += S.g(o.food, `translate(${f(fx)} ${f(fy)}) rotate(${f(k * 200)}) scale(${f(lerp(1, 0.35, clamp((k - 0.5) / 0.4, 0, 1)))})`);
   }
   // upper ice-cube teeth hanging from the freezer section
   if (open > 0.02) for (let i = 0; i < 6; i++) fr += iceTooth(-iw / 2 + 44 + i * ((iw - 88) / 5), iy0 - 4, 56, 64 + (i % 2) * 14, false, lw);
@@ -1234,8 +1249,10 @@ function lampadina(...args) {
   const gc = [bulbX + ax * 1000, bulbY + ay * 1000];       // globe centre
   if (glow > 0) {
     const fl = 1 + 0.03 * Math.sin(t * 23) * glow;
-    for (const [k, op] of [[2.3, 0.035], [1.95, 0.05], [1.68, 0.07], [1.46, 0.09], [1.28, 0.12], [1.14, 0.15]]) back += S.circle(gc[0], gc[1], R * k * fl, { fill: SNL.halo, opacity: f(op * glow) });
-    if (o.pool) back += S.ellipse(gc[0] - 200, 0, 2200, 220, { fill: SNL.halo, opacity: f(0.2 * glow) }) + S.ellipse(gc[0] - 200, 0, 1400, 140, { fill: SNL.halo, opacity: f(0.18 * glow) });
+    // cheap glow: a few stacked translucent discs (one ring path each, so overlaps don't double-paint the centre)
+    const rs = [2.2, 1.72, 1.4, 1.16].map((k) => R * k * fl);
+    for (let i = 0; i < rs.length; i++) back += S.path(ring(gc[0], gc[1], rs[i]) + (i < rs.length - 1 ? ring(gc[0], gc[1], rs[i + 1]) : ''), { fill: SNL.halo, 'fill-rule': 'evenodd', opacity: f([0.06, 0.11, 0.17, 0.24][i] * glow) });
+    if (o.pool) back += S.ellipse(gc[0] - 200, 0, 1900, 180, { fill: SNL.halo, opacity: f(0.26 * glow) });
   }
   // ---- eye stalks (far one behind the head)
   const headX = -930, headY = -700 + hb;
@@ -1560,7 +1577,7 @@ function parmBreath(k, t, lw, lod) {
   let g = '';
   const cs = [];
   for (let i = 0; i < 8; i++) { const u = (t * 0.9 + i / 8) % 1; cs.push([620 + u * 1500 * k, 60 + Math.sin(i * 2.1 + t * 2) * 140 * u + u * 160, (60 + 230 * u) * k]); }
-  g += S.g(puffs(cs, '#FFFDF2', lw * 0.6, SPG.parmDk), null, { opacity: f(0.8 * k) });
+  g += S.g(puffs(cs, '#FFFDF2', lw * 0.8, '#C9B680'), null, { opacity: f(0.9 * k) });
   const N = lod ? 40 : 14;
   for (let i = 0; i < N; i++) {
     const u = (t * 1.3 + hash(i * 1.37)) % 1, sp = (hash(i * 4.1) - 0.5) * 2;
@@ -1713,7 +1730,7 @@ function spaghettone(...args) {
   const B = dragonBody(pts, z, o, lw, sil, t, lod);
   let wingB = '', wingF = '';
   if (o.wings && pose !== 'peek' && pose !== 'slurp') {
-    const wi = Math.min(pts.length - 1, Math.round(pts.length * 0.1));
+    const wi = Math.min(pts.length - 1, Math.round(pts.length * (pose === 'fly' ? 0.17 : 0.1)));
     const fl = pose === 'fly' ? Math.sin(t * 3.2) : 0.3 * Math.sin(t * 1.5);
     // attach on the screen-upper edge of the neck
     const up = B.E.L[wi][1] < B.E.R[wi][1] ? B.E.L[wi] : B.E.R[wi];
@@ -1722,7 +1739,7 @@ function spaghettone(...args) {
     const sx0 = tx >= 0 ? 1 : -1;
     const wing = (near) => {
       const sy = lerp(0.3, 1, (fl + 1) / 2) * (near ? 1 : 0.86);
-      const k = (o.wingScale ?? 1.45) * (near ? 1 : 0.85);
+      const k = (o.wingScale ?? (pose === 'fly' ? 1.9 : 1.45)) * (near ? 1 : 0.85);
       return S.g(basilWing(near, lw, sil, lod), `translate(${f(up[0] + (near ? -sx0 * 30 : sx0 * 70))} ${f(up[1] + 40)}) scale(${f3(sx0 * k)} ${f3(sy * k)}) rotate(${near ? -6 : -24})`);
     };
     const wl = z ? (z[wi] >= 0 ? 'front' : 'back') : 'front';
@@ -1950,16 +1967,16 @@ function pizzapollo(...args) {
   const wing = (sx) => {
     let w = S.path('M0 0 L110 -40 Q124 -10 110 20 Z', ol('#FFC94A', lw)) + S.path('M108 -42 Q128 -10 112 22', ln(lw * 2.4, '#D98A3A'));
     if (lod) w += S.circle(50, -6, 11, { fill: '#E04A3A' }) + S.circle(84, -16, 9, { fill: '#E04A3A' }) + S.circle(80, 10, 8, { fill: '#E04A3A' });
-    return S.g(w, `translate(${sx * 60} ${-120 + bob}) scale(${sx} 1) rotate(${f(-20 - flap)})`);
+    return S.g(w, `translate(${sx * 64} ${-96 + bob}) scale(${sx} 1) rotate(${f(14 - flap)})`);
   };
   g += wing(1);
   g += S.ellipse(0, -110 + bob, 80, 74, ol(o.col, lw));
   if (lod) g += S.path(`M-60 ${-150 + bob} Q-30 ${-180 + bob} 10 ${-182 + bob}`, ln(12, '#FFFFFF', 0.6));
   // comb, beak, wattle, eyes
   g += puffs([[-14, -188 + bob, 16], [6, -194 + bob, 18], [24, -184 + bob, 14]], '#FF4D4D', lw);
-  g += S.path(`M-90 ${-124 + bob} L-60 ${-136 + bob} L-60 ${-110 + bob} Z`, ol('#FF9A2E', lw * 0.8)) + S.ellipse(-64, -98 + bob, 9, 14, ol('#FF4D4D', lw * 0.6));
+  g += S.path(`M-104 ${-132 + bob} L-70 ${-146 + bob} L-70 ${-118 + bob} Z`, ol('#FF9A2E', lw * 0.8)) + S.ellipse(-72, -106 + bob, 9, 14, ol('#FF4D4D', lw * 0.6));
   const bl = blinkAt(t, 41, 2.9);
-  g += bl > 0.6 ? S.path(`M-44 ${-140 + bob} L-26 ${-140 + bob}`, ln(lw)) : S.circle(-34, -142 + bob, 10, { fill: LINE }) + (lod ? S.circle(-37, -146 + bob, 3.5, { fill: '#FFFFFF' }) : '');
+  g += bl > 0.6 ? S.path(`M-50 ${-150 + bob} L-32 ${-150 + bob}`, ln(lw)) : S.circle(-40, -152 + bob, 10, { fill: LINE }) + (lod ? S.circle(-43, -156 + bob, 3.5, { fill: '#FFFFFF' }) : '');
   g += wing(-1).replace('scale(-1 1)', 'scale(-1 1)');
   const sh = o.shadow ? S.ellipse(0, 0, 90, 12, { fill: 'rgba(0,0,0,0.15)' }) : '';
   return place(o, sh + g, 1, o.flip);
@@ -2088,22 +2105,29 @@ const RARITY = { Common: '#B8BEC8', Rare: '#3D8BFF', Epic: '#A24BFF', Legendary:
 const RAINBOW = ['#FF3D6E', '#FFB020', '#FFE14D', '#3BD16F', '#3D8BFF', '#A24BFF'];
 const FN = {};
 // name / chant / rarity / $ per second / height in hero units at s 1 (hero = 950) / w (bbox width at s 1)
-const ALL = {
-  scatolino:   { name: 'Scatolino Gattolino', chant: 'Scatolino... GATTOLINO!', rarity: 'Common', perSec: 1, h: 115, w: 150 },
-  pancakini:   { name: 'Pancakini Pinguino', chant: 'Pancakini... PINGUINO!', rarity: 'Rare', perSec: 25, h: 300, w: 260 },
-  calzino:     { name: 'Calzino Volante', chant: 'Calzino... VOLANTE!', rarity: 'Epic', perSec: 300, h: 260, w: 470 },
-  frigorifero: { name: 'Frigorifero Rex', chant: 'Frigorifero... REX!', rarity: 'Legendary', perSec: 2500, h: 1520, w: 1250 },
-  lampadina:   { name: 'Lampadina Lumacona', chant: 'Lampadina... LUMACONA!', rarity: 'Mythic', perSec: 40000, h: 2090, w: 2700 },
-  spaghettone: { name: 'Spaghettone Dragone', chant: 'Spaghettone... DRAGONE!', rarity: 'SECRET', perSec: 1000000, h: 2400, w: 5200 },
-  spaghettino: { name: 'Spaghettino', chant: 'Spaghettino.', rarity: 'SECRET', perSec: 1, h: 150, w: 190 },
-  tostapane:   { name: 'Tostapane Tigrino', chant: 'Tostapane... TIGRINO!', rarity: 'Common', perSec: 5, h: 190, w: 260 },
-  gommarello:  { name: 'Gommarello', chant: 'GOMMARELLO!', rarity: 'Common', perSec: 2, h: 160, w: 170 },
-  pizzapollo:  { name: 'Pizzapollo', chant: 'Pizza... POLLO!', rarity: 'Rare', perSec: 15, h: 230, w: 300 },
-  ombrellino:  { name: 'Ombrellino Fenicottero', chant: 'Ombrellino... FENICOTTERO!', rarity: 'Rare', perSec: 40, h: 420, w: 280 },
-  cactusko:    { name: 'Cactusko', chant: 'CACTUSKO!', rarity: 'Epic', perSec: 150, h: 260, w: 220 },
+// bounding boxes at s 1 of the default / 'card' pose, relative to (x, y) — measured with the browser (getBBox)
+const BBOX = {
+  scatolino: [-51, -114, 52, 10], pancakini: [-129, -293, 131, 6], calzino: [-247, -285, 194, -41], frigorifero: [-451, -1500, 939, 39],
+  lampadina: [-1200, -2048, 1317, 40], spaghettone: [-1825, -2741, 1015, 147], spaghettino: [-63, -149, 62, 3], tostapane: [-130, -208, 170, 0],
+  gommarello: [-77, -186, 83, -23], pizzapollo: [-186, -213, 186, -4], ombrellino: [-179, -420, 119, 0], cactusko: [-118, -309, 109, 0],
 };
-for (const [k, v] of Object.entries(ALL)) { v.key = k; v.height = v.h / 950; v.color = RARITY[v.rarity]; }
-const SIZE = Object.fromEntries(Object.entries(ALL).map(([k, v]) => [k, { w: v.w, h: v.h }]));
+const ALL = {
+  scatolino:   { name: 'Scatolino Gattolino', chant: 'Scatolino... GATTOLINO!', rarity: 'Common', perSec: 1 },
+  pancakini:   { name: 'Pancakini Pinguino', chant: 'Pancakini... PINGUINO!', rarity: 'Rare', perSec: 25 },
+  calzino:     { name: 'Calzino Volante', chant: 'Calzino... VOLANTE!', rarity: 'Epic', perSec: 300 },
+  frigorifero: { name: 'Frigorifero Rex', chant: 'Frigorifero... REX!', rarity: 'Legendary', perSec: 2500 },
+  lampadina:   { name: 'Lampadina Lumacona', chant: 'Lampadina... LUMACONA!', rarity: 'Mythic', perSec: 40000 },
+  spaghettone: { name: 'Spaghettone Dragone', chant: 'Spaghettone... DRAGONE!', rarity: 'SECRET', perSec: 1000000 },
+  spaghettino: { name: 'Spaghettino', chant: 'Spaghettino.', rarity: 'SECRET', perSec: 1 },
+  tostapane:   { name: 'Tostapane Tigrino', chant: 'Tostapane... TIGRINO!', rarity: 'Common', perSec: 5 },
+  gommarello:  { name: 'Gommarello', chant: 'GOMMARELLO!', rarity: 'Common', perSec: 2 },
+  pizzapollo:  { name: 'Pizzapollo', chant: 'Pizza... POLLO!', rarity: 'Rare', perSec: 15 },
+  ombrellino:  { name: 'Ombrellino Fenicottero', chant: 'Ombrellino... FENICOTTERO!', rarity: 'Rare', perSec: 40 },
+  cactusko:    { name: 'Cactusko', chant: 'CACTUSKO!', rarity: 'Epic', perSec: 150 },
+};
+for (const [k, v] of Object.entries(ALL)) { const b = BBOX[k]; v.h = -b[1]; v.w = b[2] - b[0]; v.cx = (b[0] + b[2]) / 2; v.bbox = b; }
+for (const [k, v] of Object.entries(ALL)) { v.key = k; v.height = Math.round((v.h / 950) * 100) / 100; v.color = RARITY[v.rarity]; }
+const SIZE = Object.fromEntries(Object.entries(ALL).map(([k, v]) => [k, { w: v.w, h: v.h, cx: v.cx, bbox: v.bbox }]));
 const KEYS = Object.keys(ALL);
 const CROWD = ['tostapane', 'gommarello', 'pizzapollo', 'ombrellino', 'cactusko'];
 
@@ -2140,29 +2164,77 @@ const anchor = (key, opts, which = 'coin') => anchors(key, opts)[which];
 // per-creature anchor offsets (hero units at s 1, relative to the feet), given the pose opts
 const AN = {};
 // fitScale(key, w, h) → the s that fits the creature's default bbox inside w × h
-function fitScale(key, w, h, pad = 0.9) { const z = ALL[key]; return Math.min((w * pad) / z.w, (h * pad) / z.h); }
-// fit(key, { x, y, w, h, t, ...opts }) — draws the creature fitted in a box: (x, y) = box bottom-centre
+function fitScale(key, w, h, pad = 0.9) { const b = BBOX[key]; return Math.min((w * pad) / (b[2] - b[0]), (h * pad) / (b[3] - b[1])); }
+// fit(key, { x, y, w, h, t, ...opts }) — draws the creature fitted and centred in a box whose bottom-centre is (x, y)
+// (pose 'card' unless you pass another; scale: extra factor; shadow off by default)
 function fit(key, opts = {}) {
-  const { x = 0, y = 0, w = 220, h = 200, ...rest } = opts;
-  const s = fitScale(key, w, h) * (rest.scale || 1);
-  return draw(key, { pose: 'card', shadow: false, ...rest, x, y: y - h * 0.05, s, card: true });
+  const { x = 0, y = 0, w = 220, h = 200, scale = 1, ...rest } = opts;
+  const b = BBOX[key];
+  const s = fitScale(key, w, h) * scale;
+  const bh = (b[3] - b[1]) * s;
+  return draw(key, { pose: 'card', shadow: false, ...rest, x: x - ((b[0] + b[2]) / 2) * s * (rest.flip ? -1 : 1), y: y - (h - bh) / 2 - b[3] * s, s });
 }
 
 // ====================================================================== exports
 const IMPL = { scatolino, pancakini, calzino, frigorifero, lampadina, spaghettone, spaghettino, tostapane, gommarello, pizzapollo, ombrellino, cactusko };
-for (const k of KEYS) FN[k] = IMPL[k] || placeholder(k);
+// pose normalisation: every creature accepts any pose name — unknown poses fall back to its idle; the kit's 'idle',
+// 'held' (carried over someone's head), 'scared' and 'happy' map to a pose + face
+const POSES = {
+  scatolino: { def: 'stand', known: ['stand', 'walk', 'hop', 'sit', 'wave', 'sleep', 'belt', 'card', 'held'], scared: 'scared', happy: 'joy', held: 'shocked' },
+  pancakini: { def: 'stand', known: ['stand', 'waddle', 'wave', 'slide', 'belt', 'card'], scared: 'scared', happy: 'joy', held: 'shocked', alias: { walk: 'waddle' } },
+  calzino: { def: 'fly', known: ['fly', 'dive', 'hang', 'curl', 'belt', 'card'], scared: 'shocked', happy: 'joy', held: 'shocked' },
+  frigorifero: { def: 'stand', known: ['stand', 'stomp', 'roar', 'belt', 'card'], scared: 'shocked', happy: 'happy', held: 'shocked', alias: { walk: 'stomp' } },
+  lampadina: { def: 'glide', known: ['glide', 'stand', 'card'], scared: 'surprised', happy: 'happy', held: 'surprised', alias: { walk: 'glide' } },
+  spaghettone: { def: 'sit', known: ['sit', 'fly', 'coil', 'perch', 'squeeze', 'slurp', 'peek', 'card'], scared: 'surprised', happy: 'happy', held: 'surprised' },
+  spaghettino: { def: 'sit', known: ['sit', 'mug', 'fly', 'card'], scared: 'shocked', happy: 'joy', held: 'shocked' },
+};
+for (const k of CROWD) POSES[k] = { def: 'idle', known: ['idle', 'walk'] };
+function normPose(k, o) {
+  const P = POSES[k];
+  if (!P) return o;
+  let pose = o.pose;
+  if (pose == null) return o;
+  if (P.alias && P.alias[pose]) pose = P.alias[pose];
+  if ((pose === 'scared' || pose === 'happy' || pose === 'held') && !P.known.includes(pose)) {
+    if (o.face == null && P[pose]) o = { ...o, face: P[pose] };
+    if (pose === 'held') o = { ...o, shadow: false };
+    pose = P.def;
+  }
+  if (!P.known.includes(pose)) pose = P.def;
+  return pose === o.pose ? o : { ...o, pose };
+}
+for (const k of KEYS) { const fn = IMPL[k]; FN[k] = fn ? (...args) => fn(normPose(k, A(args))) : placeholder(k); }
 AN.scatolino = (o) => {
   const k = SCA_K;
   if (o.pose === 'sleep') return { head: [-62 * k, -170 * k], mouth: [-62 * k, -120 * k], belt: [0, 0] };
   const hop = o.pose === 'hop' && o.hop != null ? 150 * 4 * clamp((o.hop - 0.2) / 0.62, 0, 1) * (1 - clamp((o.hop - 0.2) / 0.62, 0, 1)) : 0;
   const lift = o.pose === 'sit' ? -26 : 0;
-  return { head: [0, (-262 - hop - lift * 0) * k + lift * k], mouth: [-10 * k, (-100 - hop + lift) * k], belt: [0, 0], center: [0, (-120 - hop) * k] };
+  const tn = clamp(o.turn ?? (o.pose === 'walk' ? -0.72 : o.pose === 'card' ? -0.28 : -0.32), -1, 1) * (o.flip ? -1 : 1), fxm = 80 * Math.sin((tn * 52 * Math.PI) / 180) * (o.flip ? -1 : 1);
+  return { head: [0, (-262 - hop) * k + lift * k], mouth: [fxm * k, (-86 - hop + lift) * k], belt: [0, 0], center: [0, (-120 - hop) * k] };
 };
+AN.pancakini = (o) => (o.pose === 'slide' ? { head: [-190, -150], mouth: [-230, -80], center: [40, -90] } : { head: [0, -298], mouth: [0, -184], center: [0, -140] });
+AN.calzino = (o) => (o.pose === 'hang' ? { head: [0, -40], mouth: [0, 300], center: [0, 170] } : o.pose === 'curl' ? { head: [0, -200], mouth: [-60, -90], center: [0, -90] } : { head: [-40, -290], mouth: [-170, -112], center: [0, -140] });
+AN.frigorifero = (o) => ({ head: [-40, -1390], mouth: [-50, -1000], center: [0, -800] });
+AN.lampadina = (o) => ({ head: [480, -1910], mouth: [-1075, -505], center: [200, -900] });
+AN.spaghettone = (o) => {
+  const p = o.pose;
+  if (p === 'fly') return { head: [-1850, -560], mouth: [-2350, -170], center: [0, 0] };
+  if (p === 'coil') { const r = { rise: 700, ...(o.ring || {}) }; return { head: [-560, -r.rise - 1400], mouth: [-1150, -r.rise - 980], center: [0, 0] }; }
+  if (p === 'perch') return { head: [-620, -2120], mouth: [-1200, -1700], center: [0, -400] };
+  if (p === 'squeeze' || p === 'slurp' || p === 'peek') return { head: [0, -500], mouth: [-300, 0], center: [0, 0] };
+  return { head: [-860, -2200], mouth: [-1350, -1740], center: [0, -1000] };
+};
+AN.spaghettino = (o) => ({ head: [0, o.pose === 'mug' ? -160 : -150], mouth: [0, o.pose === 'mug' ? -70 : -62], center: [0, -80] });
+AN.tostapane = () => ({ head: [0, -205], mouth: [0, -78] });
+AN.gommarello = () => ({ head: [0, -160], mouth: [-4, -56] });
+AN.pizzapollo = () => ({ head: [0, -212], mouth: [-88, -132] });
+AN.ombrellino = () => ({ head: [-110, -430], mouth: [-160, -248] });
+AN.cactusko = () => ({ head: [0, -310], mouth: [0, -160] });
 const DEFS = '';
 module.exports = {
-  ALL, INFO: ALL, SIZE, KEYS, CROWD, RARITY, RAINBOW, DEFS,
+  ALL, INFO: ALL, SIZE, BBOX, KEYS, CROWD, RARITY, RAINBOW, DEFS,
   draw, anchor, anchors, fit, fitScale, speaking, scatolinoFace, blinkAt,
   ...FN,
   scatolinoBed: (opts) => scatolinoBed(A([opts], { pose: 'sleep' })),
-  SCA_FACE, boxCam, syrupTrail, plainSock, toothMarks, slimeTrail, crowd, CROWD_COLS, spineFrom, tubeEdges, tubePath,
+  SCA_FACE, POSES, boxCam, syrupTrail, plainSock, toothMarks, slimeTrail, crowd, CROWD_COLS, spineFrom, tubeEdges, tubePath,
 };

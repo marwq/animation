@@ -55,7 +55,7 @@ function tag(key, x, y, s = 1, extra = '') {
 // ---------------------------------------------------------------- sheets
 const SHEET = {};
 SHEET.lineup = () => {
-  const W = 5000, H = 2050, G = 1720, s = 0.6;
+  const W = 5900, H = 2050, G = 1720, s = 0.6;
   let o = bg(W, H) + TITLE('BRAINROTS — LINE-UP AT THE SAME SCALE AS YOU', W / 2, 96) + LBL('rig/brainrots.js · BR.<key>({ x, y, s, t, ... }) · (x, y) = feet · s = the same s as the actors (here 0.6) · heights in hero units', W / 2, 150, 32, '#6A5A7A');
   o += `<rect x="0" y="${G}" width="${W}" height="${H - G}" fill="#EADCC4"/><rect x="0" y="${G}" width="${W}" height="8" fill="${LINE}" opacity="0.25"/>`;
   // height ruler
@@ -67,20 +67,20 @@ SHEET.lineup = () => {
   const put = (key, dx, opts = {}, lab = true) => { x += dx; o += BR.draw(key, { x, y: G, s, t, ...opts }); if (lab) o += tag(key, x + (opts.labDx || 0), G + 70, 0.95); };
   put('scatolino', 70);
   o += LBL('(fits in a hood)', x, G + 210, 24, '#9A8A70');
-  put('spaghettino', 190);
+  put('spaghettino', 290);
   x += 140; ['tostapane', 'gommarello', 'pizzapollo', 'ombrellino', 'cactusko'].forEach((k, i) => { o += BR.draw(k, { x: x + i * 170, y: G, s, t }); o += LBL(BR.ALL[k].name.split(' ')[0], x + i * 170, G + 70 + (i % 2) * 40, 24); });
   o += LBL('crowd fodder (Common–Epic)', x + 340, G + 170, 26, '#6A5A7A');
   x += 4 * 170;
   put('pancakini', 250);
   put('calzino', 300, { pose: 'fly' });
   put('frigorifero', 520);
-  x += 450; o += BR.lampadina({ x: x + 330, y: G, s, t, glow: 0.85, pool: false }); o += tag('lampadina', x + 330, G + 70, 0.95);
-  x += 1080;
-  o += BR.spaghettone({ x: x + 400, y: G, s: s * 0.92, t, pose: 'sit' }); o += tag('spaghettone', x + 400, G + 70, 0.95, ' (sitting)');
+  x = W - 2240; o += BR.lampadina({ x, y: G, s, t, glow: 0.85, pool: false }); o += tag('lampadina', x - 150, G + 70, 0.95);
+  x = W - 720;
+  o += BR.spaghettone({ x, y: G, s, t, pose: 'sit' }); o += tag('spaghettone', x, G + 70, 0.95, ' (sitting)');
   return { W, H, svg: o };
 };
 SHEET.expressions = () => {
-  const W = 3600, H = 3420;
+  const W = 3600, H = 3620;
   let o = bg(W, H) + TITLE('SCATOLINO GATTOLINO — FACES, POSES, STATES', W / 2, 96) + LBL('BR.scatolino({ x, y, s, t, pose, face, look, turn, flip, flat, wet, dusty, hat, squeak, ... }) — tiny: 115 tall at s 1 (0.12 × the hero). Shown at s 3.2.', W / 2, 150, 30, '#6A5A7A');
   const s = 3.2, t = 1.0;
   const faces = ['happy', 'neutral', 'joy', 'curious', 'sad', 'crying', 'tired', 'determined', 'proud', 'sleepy', 'asleep', 'shocked', 'scared', 'love', 'excited', 'polite', 'smug', 'confused'];
@@ -89,25 +89,25 @@ SHEET.expressions = () => {
     const cx = 230 + (i % 9) * 380, cy = 690 + Math.floor(i / 9) * 600;
     o += BR.scatolino({ x: cx, y: cy, s, t, face: fc, blink: 0 }) + LBL(fc, cx, cy + 62, 32);
   });
-  o += panel(40, 1510, W - 80, 960, 'POSES  (pose: stand · walk · hop · sit · wave · belt · card · sleep)');
+  o += panel(40, 1510, W - 80, 1060, "POSES  (pose: stand · walk · hop · sit · wave · belt · card · held · sleep)");
   const row1 = [
     ['stand', { pose: 'stand' }], ['walk t+0', { pose: 'walk', t: 0.0 }], ['walk t+0.1', { pose: 'walk', t: 0.11 }], ['walk ×flip', { pose: 'walk', t: 0.2, flip: true }],
-    ['hop 0.1', { pose: 'hop', hop: 0.1 }], ['hop 0.5', { pose: 'hop', hop: 0.5 }], ['hop 0.9', { pose: 'hop', hop: 0.9 }], ['sit', { pose: 'sit' }], ['wave', { pose: 'wave', face: 'joy' }],
+    ['hop 0.1', { pose: 'hop', hop: 0.1 }], ['hop 0.32', { pose: 'hop', hop: 0.32 }], ['hop 0.9', { pose: 'hop', hop: 0.9 }], ['sit', { pose: 'sit' }], ['wave', { pose: 'wave', face: 'joy' }],
   ];
-  row1.forEach(([lab, op], i) => { const cx = 230 + i * 380, cy = 2010; o += BR.scatolino({ x: cx, y: cy, s, t, blink: 0, ...op }) + LBL(lab, cx, cy + 62, 30); });
+  row1.forEach(([lab, op], i) => { const cx = 230 + i * 380, cy = 2040; o += BR.scatolino({ x: cx, y: cy, s, t, blink: 0, ...op }) + LBL(lab, cx, cy + 62, 30); });
   const row2 = [
     ['belt (looks around)', { pose: 'belt' }], ['card', { pose: 'card' }], ['turn 0', { turn: 0 }], ['turn +0.6', { turn: 0.6 }], ['look up-right', { look: [0.8, -0.6], face: 'curious' }],
-    ['squeak 0.8 (speaking)', { squeak: 0.8, face: 'curious' }], ['sleep (bed)', { pose: 'sleep' }], ['sleep peek 1', { pose: 'sleep', peek: 1 }],
+    ['squeak 0.8 (speaking)', { squeak: 0.8, face: 'curious' }], ['held (dangling)', { pose: 'held' }], ['sleep (bed)', { pose: 'sleep' }], ['sleep peek 1', { pose: 'sleep', peek: 1 }],
   ];
-  row2.forEach(([lab, op], i) => { const cx = 230 + i * 420 + (i > 5 ? 40 : 0), cy = 2390; o += BR.scatolino({ x: cx, y: cy, s: op.pose === 'sleep' ? s * 0.8 : s, t, blink: 0, ...op }) + LBL(lab, cx, cy + 50, 28); });
-  o += panel(40, 2500, W - 80, 880, 'STATES  (flat · wet · dusty · hat · crumple) + next to the hero');
+  row2.forEach(([lab, op], i) => { const cx = 210 + i * 370 + (i > 6 ? 30 : 0), cy = 2490; o += BR.scatolino({ x: cx, y: cy, s: op.pose === 'sleep' ? s * 0.62 : s, t, blink: 0, ...op }) + LBL(lab, cx, cy + 50, 26); });
+  o += panel(40, 2600, W - 80, 980, 'STATES  (flat · wet · dusty · hat) + next to the hero at the same s');
   const row3 = [
     ['flat 0.5', { flat: 0.5 }], ['flat 1 (bars)', { flat: 1 }], ["flat 1 'y' (door)", { flat: 1, flatAxis: 'y' }], ['wet 1 · tired', { wet: 1, face: 'tired' }], ['wet 0.6 walk', { wet: 0.6, pose: 'walk', face: 'determined' }],
     ['dusty 1 walk', { dusty: 1, pose: 'walk' }], ["hat 'tea' · polite", { hat: 'tea', face: 'polite' }], ["hat 'crown' · proud", { hat: 'crown', face: 'proud' }], ["hat 'party'", { hat: 'party', face: 'joy' }],
   ];
-  row3.forEach(([lab, op], i) => { const cx = 230 + i * 360, cy = 3000; o += BR.scatolino({ x: cx, y: cy, s, t, blink: 0, ...op }) + LBL(lab, cx, cy + 62, 28); });
+  row3.forEach(([lab, op], i) => { const cx = 230 + i * 350, cy = 3120; o += BR.scatolino({ x: cx, y: cy, s, t, blink: 0, ...op }) + LBL(lab, cx, cy + 62, 28); });
   // scale reference with the hero
-  o += hero(3330, 3330, 0.3, t) + BR.scatolino({ x: 3430, y: 3330, s: 0.3, t }) + LBL('same s', 3400, 3370, 24, '#6A5A7A');
+  o += hero(3330, 3500, 0.32, t) + BR.scatolino({ x: 3450, y: 3500, s: 0.32, t }) + LBL('same s', 3420, 3550, 24, '#6A5A7A');
   return { W, H, svg: o };
 };
 SHEET.poses = () => {
@@ -159,7 +159,7 @@ SHEET.dragon = () => {
   o += `<rect x="52" y="202" width="1316" height="876" rx="16" fill="#141A3C"/>`;
   for (let i = 0; i < 40; i++) o += `<circle cx="${f(70 + ((i * 337) % 1290))}" cy="${f(220 + ((i * 191) % 600))}" r="${2 + (i % 3)}" fill="#FFFFFF" opacity="0.7"/>`;
   o += `<circle cx="760" cy="560" r="300" fill="#FFF3C4"/><circle cx="700" cy="500" r="40" fill="#F2E2A8"/><circle cx="860" cy="640" r="60" fill="#F2E2A8"/>`;
-  o += BR.spaghettone({ x: 720, y: 620, s: 0.13, t, pose: 'fly', silhouette: true });
+  o += BR.spaghettone({ x: 760, y: 620, s: 0.17, t: 0.62, pose: 'fly', silhouette: true });
   o += `<path d="M52 900 L300 850 L420 900 L700 830 L900 900 L1100 860 L1368 900 L1368 1078 L52 1078 Z" fill="#0A0E24"/>` + LBL("pose 'fly' · silhouette: true (glowing meatball eyes)", 710, 1050, 28, '#FFFFFF');
   // coil around a house
   o += panel(1410, 190, 1340, 900, "pose 'coil' — layer 'back' · house · layer 'front'");
@@ -167,8 +167,8 @@ SHEET.dragon = () => {
   o += BR.spaghettone({ x: 2080, y: 760, s: 0.24, t, pose: 'coil', layer: 'back' }) + house(2080, 1000, 480, 400) + BR.spaghettone({ x: 2080, y: 760, s: 0.24, t, pose: 'coil', layer: 'front' });
   // perch on City Hall
   o += panel(2780, 190, 1380, 900, "pose 'perch' — on City Hall (x, y = roof top)");
-  const hall = `<rect x="3150" y="640" width="640" height="420" fill="#E8ECF2" stroke="${LINE}" stroke-width="8"/>` + [0, 1, 2, 3, 4].map((i) => `<rect x="${3190 + i * 120}" y="700" width="44" height="340" fill="#FFFFFF" stroke="${LINE}" stroke-width="6"/>`).join('') + `<path d="M3120 640 L3470 520 L3820 640 Z" fill="#C9D3E0" stroke="${LINE}" stroke-width="8"/>` + LBL('CITY HALL', 3470, 610, 34);
-  o += hall + BR.spaghettone({ x: 3470, y: 560, s: 0.22, t, pose: 'perch', hang: 1500 });
+  const hall = `<rect x="3150" y="740" width="640" height="320" fill="#E8ECF2" stroke="${LINE}" stroke-width="8"/>` + [0, 1, 2, 3, 4].map((i) => `<rect x="${3190 + i * 120}" y="790" width="44" height="250" fill="#FFFFFF" stroke="${LINE}" stroke-width="6"/>`).join('') + `<path d="M3120 740 L3470 640 L3820 740 Z" fill="#C9D3E0" stroke="${LINE}" stroke-width="8"/>` + LBL('CITY HALL', 3470, 725, 34);
+  o += hall + BR.spaghettone({ x: 3420, y: 680, s: 0.2, t, pose: 'perch', hang: 1500 });
   // squeeze out of a monitor
   o += panel(40, 1120, 1340, 860, "pose 'squeeze' 0.3 / 0.7 — x, y = screen centre, screen {w, h}");
   const mon = (x, y, w, h) => `<rect x="${x - w / 2 - 22}" y="${y - h / 2 - 22}" width="${w + 44}" height="${h + 44}" rx="20" fill="#2A2E3A" stroke="${LINE}" stroke-width="8"/><rect x="${x - 30}" y="${y + h / 2 + 22}" width="60" height="70" fill="#3A3F4A" stroke="${LINE}" stroke-width="6"/><rect x="${x - 120}" y="${y + h / 2 + 88}" width="240" height="22" rx="8" fill="#3A3F4A" stroke="${LINE}" stroke-width="6"/>`;
@@ -191,7 +191,7 @@ SHEET.dragon = () => {
 // ---------------------------------------------------------------- perf
 async function perf() {
   const r = await openRenderer(1920, 1080, { staticDefs: ST.DEFS + BR.DEFS });
-  const timeRender = async (svg, n = 6) => { let tot = 0; for (let i = 0; i < n; i++) { S.resetIds(); const a = Date.now(); await r.render(svg); tot += Date.now() - a; } return tot / n; };
+  const timeRender = async (svg, n = 12) => { let tot = 0; for (let i = 0; i < n; i++) { S.resetIds(); const a = Date.now(); await r.render(svg); tot += Date.now() - a; } return tot / n; };
   const base = await timeRender('<rect width="1920" height="1080" fill="#FBF3E6"/>');
   const cases = [
     ['scatolino s 4 (close-up)', () => BR.scatolino({ x: 960, y: 900, s: 4, t: 1.3 })],

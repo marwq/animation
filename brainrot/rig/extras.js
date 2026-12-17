@@ -1,23 +1,25 @@
-// Props for "What If You Could See Everyone's STATS in Real Life?": breakfast chaos (toaster + toast, cereal bowl, pancakes,
-// coffee mug, frying pan), the alarm clock and the smelly sock, school things (sandwich, lunch bag, lunch tray, quiz paper,
-// books, the pointer, the red pen), the quest montage (grocery bags, ball, paper boat, pillow fort), the science fair potato
-// battery, the town fair (map, dinosaur balloon, cotton candy), Grandpa's champion sash and cane, devices (tablet, phone,
-// gaming PC) — and BISCUIT, the chubby corgi (a non-rig character: X.biscuit / cast.draw.biscuit).
+// Human props for "What If Your BRAINROTS Came to Life?": Lulu's shoe-box bed (Scatolino sleeps in it), the tea-party set + the tiny
+// hat, Dad's WORLD'S OKAYEST DAD mug and the giant barbecue fork, shovels, Chase's heist kit (pizza box, fishing rod, plunger, fake
+// moustache, squeegee, grappling hook + his hook backpack, skateboard), Mia's bicycle and her tiny box-cat keychain, the gaming PC
+// (with screen anchors for the conveyor belt), headset, phone, Mr. Grubb's watering can + petunias, pizza slice, delivery boxes,
+// homework, Lulu's crayon drawing, the anchor's papers, coins (same look as scenes/brkit.js) and coin spills.
 //
 // Conventions (see docs/CAST.md):
 //  * Every function is pure and returns an SVG string. Props take either positional (x, y, s, rot, opts) or one object
 //    ({ x, y, s, rot, ...opts }) — both forms work everywhere.
-//  * Props are authored in the hero's BODY units (hero ≈ 950 tall at s 1): pass the same s as the actor holding them
-//    (screen space), or use them inside a rig pose's `props` (body space, s ≈ 1 / the character's size).
-//  * Devices take `screen`: an SVG string or a function (w, h) => SVG, drawn in a local box (0, 0)-(w, h) clipped to the
-//    screen (sizes in DEVICE_SCREENS). `glow` adds a soft light spill in front of the screen.
+//  * Props are authored in the hero's BODY units (hero ≈ 951 tall at s 1): pass the same s as the actors around them (screen space).
+//    cast.js uses them inside rig poses (body space) and compensates the character's size itself.
+//  * Devices take `screen`: an SVG string or a function (w, h) => SVG, drawn in a local box (0, 0)-(w, h) clipped to the screen
+//    (sizes in DEVICE_SCREENS). `glow` adds a soft light spill.
 //  * Static gradients live in DEFS (ids prefixed `ex`); scenes/main.js loads them automatically.
 'use strict';
 
 const S = require('./svg');
 const C = require('./palette');
 const F = require('./face');
-const { f, clamp, lerp } = S;
+// looks8 is required lazily: looks5 requires this file, and looks8 requires looks5 (a load-order cycle)
+const L8 = () => require('./looks8');
+const { f, clamp } = S;
 
 const LINE = C.line;
 const ol = (fill, w = 6) => ({ fill, stroke: LINE, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
@@ -36,683 +38,596 @@ function puffs(circles, fill, w = 6, lineCol = LINE) {
 const band = (d, w, col, ow = 7) => S.path(d, ln(w + ow)) + S.path(d, ln(w, col));
 const shade = (hex, k = 0.82) => '#' + [1, 3, 5].map((i) => Math.round(clamp(parseInt(hex.slice(i, i + 2), 16) * k, 0, 255)).toString(16).padStart(2, '0')).join('');
 const dotD = (x, y, r) => `M${f(x - r)} ${f(y)} a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0 a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0 Z `;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // argument normaliser: fn(x, y, s, rot, opts) or fn({ x, y, s, rot, ...opts })
 function A(args, names = ['x', 'y', 's', 'rot'], defs = {}) {
   const o = { x: 0, y: 0, s: 1, rot: 0, ...defs };
-  if (args.length === 1 && args[0] && typeof args[0] === 'object') return { ...o, ...args[0] };
+  const defined = (a) => Object.fromEntries(Object.entries(a).filter(([, v]) => v !== undefined));   // an explicit undefined keeps the default
+  if (args.length === 1 && args[0] && typeof args[0] === 'object') return { ...o, ...defined(args[0]) };
   names.forEach((n, i) => { if (args[i] !== undefined && typeof args[i] !== 'object') o[n] = args[i]; });
-  for (const a of args) if (a && typeof a === 'object') Object.assign(o, a);
+  for (const a of args) if (a && typeof a === 'object') Object.assign(o, defined(a));
   return o;
 }
-const place = (o, inner) => (inner ? S.g(inner, `translate(${f(o.x)} ${f(o.y)})${o.rot ? ` rotate(${f(o.rot)})` : ''}${o.s !== 1 ? ` scale(${f(o.s)})` : ''}`) : '');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-// rising steam wisps (t animates), centred on x, from y up
+const place = (o, inner) => (inner ? S.g(inner, `translate(${f(o.x)} ${f(o.y)})${o.rot ? ` rotate(${f(o.rot)})` : ''}${o.s !== 1 || o.flip ? ` scale(${f((o.flip ? -1 : 1) * o.s)} ${f(o.s)})` : ''}`) : '');
+// a point of a prop's local frame (anchor-relative) in the caller's space, for the same {x, y, s, rot, flip}
+function toSpace(o, p) {
+  const r = ((o.rot || 0) * Math.PI) / 180, sx = (o.flip ? -1 : 1) * (o.s ?? 1), sy = o.s ?? 1;
+  const x = p[0] * sx, y = p[1] * sy;
+  return [(o.x || 0) + x * Math.cos(r) - y * Math.sin(r), (o.y || 0) + x * Math.sin(r) + y * Math.cos(r)];
+}
 function steam(x, y, t, k = 1, n = 3, h = 120) {
   if (k <= 0) return '';
   let d = '';
   for (let i = 0; i < n; i++) {
-    const u = (t * 0.7 + i / n) % 1, xx = x + (i - (n - 1) / 2) * 30, yy = y - u * h * 0.5;
-    d += `M${f(xx)} ${f(yy)} q${f(14 * Math.sin(t * 3 + i))} ${f(-h * 0.25)} 0 ${f(-h * 0.5)} q${f(-14 * Math.sin(t * 3 + i))} ${f(-h * 0.25)} 0 ${f(-h * 0.5)}`;
+    const u = (t * 0.7 + i / n) % 1, xx = x + (i - (n - 1) / 2) * 26, yy = y - u * h * 0.5;
+    d += `M${f(xx)} ${f(yy)} q${f(12 * Math.sin(t * 3 + i))} ${f(-h * 0.25)} 0 ${f(-h * 0.5)} q${f(-12 * Math.sin(t * 3 + i))} ${f(-h * 0.25)} 0 ${f(-h * 0.5)}`;
   }
-  return S.path(d, { ...ln(12, '#FFFFFF'), opacity: f(0.75 * k) });
-}
-function smoke(x, y, t, k = 1, col = '#5A5560') {
-  if (k <= 0) return '';
-  const cs = [];
-  for (let i = 0; i < 5; i++) { const u = (t * 0.5 + i / 5) % 1; cs.push([x + Math.sin(i * 2.1 + t) * 30 * u, y - u * 260 * k, (22 + 40 * u) * (0.6 + 0.4 * k)]); }
-  return S.g(puffs(cs, col, 0.01, col), null, { opacity: f(0.55 * k) });
+  return S.path(d, { ...ln(11, '#FFFFFF'), opacity: f(0.75 * k) });
 }
 
 const DEFS = `<defs>
 <linearGradient id="exScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3F7A"/><stop offset="1" stop-color="#101A3A"/></linearGradient>
 <linearGradient id="exCoffee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A2A"/><stop offset="1" stop-color="#5A3418"/></linearGradient>
+<linearGradient id="exSteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8ECF4"/><stop offset="0.5" stop-color="#B8C0CE"/><stop offset="1" stop-color="#8A94A6"/></linearGradient>
 </defs>`;
 
-// ====================================================================== SCREENS / DEVICES
-const DEVICE_SCREENS = { tablet: [300, 420], phone: [176, 340], gamingPC: [660, 372] };
+// ====================================================================== COINS (identical to scenes/brkit.js #bkCoin: r 50 geometry, scaled)
+// coin({ x, y, r = 50, spin, rot }) — spin (radians) squashes it sideways (shows a dark edge when narrow)
+function coin(...args) {
+  const o = A(args, ['x', 'y', 'r', 'spin'], { r: 50, spin: 0 });
+  const k = o.r / 50, sx = Math.max(0.1, Math.abs(Math.cos(o.spin || 0)));
+  let g = '';
+  if (sx < 0.95) g += S.g(S.circle(0, 0, 50, ol('#B87300', 7)), `translate(${f((1 - sx) * 14 * Math.sign(Math.sin(o.spin || 0) || 1))} 0) scale(${f(sx)} 1)`);
+  g += S.g(S.circle(0, 0, 50, ol('#FFC93C', 7)) + S.circle(0, 0, 37, { fill: 'none', stroke: '#E09A00', 'stroke-width': 5 }) +
+    S.path('M15 -15 Q11 -24 0 -24 Q-15 -24 -15 -12 Q-15 -2 0 1 Q15 4 15 14 Q15 25 0 25 Q-12 25 -16 15 M0 -33 V33', ln(9, '#B97A0E')) +
+    S.path('M-34 -18 Q-26 -38 -4 -42', ln(7, '#FFF6CC')), `scale(${f(sx)} 1)`);
+  return S.g(g, `translate(${f(o.x)} ${f(o.y)})${o.rot ? ` rotate(${f(o.rot)})` : ''} scale(${f(k)})`);
+}
+// coins tumbling out of somewhere and piling up: from [x, y] (local) falling `drop` down to the floor (y = 0 local by default),
+// drifting dx sideways. k 0..1 = how many; t animates; pile: true leaves a little heap where they land
+function coinSpill(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { from: [0, -500], dx: -120, k: 1, t: 0, r: 22, pile: true, floor: 0, rate: 1.4 });
+  const n = Math.round(2 + 8 * clamp(o.k, 0, 1));
+  const [x0, y0] = o.from, fl = o.floor;
+  let g = '';
+  if (o.pile && o.k > 0.05) {
+    const m = Math.round(2 + 6 * o.k);
+    for (let i = 0; i < m; i++) { const px = x0 + o.dx + (hash(i + 3) - 0.5) * 90 * (0.6 + o.k), py = fl - 6 - (i % 3) * 9 * o.k; g += S.ellipse(px, py, o.r * 1.1, o.r * 0.42, ol('#FFC93C', 4)) + S.ellipse(px, py - 2, o.r * 0.7, o.r * 0.22, { fill: 'none', stroke: '#E09A00', 'stroke-width': 3 }); }
+  }
+  for (let i = 0; i < n; i++) {
+    const u = ((o.t * o.rate + i / n + hash(i) * 0.3) % 1 + 1) % 1;
+    const x = x0 + o.dx * u * (0.7 + 0.6 * hash(i + 9)), y = y0 - 140 * u + (fl - y0 + 140) * u * u;
+    g += coin(x, y, o.r, o.t * 9 + i * 1.7);
+  }
+  return place(o, g);
+}
+
+// ====================================================================== LULU
+// the shoe-box bed (matches rig/brainrots.js scatolino({ pose: 'sleep' })): a pink shoe box with "SHOES" on it, the lid propped up
+// behind as a headboard (white heart), a white pillow, a blue dotted dish-towel blanket. Anchor = bottom centre · 240 × 52 (+ the
+// headboard to −150). occupied: true | 0..1 → two cardboard ears peep out from under the blanket (wiggle with t). part: 'back'
+// (headboard + inside + pillow) | 'front' (blanket + front wall) — draw a real Scatolino between them at SHOEBOX.bed (local), or
+// leave part out for the whole thing. empty: true flattens the blanket (nobody home)
+const SHOEBOX = { w: 240, h: 52, bed: [-20, -44], pillow: [-74, -76] };
+function shoeboxBed(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { occupied: false, part: null, t: 0, empty: false, col: '#FF8FB1', rim: '#E85A8A', towel: '#7FB8FF', label: 'SHOES' });
+  const occ = o.occupied === true ? 1 : clamp(+o.occupied || 0, 0, 1);
+  let back = '', front = '';
+  // the lid, standing up behind the box as a little headboard
+  back += clipped(poly([[-116, -150], [116, -150], [120, -56], [-120, -56]], 10), o.col, S.path('M-120 -78 L120 -78', ln(5)) + S.path(F.heartPath(70, -118, 16), ol('#FFFFFF', 4)) + S.circle(36, -112, 5, { fill: '#FFFFFF', opacity: 0.8 }) + S.circle(104, -112, 5, { fill: '#FFFFFF', opacity: 0.8 }), 6);
+  // the box's back rim (inside seen from above)
+  back += S.path(poly([[-120, -52], [120, -52], [110, -76], [-110, -76]], 4), ol(o.rim, 5));
+  // pillow
+  back += S.path('M-112 -74 Q-116 -102 -92 -104 L-46 -104 Q-26 -102 -28 -76 Q-30 -58 -54 -58 L-92 -58 Q-112 -58 -112 -74 Z', ol('#FFFFFF', 5)) + S.path('M-98 -92 Q-72 -86 -44 -92', ln(3, '#D8DCEA'));
+  if (occ > 0 && !o.empty) {
+    const up = 14 * occ, wig = Math.sin(o.t * 5) * 5 * occ;
+    for (const [x, r] of [[-88, -12 + wig], [-56, 12 - wig]]) {
+      const tf = `translate(${x} ${f(-80 - up)}) rotate(${f(r)})`;
+      front += S.path('M-13 6 L-3 -28 L15 6 Z', { ...ol('#D89D5F', 5), transform: tf }) + S.path('M-6 2 L-2 -14 L7 2 Z', { fill: '#F7A3B4', transform: tf });
+    }
+  }
+  // the dish-towel blanket (blue, white dots), with a lump when someone is in bed
+  const bump = o.empty ? 0 : 1;
+  const bl = `M-114 -50 L-114 -70 Q-90 ${-84 - 6 * bump} -60 ${-90 - 12 * bump} Q20 ${-96 - 10 * bump} 112 -72 L112 -50 Z`;
+  let dots = '';
+  for (let i = 0; i < 10; i++) dots += S.circle(-100 + (i % 5) * 50 + (Math.floor(i / 5) % 2) * 24, -78 + Math.floor(i / 5) * 18, 5.5, { fill: '#FFFFFF', opacity: 0.85 });
+  front += clipped(bl, o.towel, dots, 5) + S.path(`M-106 -70 Q-84 ${-80 - 6 * bump} -60 ${-84 - 12 * bump} Q20 ${-90 - 10 * bump} 104 -68`, ln(4, '#FFFFFF', 0.75));
+  // the front wall
+  front += clipped(poly([[-126, 0], [126, 0], [120, -54], [-120, -54]], 5), o.col, S.path('M-110 -12 L110 -12', ln(3.5, o.rim, 0.6)), 6);
+  front += T(esc(o.label), 0, -16, 28, '#FFFFFF', { stroke: LINE, 'stroke-width': 5, 'paint-order': 'stroke', 'letter-spacing': 2 }) + S.circle(-94, -30, 5, { fill: '#FFFFFF', opacity: 0.8 }) + S.circle(94, -30, 5, { fill: '#FFFFFF', opacity: 0.8 });
+  let g = '';
+  if (!o.part || o.part === 'back') g += back;
+  if (!o.part || o.part === 'front') g += front;
+  return place(o, g);
+}
+// the tea party: teapot (anchor = handle grip; spout to −x; tilt in degrees pours) and a teacup on a saucer (anchor = saucer bottom)
+function teapot(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { tilt: 0, col: '#FFFFFF', col2: '#FF8FC0' });
+  let g = S.path('M-140 -50 Q-170 -60 -184 -96 L-170 -100 Q-150 -74 -118 -70 Z', ol(o.col, 6));
+  g += S.path('M-118 -20 Q-128 -110 -60 -118 Q8 -110 -2 -20 Q-4 6 -60 8 Q-116 6 -118 -20 Z', ol(o.col, 6));
+  g += S.path('M-110 -50 Q-60 -38 -10 -50', ln(10, o.col2)) + S.circle(-60, -84, 10, ol(o.col2, 4)) + S.circle(-90, -30, 8, ol(o.col2, 4)) + S.circle(-32, -26, 8, ol(o.col2, 4));
+  g += S.path('M-96 -112 Q-60 -132 -24 -112 Z', ol(o.col2, 5)) + S.circle(-60, -128, 11, ol(o.col2, 5));
+  g += band('M-6 -90 Q34 -86 30 -50 Q26 -20 -6 -26', 12, o.col, 7);
+  g += S.path('M-104 -90 Q-96 -104 -80 -108', ln(6, '#FFFFFFAA'));
+  return place({ ...o, rot: o.rot - o.tilt }, S.g(g, 'translate(14 60)'));
+}
+function teacup(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { col: '#FFFFFF', col2: '#FF8FC0', saucer: true, tea: true });
+  let g = '';
+  if (o.saucer) g += S.ellipse(0, -8, 62, 12, ol(o.col, 5)) + S.ellipse(0, -10, 30, 5, { fill: shade(o.col, 0.9) });
+  g += band('M30 -56 Q56 -56 52 -36 Q48 -20 28 -24', 8, o.col, 6);
+  g += S.path('M-38 -62 L38 -62 Q36 -16 0 -14 Q-36 -16 -38 -62 Z', ol(o.col, 5)) + S.path('M-30 -44 Q0 -36 30 -44', ln(7, o.col2));
+  g += S.ellipse(0, -62, 38, 9, ol(o.tea ? '#E8C27A' : shade(o.col, 0.9), 5));
+  return place(o, g);
+}
+// the whole set on a small tray: teapot, three cups, a plate of cookies. Anchor = bottom centre · 420 wide
+function teaSet(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { cups: 3, t: 0 });
+  let g = S.path(poly([[-210, -30], [210, -30], [196, 0], [-196, 0]], 10), ol('#C9A6E8', 6)) + S.path('M-190 -16 L190 -16', ln(4, '#A884D0'));
+  g += teapot({ x: 40, y: -96, s: 0.8 });
+  const cx = [-150, -70, 150].slice(0, o.cups);
+  for (const x of cx) g += teacup({ x, y: -26, s: 0.7 });
+  g += S.ellipse(100, -34, 40, 9, ol('#FFFFFF', 4)) + S.circle(88, -44, 12, ol('#E0A860', 3.5)) + S.circle(110, -46, 12, ol('#E0A860', 3.5)) + S.circle(98, -56, 11, ol('#E0A860', 3.5));
+  return place(o, g);
+}
+// the tiny tea-party hat on its own (anchor = brim centre)
+function tinyHat(...args) { const o = A(args); return place(o, L8().tinyHat('front', 0, [0, 0], 1)); }
+// Lulu's crayon drawing of Scatolino (anchor = centre · 300 × 230): a box with ears, a heart, a sun, "SCATOLINO" in wobbly letters
+function crayonDrawing(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { back: false });
+  let g = S.path(poly([[-150, -115], [150, -112], [148, 115], [-148, 112]], 6), ol('#FFFFFF', 6));
+  if (o.back) return place(o, g + S.path('M-120 -80 L120 80', ln(3, '#EEE')));
+  const crayon = (d, col, w = 7) => S.path(d, { ...ln(w, col), opacity: 0.92 });
+  g += crayon('M-70 -10 L-60 -60 L-36 -24 M10 -24 L30 -60 L42 -12 M-76 -14 L48 -14 L44 70 L-74 70 Z', '#C9803A', 7);
+  g += S.path('M-70 -12 L44 -12 L42 68 L-72 68 Z', { fill: '#E8B070', opacity: 0.55 });
+  g += crayon('M-44 18 h0.1 M10 18 h0.1', '#151515', 14) + crayon('M-26 40 Q-16 50 -6 40', '#151515', 5) + crayon('M44 50 Q80 40 76 10', '#C9803A', 7);
+  g += crayon('M-110 -84 h0.1', '#FFD23F', 40) + crayon('M-138 -84 L-150 -84 M-110 -56 L-110 -44 M-84 -84 L-72 -84 M-110 -112 L-110 -100', '#FFD23F', 5);
+  g += S.path(F.heartPath(100, -60, 24), { fill: '#FF5F8F', opacity: 0.9 });
+  g += T('SCATOLINO', 0, 100, 34, '#7A5CFF', { 'letter-spacing': 3, transform: 'rotate(-3)' });
+  g += crayon('M-130 92 L130 92', '#7ED957', 4);
+  return place(o, g);
+}
+
+// ====================================================================== DAD
+// the WORLD'S OKAYEST DAD mug (anchor = centre of the body; handle to +x) · 150 × 140. steam 0..1 (with t), empty
+function mug(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { steam: 1, t: 0, col: '#FFFFFF', text: ["WORLD'S", 'OKAYEST', 'DAD'], empty: false, ink: '#2E6B55' });
+  let g = steam(-4, -82, o.t, o.steam, 3, 140);
+  g += band('M58 -36 Q108 -36 104 8 Q100 44 54 38', 16, o.col, 8);
+  const lines = Array.isArray(o.text) ? o.text : [o.text];
+  let tx = '';
+  lines.forEach((l, i) => { tx += T(esc(l), 0, -22 + i * 30 - (lines.length - 3) * 15, i === lines.length - 1 ? 34 : 22, i === lines.length - 1 ? '#C8463A' : o.ink); });
+  g += clipped(poly([[-64, -66], [64, -66], [58, 66], [-58, 66]], 14), o.col, S.rect(34, -74, 40, 150, 0, { fill: '#000', opacity: 0.08 }) + tx, 6);
+  g += S.ellipse(0, -66, 64, 14, ol(shade(o.col, 0.88), 6)) + (o.empty ? '' : S.ellipse(0, -64, 52, 9, { fill: 'url(#exCoffee)' }));
+  return place(o, g);
+}
+// the mug's rim centre (local) — where a tiny dragon peeks out: mugRim({ x, y, s, rot }) -> [x, y]
+const mugRim = (...args) => toSpace(A(args), [0, -66]);
+// a giant barbecue fork (anchor = grip at the end of the handle; points up −y at rot 0) · 640 long.
+// noodle 0..1: spaghetti wound round the prongs, strands trailing to `noodleDir` (deg, default 60 = up-right)
+function bbqFork(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { noodle: 0, noodleDir: 60, t: 0 });
+  let g = S.path(poly([[-20, 10], [20, 10], [24, -210], [-24, -210]], 14), ol('#9A5A2E', 6)) + S.path('M-8 -10 L-8 -190 M8 -20 L8 -180', ln(4, '#7A4220')) + S.circle(0, -2, 6, ol('#C9CED8', 3));
+  g += S.rect(-28, -232, 56, 26, 8, ol('#5A5F6E', 5));
+  g += S.path(poly([[-9, -232], [9, -232], [9, -500], [-9, -500]], 3), ol('#C9CED8', 5)) + S.path('M-3 -240 L-3 -490', ln(3, '#FFFFFF'));
+  g += S.path('M-40 -640 L-40 -520 Q-40 -496 -8 -496 L8 -496 Q40 -496 40 -520 L40 -640', { ...ln(26, LINE), 'stroke-linecap': 'butt' }) + S.path('M-40 -640 L-40 -520 Q-40 -496 -8 -496 L8 -496 Q40 -496 40 -520 L40 -640', { ...ln(14, '#C9CED8'), 'stroke-linecap': 'butt' });
+  g += S.path('M-52 -630 L-40 -666 L-28 -630 Z M28 -630 L40 -666 L52 -630 Z', ol('#C9CED8', 5));
+  const k = clamp(o.noodle, 0, 1);
+  if (k > 0) {
+    const col = '#F2C14E', sh = '#D99A2B';
+    let wind = '';
+    for (let i = 0; i < 3 + Math.round(3 * k); i++) { const y = -600 + i * 18; wind += `M-62 ${y} Q0 ${y - 22} 62 ${y + 6} `; }
+    g += S.path(wind, ln(20, LINE)) + S.path(wind, ln(11, col));
+    const a = ((o.noodleDir - 90) * Math.PI) / 180, L = 260 + 300 * k;
+    let tr = '';
+    for (let i = 0; i < 3; i++) {
+      const sx = 40 + i * 6, sy = -590 + i * 14, w = Math.sin(o.t * 4 + i) * 30;
+      tr += `M${sx} ${sy} q${f(Math.cos(a) * L * 0.5 + w)} ${f(Math.sin(a) * L * 0.5 - 40)} ${f(Math.cos(a) * L)} ${f(Math.sin(a) * L)} `;
+    }
+    g += S.path(tr, ln(20, LINE)) + S.path(tr, ln(11, col)) + S.path(tr, { ...ln(3, sh), 'stroke-dasharray': '10 30' });
+  }
+  return place(o, g);
+}
+// the fork's prong tip (local -> caller space): bbqForkTip({ x, y, s, rot }) -> [x, y]
+const bbqForkTip = (...args) => toSpace(A(args), [0, -640]);
+// a garden shovel (anchor = the blade tip; the handle points up −y at rot 0) · 680 long. coins: 0..1 heaps the blade with coins
+function shovel(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { coins: 0, col: '#E8453C' });
+  let g = S.path(poly([[-14, -150], [14, -150], [12, -600], [-12, -600]], 6), ol('#C98A4A', 5)) + S.path('M-4 -160 L-4 -590', ln(3, '#E0A868'));
+  g += S.path('M-44 -600 L44 -600 L44 -632 Q44 -680 0 -680 Q-44 -680 -44 -632 Z M-26 -616 L26 -616 L26 -636 Q26 -660 0 -660 Q-26 -660 -26 -636 Z', { ...ol('#2A2A35', 5), 'fill-rule': 'evenodd' });
+  g += S.path('M-62 -150 L62 -150 L66 -50 Q60 -6 0 0 Q-60 -6 -66 -50 Z', ol('url(#exSteel)', 6)) + S.path('M-20 -150 L-20 -176 L20 -176 L20 -150', ol(o.col, 5)) + S.path('M-40 -130 Q-44 -70 -24 -30', ln(6, '#FFFFFFAA'));
+  const k = clamp(o.coins, 0, 1);
+  if (k > 0) { const m = Math.round(3 + 6 * k); for (let i = 0; i < m; i++) g += coin(-40 + (i % 4) * 26 + (hash(i) - 0.5) * 10, -150 - Math.floor(i / 4) * 22 - hash(i + 2) * 10, 20, i * 1.3); }
+  return place(o, g);
+}
+
+
+// ====================================================================== CHASE'S HEIST KIT
+// a pizza delivery box (anchor = centre; seen from the front, a little from above) · 300 × 120. open 0..1 swings the lid up (pizza inside)
+function pizzaBox(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { open: 0, n: 1, logo: true });
+  let g = '';
+  const k = clamp(o.open, 0, 1);
+  for (let i = o.n - 1; i >= 0; i--) {
+    const y = -i * 40;
+    let b = S.path(poly([[-150, -20], [150, -20], [150, 20], [-150, 20]], 4), ol('#E8C890', 6)) + S.path('M-150 6 L150 6', ln(3, '#C8A470'));
+    if (i === 0 && k > 0) {
+      const lh = 150 * k;
+      b = S.path(`M-150 -20 L-150 ${f(-20 - lh)} L150 ${f(-20 - lh)} L150 -20 Z`, ol('#F2DCAA', 6)) + S.path(`M-130 -26 L-130 ${f(-14 - lh)} L130 ${f(-14 - lh)} L130 -26 Z`, ol('#FFF0D0', 4)) + b;
+      b += S.path('M-130 -20 L-150 -50 L150 -50 L130 -20 Z', ol('#C8A470', 5)) + S.ellipse(0, -32, 124, 16, ol('#F2C14E', 5)) + S.circle(-60, -34, 9, ol('#E8453C', 3)) + S.circle(10, -30, 9, ol('#E8453C', 3)) + S.circle(70, -36, 8, ol('#E8453C', 3));
+    } else {
+      b += S.path('M-150 -20 L-130 -70 L130 -70 L150 -20 Z', ol('#F2DCAA', 6));
+      if (o.logo && i === 0) b += S.g(L8().pizzaLogo(0, 0, 1), 'translate(0 -44) scale(0.62 0.28)') + T('PIZZA', 0, 15, 26, '#E8453C');
+    }
+    g += S.g(b, `translate(0 ${y})`);
+  }
+  return place(o, g);
+}
+// a fishing rod (anchor = the grip / reel; the rod points up −y at rot 0, tip at [0, −760]); line hangs `line` long from the tip with a
+// hook (sway with t). Use rodTip(o) for the tip, rodHook(o) for the hook point (hang a catch there)
+function fishingRod(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { line: 300, t: 0, sway: 1, bend: 1 });
+  const bend = 60 * o.bend;
+  let g = S.path(poly([[-14, 60], [14, 60], [12, -60], [-12, -60]], 8), ol('#2A2A35', 5));
+  g += S.path(`M0 -60 Q${f(bend * 0.2)} -400 ${f(bend)} -760`, ln(17, LINE)) + S.path(`M0 -60 Q${f(bend * 0.2)} -400 ${f(bend)} -760`, ln(9, '#E8453C')) + S.path('M0 -110 L2 -140 M4 -300 L6 -330 M14 -520 L18 -550', ln(5, '#FFFFFF'));
+  g += S.circle(-26, 0, 22, ol('#C9CED8', 5)) + S.path('M-26 0 L-48 18', ln(6)) + S.circle(-50, 20, 7, ol('#2A2A35', 3));
+  const tip = [bend, -760];
+  const [hx, hy] = rodHookLocal(o);
+  g += S.path(`M${f(tip[0])} ${f(tip[1])} Q${f((tip[0] + hx) / 2 + 20)} ${f((tip[1] + hy) / 2)} ${f(hx)} ${f(hy)}`, ln(3, '#4A4F5E'));
+  g += S.path(`M${f(hx)} ${f(hy)} l0 30 q0 22 -18 20 q-14 -2 -12 -18`, ln(6, '#9AA4B4')) + S.circle(hx, hy - 30, 9, ol('#E8453C', 3));
+  return place(o, g);
+}
+function rodHookLocal(o) {
+  const bend = 60 * (o.bend ?? 1), sw = Math.sin((o.t || 0) * 2.2) * 40 * (o.sway ?? 1);
+  return [bend + sw - ((o.rot || 0) * (o.line ?? 300)) / 140, -760 + (o.line ?? 300)];
+}
+const rodTip = (...args) => { const o = A(args); return toSpace(o, [60 * (o.bend ?? 1), -760]); };
+const rodHook = (...args) => { const o = A(args); return toSpace(o, rodHookLocal(o)); };
+// a plunger (anchor = grip near the top; the red cup at the bottom +y) · 400 long
+function plunger(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], {});
+  const g = S.path(poly([[-10, -60], [10, -60], [10, 260], [-10, 260]], 6), ol('#C98A4A', 5)) + S.path('M-58 330 Q-60 250 0 246 Q60 250 58 330 Z', ol('#E8453C', 6)) + S.path('M-62 330 L62 330', ln(10)) + S.path('M-36 300 Q-34 268 -10 264', ln(6, '#FF8F8F'));
+  return place(o, g);
+}
+// the fake handlebar moustache (anchor = centre) — upsideDown: true by default (the gag); rot
+function fakeMustache(...args) { const o = A(args, ['x', 'y', 's', 'rot'], { upsideDown: true, col: '#3A2418' }); return L8().fakeStache(o.x, o.y, o.s, { col: o.col, upsideDown: o.upsideDown, rot: o.rot || -7 }); }
+// a window squeegee on a pole (anchor = grip; the blade at the top) · 520 long
+function squeegee(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], {});
+  const g = S.path(poly([[-10, 40], [10, 40], [9, -440], [-9, -440]], 6), ol('#C9CED8', 5)) + S.path(poly([[-110, -470], [110, -470], [110, -440], [-110, -440]], 6), ol('#2E5BFF', 5)) + S.path('M-116 -478 L116 -478', ln(12)) + S.path('M-114 -478 L114 -478', ln(6, '#2A2A35')) + S.rect(-14, 0, 28, 50, 8, ol('#FFE14D', 4));
+  return place(o, g);
+}
+// a grappling hook on a rope (anchor = the hook's ring; prongs point up −y at rot 0); rope: length hanging down (+y), coil: true
+function grapplingHook(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { rope: 220, t: 0 });
+  let g = '';
+  if (o.rope > 0) { const sw = Math.sin(o.t * 3) * 20; g += S.path(`M0 10 Q${f(sw)} ${f(o.rope * 0.6)} ${f(sw * 0.5)} ${f(o.rope)}`, ln(14)) + S.path(`M0 10 Q${f(sw)} ${f(o.rope * 0.6)} ${f(sw * 0.5)} ${f(o.rope)}`, { ...ln(8, '#E8C890'), 'stroke-dasharray': '10 6' }); }
+  g += S.circle(0, 0, 14, { fill: 'none', stroke: LINE, 'stroke-width': 14 }) + S.circle(0, 0, 14, { fill: 'none', stroke: '#9AA4B4', 'stroke-width': 7 });
+  const prong = 'M0 -14 L0 -110 M0 -110 Q-50 -110 -56 -60 L-46 -54 M0 -110 Q50 -110 56 -60 L46 -54 M0 -110 L0 -150';
+  g += S.path(prong, ln(18)) + S.path(prong, ln(10, '#C9CED8')) + S.path('M-4 -30 L-4 -100', ln(3, '#FFFFFF'));
+  return place(o, g);
+}
+// Chase's backpack with the grappling hook (BODY space, hero proportions): view 'front' (straps + top behind the shoulders + the hook
+// sticking up) | 'behind' (the part behind the torso in front view) | 'side' | 'back'
+function hookPack(view = 'front', turn = 0, col = '#3A3D4A', col2 = '#FFE14D') {
+  const sh = shade(col, 0.8);
+  const hook = (x, y, r) => grapplingHook({ x, y, s: 0.62, rot: r, rope: 0 });
+  if (view === 'side') return hook(130, -600, 12) + clipped(poly([[40, -580], [176, -560], [186, -330], [50, -320]], 30), col, S.rect(120, -500, 90, 170, 18, { fill: sh }) + S.path('M40 -470 L200 -470', ln(7, col2)), 7) + S.circle(178, -420, 34, { fill: 'none', stroke: LINE, 'stroke-width': 14 }) + S.circle(178, -420, 34, { fill: 'none', stroke: '#E8C890', 'stroke-width': 8, 'stroke-dasharray': '10 6' }) + S.path('M60 -556 Q-10 -540 -50 -510 M60 -360 Q0 -360 -50 -380', ln(14)) + S.path('M60 -556 Q-10 -540 -50 -510 M60 -360 Q0 -360 -50 -380', ln(8, sh));
+  if (view === 'back') {
+    let o = hook(84, -600, 14);
+    o += clipped(poly([[-124, -580], [124, -580], [132, -300], [-132, -300]], 40), col, S.rect(-140, -480, 280, 18, 0, { fill: col2 }) + S.path('M-100 -560 Q0 -600 100 -560', ln(14, '#FFFFFF33')), 7);
+    o += clipped(poly([[-80, -440], [80, -440], [86, -320], [-86, -320]], 24), sh, L8().bolt(0, -380, 70, col2, 8), 6);
+    o += S.circle(-112, -420, 40, { fill: 'none', stroke: LINE, 'stroke-width': 15 }) + S.circle(-112, -420, 40, { fill: 'none', stroke: '#E8C890', 'stroke-width': 8, 'stroke-dasharray': '10 6' });
+    return o;
+  }
+  const cx = turn * 30;
+  if (view === 'behind') return hook(cx + 96, -626, 16) + clipped(poly([[-134, -600], [134, -600], [140, -330], [-140, -330]], 44), col, S.path('M-100 -580 Q0 -616 100 -580', ln(14, '#FFFFFF33')), 7);
+  let o = '';
+  for (const sx of [-1, 1]) o += band(`M${f(cx + sx * 74)} -540 Q${f(cx + sx * 82)} -440 ${f(cx + sx * 78)} -340`, 18, sh, 7) + S.rect(cx + sx * 78 - 12, -430, 24, 18, 5, ol(col2, 3.5));
+  o += band(`M${f(cx - 76)} -452 L${f(cx + 76)} -452`, 8, sh, 6);
+  return o;
+}
+// Chase's cap held in his hands (the humble ending) — anchor = centre; the brim toward −y
+function capProp(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { col: '#6B3CFF', brim: '#FFE14D', logo: '#FFE14D' });
+  let g = S.path('M-92 14 Q-98 -84 0 -90 Q98 -84 92 14 Z', ol(o.col, 6)) + S.path('M-60 -60 Q-40 -82 0 -84', ln(12, '#FFFFFF44')) + S.path('M0 -90 Q-40 -50 -50 10 M0 -90 Q40 -50 50 10', ln(4, shade(o.col, 0.75)));
+  g += L8().bolt(0, -36, 56, o.logo, 6) + S.circle(0, -90, 9, ol(shade(o.col, 0.8), 4));
+  g += S.path('M-104 8 Q0 -8 104 8 Q114 44 62 50 Q0 34 -62 50 Q-114 44 -104 8 Z', ol(o.brim, 6)) + S.path('M-80 26 Q0 14 80 26', ln(4, shade(o.brim, 0.8)));
+  return place(o, g);
+}
+// a skateboard (anchor = bottom centre on the ground) · deck 320. view 'side' (default: along x) | 'front' (end-on) | 'top'
+function skateboard(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { view: 'side', col: '#2E5BFF', grip: '#2A2A35' });
+  let g = '';
+  if (o.view === 'front') {
+    g += S.circle(-70, -22, 22, ol('#FFE14D', 5)) + S.circle(70, -22, 22, ol('#FFE14D', 5)) + S.rect(-80, -50, 160, 12, 4, ol('#9AA4B4', 4)) + S.path(poly([[-100, -66], [100, -66], [100, -50], [-100, -50]], 6), ol(o.col, 5));
+    return place(o, g);
+  }
+  if (o.view === 'top') {
+    g += S.path(poly([[-160, -40], [160, -40], [160, 40], [-160, 40]], 40), ol(o.grip, 6)) + L8().bolt(0, 0, 60, '#FFE14D', 90, 5);
+    return place(o, g);
+  }
+  for (const x of [-104, 104]) g += S.rect(x - 22, -54, 44, 14, 4, ol('#9AA4B4', 4)) + S.circle(x - 14, -22, 22, ol('#FFE14D', 5)) + S.circle(x - 14, -22, 7, { fill: '#C9A020' });
+  g += S.path('M-168 -82 Q-160 -58 -140 -58 L140 -58 Q160 -58 168 -82 L176 -78 Q168 -44 140 -44 L-140 -44 Q-168 -44 -176 -78 Z', ol(o.col, 6)) + S.path('M-150 -52 L150 -52', ln(4, '#FFE14D'));
+  return place(o, g);
+}
+
+// ====================================================================== MIA
+// the bicycle (side view, front wheel to −x like a side-view rig; anchor = ground under the bottom bracket). pedal: crank angle (rad)
+// or t (pedals at `cadence` turns/s). BIKE = geometry in local units (saddle, grips, bottom bracket, wheels) for riders
+const BIKE = { bb: [0, -170], crank: 62, saddle: [62, -372], grips: [-176, -486], front: [-300, -130], rear: [236, -130], r: 128 };
+function bikePedals(pedal) { const a = pedal, c = BIKE.crank; return [[BIKE.bb[0] + Math.cos(a) * c, BIKE.bb[1] + Math.sin(a) * c], [BIKE.bb[0] - Math.cos(a) * c, BIKE.bb[1] - Math.sin(a) * c]]; }
+function bicycle(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { col: '#2BB5A0', pedal: null, t: 0, cadence: 1, part: null, basket: true, flip: false });
+  const pedal = o.pedal ?? -o.t * Math.PI * 2 * o.cadence;
+  const [p1, p2] = bikePedals(pedal);
+  const { bb, saddle, grips, front, rear, r } = BIKE;
+  const wheel = (c, rot) => { let w = S.circle(c[0], c[1], r, { fill: 'none', stroke: LINE, 'stroke-width': 26 }) + S.circle(c[0], c[1], r, { fill: 'none', stroke: '#3A3D4A', 'stroke-width': 15 }) + S.circle(c[0], c[1], r - 13, { fill: 'none', stroke: '#C9CED8', 'stroke-width': 4 }); let sp = ''; for (let i = 0; i < 6; i++) { const a = rot + (i * Math.PI) / 6; sp += `M${f(c[0] + Math.cos(a) * (r - 14))} ${f(c[1] + Math.sin(a) * (r - 14))} L${f(c[0] - Math.cos(a) * (r - 14))} ${f(c[1] - Math.sin(a) * (r - 14))} `; } return w + S.path(sp, ln(2.5, '#9AA4B4')) + S.circle(c[0], c[1], 12, ol('#C9CED8', 4)); };
+  const head = [-150, -400], headLow = [-166, -330], seatTop = [52, -330];
+  const tube = (a, b, w = 20) => band(`M${P(a)} L${P(b)}`, w, o.col, 8);
+  let back = wheel(rear, pedal * 0.6) + wheel(front, pedal * 0.6);
+  back += tube(bb, rear, 16) + tube(seatTop, rear, 14) + tube(bb, seatTop, 20) + tube(seatTop, head) + tube(bb, headLow, 22) + tube(head, front, 16) + tube(head, headLow, 26);
+  back += band(`M${P(head)} L${f(head[0] - 8)} ${f(grips[1] + 24)} L${P(grips)}`, 12, '#3A3D4A', 7) + S.rect(grips[0] - 30, grips[1] - 12, 44, 24, 10, ol('#2A2A35', 4));
+  back += band(`M${P(seatTop)} L${P(saddle)}`, 10, '#9AA4B4', 7) + S.path(`M${f(saddle[0] - 50)} ${f(saddle[1] - 4)} Q${f(saddle[0] - 50)} ${f(saddle[1] - 22)} ${f(saddle[0] - 10)} ${f(saddle[1] - 20)} L${f(saddle[0] + 40)} ${f(saddle[1] - 22)} Q${f(saddle[0] + 50)} ${f(saddle[1] - 4)} ${f(saddle[0] + 30)} ${f(saddle[1] + 4)} Z`, ol('#2A2A35', 5));
+  back += S.path(`M${f(rear[0] - 90)} ${f(rear[1] - r - 14)} Q${f(rear[0])} ${f(rear[1] - r - 36)} ${f(rear[0] + 96)} ${f(rear[1] - r + 10)}`, ln(16)) + S.path(`M${f(rear[0] - 90)} ${f(rear[1] - r - 14)} Q${f(rear[0])} ${f(rear[1] - r - 36)} ${f(rear[0] + 96)} ${f(rear[1] - r + 10)}`, ln(8, o.col));
+  if (o.basket) back += clipped(poly([[-260, -470], [-150, -470], [-160, -390], [-250, -390]], 8), '#E8C890', S.path('M-250 -450 L-150 -450 M-250 -430 L-150 -430 M-250 -410 L-150 -410 M-230 -470 L-232 -390 M-205 -470 L-205 -390 M-180 -470 L-178 -390', ln(3, '#B88A50')), 5);
+  // chainring + far crank / pedal
+  back += S.path(`M${P(bb)} L${P(p2)}`, ln(14)) + S.path(`M${P(bb)} L${P(p2)}`, ln(7, '#9AA4B4')) + S.rect(p2[0] - 22, p2[1] - 6, 44, 12, 4, ol('#2A2A35', 3.5));
+  back += S.circle(bb[0], bb[1], 30, ol('#C9CED8', 5)) + S.path(`M${f(bb[0] + 24)} ${f(bb[1] - 18)} L${f(rear[0])} ${f(rear[1] - 10)} M${f(bb[0] + 24)} ${f(bb[1] + 18)} L${f(rear[0])} ${f(rear[1] + 10)}`, ln(4, '#5A5F6E'));
+  let frontG = S.path(`M${P(bb)} L${P(p1)}`, ln(14)) + S.path(`M${P(bb)} L${P(p1)}`, ln(7, '#C9CED8')) + S.rect(p1[0] - 24, p1[1] - 7, 48, 14, 4, ol('#2A2A35', 3.5)) + S.circle(bb[0], bb[1], 9, ol('#5A5F6E', 3));
+  let g = '';
+  if (!o.part || o.part === 'back') g += back;
+  if (!o.part || o.part === 'front') g += frontG;
+  return place(o, g);
+}
+// the tiny cardboard box-cat keychain (anchor = the top of the ring, where fingers hold it) · 60 tall. swing (deg) / t sways it
+function keychain(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { t: 0, swing: null });
+  const sw = o.swing ?? Math.sin(o.t * 3) * 10;
+  const g = S.circle(0, 10, 10, { fill: 'none', stroke: LINE, 'stroke-width': 8 }) + S.circle(0, 10, 10, { fill: 'none', stroke: '#C9CED8', 'stroke-width': 4 }) +
+    S.g(S.path('M0 0 L0 18', ln(4, '#9AA4B4')) + L8().boxCat(0, 44, 0.7, { sw: 4 }), `translate(0 18) rotate(${f(sw)})`);
+  return place(o, g);
+}
+// a closed book (anchor = centre · 180 × 240) or open: true (two pages, 340 × 220); col; title
+function book(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { col: '#2E6B9A', open: false, title: '' });
+  let g = '';
+  if (o.open) {
+    g += S.path('M0 -100 Q-80 -124 -170 -104 L-170 110 Q-80 92 0 112 Q80 92 170 110 L170 -104 Q80 -124 0 -100 Z', ol(o.col, 6));
+    g += S.path('M0 -92 Q-76 -114 -158 -96 L-158 98 Q-76 82 0 100 Z M0 -92 Q76 -114 158 -96 L158 98 Q76 82 0 100 Z', ol('#FFF8EA', 5));
+    let lines = '';
+    for (let i = 0; i < 6; i++) lines += `M-140 ${-70 + i * 26} Q-76 ${-84 + i * 26} -20 ${-72 + i * 26} M20 ${-72 + i * 26} Q76 ${-84 + i * 26} 140 ${-70 + i * 26} `;
+    g += S.path(lines, ln(4, '#C8CCD8')) + S.path('M0 -100 L0 112', ln(5));
+  } else {
+    g += S.path(poly([[-90, -120], [90, -120], [90, 120], [-90, 120]], 10), ol(o.col, 6)) + S.path('M-70 -120 L-70 120', ln(5, shade(o.col, 0.75))) + S.rect(-50, -70, 120, 50, 6, ol('#FFF3DC', 4));
+    if (o.title) g += TF(esc(o.title), 10, -38, 22, LINE);
+    g += S.path('M90 -110 L100 -100 L100 112 L90 120', ol('#FFF8EA', 4));
+  }
+  return place(o, g);
+}
+
+// ====================================================================== DEVICES
+const DEVICE_SCREENS = { phone: [176, 340], gamingPC: [660, 372], tablet: [300, 420] };
 function screenBox(x0, y0, w, h, r, screen, opts = {}) {
   const id = cid('s');
   const inner = typeof screen === 'function' ? screen(w, h) : (screen || '');
   let o = S.clipDef(id, S.rect(x0, y0, w, h, r));
   let body = S.rect(x0, y0, w, h, 0, { fill: opts.bg || 'url(#exScreen)' });
-  if (!inner && opts.idle) body += opts.idle;
+  if (!inner && opts.idle) body += S.g(opts.idle, `translate(${f(x0)} ${f(y0)})`);
   body += inner ? S.g(inner, `translate(${f(x0)} ${f(y0)})`) : '';
-  if (opts.off) body += S.rect(x0, y0, w, h, 0, { fill: '#0E1120', opacity: f(clamp(opts.off, 0, 1)) });
+  if (opts.off) body += S.rect(x0, y0, w, h, 0, { fill: '#0B0D18', opacity: f(clamp(opts.off, 0, 1)) });
   body += S.path(`M${f(x0 + w * 0.62)} ${f(y0)} L${f(x0 + w * 0.82)} ${f(y0)} L${f(x0 + w * 0.5)} ${f(y0 + h)} L${f(x0 + w * 0.3)} ${f(y0 + h)} Z`, { fill: '#FFFFFF', opacity: 0.06 });
   o += S.g(body, null, { 'clip-path': `url(#${id})` });
   return o;
 }
-// idle picture for a screen without `screen`: a little game (blue sky, a dragon "LV 90", a goblin "LV 50")
-function gameIdle(w, h) {
-  let o = S.rect(0, 0, w, h, 0, { fill: '#5A3A8A' }) + S.rect(0, h * 0.72, w, h * 0.28, 0, { fill: '#3A8A4A' });
-  o += S.circle(w * 0.82, h * 0.2, h * 0.08, { fill: '#FFE14D' });
-  const tag = (x, y, t, c) => S.rect(x - h * 0.13, y - h * 0.07, h * 0.26, h * 0.1, h * 0.03, { fill: '#121426', opacity: 0.8 }) + TF(t, x, y + h * 0.01, h * 0.06, c);
-  o += S.path(`M${f(w * 0.6)} ${f(h * 0.72)} q${f(w * 0.05)} ${f(-h * 0.4)} ${f(w * 0.2)} ${f(-h * 0.36)} l${f(w * 0.03)} ${f(-h * 0.06)} l${f(w * 0.02)} ${f(h * 0.1)} q${f(-w * 0.02)} ${f(h * 0.3)} ${f(w * 0.0)} ${f(h * 0.32)} Z`, ol('#E8453C', 3)) + tag(w * 0.72, h * 0.22, 'LV 90', '#FF6B6B');
-  o += S.rect(w * 0.2, h * 0.55, h * 0.16, h * 0.17, h * 0.03, ol('#7FBF4A', 3)) + tag(w * 0.2 + h * 0.08, h * 0.47, 'LV 50', '#9AE86A');
+// idle picture: a Brainrot-Base-ish lobby (candy sky, a belt with little boxes, the title)
+function brainrotIdle(w, h) {
+  let o = S.rect(0, 0, w, h, 0, { fill: '#6A4AE0' }) + S.rect(0, h * 0.62, w, h * 0.38, 0, { fill: '#46C46A' });
+  o += S.circle(w * 0.85, h * 0.2, h * 0.09, { fill: '#FFE14D' });
+  o += S.rect(-10, h * 0.56, w + 20, h * 0.1, 0, ol('#3A3D4A', 4)) + S.path(Array.from({ length: 12 }, (_, i) => `M${f(i * w / 10)} ${f(h * 0.57)} L${f(i * w / 10 - 14)} ${f(h * 0.65)}`).join(' '), ln(3, '#6A6F80'));
+  for (let i = 0; i < 4; i++) o += L8().boxCat(w * (0.14 + i * 0.22), h * 0.5, h * 0.0042, { sw: 4, col: ['#D9A060', '#7FB8FF', '#C9A0FF', '#FFC24A'][i] });
+  o += T('BRAINROT BASE', w / 2, h * 0.26, h * 0.13, '#FFE14D', { stroke: LINE, 'stroke-width': h * 0.02, 'paint-order': 'stroke' });
+  o += S.rect(w * 0.06, h * 0.76, w * 0.3, h * 0.1, h * 0.03, { fill: '#121426', opacity: 0.8 }) + TF('$ 1 / s', w * 0.21, h * 0.835, h * 0.06, '#3BD16F');
   return o;
 }
-const spill = (x0, y0, w, h, col, k) => (k > 0 ? S.path(`M${f(x0)} ${f(y0)} L${f(x0 + w)} ${f(y0)} L${f(x0 + w + w * 0.5)} ${f(y0 + h * 2.2)} L${f(x0 - w * 0.5)} ${f(y0 + h * 2.2)} Z`, { fill: col, opacity: f(0.07 * k) }) + S.rect(x0 - 16, y0 - 16, w + 32, h + 32, 30, { fill: col, opacity: f(0.12 * k) }) : '');
-
-// the hero's tablet (Max pokes it in the final gag). Anchor = centre. face 'screen' (300 x 420 portrait) | 'back' (dino stickers);
-// landscape: true rotates it 90°; col = case colour; screen / glow / off as for every device
-function tablet(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { face: 'screen', screen: null, glow: 0, col: '#3A4A6A', landscape: false, off: 0 });
-  const [sw, sh] = DEVICE_SCREENS.tablet;
-  let g = S.path(poly([[-180, -250], [180, -250], [180, 250], [-180, 250]], 40), ol(o.col, 8));
-  if (o.face === 'back') {
-    g += S.circle(-118, -196, 20, ol('#1E2230', 5)) + S.circle(-118, -196, 8, { fill: '#4A6AB8' });
-    g += S.g(S.path('M-30 20 Q-40 -30 0 -40 Q30 -60 50 -30 L60 -40 L58 -14 Q60 20 30 30 L30 60 L16 60 L16 34 L-10 34 L-10 60 L-24 60 Z', ol('#5DBB4A', 5)) + S.circle(26, -30, 5, { fill: LINE }), 'translate(20 40) rotate(-8)');
-    g += S.g(S.path(F.starPath(0, 0, 34, 15), ol('#FFD23F', 5)), 'translate(-90 150) rotate(-12)');
-  } else {
-    g += S.rect(-166, -236, 332, 472, 30, { fill: '#1E2230' });
-    g += screenBox(-sw / 2, -sh / 2, sw, sh, 12, o.screen, { idle: o.screen ? '' : gameIdle(sw, sh), off: o.off });
-    g += S.circle(0, -226, 5, { fill: '#3A3F4E' });
-    g += spill(-sw / 2, -sh / 2, sw, sh, '#9FD8FF', o.glow);
+const spill = (x0, y0, w, h, col, k) => (k > 0 ? S.path(`M${f(x0)} ${f(y0 + h)} L${f(x0 + w)} ${f(y0 + h)} L${f(x0 + w + w * 0.4)} ${f(y0 + h * 1.9)} L${f(x0 - w * 0.4)} ${f(y0 + h * 1.9)} Z`, { fill: col, opacity: f(0.06 * k) }) + S.rect(x0 - 18, y0 - 18, w + 36, h + 36, 30, { fill: col, opacity: f(0.12 * k) }) : '');
+// the hero's gaming PC: a wide monitor on a stand, an RGB tower to the right, keyboard + mouse. Anchor = bottom centre of the monitor
+// stand on the desk · monitor 760 wide. screen 660 × 372 (DEVICE_SCREENS.gamingPC); t cycles the RGB; glow 0..1; off 0..1;
+// tower / keyboard / mouse: false to hide; sticker: true (a box-cat sticker on the bezel). The conveyor belt comes OUT of the screen:
+// pcAnchors(o) gives the exact screen rectangle and the belt exit in the caller's space.
+const PC = { screen: [-330, -560, 660, 372], beltExit: [0, -188], beltW: 420 };
+function gamingPC(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { screen: null, glow: 0, t: 0, tower: true, keyboard: true, mouse: true, off: 0, sticker: true, shake: 0 });
+  const [sx0, sy0, sw, sh] = PC.screen;
+  const rgb = ['#FF3B6B', '#FF8A1F', '#FFE14D', '#3BD16F', '#3DF2FF', '#7A5CFF', '#FF4FD8'];
+  const rc = (k) => rgb[Math.floor(((o.t * 2 + k) % rgb.length + rgb.length) % rgb.length)];
+  let g = '';
+  if (o.tower) {
+    g += S.path(poly([[420, -500], [610, -500], [610, 0], [420, 0]], 18), ol('#1B1D26', 8));
+    g += S.rect(438, -480, 118, 456, 12, { fill: '#262A36', stroke: rc(0), 'stroke-width': 6 });
+    for (let i = 0; i < 3; i++) { const cy = -400 + i * 140; g += S.circle(497, cy, 48, { fill: 'none', stroke: rc(i + 1), 'stroke-width': 8 }) + S.path(`M${497 - 32} ${cy} L${497 + 32} ${cy} M497 ${cy - 32} L497 ${cy + 32}`, { ...ln(6, '#454A58'), transform: `rotate(${f(o.t * 400 + i * 30)} 497 ${cy})` }); }
+    g += S.rect(574, -470, 22, 130, 6, { fill: rc(3) }) + S.circle(585, -40, 10, { fill: rc(5) });
   }
-  return place({ ...o, rot: o.rot + (o.landscape ? 90 : 0) }, g);
+  g += S.path(poly([[-120, -12], [120, -12], [140, 0], [-140, 0]], 6), ol('#2A2E3A', 7)) + S.path(poly([[-36, -170], [36, -170], [26, -12], [-26, -12]], 6), ol('#2A2E3A', 6));
+  g += S.path(poly([[-380, -584], [380, -584], [380, -164], [-380, -164]], 22), ol('#1B1D26', 9));
+  g += screenBox(sx0, sy0, sw, sh, 10, o.screen, { idle: o.screen ? '' : brainrotIdle(sw, sh), off: o.off });
+  g += S.rect(-380, -186, 760, 14, 4, { fill: rc(2), opacity: 0.9 }) + S.circle(350, -176, 5, { fill: o.off >= 1 ? '#5A5F6E' : '#3BD16F' });
+  if (o.sticker) g += S.g(L8().boxCat(0, 0, 0.7, { sw: 4 }), 'translate(-344 -206) rotate(-10)');
+  if (o.keyboard) {
+    g += S.path(poly([[-310, 16], [310, 16], [332, 70], [-332, 70]], 12), ol('#1B1D26', 7));
+    let keys = '';
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 14; i++) keys += `M${f(-290 + i * 41 + r * 4)} ${28 + r * 13} h30 `;
+    g += S.path(keys, ln(7, '#3A3F4E')) + S.path('M-300 64 L300 64', ln(4, rc(4)));
+  }
+  if (o.mouse) g += S.path('M400 30 Q400 10 430 10 Q460 10 460 30 L460 56 Q460 74 430 74 Q400 74 400 56 Z', ol('#1B1D26', 6)) + S.path('M430 12 L430 34', ln(4, rc(6)));
+  g += spill(sx0, sy0, sw, sh, '#9FD8FF', o.glow);
+  const sk = o.shake ? `translate(${f(Math.sin(o.t * 60) * 6 * o.shake)} ${f(Math.cos(o.t * 47) * 4 * o.shake)})` : null;
+  return place(o, sk ? S.g(g, sk) : g);
 }
-// a smartphone (Mom's: coral case with a cupcake). Anchor = centre. face 'screen' (176 x 340) | 'back'; col
+// where things are on a gamingPC drawn with the same { x, y, s, rot }: screen = {x, y, w, h} (screen space, unrotated box),
+// monitorFace = centre of the screen, beltExit = {x, y, w} the middle of the screen's bottom edge where the belt slides out
+function pcAnchors(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot']);
+  const [sx0, sy0, sw, sh] = PC.screen;
+  const tl = toSpace(o, [sx0, sy0]);
+  const c = toSpace(o, [sx0 + sw / 2, sy0 + sh / 2]);
+  const be = toSpace(o, [0, sy0 + sh]);
+  return { screen: { x: tl[0], y: tl[1], w: sw * o.s, h: sh * o.s }, monitorFace: { x: c[0], y: c[1] }, beltExit: { x: be[0], y: be[1], w: PC.beltW * o.s }, keyboard: { x: toSpace(o, [0, 40])[0], y: toSpace(o, [0, 40])[1] } };
+}
+// a gaming headset on its own (anchor = bottom centre; view 'front' | 'side'); glow colours like the worn one
+function headset(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { col: '#2A2A35', glow: '#3DF2FF', glow2: '#FF4FD8', view: 'front' });
+  let g = S.path('M-150 -110 Q-150 -300 0 -300 Q150 -300 150 -110', ln(36)) + S.path('M-150 -110 Q-150 -300 0 -300 Q150 -300 150 -110', ln(24, o.col));
+  for (const x of [-150, 150]) g += S.path(poly([[x - 44, -180], [x + 44, -180], [x + 44, 0], [x - 44, 0]], 36), ol(o.col, 7)) + S.path(poly([[x - 26, -156], [x + 26, -156], [x + 26, -24], [x - 26, -24]], 22), { fill: o.glow, opacity: 0.85 }) + S.path(poly([[x - 13, -140], [x + 13, -140], [x + 13, -40], [x - 13, -40]], 12), { fill: o.glow2 });
+  g += band('M-150 -40 Q-120 30 -40 40', 7, o.col) + S.ellipse(-36, 40, 17, 15, ol(o.glow2, 5));
+  return place(o, g);
+}
+// a smartphone (anchor = centre · 208 × 392). face 'screen' (176 × 340) | 'back' (box-cat sticker); col; screen; glow; off
 function phone(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { face: 'screen', screen: null, glow: 0, col: '#F27C6B', off: 0 });
+  const o = A(args, ['x', 'y', 's', 'rot'], { face: 'screen', screen: null, glow: 0, col: '#2BB5A0', off: 0 });
   const [sw, sh] = DEVICE_SCREENS.phone;
   let g = S.path(poly([[-104, -196], [104, -196], [104, 196], [-104, 196]], 34), ol(o.col, 7));
   if (o.face === 'back') {
     g += S.path(poly([[-84, -178], [-30, -178], [-30, -124], [-84, -124]], 14), ol('#1E2230', 5)) + S.circle(-57, -151, 12, { fill: '#4A6AB8' });
-    g += S.g(cupcakeIcon(), 'translate(10 40) scale(1.3)');
+    g += S.g(L8().boxCat(0, 0, 1.4, { sw: 5 }), 'translate(10 40) rotate(-8)');
   } else {
     g += S.rect(-96, -188, 192, 376, 26, { fill: '#1E2230' });
-    g += screenBox(-sw / 2, -sh / 2, sw, sh, 14, o.screen, { idle: o.screen ? '' : S.rect(0, 0, sw, sh, 0, { fill: '#FFE9D6' }) + S.g(cupcakeIcon(), `translate(${sw / 2} ${sh / 2}) scale(1.4)`) + TF('ORDERS: 300', sw / 2, sh * 0.8, 22, '#E8453C'), off: o.off });
+    g += screenBox(-sw / 2, -sh / 2, sw, sh, 14, o.screen, { idle: o.screen ? '' : brainrotIdle(sw, sh), off: o.off });
     g += S.rect(-30, -184, 60, 12, 6, { fill: '#0B0C10' });
     g += spill(-sw / 2, -sh / 2, sw, sh, '#9FD8FF', o.glow);
   }
   return place(o, g);
 }
-function cupcakeIcon() {
-  return S.path('M-26 0 L26 0 L18 34 L-18 34 Z', ol('#F2B45C', 4)) + S.path('M-12 2 L-8 32 M0 2 L0 32 M12 2 L8 32', ln(3, '#C98A3A')) +
-    S.path('M-30 2 Q-36 -20 -14 -24 Q-10 -44 8 -40 Q26 -44 28 -22 Q40 -14 30 2 Z', ol('#FF9FC4', 4)) + S.circle(4, -46, 9, ol('#E8453C', 3.5));
-}
-// the hero's gaming PC: big monitor on a stand + an RGB tower to the right + a keyboard. Anchor = bottom centre of the monitor
-// stand on the desk. screen 660 x 372. tower: true (default), keyboard: true, t (RGB colour cycle), glow 0..1, off 0..1
-function gamingPC(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { screen: null, glow: 0, t: 0, tower: true, keyboard: true, off: 0 });
-  const [sw, sh] = DEVICE_SCREENS.gamingPC;
-  const rgb = ['#FF3B6B', '#FF8A1F', '#FFE14D', '#3BD16F', '#3DF2FF', '#7A5CFF', '#FF4FD8'];
-  const rc = (k) => rgb[Math.floor(((o.t * 2 + k) % rgb.length + rgb.length) % rgb.length)];
-  let g = '';
-  if (o.tower) {
-    g += S.path(poly([[400, -470], [600, -470], [600, 0], [400, 0]], 16), ol('#1B1D26', 8));
-    g += S.rect(420, -450, 120, 430, 10, { fill: '#2A2E3A', stroke: rc(0), 'stroke-width': 6 });
-    for (let i = 0; i < 3; i++) { const cy = -380 + i * 130; g += S.circle(480, cy, 46, { fill: 'none', stroke: rc(i + 1), 'stroke-width': 8 }) + S.path(`M${480 - 30} ${cy} L${480 + 30} ${cy} M480 ${cy - 30} L480 ${cy + 30}`, ln(6, '#454A58')); }
-    g += S.rect(560, -440, 22, 120, 6, { fill: rc(3) }) + S.circle(570, -40, 10, { fill: rc(5) });
-  }
-  g += S.path(poly([[-60, -40], [60, -40], [110, 0], [-110, 0]], 10), ol('#2A2E3A', 7)) + S.rect(-24, -140, 48, 104, 6, ol('#2A2E3A', 6));
-  g += S.path(poly([[-360, -560], [360, -560], [360, -130], [-360, -130]], 20), ol('#1B1D26', 8));
-  g += screenBox(-sw / 2, -540, sw, sh, 8, o.screen, { idle: o.screen ? '' : gameIdle(sw, sh), off: o.off });
-  g += S.rect(-360, -148, 720, 12, 4, { fill: rc(2), opacity: 0.9 });
-  if (o.keyboard) {
-    g += S.path(poly([[-300, 10], [300, 10], [320, 60], [-320, 60]], 12), ol('#1B1D26', 7));
-    let keys = '';
-    for (let r = 0; r < 3; r++) for (let i = 0; i < 14; i++) keys += `M${f(-280 + i * 40 + r * 4)} ${22 + r * 12} h30 `;
-    g += S.path(keys, ln(7, '#3A3F4E')) + S.path('M-290 54 L290 54', ln(4, rc(4)));
-  }
-  g += spill(-sw / 2, -540, sw, sh, '#9FD8FF', o.glow);
-  return place(o, g);
+
+// a tablet (anchor = centre · 360 × 500; screen 300 × 420). face 'screen' | 'back'; landscape: true; col; screen; glow; off
+function tablet(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { face: 'screen', screen: null, glow: 0, col: '#3A4A6A', landscape: false, off: 0 });
+  const [sw, sh] = DEVICE_SCREENS.tablet;
+  let g = S.path(poly([[-180, -250], [180, -250], [180, 250], [-180, 250]], 40), ol(o.col, 8));
+  if (o.face === 'back') g += S.circle(-118, -196, 20, ol('#1E2230', 5)) + S.circle(-118, -196, 8, { fill: '#4A6AB8' }) + S.g(L8().boxCat(0, 0, 2, { sw: 5 }), 'translate(10 40) rotate(-8)');
+  else g += S.rect(-166, -236, 332, 472, 30, { fill: '#1E2230' }) + screenBox(-sw / 2, -sh / 2, sw, sh, 12, o.screen, { idle: o.screen ? '' : brainrotIdle(sw, sh), off: o.off }) + S.circle(0, -226, 5, { fill: '#3A3F4E' }) + spill(-sw / 2, -sh / 2, sw, sh, '#9FD8FF', o.glow);
+  return place({ ...o, rot: o.rot + (o.landscape ? 90 : 0) }, g);
 }
 
-// ====================================================================== BREAKFAST
-// Mom's coffee mug. Anchor = centre of the mug body (handle right) · 150 × 130. steam 0..1 (needs t), col, text (default: a cupcake)
-function coffeeMug(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { steam: 1, t: 0, col: '#F27C6B', text: null, empty: false });
-  let g = steam(-6, -78, o.t, o.steam, 3, 150);
-  g += band('M58 -36 Q104 -36 100 6 Q96 40 54 36', 16, o.col, 8);
-  g += clipped(poly([[-62, -62], [62, -62], [56, 62], [-56, 62]], 14), o.col, S.rect(30, -70, 40, 140, 0, { fill: '#000', opacity: 0.12 }) + (o.text ? T(esc(o.text), 0, 18, 38, '#FFFFFF', { stroke: LINE, 'stroke-width': 5, 'paint-order': 'stroke' }) : S.g(cupcakeIcon(), 'translate(-2 14) scale(0.8)')), 6);
-  g += S.ellipse(0, -62, 62, 14, ol(shade(o.col, 0.8), 6)) + (o.empty ? '' : S.ellipse(0, -60, 50, 9, { fill: 'url(#exCoffee)' }));
-  return place(o, g);
-}
-// a frying pan (Mom juggling). Anchor = the handle grip; the pan is to the left (−x). egg: true
-function fryingPan(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { egg: true });
-  let g = band('M0 0 L-150 -6', 22, '#3A2A22', 7);
-  g += S.ellipse(-280, -8, 140, 44, ol('#2A2E3A', 7)) + S.ellipse(-280, -16, 116, 30, { fill: '#454A58' });
-  if (o.egg) g += S.path('M-330 -22 Q-340 -46 -300 -44 Q-280 -60 -250 -42 Q-220 -34 -240 -18 Q-280 -6 -330 -22 Z', ol('#FFFFFF', 4)) + S.ellipse(-288, -32, 18, 10, ol('#FFC21F', 3.5));
-  return place(o, g);
-}
-// the toaster. Anchor = bottom centre on the counter · 300 × 220. pop 0..1 (toast jumps out of the slots), burn 0..1 (the toast
-// goes golden -> black, red glow in the slots, smoke with t), lever down while pop < 0.05
-function toaster(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { pop: 0, burn: 0, t: 0, col: '#C9CED8' });
-  const p = clamp(o.pop, 0, 1);
-  let g = '';
-  const lift = p < 0.5 ? S.ease.out(p / 0.5) * 300 : 300 - S.ease.inOut((p - 0.5) / 0.5) * 170;
-  for (const x of [-60, 60]) g += toastBody(x, -170 - lift, o.burn, 1, x > 0 ? 6 + p * 10 : -4 - p * 8);
-  g += clipped(S.roundedPath([[-150, -230], [150, -230], [160, 0], [-160, 0]], 50), o.col, S.rect(-170, -230, 70, 240, 0, { fill: '#FFFFFF', opacity: 0.35 }) + S.rect(90, -230, 80, 240, 0, { fill: '#000', opacity: 0.1 }) + S.rect(-170, -50, 340, 50, 0, { fill: '#000', opacity: 0.08 }), 7);
-  for (const x of [-60, 60]) g += S.rect(x - 44, -236, 88, 22, 10, ol('#2A2E3A', 5)) + (o.burn > 0.3 ? S.rect(x - 34, -232, 68, 10, 5, { fill: '#FF5A2A', opacity: f(o.burn) }) : '');
-  const lv = p < 0.05 ? -70 : -170;
-  g += S.rect(150, lv - 14, 44, 28, 8, ol('#2A2E3A', 5)) + S.rect(150, -190, 10, 140, 4, { fill: '#2A2E3A' });
-  g += S.circle(-90, -100, 18, ol('#E8453C', 4)) + S.path('M-90 -100 L-82 -110', ln(4, '#FFFFFF'));
-  g += S.rect(-150, -6, 300, 14, 6, ol('#2A2E3A', 5));
-  if (o.burn > 0.5) g += smoke(60, -270 - lift, o.t, (o.burn - 0.5) * 2);
-  return place(o, g);
-}
-function toastBody(x, y, burnt, s = 1, rot = 0) {
-  const b = clamp(burnt, 0, 1);
-  const crust = b < 0.5 ? lerpHex('#C98A3A', '#5A3418', b * 2) : lerpHex('#5A3418', '#1E1A1A', (b - 0.5) * 2);
-  const crumb = b < 0.5 ? lerpHex('#F2C98A', '#A86A2A', b * 2) : lerpHex('#A86A2A', '#2A2422', (b - 0.5) * 2);
-  const d = 'M-62 70 L-62 -40 Q-80 -60 -66 -84 Q-40 -112 0 -100 Q40 -112 66 -84 Q80 -60 62 -40 L62 70 Z';
-  let g = S.path(d, ol(crust, 6)) + S.path('M-46 60 L-46 -40 Q-60 -54 -50 -70 Q-30 -92 0 -82 Q30 -92 50 -70 Q60 -54 46 -40 L46 60 Z', { fill: crumb });
-  if (b > 0.85) g += S.path('M-30 -40 l20 30 l-10 20 M20 -50 l-10 40 l20 30', ln(4, '#000', 0.6));
-  return S.g(g, `translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s)})`);
-}
-function lerpHex(a, b, k) { return '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join(''); }
-// a slice of toast. Anchor = centre · 140 × 180. burnt 0..1 (golden -> charcoal, smoke with t)
-function toast(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { burnt: 0, t: 0, smoke: true });
-  return place(o, toastBody(0, 0, o.burnt) + (o.smoke && o.burnt > 0.6 ? smoke(0, -90, o.t, (o.burnt - 0.6) * 2.5) : ''));
-}
-// a cereal bowl. Anchor = bottom centre · 340 wide. splash 0..1 (milk crown + flying cereal rings, e.g. Max jumping in), t, col
-function cerealBowl(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { splash: 0, t: 0, col: '#4FA8E8' });
-  const k = clamp(o.splash, 0, 1);
-  let g = '';
-  if (k > 0) {
-    const crown = [];
-    for (let i = 0; i <= 10; i++) { const u = i / 10, x = -170 + u * 340, h = (60 + 140 * Math.abs(Math.sin(i * 1.7))) * Math.sin(Math.min(1, k * 1.3) * Math.PI * 0.9); crown.push([x, -150 - h]); }
-    g += S.path(`M-170 -150 ${crown.map((p, i) => (i % 2 ? `Q${f(p[0])} ${f(p[1] - 30)} ` : `${f(p[0])} ${f(p[1])} `)).join('')}L170 -150 Z`.replace(/Q([^ ]+) ([^ ]+) ([^ ]+) ([^ ]+) /g, 'Q$1 $2 $3 $4 '), ol('#FFFFFF', 6));
-    let rings = '';
-    for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.15 + 0.7 * hash(i)), r = 120 + 360 * k * (0.5 + hash(i + 9)); const x = Math.cos(a) * r * 0.9, y = -150 + Math.sin(a) * r + 300 * k * k * 0.6; rings += S.g(S.circle(0, 0, 16, ol(['#FFC93C', '#FF7A4D', '#B65CFF', '#5DBB4A'][i % 4], 5)) + S.circle(0, 0, 6, { fill: '#FFFFFF' }), `translate(${f(x)} ${f(y)})`); }
-    g += rings;
-    for (let i = 0; i < 6; i++) { const a = -Math.PI * (0.1 + 0.8 * hash(i + 3)), r = 200 + 260 * k; g += S.circle(Math.cos(a) * r, -150 + Math.sin(a) * r * 0.8 + 200 * k * k, 10 + 8 * hash(i), ol('#FFFFFF', 4)); }
-  }
-  g += S.ellipse(0, -150, 170, 34, ol('#FFFFFF', 6));
-  for (let i = 0; i < 8; i++) g += S.circle(-110 + i * 32, -156 + (i % 2) * 8, 13, ol(['#FFC93C', '#FF7A4D', '#B65CFF', '#5DBB4A'][i % 4], 4));
-  g += clipped('M-172 -150 Q-160 -20 -60 0 L60 0 Q160 -20 172 -150 Q0 -110 -172 -150 Z', o.col, S.path('M-150 -110 Q0 -80 150 -110', ln(8, '#FFFFFF', 0.5)) + S.path(`M-120 -70 h2 M-60 -60 h2 M0 -58 h2 M60 -60 h2 M120 -70 h2`, ln(12, '#FFFFFF', 0.8)), 6);
-  return place(o, g);
-}
-// a stack of pancakes on a plate. Anchor = bottom centre · 320 wide. n (default 4), messy 0..1 (lopsided, one burnt, syrup flood,
-// a pat of butter sliding off), syrup 0..1
-function pancakes(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { n: 4, messy: 0, syrup: 1 });
-  const m = clamp(o.messy, 0, 1);
-  let g = S.ellipse(0, -10, 180, 34, ol('#FFFFFF', 6)) + S.ellipse(0, -16, 140, 20, { fill: '#E8ECF4' });
-  for (let i = 0; i < o.n; i++) {
-    const y = -30 - i * 34, dx = m * (hash(i + 1) - 0.5) * 70, rot = m * (hash(i + 4) - 0.5) * 18;
-    const col = m > 0.4 && i === 1 ? '#6A3A1A' : '#E8A44A';
-    g += S.g(S.ellipse(0, 0, 118 - m * 20 * hash(i), 26, ol(col, 6)) + S.path('M-100 4 Q0 22 100 4', ln(5, shade(col, 0.8))), `translate(${f(dx)} ${f(y)}) rotate(${f(rot)})`);
-  }
-  const top = -30 - (o.n - 1) * 34 - 18;
-  if (o.syrup > 0) g += S.path(`M-70 ${top} Q0 ${top - 20} 70 ${top} L74 ${top + 40 + 60 * m} Q68 ${top + 60 + 60 * m} 62 ${top + 40 + 60 * m} L56 ${top + 14} L-20 ${top + 16} L-26 ${top + 70 + 40 * m} Q-34 ${top + 86 + 40 * m} -40 ${top + 70 + 40 * m} L-46 ${top + 12} Q-80 ${top + 8} -70 ${top} Z`, ol('#B8661E', 5));
-  g += S.g(S.rect(-24, -18, 48, 30, 6, ol('#FFE58A', 5)), `translate(${f(10 + m * 60)} ${f(top - 10 + m * 10)}) rotate(${f(m * 24)})`);
-  return place(o, g);
-}
-
-// ====================================================================== BEDROOM
-// the alarm clock (the ENEMY). Anchor = bottom centre · 220 × 260. ring 0..1 (shakes + rings with t), time '7:00'
-function alarmClock(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { ring: 0, t: 0, time: '7:00', col: '#E8453C' });
-  const r = clamp(o.ring, 0, 1);
-  const sh = r * Math.sin(o.t * 60) * 7;
-  let g = '';
-  g += S.path('M-60 -20 L-90 0 M60 -20 L90 0', ln(16)) + S.path('M-60 -20 L-90 0 M60 -20 L90 0', ln(8, '#2A2E3A'));
-  for (const sx of [-1, 1]) g += S.g(S.path('M-44 0 A44 44 0 0 1 44 0 Z', ol('#FFC93C', 6)), `translate(${sx * 66} -228) rotate(${f(sx * 30 + sh * 2)})`);
-  g += S.rect(-8, -270, 16, 40, 5, ol('#2A2E3A', 5)) + S.path(`M0 -262 L${f(Math.sin(o.t * 70) * 40 * r)} -276`, ln(8, '#2A2E3A'));
-  g += S.circle(0, -120, 110, ol(o.col, 8)) + S.circle(0, -120, 86, ol('#FFFFFF', 5));
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; g += S.path(`M${f(Math.cos(a) * 70)} ${f(-120 + Math.sin(a) * 70)} L${f(Math.cos(a) * 78)} ${f(-120 + Math.sin(a) * 78)}`, ln(i % 3 ? 4 : 7)); }
-  g += S.path('M0 -120 L0 -176 M0 -120 L36 -110', ln(9)) + S.circle(0, -120, 8, { fill: LINE });
-  // angry little face on the clock (it IS the enemy)
-  g += S.path('M-40 -76 l22 8 M40 -76 l-22 8', ln(6)) ;
-  if (r > 0.05) {
+// ====================================================================== MR. GRUBB
+// a watering can (anchor = the top handle grip; spout to −x). pour 0..1 tilts it and pours drops (t animates)
+function wateringCan(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { pour: 0, t: 0, col: '#5EA86A' });
+  const k = clamp(o.pour, 0, 1);
+  let g = S.path('M-80 60 L-190 -20 L-180 -34 L-70 34 Z', ol(o.col, 6)) + S.g(S.path('M-24 -22 L24 -22 L24 22 L-24 22 Z', ol(shade(o.col, 0.85), 5)) + S.path('M24 -22 L24 22', ln(0)), 'translate(-198 -28) rotate(-36)') + S.path(`M${-214} ${-40} h0.1 M-206 -24 h0.1 M-196 -50 h0.1`, ln(5, '#2A3A2A'));
+  g += clipped(poly([[-90, 20], [90, 20], [80, 200], [-80, 200]], 16), o.col, S.path('M-90 70 L90 70 M-90 150 L90 150', ln(5, shade(o.col, 0.82))) + S.rect(40, 10, 50, 200, 0, { fill: '#000', opacity: 0.1 }), 6);
+  g += S.ellipse(0, 20, 90, 18, ol(shade(o.col, 0.85), 6));
+  g += band('M-60 20 Q-50 -60 0 -60 Q50 -60 60 20', 14, shade(o.col, 0.8), 8);
+  g += band('M86 40 Q140 60 120 150 Q110 180 84 176', 14, shade(o.col, 0.8), 8);
+  if (k > 0.05) {
     let d = '';
-    for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const rr = 140 + i * 30; d += `M${f(sx * rr * 0.8)} ${f(-120 - rr * 0.5)} Q${f(sx * rr)} -120 ${f(sx * rr * 0.8)} ${f(-120 + rr * 0.5)} `; }
-    g += S.path(d, { ...ln(8, '#151515'), opacity: f(r * (0.6 + 0.4 * Math.abs(Math.sin(o.t * 20)))) });
+    for (let i = 0; i < 9; i++) { const u = ((o.t * 1.8 + i / 9) % 1), x = -220 - 40 * u + (i % 3 - 1) * 16, y = -20 + u * 260; d += dotD(x, y, 7); }
+    g += S.path(d, { fill: '#8AD8FF', stroke: LINE, 'stroke-width': 2.5, opacity: f(k) });
   }
-  return place(o, S.g(g, `translate(${f(sh)} 0) rotate(${f(sh * 0.6)} 0 -120)`));
+  return place({ ...o, rot: o.rot - 30 * k }, S.g(g, 'translate(0 60)'));
 }
-// a smelly sock. Anchor = centre · 260 long. smell 0..1 (green stink lines with t), col
-function sock(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { smell: 1, t: 0, col: '#FFFFFF', stripe: '#E8453C' });
-  let g = clipped('M-60 -120 L40 -120 L40 30 Q40 90 100 96 Q150 100 150 130 Q150 160 100 160 L-20 160 Q-70 160 -66 100 Z', o.col,
-    S.rect(-80, -120, 140, 26, 0, { fill: o.stripe }) + S.rect(-80, -82, 140, 14, 0, { fill: o.stripe }) + S.ellipse(110, 130, 40, 30, { fill: '#C9B48A', opacity: 0.6 }) + S.ellipse(-30, 130, 30, 24, { fill: '#C9B48A', opacity: 0.6 }) + S.circle(40, 40, 8, { fill: '#C9B48A', opacity: 0.7 }), 6);
-  if (o.smell > 0) {
+// a clay pot of petunias (anchor = bottom centre · 220 wide, 300 tall). eaten 0..1 (bitten-off stalks, a slime trail), parmesan 0..1
+function petuniaPot(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { eaten: 0, parmesan: 0, t: 0, cols: ['#C04AD8', '#FF6FAE', '#8A5CFF', '#FF8FC0'] });
+  const e = clamp(o.eaten, 0, 1), pm = clamp(o.parmesan, 0, 1);
+  let g = '';
+  const fl = [[-70, -200], [-20, -240], [40, -220], [84, -186], [0, -180], [-96, -160], [60, -260]];
+  fl.forEach(([x, y], i) => {
+    const gone = hash(i + 5) < e;
+    g += S.path(`M${x * 0.5} -110 Q${x * 0.7} ${(y - 110) / 2} ${x} ${gone ? y + 70 : y}`, ln(9)) + S.path(`M${x * 0.5} -110 Q${x * 0.7} ${(y - 110) / 2} ${x} ${gone ? y + 70 : y}`, ln(5, '#5DA04A'));
+    if (!gone) {
+      const c = o.cols[i % o.cols.length];
+      for (let j = 0; j < 5; j++) { const a = (j / 5) * Math.PI * 2 + i; g += S.ellipse(x + Math.cos(a) * 20, y + Math.sin(a) * 20, 18, 18, ol(c, 4)); }
+      g += S.circle(x, y, 10, ol('#FFE14D', 3.5)) + S.path(`M${x - 4} ${y - 4} l8 8`, ln(3, shade(c, 0.7)));
+    } else g += S.path(`M${x - 8} ${y + 70} l6 -10 l4 8 l6 -8`, ln(4, '#5DA04A'));
+  });
+  for (const [x, y, r] of [[-60, -126, 30], [50, -130, 32], [-10, -140, 26]]) g += S.path(`M${x - r} ${y} Q${x - r * 0.4} ${y - r * 1.3} ${x} ${y - r * 0.4} Q${x + r * 0.4} ${y - r * 1.3} ${x + r} ${y} Q${x} ${y + 14} ${x - r} ${y} Z`, ol('#6FAE4E', 4.5));
+  g += clipped(poly([[-110, -120], [110, -120], [86, 0], [-86, 0]], 10), '#D9784A', S.rect(-130, -120, 260, 34, 0, { fill: '#C2643A' }) + S.path('M-130 -86 L130 -86', ln(5)) + S.rect(50, -130, 40, 140, 0, { fill: '#000', opacity: 0.1 }), 6);
+  if (e > 0.3) g += S.path('M110 -60 Q160 -50 220 -70', { ...ln(16, '#BFF5FF'), opacity: 0.6 });
+  if (pm > 0.02) g += S.path(Array.from({ length: Math.round(6 + 24 * pm) }, (_, i) => dotD(-110 + hash(i) * 220, -280 + hash(i + 40) * 170, 5 + 4 * hash(i + 9))).join(''), { fill: '#FFFBEA', stroke: LINE, 'stroke-width': 2 }) + (pm > 0.5 ? puffs([[-40, -124, 20 * pm], [10, -130, 26 * pm], [60, -124, 18 * pm]], '#FFFBEA', 4) : '');
+  return place(o, g);
+}
+
+// ====================================================================== FOOD · DELIVERIES · SCHOOL
+// cut bite marks out of a prop (the shapes in `holes` become transparent)
+function bitten(g, holes) {
+  const id = cid('b');
+  return S.el('clipPath', { id }, S.path(`M-2000 -2000 H2000 V2000 H-2000 Z ${holes}`, { 'clip-rule': 'evenodd' })) + S.g(g, null, { 'clip-path': `url(#${id})` });
+}
+// a pizza slice (anchor = centre; the tip points down +y) · 200 × 230. bite 0..1 nibbles the crust end
+function pizzaSlice(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { bite: 0, drip: true });
+  let g = S.path('M-100 -90 Q0 -112 100 -90 L0 130 Z', ol('#FFC24A', 6));
+  g += S.path('M-108 -92 Q0 -128 108 -92 Q112 -72 96 -70 Q0 -92 -96 -70 Q-112 -72 -108 -92 Z', ol('#D9883A', 6));
+  for (const [x, y] of [[-40, -40], [30, -30], [-6, 20], [14, 70]]) g += S.circle(x, y, 18, ol('#E8453C', 4)) + S.circle(x - 5, y - 5, 4, { fill: '#FF8F8F' });
+  if (o.drip) g += S.path('M60 -40 Q70 10 62 30 Q56 40 52 28 Q50 0 44 -30 Z', ol('#FFD86A', 4));
+  if (o.bite > 0) { const b = o.bite; g = bitten(g, `M${f(-110 + 200 * (1 - b))} -150 a30 30 0 0 0 0 60 a30 30 0 0 0 34 0 a30 30 0 0 0 34 -60 Z`); }
+  return place(o, g);
+}
+// a cardboard delivery box (anchor = bottom centre). w, h, label ('TV', 'HOT TUB', ...), fragile: true, flaps: open top
+function deliveryBox(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { w: 300, h: 220, label: '', fragile: true, flaps: false });
+  const w = o.w, h = o.h;
+  let g = '';
+  if (o.flaps) g += S.path(`M${-w / 2} ${-h} L${-w / 2 - 40} ${-h - 70} L${-w / 2 + 60} ${-h - 70} L${-w / 2 + 70} ${-h} Z M${w / 2} ${-h} L${w / 2 + 40} ${-h - 70} L${w / 2 - 60} ${-h - 70} L${w / 2 - 70} ${-h} Z`, ol('#C89A5E', 5));
+  g += clipped(poly([[-w / 2, -h], [w / 2, -h], [w / 2, 0], [-w / 2, 0]], 6), '#D9AA6A', S.rect(-30, -h - 10, 60, h + 20, 0, { fill: '#E8C890' }) + S.path(`M-30 ${-h} L-30 0 M30 ${-h} L30 0`, ln(3, '#B88A50')) + S.rect(w / 2 - 50, -h, 50, h, 0, { fill: '#000', opacity: 0.08 }), 6);
+  if (o.label) g += T(esc(o.label), -w * 0.24, -h * 0.42, Math.min(60, w * 0.16), '#3A2A1A');
+  if (o.fragile) g += S.g(S.path('M0 -24 L-18 0 L-6 0 L-6 22 L6 22 L6 0 L18 0 Z', ol('#E8453C', 3)) + S.path('M30 -24 L12 0 L24 0 L24 22 L36 22 L36 0 L48 0 Z', ol('#E8453C', 3)), `translate(${f(w * 0.22)} ${f(-h * 0.5)}) scale(0.8)`);
+  return place(o, g);
+}
+// the hero's homework notebook (anchor = centre · 260 × 320). open: true (two pages of maths), chewed 0..1 (bite marks: the Legendary
+// ate it), name
+function homework(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { open: false, chewed: 0, col: '#3B82C4', name: 'HOMEWORK' });
+  let g = '';
+  if (o.open) {
+    g += S.path(poly([[-260, -150], [260, -150], [260, 150], [-260, 150]], 10), ol(o.col, 6)) + S.path(poly([[-246, -140], [-6, -140], [-6, 140], [-246, 140]], 4), ol('#FFFFFF', 4)) + S.path(poly([[6, -140], [246, -140], [246, 140], [6, 140]], 4), ol('#FFFFFF', 4));
     let d = '';
-    for (let i = 0; i < 3; i++) { const x = -40 + i * 60, w = Math.sin(o.t * 4 + i) * 10; d += `M${x} -140 q${f(20 + w)} -30 0 -60 q${f(-20 - w)} -30 0 -60 `; }
-    g += S.path(d, { ...ln(10, '#7FCF3A'), opacity: f(0.85 * o.smell) });
-  }
-  return place(o, S.g(g, 'translate(-40 -20)'));
-}
-
-// ====================================================================== SCHOOL
-// a sandwich half (turkey, cheese, tomato, lettuce) — the classic wedge seen from the cut side. Anchor = centre · 240 × 190.
-// bite 0..1 (bites out of the right corner), ketchup: true (dripping — Tank's dad's lunch)
-function sandwich(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { bite: 0, ketchup: false });
-  // top of the wedge (the bread slice seen from above) + the cut face with the layers
-  let g = S.path('M-116 -20 L116 -20 L52 -116 Q40 -128 26 -118 Z', ol('#F6D08A', 6)) + S.path('M-92 -28 L94 -28 L46 -100 Z', { fill: '#FFE6B0' });
-  const face = S.roundedPath([[-120, -22], [120, -22], [120, 72], [-120, 72]], 14);
-  let inner = S.rect(-130, -26, 260, 28, 0, { fill: '#FFE6B0' }) + S.path('M-130 -22 L130 -22', ln(10, '#E0A85A'));
-  inner += S.path('M-130 2 Q-114 -8 -98 4 Q-82 -8 -66 4 Q-50 -8 -34 4 Q-18 -8 -2 4 Q14 -8 30 4 Q46 -8 62 4 Q78 -8 94 4 Q110 -8 130 2 L130 16 L-130 16 Z', { fill: '#7FBF4A' });
-  inner += S.rect(-130, 16, 260, 12, 0, { fill: '#E8453C' }) + S.rect(-130, 28, 260, 10, 0, { fill: '#FFD84A' }) + S.rect(-130, 38, 260, 12, 0, { fill: '#F2A0A0' });
-  inner += S.rect(-130, 50, 260, 30, 0, { fill: '#FFE6B0' }) + S.path('M-130 70 L130 70', ln(10, '#E0A85A'));
-  g += clipped(face, '#FFE6B0', inner, 6) + S.path('M-120 2 L120 2 M-120 50 L120 50', ln(3.5, LINE, 0.5));
-  g += S.path('M70 28 L80 54 L92 28 Z', ol('#FFD84A', 4));
-  if (o.ketchup) g += S.path('M-118 12 L118 12 L118 26 Q112 62 104 62 Q96 60 96 28 L24 28 Q20 80 10 80 Q0 80 -2 28 L-68 28 Q-72 54 -82 54 Q-92 54 -94 28 L-118 28 Z', ol('#D8261E', 4)) + S.path('M-60 -60 Q-20 -76 30 -64 Q10 -50 -20 -48 Z', ol('#D8261E', 4));
-  if (o.bite > 0) {
-    // a scalloped bite edge eating into the right end
-    const id = cid('bt');
-    const xe = 130 - 90 * clamp(o.bite, 0, 1);
-    let d = `M-200 -170 L${f(xe + 40)} -170`;
-    for (let i = 0; i < 4; i++) { const y0 = -170 + i * 85; d += ` L${f(xe + (i % 2) * 14)} ${f(y0 + 8)} A44 44 0 0 0 ${f(xe + ((i + 1) % 2) * 14)} ${f(y0 + 85)}`; }
-    d += ` L${f(xe + 40)} 170 L-200 170 Z`;
-    g = S.clipDef(id, S.path(d)) + S.g(g, null, { 'clip-path': `url(#${id})` });
-  }
-  return place(o, g);
-}
-// a brown-paper lunch bag. Anchor = the folded top (grip); hangs down 230. name (written on it), crumple 0..1, open: true (top unfolded)
-function lunchBag(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { name: '', crumple: 0, open: false });
-  let g = clipped(poly([[-70, 0], [70, 0], [84, 230], [-84, 230]], 10), '#C9A26A', S.path('M-40 40 L-50 220 M40 40 L52 220', ln(4, '#A8824A')) + S.rect(-90, 200, 180, 40, 0, { fill: '#000', opacity: 0.08 }), 6);
-  if (!o.open) g += S.path(poly([[-72, -40], [72, -40], [72, 20], [-72, 20]], 6), ol('#B8925A', 6)) + S.path('M-72 -10 L72 -10', ln(4, '#8A6A3A'));
-  else g += S.path('M-70 0 L-60 -40 L-20 -20 L10 -46 L40 -18 L70 -40 L70 0 Z', ol('#B8925A', 5));
-  if (o.name) g += TF(esc(o.name), 0, 130, 40, '#3A5AA8', { transform: 'rotate(-6 0 130)' });
-  else g += S.path(F.heartPath(0, 120, 22), ol('#E8453C', 4));
-  return place(o, g);
-}
-// a cafeteria tray. Anchor = centre · 440 × 280 (seen from a high 3/4 view). food: 'pizza'|'broccoli'|'mystery'|'soup'|'ketchup'|
-// array of up to 4 of those ['pizza','broccoli','mystery','milk'] for the compartments
-function lunchTray(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { food: ['pizza', 'broccoli', 'mystery', 'milk'], t: 0 });
-  const food = Array.isArray(o.food) ? o.food : [o.food];
-  let g = S.path(poly([[-220, -130], [220, -130], [240, 130], [-240, 130]], 30), ol('#8FB8D8', 7)) + S.path(poly([[-200, -112], [200, -112], [216, 112], [-216, 112]], 22), { fill: '#A8CCE8' });
-  const slots = [[-110, -50, 170, 110], [90, -50, 180, 110], [-110, 64, 170, 80], [90, 64, 180, 80]];
-  for (const [x, y, w, h] of slots) g += S.path(poly([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], 16), { fill: '#7FA8C8', stroke: '#5A88A8', 'stroke-width': 4 });
-  food.slice(0, 4).forEach((k, i) => { const [x, y] = slots[i]; g += foodItem(k, x, y, o.t); });
-  return place(o, g);
-}
-function foodItem(k, x, y, t = 0) {
-  switch (k) {
-    case 'pizza': return S.g(S.path('M-60 -36 L60 -36 L0 44 Z', ol('#FFC93C', 5)) + S.path('M-64 -40 L64 -40', ln(16, '#C98A3A')) + S.circle(-20, -16, 10, ol('#E8453C', 3)) + S.circle(16, -10, 9, ol('#E8453C', 3)) + S.circle(0, 14, 8, ol('#E8453C', 3)), `translate(${x} ${y})`);
-    case 'broccoli': return S.g(S.rect(-8, 0, 16, 34, 4, ol('#7FBF4A', 4)) + puffs([[-20, -8, 20], [0, -22, 22], [22, -8, 20], [0, 4, 16]], '#3E9A3E', 5) + S.g(S.rect(40, 4, 14, 30, 4, ol('#7FBF4A', 4)) + puffs([[34, -2, 16], [50, -14, 18], [66, -2, 16]], '#3E9A3E', 5), 'translate(-6 4)'), `translate(${x - 20} ${y})`);
-    case 'mystery': return S.g(S.path('M-60 10 Q-64 -30 -20 -34 Q0 -50 30 -34 Q66 -30 60 10 Q40 30 0 26 Q-40 30 -60 10 Z', ol('#8A7A5A', 5)) + S.circle(-20, -8, 8, { fill: '#6A9A3A' }) + S.circle(24, -14, 6, { fill: '#B85A8A' }) + S.path('M-10 4 q10 -10 20 0', ln(4, '#5A4A3A')) + S.path(`M-30 -40 q6 ${f(-14 - 4 * Math.sin(t * 3))} 0 -28 M10 -44 q6 -14 0 -28`, ln(6, '#9AB86A', 0.8)), `translate(${x} ${y})`);
-    case 'soup': return S.g(S.ellipse(0, 0, 66, 34, ol('#FFFFFF', 5)) + S.ellipse(0, -4, 52, 22, { fill: '#E8A44A' }) + S.circle(-14, -6, 6, { fill: '#5DBB4A' }) + S.circle(14, 0, 5, { fill: '#E8453C' }), `translate(${x} ${y})`);
-    case 'milk': return S.g(S.path('M-26 34 L-26 -20 L0 -40 L26 -20 L26 34 Z', ol('#FFFFFF', 5)) + S.rect(-26, -6, 52, 22, 0, { fill: '#4FA8E8' }) + TF('MILK', 0, 12, 14, '#FFFFFF'), `translate(${x} ${y - 10})`);
-    case 'ketchup': return ketchupBottle({ x, y: y + 30, s: 0.4 });
-    default: return '';
-  }
-}
-// a ketchup bottle. Anchor = bottom centre · 120 × 300. squeeze 0..1 (a ketchup jet from the nozzle)
-function ketchupBottle(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { squeeze: 0 });
-  let g = clipped('M-56 0 L-60 -200 Q-60 -240 -20 -250 L20 -250 Q60 -240 60 -200 L56 0 Z', '#D8261E', S.rect(-70, -170, 140, 90, 0, { fill: '#FFFFFF' }) + S.rect(-40, -260, 24, 260, 0, { fill: '#FFFFFF', opacity: 0.25 }), 6);
-  g += TF('KETCHUP', 0, -116, 22, '#D8261E') + S.path('M-36 -150 Q0 -170 36 -150', ln(4, '#5DBB4A'));
-  g += S.path('M-24 -250 L-16 -296 L16 -296 L24 -250 Z', ol('#FFFFFF', 5)) + S.path('M-6 -296 L-4 -320 L4 -320 L6 -296 Z', ol('#D8261E', 4));
-  if (o.squeeze > 0) g += S.path(`M0 -322 Q${f(30 * o.squeeze)} ${f(-420 * o.squeeze)} ${f(120 * o.squeeze)} ${f(-380 * o.squeeze)}`, ln(16, '#D8261E'));
-  return place(o, g);
-}
-// the pop quiz. Anchor = centre · 300 × 400 (portrait sheet). grade: null | 'A+' | 'F' | any short text (red, top right), title
-function quizPaper(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { grade: null, title: 'POP QUIZ', lines: 9, name: '' });
-  let g = S.path(poly([[-150, -200], [150, -200], [150, 200], [-150, 200]], 8), ol('#FFFFFF', 6));
-  g += S.path('M-110 -200 L-110 200', ln(3, '#FF9F9F'));
-  g += T(esc(o.title), 0, -150, 40, '#2A3A6A');
-  if (o.name) g += TF(esc(o.name), -40, -110, 22, '#3A5AA8', { 'text-anchor': 'start' });
-  let d = '';
-  for (let i = 0; i < o.lines; i++) { const y = -90 + i * 32; d += `M-96 ${y} L${f(40 + 80 * hash(i))} ${y} `; }
-  g += S.path(d, ln(5, '#9AA4C0'));
-  for (let i = 0; i < 4; i++) g += TF(`${i + 1}.`, -126, -84 + i * 64, 16, '#2A3A6A');
-  if (o.grade) g += S.g(S.circle(0, 0, 50, { fill: 'none', stroke: '#E8231E', 'stroke-width': 7 }) + T(esc(o.grade), 0, 18, o.grade.length > 2 ? 34 : 50, '#E8231E'), 'translate(96 -150) rotate(-10)');
-  return place(o, g);
-}
-// a stack of school books. Anchor = bottom centre · 260 wide. n (default 4), fall 0..1 (books fly apart / tumble)
-function bookStack(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { n: 4, fall: 0, t: 0 });
-  const cols = ['#E8453C', '#3B82F6', '#FFC93C', '#5DBB4A', '#B65CFF', '#FF8A3D'];
-  let g = '';
-  for (let i = 0; i < o.n; i++) {
-    const k = clamp(o.fall, 0, 1);
-    const w = 240 - (i % 3) * 20, h = 46;
-    const dx = (hash(i + 1) - 0.5) * 30 + k * (hash(i + 7) - 0.5) * 600, dy = -i * h - h / 2 - k * Math.sin(k * Math.PI) * (100 + 160 * hash(i)) + k * i * h;
-    const rot = (hash(i + 2) - 0.5) * 8 + k * (hash(i + 5) - 0.5) * 300;
-    const c = cols[i % cols.length];
-    g += S.g(S.rect(-w / 2, -h / 2, w, h, 8, ol(c, 6)) + S.rect(-w / 2 + 14, -h / 2 + 6, w - 22, h - 14, 4, { fill: '#FFF8EE' }) + S.rect(-w / 2, -h / 2, 26, h, 6, ol(shade(c, 0.8), 5)), `translate(${f(dx)} ${f(dy)}) rotate(${f(rot)})`);
-  }
-  return place(o, g);
-}
-// Mrs. Krump's pointer stick. Anchor = the grip; points along −y (up) at rot 0 · 560 long; tip: rubber tip colour
-function pointer(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { len: 560, tip: '#E8453C' });
-  return place(o, band(`M0 40 L0 ${-o.len}`, 14, '#C98A4A', 7) + S.path(`M-3 30 L-2 ${-o.len + 20}`, ln(4, '#E8B878')) + S.rect(-11, -o.len - 30, 22, 36, 8, ol(o.tip, 5)) + S.rect(-12, 20, 24, 50, 8, ol('#5A3A22', 5)));
-}
-// a fanned stack of papers (marking). Anchor = centre · 300 × 220
-function paperStack(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { n: 3, grade: 'F' });
-  let g = '';
-  for (let i = o.n - 1; i >= 0; i--) g += S.g(S.path(poly([[-140, -100], [140, -100], [140, 100], [-140, 100]], 6), ol('#FFFFFF', 5)) + S.path('M-110 -60 L80 -60 M-110 -26 L100 -26 M-110 8 L60 8 M-110 42 L90 42', ln(5, '#9AA4C0')), `translate(${i * 14} ${-i * 10}) rotate(${(i - 1) * 6})`);
-  if (o.grade) g += S.g(T(esc(o.grade), 0, 0, 70, '#E8231E') + S.circle(0, -22, 44, { fill: 'none', stroke: '#E8231E', 'stroke-width': 6 }), 'translate(80 -30) rotate(-12)');
-  return place(o, g);
-}
-// the red pen. Anchor = centre · 190 long along x
-function redPen(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], {});
-  return place(o, S.g(S.rect(-12, -70, 24, 140, 9, ol('#E23A3A', 5)) + S.rect(-12, -70, 24, 44, 9, ol('#B82626', 5)) + S.path('M-10 70 L0 96 L10 70 Z', ol('#F4E6D8', 4)), 'rotate(90)'));
-}
-
-// ====================================================================== QUESTS / TOWN
-// grocery bags. Anchor = the handles (grip); the bag hangs down ≈ 300. n 1 | 2 (side by side), spill 0..1 (apples rolling out)
-function groceryBags(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { n: 1, spill: 0 });
-  const bag = (dx, flip) => {
-    let g = '';
-    g += S.path(`M${dx - 60} 60 Q${dx - 40} -20 ${dx} -10 Q${dx + 40} -20 ${dx + 60} 60`, ln(12)) + S.path(`M${dx - 60} 60 Q${dx - 40} -20 ${dx} -10 Q${dx + 40} -20 ${dx + 60} 60`, ln(6, '#E8DCC0'));
-    // contents: a baguette, a leek, apples
-    g += S.g(S.rect(-20, -150, 40, 190, 18, ol('#E8B868', 5)) + S.path('M-12 -120 l20 -10 M-12 -80 l20 -10 M-12 -40 l20 -10', ln(4, '#C98A3A')), `translate(${dx - 40 * flip} 100) rotate(${-14 * flip})`);
-    g += S.g(S.rect(-12, -110, 24, 150, 8, ol('#E8F4D8', 4)) + S.path('M-12 -110 Q-30 -170 -10 -200 M0 -110 Q0 -180 20 -210 M12 -110 Q30 -160 40 -180', ln(10, '#3E9A3E')), `translate(${dx + 36 * flip} 110) rotate(${12 * flip})`);
-    g += clipped(poly([[dx - 90, 60], [dx + 90, 60], [dx + 100, 310], [dx - 100, 310]], 10), '#C9A26A', S.path(`M${dx - 60} 90 L${dx - 66} 300 M${dx + 60} 90 L${dx + 68} 300`, ln(4, '#A8824A')) + S.rect(dx - 110, 280, 220, 40, 0, { fill: '#000', opacity: 0.08 }), 6);
-    g += S.circle(dx - 10, 60, 30, ol('#E8453C', 5)) + S.path(`M${dx - 10} 32 q4 -12 12 -14`, ln(4, '#5A3A22'));
-    return g;
-  };
-  let g = o.n > 1 ? bag(-110, -1) + bag(110, 1) : bag(0, 1);
-  if (o.spill > 0) for (let i = 0; i < 3; i++) g += S.circle(60 + i * 70 * o.spill, 300 - 20 * Math.abs(Math.sin(o.spill * 6 + i)), 26, ol(i % 2 ? '#7FBF4A' : '#E8453C', 5));
-  return place(o, g);
-}
-// a ball. Anchor = centre · r 60. kind 'dodge' (red rubber, default) | 'soccer' | 'beach'; spin (deg)
-function ball(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { kind: 'dodge', r: 60, spin: 0 });
-  const r = o.r;
-  let g = '';
-  if (o.kind === 'soccer') {
-    g += S.circle(0, 0, r, ol('#FFFFFF', 6)) + S.g(S.path(F.starPath(0, 0, r * 0.32, r * 0.3, 5), { fill: LINE }) + S.path(`M0 ${-r * 0.3} L0 ${-r} M${r * 0.28} ${-r * 0.1} L${r * 0.95} ${-r * 0.3} M${-r * 0.28} ${-r * 0.1} L${-r * 0.95} ${-r * 0.3} M${r * 0.18} ${r * 0.25} L${r * 0.6} ${r * 0.8} M${-r * 0.18} ${r * 0.25} L${-r * 0.6} ${r * 0.8}`, ln(4)), `rotate(${o.spin})`);
-  } else if (o.kind === 'beach') {
-    const cols = ['#E8453C', '#FFFFFF', '#3B82F6', '#FFFFFF', '#FFC93C', '#FFFFFF'];
-    let s2 = '';
-    for (let i = 0; i < 6; i++) { const a0 = (i / 6) * Math.PI * 2, a1 = ((i + 1) / 6) * Math.PI * 2; s2 += S.path(`M0 0 L${f(Math.cos(a0) * r)} ${f(Math.sin(a0) * r)} A${r} ${r} 0 0 1 ${f(Math.cos(a1) * r)} ${f(Math.sin(a1) * r)} Z`, { fill: cols[i] }); }
-    g += S.g(s2, `rotate(${o.spin})`) + S.circle(0, 0, r, ol('none', 6)) + S.circle(0, 0, r * 0.16, ol('#FFFFFF', 4));
+    for (let i = 0; i < 8; i++) d += `M-236 ${-112 + i * 32} L-16 ${-112 + i * 32} M16 ${-112 + i * 32} L236 ${-112 + i * 32} `;
+    g += S.path(d, ln(3, '#BFDcff')) + TF('2x + 5 = ?', -126, -80, 30, '#3A3D4A') + TF('7 × 8 =', 126, -80, 30, '#3A3D4A') + S.path('M-200 -20 q20 -20 40 0 t40 0 t40 0', ln(4, '#3A3D4A'));
+    for (let i = 0; i < 9; i++) g += S.circle(0, -124 + i * 31, 7, { fill: 'none', stroke: '#9AA4B4', 'stroke-width': 4 });
   } else {
-    g += S.circle(0, 0, r, ol('#E8453C', 6)) + S.g(S.path(`M${-r} 0 Q0 ${r * 0.3} ${r} 0 M0 ${-r} Q${r * 0.3} 0 0 ${r}`, ln(4, '#B82626')), `rotate(${o.spin})`);
+    g += S.path(poly([[-130, -160], [130, -160], [130, 160], [-130, 160]], 10), ol(o.col, 6)) + S.rect(-80, -90, 170, 60, 8, ol('#FFFFFF', 4)) + TF(esc(o.name), 5, -50, 28, LINE);
+    for (let i = 0; i < 9; i++) g += S.circle(-130, -132 + i * 33, 9, { fill: 'none', stroke: '#9AA4B4', 'stroke-width': 5 });
+    g += S.path('M-60 40 L80 40 M-60 70 L60 70', ln(5, shade(o.col, 0.75)));
   }
-  g += S.path(`M${f(-r * 0.55)} ${f(-r * 0.3)} Q${f(-r * 0.45)} ${f(-r * 0.6)} ${f(-r * 0.15)} ${f(-r * 0.7)}`, ln(r * 0.14, '#FFFFFF', 0.7));
+  if (o.chewed > 0) {
+    const n = Math.round(1 + 3 * o.chewed);
+    let d = '';
+    for (let i = 0; i < n; i++) { const x = (o.open ? 230 : 110) - i * 44, y = (o.open ? -166 : -176) + i * 20; d += `M${x} ${y} a34 34 0 0 0 30 52 a34 34 0 0 0 40 -10 a34 34 0 0 0 0 -52 Z `; }
+    g = bitten(g, d);
+    if (o.chewed > 0.5) g += S.path(`M${o.open ? 200 : 80} ${o.open ? -40 : -40} q8 10 4 22`, ln(6, '#8AD8FF'));
+  }
   return place(o, g);
 }
-// a paper boat (Max's quest). Anchor = bottom centre · 260 wide. col
-function paperBoat(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { col: '#FFFFFF', t: 0 });
-  const bob = Math.sin(o.t * 3) * 4;
-  let g = S.path('M-130 -60 L130 -60 L90 0 L-90 0 Z', ol(o.col, 6)) + S.path('M-40 -60 L0 -170 L40 -60 Z', ol(shade(o.col, 0.92), 6)) + S.path('M0 -170 L0 -60', ln(4, '#C9CED8')) + S.path('M-110 -40 L110 -40', ln(4, '#C9CED8'));
-  g += S.path(F.starPath(0, -100, 14, 6), { fill: '#FFC93C' });
-  return place(o, S.g(g, `translate(0 ${f(bob)}) rotate(${f(bob * 0.6)})`));
-}
-// THE PILLOW FORT (Max's epic quest). Anchor = bottom centre on the floor; s = the hero's scale there. k 0..1 grows it: 0 = a few
-// cushions on the floor, ~0.4 a waist-high wall with a door, 1 = four rows of cushions, two broom poles, a checkered blanket roof,
-// a flag on top and a "MAX'S FORT" sign. Natural size at k 1: 1500 wide × 1700 tall body units (= 750 × 850 px at s .5);
-// w / h (body units) override the k-1 width / height. t waves the flag.
-function pillowFort(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { k: 1, t: 0, w: 1500, h: 1700 });
-  const k = clamp(o.k, 0, 1);
-  const W = o.w, H = o.h;
-  const cols = ['#FF9FC4', '#7FD3FF', '#FFE07A', '#B9E68A', '#C9A8FF', '#FFB37A', '#FFFFFF', '#8FE0D0'];
-  const rowH = H * 0.11, rows = [5, 5, 4, 3];
-  const appear = (a0, a1) => clamp((k - a0) / (a1 - a0), 0, 1);
+// the anchor's stack of news papers (anchor = centre · 220 × 290); shuffle 0..1 fans them out
+function papers(...args) {
+  const o = A(args, ['x', 'y', 's', 'rot'], { shuffle: 0 });
   let g = '';
-  // poles + blanket roof (behind the top rows' fronts)
-  const roof = appear(0.7, 0.9);
-  const poleTop = -H * 0.8;
-  if (roof > 0) {
-    const pt = lerp(-rowH * 3, poleTop, roof);
-    g += band(`M${-W * 0.3} ${-rowH * 3.2} L${-W * 0.3} ${pt}`, 16, '#C98A4A', 7) + band(`M${W * 0.3} ${-rowH * 3.2} L${W * 0.3} ${pt}`, 16, '#C98A4A', 7);
-    const sag = pt + H * 0.08;
-    const drape = `M${-W * 0.5} ${-rowH * 3.4} Q${-W * 0.42} ${pt - 10} ${-W * 0.3} ${pt - 16} Q0 ${sag} ${W * 0.3} ${pt - 16} Q${W * 0.42} ${pt - 10} ${W * 0.5} ${-rowH * 3.4} Q${W * 0.3} ${-rowH * 3.0} 0 ${-rowH * 3.2} Q${-W * 0.3} ${-rowH * 3.0} ${-W * 0.5} ${-rowH * 3.4} Z`;
-    let checks = '';
-    for (let x = -W * 0.6; x < W * 0.6; x += 110) checks += `M${f(x)} ${f(pt - 60)} h55 V${f(-rowH * 2.6)} h-55 Z `;
-    for (let y = pt; y < -rowH * 2.6; y += 110) checks += `M${f(-W * 0.6)} ${f(y)} H${f(W * 0.6)} v55 H${f(-W * 0.6)} Z `;
-    g += clipped(drape, '#5A8AD8', S.path(checks, { fill: '#3E6CC0', opacity: 0.55 }) + S.path(`M${-W * 0.44} ${pt + 30} Q${-W * 0.2} ${sag + 10} 0 ${sag - 10}`, ln(18, '#FFFFFF', 0.35)), 7);
+  for (let i = 2; i >= 0; i--) {
+    const r = (i - 1) * 4 * (1 + 5 * o.shuffle), dx = (i - 1) * 10 * (1 + 3 * o.shuffle);
+    let p = S.path(poly([[-110, -145], [110, -145], [110, 145], [-110, 145]], 4), ol('#FFFFFF', 5));
+    if (i === 0) { let d = ''; for (let j = 0; j < 7; j++) d += `M-84 ${-96 + j * 30} L${j % 3 === 2 ? 30 : 84} ${-96 + j * 30} `; p += S.rect(-84, -130, 120, 18, 4, { fill: '#D7263D' }) + S.path(d, ln(5, '#C8CCD8')); }
+    g += S.g(p, `translate(${f(dx)} 0) rotate(${f(r)})`);
   }
-  // cushions, row by row (bottom first), a door gap in the middle of the two bottom rows
-  rows.forEach((n, r) => {
-    const rw = W * (1 - r * 0.14), cw = rw / n;
-    for (let i = 0; i < n; i++) {
-      const x = -rw / 2 + cw * (i + 0.5);
-      if (r < 2 && n % 2 === 1 && i === (n - 1) / 2) continue;
-      const a = appear(r * 0.17 + i * 0.025, r * 0.17 + i * 0.025 + 0.12);
-      if (a <= 0) continue;
-      const drop = (1 - S.ease.outBack(a)) * -280;
-      g += S.g(cushion(cw * 1.04, rowH * 1.12, cols[(r * 3 + i * 5) % cols.length]), `translate(${f(x)} ${f(-rowH * (r + 0.5) + drop)}) rotate(${f((hash(r * 9 + i) - 0.5) * 8)}) scale(${f(0.6 + 0.4 * a)})`);
-    }
-  });
-  // the door (dark inside) + a lintel cushion lying across it
-  const door = appear(0.05, 0.3);
-  if (door > 0) {
-    const dw = W / 5 * 0.82;
-    g += S.path(`M${-dw / 2} 0 L${-dw / 2} ${-rowH * 1.7} Q0 ${-rowH * 2.2} ${dw / 2} ${-rowH * 1.7} L${dw / 2} 0 Z`, { fill: '#2A1E3A', opacity: f(0.9 * door) });
-    const lt = appear(0.3, 0.42);
-    if (lt > 0) g += S.g(cushion(dw * 1.5, rowH * 0.8, '#FFFFFF'), `translate(0 ${f(-rowH * 2 - (1 - lt) * 200)})`);
-  }
-  // the sign and the flag
-  const sg = appear(0.45, 0.6);
-  if (sg > 0) g += S.g(S.rect(-12, -30, 24, 190, 6, ol('#C98A4A', 5)) + S.path(poly([[-150, -150], [150, -140], [146, -20], [-146, -30]], 10), ol('#D8B07A', 6)) + T("MAX'S FORT", 0, -98, 46, '#E8453C', { stroke: LINE, 'stroke-width': 5, 'paint-order': 'stroke' }) + TF('NO GROWNUPS', 0, -48, 30, '#3A2A22'), `translate(${f(W * 0.42)} ${f(-130)}) rotate(${f(6 - (1 - sg) * 30)}) scale(${f(sg)})`);
-  const fl = appear(0.88, 1);
-  if (fl > 0) {
-    const fy = poleTop - 260 * fl, px = W * 0.3;
-    const wv = Math.sin(o.t * 5) * 14;
-    g += band(`M${px} ${poleTop - 10} L${px} ${fy}`, 8, '#8A8F9B', 6);
-    g += S.path(`M${px} ${fy} Q${px + 90} ${fy - 14 + wv} ${px + 180} ${fy + 12} L${px + 180} ${fy + 112} Q${px + 90} ${fy + 88 + wv} ${px} ${fy + 112} Z`, ol('#FFD23F', 6)) +
-      S.path(`M${px + 50} ${fy + 84} L${px + 72} ${fy + 28} L${px + 94} ${fy + 64} L${px + 118} ${fy + 24} L${px + 136} ${fy + 84} Z`, ol('#5DBB4A', 4));
-  }
-  // at k ≈ 0: a few cushions lying on the floor
-  if (k < 0.12) for (let i = 0; i < 3; i++) g += S.g(cushion(W * 0.2, rowH, cols[i]), `translate(${(i - 1) * W * 0.24} ${-rowH * 0.45}) rotate(${(i - 1) * 8})`);
   return place(o, g);
 }
-function cushion(w, h, col) {
-  const a = w / 2, b = h / 2, bu = Math.min(16, h * 0.14);
-  const d = `M${f(-a)} ${f(-b)} Q0 ${f(-b - bu)} ${f(a)} ${f(-b)} Q${f(a + bu)} 0 ${f(a)} ${f(b)} Q0 ${f(b + bu)} ${f(-a)} ${f(b)} Q${f(-a - bu)} 0 ${f(-a)} ${f(-b)} Z`;
-  let o = S.path(d, ol(col, 7));
-  o += S.path(`M${f(-a + 10)} ${f(b - 8)} Q0 ${f(b + bu - 12)} ${f(a - 10)} ${f(b - 8)} Q0 ${f(b - 22)} ${f(-a + 10)} ${f(b - 8)} Z`, { fill: shade(col, 0.84) });
-  o += S.path(`M${f(-a * 0.62)} ${f(-b * 0.42)} Q${f(-a * 0.1)} ${f(-b * 0.62)} ${f(a * 0.4)} ${f(-b * 0.48)}`, ln(9, '#FFFFFF', 0.55));
-  o += S.path(`M${f(-a)} ${f(-b)} l12 10 M${f(a)} ${f(-b)} l-12 10 M${f(a)} ${f(b)} l-12 -10 M${f(-a)} ${f(b)} l12 -10`, ln(5, shade(col, 0.7)));
-  return o + S.circle(0, 0, 7, { fill: shade(col, 0.72) });
+// a messenger bag for the mail carrier (BODY space: strap over the shoulder, the bag at the hip); view
+function mailBag(view = 'front', turn = 0, col = '#2E4A7A') {
+  const cx = turn * 30;
+  if (view === 'side') return band('M-40 -520 L60 -330', 12, shade(col, 0.8), 6) + clipped(poly([[0, -360], [150, -360], [150, -230], [0, -230]], 14), col, S.rect(0, -362, 150, 50, 0, { fill: shade(col, 0.85) }) + S.path('M0 -312 L150 -312', ln(4)), 6);
+  if (view === 'back') return band('M80 -540 L-100 -340', 12, shade(col, 0.8), 6);
+  return band(`M${f(cx - 80)} -540 L${f(cx + 90)} -340`, 12, shade(col, 0.8), 6) + clipped(poly([[cx + 40, -380], [cx + 190, -380], [cx + 186, -240], [cx + 44, -240]], 14), col, S.rect(cx + 30, -382, 170, 54, 0, { fill: shade(col, 0.85) }) + S.path(`M${f(cx + 30)} -328 L${f(cx + 200)} -328`, ln(4)) + S.path(`M${f(cx + 70)} -300 L${f(cx + 160)} -300 L${f(cx + 160)} -260 L${f(cx + 70)} -260 Z`, ol('#FFFFFF', 3.5)), 6);
 }
-// Grandpa's wooden cane. Anchor = the grip (top of the crook); the shaft goes down (+y) len 520 (cast.draw.grandpa sizes it to the floor)
-function woodCane(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { len: 520, col: '#9A6A3E' });
-  return place(o, band('M-46 -4 Q-52 -60 0 -64 Q44 -62 40 -12', 22, o.col, 8) + band(`M40 -12 L40 ${o.len}`, 22, o.col, 8) + S.path(`M34 0 L34 ${o.len - 20}`, ln(6, '#C9945E')) + S.rect(28, o.len - 8, 26, 22, 6, ol('#2A2E3A', 5)));
-}
-// a soup ladle (the lunch lady). Anchor = the grip; the bowl is down (+y) at rot 0 · 420 long
-function ladle(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { full: true });
-  return place(o, band('M0 -20 L0 300', 12, '#C9CED8', 6) + S.path('M-70 300 Q-70 400 0 400 Q70 400 70 300 Z', ol('#C9CED8', 6)) + (o.full ? S.ellipse(0, 302, 64, 14, { fill: '#8A7A5A' }) : '') + S.rect(-10, -60, 20, 60, 8, ol('#3A3F4E', 5)));
-}
-
-// ====================================================================== SCIENCE FAIR / TOWN FAIR
-// the potato battery: three potatoes on a board, nails + wires, a tiny bulb that barely glows. Anchor = bottom centre · 520 wide.
-// glow 0..1 (0 = off, 0.3 = "it works! kind of", 1 = proud), t flickers it
-function potatoBattery(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { glow: 0.3, t: 0, sign: true });
-  const gl = clamp(o.glow, 0, 1) * (0.85 + 0.15 * Math.sin(o.t * 13) * Math.sin(o.t * 7));
-  let g = S.path(poly([[-260, -40], [260, -40], [270, 0], [-270, 0]], 10), ol('#C98A4A', 6)) + S.path('M-250 -22 L250 -22', ln(4, '#A86A2A'));
-  const pot = (x, y, r) => S.path(`M${x - r} ${y} Q${x - r} ${y - r * 0.9} ${x} ${y - r * 0.85} Q${x + r * 1.1} ${y - r * 0.8} ${x + r} ${y} Q${x + r * 0.9} ${y + r * 0.5} ${x} ${y + r * 0.45} Q${x - r * 1.05} ${y + r * 0.5} ${x - r} ${y} Z`, ol('#C9A060', 6)) +
-    S.circle(x - r * 0.4, y - r * 0.3, 5, { fill: '#8A6A3A' }) + S.circle(x + r * 0.3, y + r * 0.1, 4, { fill: '#8A6A3A' }) + S.circle(x + r * 0.5, y - r * 0.4, 4, { fill: '#8A6A3A' });
-  const xs = [-170, -20, 130];
-  for (const x of xs) g += pot(x, -100, 70);
-  let wires = '';
-  xs.forEach((x, i) => {
-    g += S.rect(x - 40, -200, 10, 80, 3, ol('#D8823A', 3)) + S.rect(x + 30, -196, 10, 76, 3, ol('#AEB6C4', 3));
-    if (i < 2) wires += `M${x + 35} -196 Q${x + 75} -260 ${xs[i + 1] - 35} -200 `;
-  });
-  wires += `M-205 -200 Q-260 -300 -240 -330 M165 -196 Q210 -300 200 -340`;
-  g += S.path(wires, ln(9, '#E8453C')) + S.path(`M-205 -200 Q-260 -300 -240 -330`, ln(5, '#3A3A48'));
-  // the bulb on a little stand between the wires
-  g += S.rect(-30, -330, 60, 26, 6, ol('#AEB6C4', 5)) + S.path('M-240 -330 Q-120 -340 -30 -318 M200 -340 Q100 -340 30 -318', ln(6, '#3A3A48'));
-  if (gl > 0.02) g += S.circle(0, -380, 60 + 110 * gl, { fill: '#FFE58A', opacity: f(0.18 + 0.25 * gl) }) + S.circle(0, -380, 40 + 50 * gl, { fill: '#FFF4C4', opacity: f(0.3 + 0.3 * gl) });
-  g += S.circle(0, -378, 44, ol(gl > 0.02 ? lerpHex('#E8EEF4', '#FFF27A', gl) : '#E8EEF4', 6)) + S.path('M-14 -350 Q-6 -396 0 -372 Q6 -396 14 -350', ln(4, gl > 0.1 ? '#FF9A1F' : '#8A8F9B'));
-  if (o.sign) g += S.g(S.rect(-110, -40, 220, 64, 10, ol('#FFFFFF', 5)) + TF('POTATO POWER!', 0, 0, 24, '#3A5AA8') + S.path(F.starPath(-86, -12, 12), { fill: '#FFC93C' }), 'translate(0 70)');
-  return place(o, g);
-}
-// the fair map. Anchor = centre · 380 × 280. fold 0..1 (0 = open, 1 = folded small), mark: true (red dotted route to the dino + X)
-function fairMap(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { fold: 0, mark: true, back: false });
-  const fk = clamp(o.fold, 0, 1);
-  const w = 380 * (1 - 0.6 * fk), h = 280;
-  let g = '';
-  const panel = (x0, x1, i) => S.path(poly([[x0, -h / 2 + (i % 2) * 6], [x1, -h / 2 + ((i + 1) % 2) * 6], [x1, h / 2 + ((i + 1) % 2) * 6], [x0, h / 2 + (i % 2) * 6]], 4), ol(i % 2 ? '#F4EBD0' : '#FFF6DE', 5));
-  for (let i = 0; i < 3; i++) g += panel(-w / 2 + (i * w) / 3, -w / 2 + ((i + 1) * w) / 3, i);
-  if (o.back || fk > 0.6) return place(o, g + T('FAIR MAP', 0, 12, 40 * (1 - 0.3 * fk), '#E8453C', { stroke: LINE, 'stroke-width': 5, 'paint-order': 'stroke' }));
-  const sx = w / 380;
-  let m = S.path('M-160 60 Q-60 20 0 80 Q80 120 160 40', ln(18, '#E8D8A8')) + S.path('M-160 60 Q-60 20 0 80 Q80 120 160 40', ln(6, '#FFFFFF'));
-  m += S.circle(-110, -50, 44, { fill: 'none', stroke: '#3B82F6', 'stroke-width': 6 }) + S.path('M-110 -94 L-110 -6 M-154 -50 L-66 -50 M-141 -81 L-79 -19 M-141 -19 L-79 -81', ln(3, '#3B82F6')) + TF('WHEEL', -110, 16, 16, '#3B82F6');
-  m += S.path('M10 -60 Q0 -110 40 -110 Q80 -110 70 -60 Z', ol('#FF9FC4', 4)) + S.path('M40 -60 L40 -20', ln(5, '#E8B868')) + TF('CANDY', 40, 2, 16, '#E8456A');
-  m += S.g(S.path('M-30 20 Q-40 -30 0 -40 Q30 -60 50 -30 L60 -40 L58 -14 Q60 20 30 30 L30 60 L16 60 L16 34 L-10 34 L-10 60 L-24 60 Z', ol('#5DBB4A', 4)), 'translate(130 -50) scale(0.9)') + TF('DINO', 140, 18, 16, '#3E8E3E');
-  m += S.path('M-60 70 a22 14 0 1 0 44 0 Z M-20 90 a22 14 0 1 0 44 0 Z', ol('#B65CFF', 4)) + TF('CUPS', -20, 124, 16, '#7A3EC0');
-  if (o.mark) m += S.path('M-150 110 Q-60 120 0 60 Q60 0 120 -30', { fill: 'none', stroke: '#E8231E', 'stroke-width': 6, 'stroke-dasharray': '10 10', 'stroke-linecap': 'round' }) + S.path('M108 -60 L148 -20 M148 -60 L108 -20', ln(9, '#E8231E')) + S.circle(-150, 110, 10, ol('#FFC93C', 4));
-  g += S.g(m, `scale(${f(sx)} 1)`);
-  return place(o, g);
-}
-// the dinosaur balloon (Max). Anchor = the bottom of the string (the grip); the balloon floats `string` above (default 480). t sways
-function dinoBalloon(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { string: 480, t: 0, col: '#5DBB4A', pop: 0 });
-  const sw = Math.sin(o.t * 1.6) * 30, L = o.string;
-  let g = S.path(`M0 0 Q${f(sw * 0.4 - 20)} ${f(-L * 0.5)} ${f(sw)} ${f(-L)}`, ln(4, '#FFFFFF')) + S.path(`M0 0 Q${f(sw * 0.4 - 20)} ${f(-L * 0.5)} ${f(sw)} ${f(-L)}`, { ...ln(2, '#8A8F9B') });
-  const head = `M-110 -40 Q-130 -150 -40 -170 Q60 -190 110 -120 Q150 -110 160 -70 Q164 -20 120 -10 Q80 0 60 20 Q0 40 -60 20 Q-100 10 -110 -40 Z`;
-  const b = clipped(head, o.col, S.path('M-80 -120 Q-40 -170 20 -160', ln(18, '#FFFFFF', 0.45)) + S.path('M40 -4 Q90 -20 150 -40', ln(8, shade(o.col, 0.75))), 6) +
-    S.path('M60 -6 l10 16 l10 -16 l10 14 l10 -14 l8 12', { fill: '#FFFFFF', stroke: LINE, 'stroke-width': 4, 'stroke-linejoin': 'round' }) +
-    S.circle(20, -110, 22, ol('#FFFFFF', 5)) + S.circle(26, -106, 10, { fill: LINE }) + S.circle(130, -86, 6, { fill: shade(o.col, 0.6) }) +
-    S.path('M-80 -150 l-10 -40 l30 20 M-30 -172 l0 -40 l26 30 M20 -178 l14 -38 l14 36', ol('#FFB43A', 5)) + S.path('M-8 32 L8 32 L4 46 L-4 46 Z', ol(shade(o.col, 0.8), 4));
-  g += S.g(b, `translate(${f(sw)} ${f(-L - 40)}) rotate(${f(sw * 0.3)})`);
-  return place(o, g);
-}
-// cotton candy on a paper cone. Anchor = the bottom of the cone (grip) · 340 tall. col (pink), bite 0..1
-function cottonCandy(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { col: '#FF9FD0', col2: '#C9B8FF', bite: 0 });
-  let g = S.path('M-14 0 L14 0 L30 -150 L-30 -150 Z', ol('#FFFFFF', 5)) + S.path('M-20 -100 L24 -70 M-26 -140 L28 -110', ln(5, '#7FD3FF'));
-  const cs = [[0, -240, 80], [-60, -200, 50], [60, -200, 50], [-40, -290, 50], [40, -296, 52], [0, -330, 40], [-70, -260, 40], [70, -260, 40]];
-  g += puffs(cs, o.col, 6) + puffs([[-20, -250, 30], [24, -276, 26], [36, -220, 22]], o.col2, 0.01, o.col2) + S.path('M-50 -300 Q-30 -330 0 -330', ln(10, '#FFFFFF', 0.6));
-  if (o.bite > 0) g += S.circle(70, -300, 40 * o.bite, { fill: 'none' });
-  return place(o, g);
-}
-// Grandpa's champion sash, on its own (shown off / framed). Anchor = centre · 420 × 300. text, year
-function championSash(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { text: 'CHAMPION', year: '1979' });
-  let g = band('M-180 -110 Q0 40 180 -110', 54, '#D8263E', 8) + S.path('M-180 -126 Q0 20 180 -126 M-180 -94 Q0 58 180 -94', ln(4, '#FFC93C'));
-  g += S.g(T(esc(o.text), 0, 0, 34, '#FFE58A', { stroke: LINE, 'stroke-width': 5, 'paint-order': 'stroke' }), 'translate(0 -20)');
-  g += S.path('M-40 20 L-60 130 L-30 110 L-20 140 L0 30 Z M40 20 L60 130 L30 110 L20 140 L0 30 Z', ol('#D8263E', 5));
-  g += S.circle(0, 40, 54, ol('#FFC93C', 7)) + S.circle(0, 40, 40, { fill: 'none', stroke: '#E09A00', 'stroke-width': 4 }) + T(esc(o.year), 0, 52, 28, '#B8331E');
-  return place(o, g);
-}
-
-// ====================================================================== BISCUIT — the chubby corgi (non-rig character)
-// biscuit({ x, y, s, t, pose, look, tongue, wag, face, flip, coat, coat2, ears, rot, shadow })
-//   feet on (x, y); s = the same s as the actors next to him (authored at the hero's scale: sitting he is ≈ 430 tall at s 1 to the
-//   ear tips — 0.45 of the hero). pose 'sit' (front, default) | 'walk' (side view facing screen-left; flip faces right; t walks)
-//   | 'beg' (up on the hind legs, front paws up) | 'sleep' (curled loaf, zzz with t).
-//   look: −1..1 eye direction (x) or [x, y]; tongue: true (default in 'happy' faces) | false; wag 0..1 (butt/tail wag with t);
-//   face 'happy' (default) | 'good' (the final gag's VERY good boy: closed happy eyes, blush, sparkles) | 'neutral' | 'sad' |
-//   'shocked' | 'sleepy' | 'love'; ears 0..1 (1 up, 0 flopped); coat / coat2 recolour him (other dogs).
-const DOG = { coat: '#E8913A', coatSh: '#C9732A', white: '#FFF8EE', whiteSh: '#EADFCC', ear: '#FFB3B3', nose: '#1E1E24', tongue: '#FF7A90' };
-const DOG_K = 0.82;
-function dogFace(o, c, hx, hy, view) {
-  const face = o.face || 'happy';
-  const lk = Array.isArray(o.look) ? o.look : [o.look || 0, 0];
-  let g = '';
-  const eye = (x, y, side) => {
-    if (face === 'good' || face === 'sleep') return S.path(`M${f(x - 18)} ${f(y + 6)} Q${f(x)} ${f(y - 16)} ${f(x + 18)} ${f(y + 6)}`, ln(8));
-    if (face === 'sleepy') return S.path(`M${f(x - 16)} ${f(y)} Q${f(x)} ${f(y + 8)} ${f(x + 16)} ${f(y)}`, ln(8));
-    if (face === 'love') return S.path(F.heartPath(x, y, 16), ol('#FF3B5C', 4));
-    const k = face === 'shocked' ? 0.6 : 1;
-    let e = S.ellipse(x + lk[0] * 6, y + lk[1] * 5, 15 * k, 20 * k, { fill: LINE }) + S.circle(x + lk[0] * 6 - 5 * k, y + lk[1] * 5 - 8 * k, 5.5 * k, { fill: '#FFFFFF' }) + S.circle(x + lk[0] * 6 + 5 * k, y + lk[1] * 5 + 6 * k, 2.5 * k, { fill: '#FFFFFF' });
-    if (face === 'sad') e += S.path(`M${f(x - 20 * side)} ${f(y - 30)} L${f(x + 12 * side)} ${f(y - 22)}`, ln(6));
-    return e;
-  };
-  const tongue = o.tongue ?? ['happy', 'good', 'love'].includes(face);
-  if (view === 'side') {
-    g += eye(hx - 40, hy - 18, 1);
-    g += S.path(`M${f(hx - 118)} ${f(hy + 26)} Q${f(hx - 96)} ${f(hy + 40)} ${f(hx - 70)} ${f(hy + 30)}`, ln(6));
-    if (tongue) g += S.path(`M${f(hx - 92)} ${f(hy + 34)} Q${f(hx - 96)} ${f(hy + 74)} ${f(hx - 80)} ${f(hy + 74)} Q${f(hx - 66)} ${f(hy + 72)} ${f(hx - 70)} ${f(hy + 32)} Z`, ol(DOG.tongue, 4));
-    g += S.ellipse(hx - 132, hy + 4, 15, 12, { fill: c.nose }) + S.circle(hx - 136, hy, 4, { fill: '#FFFFFF', opacity: 0.7 });
-    if (face === 'good' || face === 'love') g += S.ellipse(hx - 34, hy + 22, 18, 9, { fill: '#FF8FA3', opacity: 0.7 });
-    return g;
-  }
-  g += eye(hx - 46, hy - 26, -1) + eye(hx + 46, hy - 26, 1);
-  // muzzle: nose + w-mouth (+ tongue)
-  g += S.path(`M${f(hx - 16)} ${f(hy + 6)} Q${f(hx)} ${f(hy - 2)} ${f(hx + 16)} ${f(hy + 6)} Q${f(hx + 14)} ${f(hy + 22)} ${f(hx)} ${f(hy + 24)} Q${f(hx - 14)} ${f(hy + 22)} ${f(hx - 16)} ${f(hy + 6)} Z`, { fill: c.nose }) + S.ellipse(hx - 5, hy + 6, 5, 3, { fill: '#FFFFFF', opacity: 0.7 });
-  const open = face === 'shocked';
-  if (open) g += S.ellipse(hx, hy + 52, 16, 20, ol('#4B1020', 5));
-  else {
-    if (tongue) g += S.path(`M${f(hx - 14)} ${f(hy + 42)} Q${f(hx - 18)} ${f(hy + 84)} ${f(hx)} ${f(hy + 86)} Q${f(hx + 18)} ${f(hy + 84)} ${f(hx + 14)} ${f(hy + 42)} Z`, ol(DOG.tongue, 4)) + S.path(`M${f(hx)} ${f(hy + 48)} L${f(hx)} ${f(hy + 70)}`, ln(3, '#D84A64'));
-    g += S.path(face === 'sad' ? `M${f(hx - 30)} ${f(hy + 50)} Q${f(hx - 14)} ${f(hy + 34)} ${f(hx)} ${f(hy + 26)} Q${f(hx + 14)} ${f(hy + 34)} ${f(hx + 30)} ${f(hy + 50)}` : `M${f(hx)} ${f(hy + 24)} L${f(hx)} ${f(hy + 34)} M${f(hx - 34)} ${f(hy + 30)} Q${f(hx - 16)} ${f(hy + 52)} ${f(hx)} ${f(hy + 34)} Q${f(hx + 16)} ${f(hy + 52)} ${f(hx + 34)} ${f(hy + 30)}`, ln(6));
-  }
-  if (face === 'good' || face === 'love' || face === 'happy') g += S.ellipse(hx - 76, hy + 12, 20, 10, { fill: '#FF8FA3', opacity: face === 'happy' ? 0.45 : 0.75 }) + S.ellipse(hx + 76, hy + 12, 20, 10, { fill: '#FF8FA3', opacity: face === 'happy' ? 0.45 : 0.75 });
-  if (face === 'good') g += F.sparkle(hx - 150, hy - 120, 22) + F.sparkle(hx + 160, hy - 90, 28) + F.sparkle(hx + 130, hy + 40, 16);
-  return g;
-}
-function dogEar(x, y, ang, c, up = 1) {
-  const a = ang + (1 - up) * (ang < 0 ? -70 : 70);
-  return S.g(S.path('M-34 10 Q-40 -60 -6 -112 Q10 -120 18 -104 Q40 -50 34 10 Z', ol(c.coat, 6)) + S.path('M-20 2 Q-22 -54 -2 -92 Q20 -50 20 2 Z', { fill: DOG.ear }), `translate(${f(x)} ${f(y)}) rotate(${f(a)})`);
-}
-function biscuit(...args) {
-  const o = A(args, ['x', 'y', 's', 'rot'], { pose: 'sit', t: 0, wag: 0.6, look: 0, face: 'happy', flip: false, ears: 1, shadow: true });
-  const c = { ...DOG, coat: o.coat || DOG.coat, coatSh: o.coat ? shade(o.coat, 0.84) : DOG.coatSh, white: o.coat2 || DOG.white, whiteSh: o.coat2 ? shade(o.coat2, 0.9) : DOG.whiteSh };
-  const t = o.t || 0, wag = clamp(o.wag, 0, 1);
-  const wig = Math.sin(t * 14) * wag;
-  let g = '';
-  if (o.pose === 'walk') {
-    const ph = t * 7, bob = Math.abs(Math.sin(ph)) * -8 + 34;
-    const leg = (x, a, front) => S.g(S.path('M-26 0 L26 0 L26 62 Q26 76 10 76 L-12 76 Q-28 76 -28 62 Z', ol(front ? c.coat : c.coatSh, 6)) + S.path('M-28 34 L26 34 L26 62 Q26 76 10 76 L-12 76 Q-28 76 -28 62 Z', ol(c.white, 6)), `translate(${x} -76) rotate(${f(a)} 0 0)`);
-    g += leg(110, Math.sin(ph + Math.PI) * 24, false) + leg(-90, Math.sin(ph) * 24, false);
-    g += S.g(
-      clipped('M-180 -180 Q-190 -260 -120 -262 L120 -262 Q190 -262 196 -190 Q206 -120 150 -98 L-130 -98 Q-186 -104 -180 -180 Z', c.coat, S.path('M-200 -150 Q-40 -110 210 -150 L210 -80 L-200 -80 Z', { fill: c.white }) + S.path('M-150 -244 Q0 -270 150 -244', ln(14, '#FFFFFF', 0.35)), 7) +
-      puffs([[196 + wig * 6, -200, 30], [210 + wig * 8, -168, 24]], c.white, 6) + S.path(`M206 -214 q${f(30 + wig * 14)} -16 ${f(40 + wig * 20)} -40`, ln(14)) + S.path(`M206 -214 q${f(30 + wig * 14)} -16 ${f(40 + wig * 20)} -40`, ln(7, c.coat)), `translate(0 ${f(bob)})`);
-    g += leg(130, Math.sin(ph) * 24, true) + leg(-70, Math.sin(ph + Math.PI) * 24, true);
-    // head (facing left)
-    const hx = -190, hy = -290 + bob;
-    g += dogEar(hx + 30, hy - 60, -8, c, o.ears) + dogEar(hx + 76, hy - 50, 18, c, o.ears);
-    g += clipped(`M${hx - 100} ${hy - 10} Q${hx - 96} ${hy - 96} ${hx} ${hy - 100} Q${hx + 96} ${hy - 96} ${hx + 100} ${hy - 6} Q${hx + 96} ${hy + 76} ${hx} ${hy + 80} Q${hx - 60} ${hy + 80} ${hx - 90} ${hy + 40} Z`, c.coat,
-      S.path(`M${hx - 150} ${hy + 10} Q${hx - 60} ${hy - 30} ${hx + 10} ${hy + 20} Q${hx + 30} ${hy + 90} ${hx - 60} ${hy + 100} Z`, { fill: c.white }) + S.path(`M${hx - 20} ${hy - 100} Q${hx - 40} ${hy - 40} ${hx - 70} ${hy}`, ln(26, c.white)), 7);
-    g += clipped(`M${hx - 90} ${hy - 10} Q${hx - 150} ${hy - 16} ${hx - 148} ${hy + 16} Q${hx - 144} ${hy + 44} ${hx - 80} ${hy + 44} Z`, c.white, '', 6);
-    g += dogFace(o, c, hx, hy, 'side');
-  } else if (o.pose === 'sleep') {
-    const br = Math.sin(t * 2.2) * 0.02;
-    g += S.g(clipped('M-230 -10 Q-240 -150 -100 -170 L140 -170 Q240 -160 240 -70 Q240 0 180 0 L-200 0 Q-230 0 -230 -10 Z', c.coat, S.path('M-240 -40 Q0 -10 250 -40 L250 10 L-240 10 Z', { fill: c.white }) + S.path('M-120 -150 Q40 -184 180 -150', ln(16, '#FFFFFF', 0.35)), 7), `translate(0 0) scale(1 ${f(1 + br)})`);
-    g += puffs([[236, -80, 30], [240, -44, 24]], c.white, 6);
-    const hx = -190, hy = -90;
-    g += dogEar(hx + 50, hy - 70, 40, c, 0.15) + dogEar(hx + 90, hy - 60, 60, c, 0.1);
-    g += clipped(`M${hx - 90} ${hy + 30} Q${hx - 96} ${hy - 80} ${hx + 10} ${hy - 86} Q${hx + 110} ${hy - 80} ${hx + 100} ${hy + 30} Q${hx + 60} ${hy + 90} ${hx} ${hy + 88} Q${hx - 70} ${hy + 86} ${hx - 90} ${hy + 30} Z`, c.coat, S.path(`M${hx - 100} ${hy + 20} Q${hx} ${hy - 10} ${hx + 100} ${hy + 20} L${hx + 100} ${hy + 100} L${hx - 100} ${hy + 100} Z`, { fill: c.white }), 7);
-    g += S.rect(hx - 110, hy + 60, 120, 40, 18, ol(c.white, 6)) + S.rect(hx - 20, hy + 64, 110, 36, 16, ol(c.white, 6));
-    g += dogFace({ ...o, face: 'sleep', tongue: false }, c, hx + 4, hy + 10, 'front');
-    for (let i = 0; i < 3; i++) { const u = (t * 0.5 + i / 3) % 1; g += T('Z', hx + 60 + u * 80 + i * 16, hy - 120 - u * 140, 34 + i * 14, '#FFFFFF', { stroke: LINE, 'stroke-width': 6, 'paint-order': 'stroke', opacity: f(Math.sin(u * Math.PI)) }); }
-  } else {
-    // 'sit' / 'beg' (front view)
-    const beg = o.pose === 'beg';
-    const lift = beg ? 70 : 0;
-    // hind legs + butt (wiggles with wag)
-    g += S.g(puffs([[-104, -50, 56], [104, -50, 56]], c.coat, 7) + S.ellipse(-112, -6, 40, 18, ol(c.white, 6)) + S.ellipse(112, -6, 40, 18, ol(c.white, 6)) + puffs([[-150 + wig * 10, -110, 22], [-160 + wig * 12, -84, 18]], c.white, 5), `rotate(${f(wig * 3)} 0 0)`);
-    // body
-    g += S.g(clipped(`M-120 -40 Q-140 -210 -60 -250 Q0 -270 60 -250 Q140 -210 120 -40 Q100 0 0 0 Q-100 0 -120 -40 Z`, c.coat,
-      S.path('M-70 -250 Q-90 -120 -60 0 L60 0 Q90 -120 70 -250 Z', { fill: c.white }) + puffs([[-40, -170, 34], [10, -190, 36], [40, -140, 32], [-30, -110, 30], [30, -90, 28]], c.white, 0.01, c.white) + S.path('M-100 -200 Q-110 -130 -96 -60', ln(10, c.coatSh)) + S.path('M100 -200 Q110 -130 96 -60', ln(10, c.coatSh)), 7), `translate(0 ${-lift}) rotate(${f(wig * 2)} 0 ${lift})`);
-    // front legs (stubby) or begging paws
-    if (beg) {
-      for (const sx of [-1, 1]) g += S.g(S.path('M-24 0 L24 0 L24 70 Q24 92 0 92 Q-24 92 -24 70 Z', ol(c.white, 6)) + S.path('M-10 80 L-10 90 M8 80 L8 90', ln(4)), `translate(${sx * 56} ${-250}) rotate(${sx * -150})`);
-    } else {
-      for (const sx of [-1, 1]) g += S.path(`M${sx * 40 - 24} -96 L${sx * 40 + 24} -96 L${sx * 44 + 30} -14 Q${sx * 46 + 32} 6 ${sx * 44 + 10} 6 L${sx * 44 - 20} 6 Q${sx * 42 - 34} 6 ${sx * 44 - 30} -14 Z`, ol(c.white, 6)) + S.path(`M${sx * 44 - 9} -6 L${sx * 44 - 9} 5 M${sx * 44 + 9} -6 L${sx * 44 + 9} 5`, ln(4));
-    }
-    // head
-    const hx = 0, hy = -330 - lift * 1.4, tilt = beg ? -6 : Math.sin(t * 1.3) * 3;
-    let h = dogEar(hx - 74, hy - 66, -24, c, o.ears) + dogEar(hx + 74, hy - 66, 24, c, o.ears);
-    h += clipped(`M${hx - 128} ${hy + 10} Q${hx - 130} ${hy - 104} ${hx} ${hy - 108} Q${hx + 130} ${hy - 104} ${hx + 128} ${hy + 10} Q${hx + 120} ${hy + 92} ${hx} ${hy + 96} Q${hx - 120} ${hy + 92} ${hx - 128} ${hy + 10} Z`, c.coat,
-      S.path(`M${hx - 18} ${hy - 110} Q${hx - 26} ${hy - 40} ${hx - 70} ${hy + 10} Q${hx - 110} ${hy + 60} ${hx - 90} ${hy + 110} L${hx + 90} ${hy + 110} Q${hx + 110} ${hy + 60} ${hx + 70} ${hy + 10} Q${hx + 26} ${hy - 40} ${hx + 18} ${hy - 110} Z`, { fill: c.white }) + S.path(`M${hx - 100} ${hy - 60} Q${hx - 60} ${hy - 96} ${hx - 20} ${hy - 98}`, ln(14, '#FFFFFF', 0.4)), 7);
-    h += dogFace(o, c, hx, hy, 'front');
-    g += S.g(h, `rotate(${f(tilt)} ${hx} ${hy + 60})`);
-  }
-  let out = '';
-  const s = o.s * DOG_K;
-  if (o.shadow) out += S.ellipse(o.x, o.y, (o.pose === 'walk' || o.pose === 'sleep' ? 240 : 170) * s, 22 * s, { fill: C.shadow });
-  out += S.g(g, `translate(${f(o.x)} ${f(o.y)}) scale(${f((o.flip ? -1 : 1) * s)} ${f(s)})${o.rot ? ` rotate(${f(o.rot)})` : ''}`);
-  return out;
-}
-// head top (ear tips) of Biscuit in body units at s 1 per pose — for HUD plates
-const BISCUIT_TOP = { sit: 422, beg: 515, walk: 356, sleep: 240 };
 
 module.exports = {
-  DEFS, A, DEVICE_SCREENS, screenBox, gameIdle,
-  tablet, phone, gamingPC,
-  coffeeMug, fryingPan, toaster, toast, cerealBowl, pancakes, alarmClock, sock,
-  sandwich, lunchBag, lunchTray, ketchupBottle, quizPaper, bookStack, pointer, paperStack, redPen,
-  groceryBags, ball, paperBoat, pillowFort, woodCane, ladle,
-  potatoBattery, fairMap, dinoBalloon, cottonCandy, championSash,
-  biscuit, BISCUIT_TOP, DOG,
+  DEFS, A, toSpace, DEVICE_SCREENS, screenBox, brainrotIdle, PC, SHOEBOX, BIKE, bikePedals,
+  coin, coinSpill,
+  shoeboxBed, teapot, teacup, teaSet, tinyHat, crayonDrawing,
+  mug, mugRim, bbqFork, bbqForkTip, shovel,
+  pizzaBox, fishingRod, rodTip, rodHook, plunger, fakeMustache, squeegee, grapplingHook, hookPack, capProp, skateboard,
+  bicycle, keychain, book,
+  gamingPC, pcAnchors, headset, phone, tablet,
+  wateringCan, petuniaPot,
+  pizzaSlice, deliveryBox, homework, papers, mailBag,
 };

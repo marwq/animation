@@ -1,211 +1,199 @@
-// The cast of "What If You Could See Everyone's STATS in Real Life?" — all built on the R6 rig.
+// The cast of "What If Your BRAINROTS Came to Life?" — all built on the R6 rig.
 // YOU is the channel hero: the default r6.js construction (BASE_STYLE) with his jacket/T-shirt/pants colours only — never redesign.
-// The family: Mom (bakery owner), Grandpa Lou (79), Max (5, dinosaur onesie), Biscuit (the corgi, non-rig: rig/extras.js);
-// school: Benji (best friend), Tank (the bully), Mrs. Krump (the teacher), the lunch lady, the coach; town: Mrs. Wells, the fair
-// worker; cheap flat crowds: kid(i) / adult(i). Looks live in rig/looks7.js (on top of looks3..6), props in rig/extras.js.
-// Reference: docs/CAST.md (keys, heights, options, hand anchors, head tops for the HUD plates, perf).
+// The family: Lulu (6, little sister: palm-tree pigtails, yellow raincoat, light-up sneakers), Dad (tall, round belly, short beard,
+// glasses pushed up, Nordic moose sweater, moccasins); school: Mia (best friend: afro puffs, round glasses, mustard hoodie), Chase (the
+// server thief: backwards cap, lightning windbreaker, hook backpack, skateboard + his disguises); town: Mr. Grubb (the neighbour:
+// gardening hat, moustache, cardigan, wellies), the TV news anchor, the delivery guys, a jogger, the mail carrier; cheap flat crowds:
+// kid(i) / adult(i). Looks live in rig/looks8.js (on top of looks3..7), props in rig/extras.js.
+// Reference: docs/CAST.md (keys, heights, options, hand anchors, head tops, perf).
 'use strict';
 
 const S = require('./svg');
 const { makeDesign, makeStyle } = require('./r6');
-const { drawCharacter, BASE_DEFAULTS, BASE_DIMS } = require('./body');
+const { drawCharacter, BASE_DEFAULTS } = require('./body');
 const L3 = require('./looks3');
 const L4 = require('./looks4');
 const L5 = require('./looks5');
 const L6 = require('./looks6');
 const L7 = require('./looks7');
+const L8 = require('./looks8');
 const X = require('./extras');
-const { f, clamp, lerp } = S;
+const { f, clamp } = S;
 
 const D = {};
-const design = (style) => L7.dress7(L6.dress6(L5.dress5(L4.dress4(L3.dress(makeDesign(style))))));
+const design = (style) => L8.dress8(L7.dress7(L6.dress6(L5.dress5(L4.dress4(L3.dress(makeDesign(style)))))));
 
 // ---------------------------------------------------------------- YOU (the hero) — DO NOT REDESIGN: only these colours
 const HERO_COL = { jacket: '#D8262E', jacketLine: '#B01D24', shirt: '#F2D04A', shirtShade: '#D9B73A', pants: '#1F3B2A', pantsShade: '#162C1F' };
 D.you = makeDesign({ col: HERO_COL });
 // his arm drawn by the bendable looks7 arm (same look) — only used when a pose bends an elbow, so plain poses stay byte-identical
 const heroBentArm = L7.makeArm7(makeStyle({ sleeve: 'short', col: { skin: '#FFFFFF', skinShade: '#E7E8F0', sleeve: HERO_COL.jacket } }));
-// pajamas: the same head (bob), navy pyjamas with stars + little game controllers, blue slippers
-D.youPJ = design({
-  top: 'pjHero', sleeve: 'long', sleevePattern: 'stars', pantsShape: 'wide', pantsPattern: 'stars', shoe: 'slipper',
-  col: { top: '#2F4A8A', topShade: '#24396C', sleeve: '#2F4A8A', cuff: '#24396C', pattern: '#FFD84A', piping: '#FFFFFF', pants: '#2F4A8A', pantsShade: '#24396C', sole: '#7FA8E0', soleShade: '#5E86C0', toe: '#A8C8F0' },
-});
+// pajamas (night): the same head (bob), navy pyjamas printed with little gold coins + tiny cardboard box-cats, light-blue slippers
+const PJ_COL = {
+  top: '#24376E', topShade: '#1B2A56', sleeve: '#24376E', cuff: '#1B2A56', collar: '#1B2A56', piping: '#8FB8FF', button: '#FFFFFF',
+  pattern: '#FFC93C', pattern2: '#E09A00', box: '#E0A866', boxShade: '#B47A3E',
+  pants: '#24376E', pantsShade: '#1B2A56', sole: '#6E9AE0', soleShade: '#4E76B8', toe: '#7FA8E8',
+};
+D.youPJ = design({ top: 'pjCoins', sleeve: 'long', sleevePat: 'pj', pantsShape: 'wide', pantsPat: 'pj', shoe: 'slipper', col: PJ_COL });
 
 // ================================================================= THE FAMILY
-// Mom — bakery owner: short practical pixie under a red polka-dot bandana, teal T-shirt + cream bakery apron (cupcake patch, coral
-// stitching, a whisk in the pocket), jeans, coral sneakers; tired half-lidded eyes with dark circles, a flour smudge, a big smile
-const MOM_COL = {
-  skin: '#F6D2B8', skinShade: '#E6B89A', skinShade2: '#C99478', hair: '#6B3A22', hairShade: '#4E2814', hairHi: '#93583A', brow: '#4E2814', band: '#E8453C', bandDot: '#FFFFFF',
-  top: '#3FA7A0', topShade: '#2E8580', sleeve: '#3FA7A0', cuff: '#2E8580', apron: '#FFF3DC', apronTrim: '#F27C6B',
-  pants: '#3E5C8A', pantsShade: '#30486E', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#F27C6B',
+// LULU — 6: SMALL (size 0.58, a 1.2 head), the family's orange hair in two "palm-tree" pigtails with pink bobbles + bangs, HUGE eyes,
+// rosy cheeks, a yellow raincoat (peter-pan collar, navy toggles, daisy patch, A-line skirt, hood), lavender tights, light-up sneakers
+const LULU_COL = {
+  skin: '#FFF4EC', skinShade: '#F0DED2', hair: '#D2601E', hairShade: '#A84A12', hairHi: '#F08A3A', brow: '#5A2208', tie: '#FF5FA0',
+  top: '#FFCF2E', topShade: '#E8AE14', sleeve: '#FFCF2E', cuff: '#E8AE14', collar: '#FFF1A8', toggle: '#2A3A6A', toggleCord: '#2A3A6A',
+  pants: '#9A7AE0', pantsShade: '#7E5EC8', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#FF6FAE', strap: '#FFFFFF',
 };
-const MOM = {
-  hair: 'momPixie', eyeStyle: 'mid', lashes: true, top: 'bakerApron', sleeve: 'short', pantsShape: 'straight', size: 1.04, torsoW: 100, shoe: 'sneaker',
-  eye: { iris: '#8A5A3A', pupil: 0.95, upper: 0.2 }, brows: { L: [-4, 0], R: [-4, 0] }, neutralMouth: 'smile',
-  acc: { eyeBags: { x: 60, y: -704, rx: 50 }, flourCheek: true, cheekBlush: '#FF9F8F' },
-  ext7: { kind: 'apron', top: -330, len: 196, flare: 14, col: '#FFF3DC', trim: '#F27C6B', whisk: true },
-  col: MOM_COL,
-};
-D.mom = design(MOM);
-// Mom's day off (the fair): coral-striped boat-neck tee, light rolled jeans, white sneakers, a straw sunhat (drawn by draw.mom)
-D.momDayoff = design({
-  ...MOM, top: 'momStripes', ext7: null, cuffCol: '#A8C8EC', acc: { eyeBags: { x: 60, y: -704, rx: 50 }, cheekBlush: '#FF9F8F' },
-  col: { ...MOM_COL, band: null, top: '#FFFFFF', topShade: '#E4E4EC', sleeve: '#FFFFFF', cuff: '#E4E4EC', stripe: '#F27C6B', accent: '#F27C6B', pants: '#8FB4E2', pantsShade: '#759ACB', toe: '#FFFFFF' },
+D.lulu = design({
+  hair: 'luluPalms', eyeStyle: 'big', top: 'luluCoat', sleeve: 'long', pantsShape: 'straight', shoe: 'lightup', size: 0.58, headK: 1.2, torsoW: 100,
+  blush: true, eye: { pupil: 1.22, sparkle: true }, brows: { L: [6, 4], R: [6, 4] }, neutralMouth: 'smile',
+  acc: { tears8: true }, ext8: { kind: 'aline', top: -334, len: 112, flare: 30 }, col: LULU_COL,
 });
 
-// Grandpa Lou — tall, bald (shiny dome, big ears, white side tufts), droopy white brows, a HUGE white walrus moustache, a moss
-// cardigan with a big felt "79" patch over a light-blue shirt, brown cords, loafers; a bicep that still bulges when he flexes
-const LOU_COL = {
-  skin: '#F4C9A8', skinShade: '#E2AF8C', skinShade2: '#C98A6A', hair: '#F4F4F8', hairShade: '#C9C4D8', hairHi: '#FFFFFF', brow: '#F4F4F8', stache: '#F6F6FA', stacheHi: '#FFFFFF',
-  top: '#7E9A56', topShade: '#637D40', sleeve: '#7E9A56', cuff: '#637D40', shirt: '#CFE2F6', shirtShade: '#A8C4E0', collar: '#E8F2FF', button: '#F2E6C8', patch: '#F4E6C8', patchInk: '#B8331E',
-  pants: '#8A6A4A', pantsShade: '#6E5238', sole: '#6A4428', soleShade: '#4E3018', toe: '#8A5A34',
+// DAD — tall (size 1.16), a round belly, short auburn hair with a cowlick, a short boxed beard, chunky brows, black-framed glasses
+// pushed up on his forehead, a forest-green Nordic sweater (cream yoke with moose + snowflakes, a shirt collar peeking out), dark
+// jeans, brown moccasin slippers
+const DAD_COL = {
+  skin: '#F7D2B6', skinShade: '#E8B898', skinShade2: '#C98E70', hair: '#A8501E', hairShade: '#7E3812', hairHi: '#C87038', brow: '#7E3812',
+  top: '#2F6E58', topShade: '#245747', sleeve: '#2F6E58', cuff: '#245747', cream: '#F2E3C4', accent: '#C8463A', moose: '#7A3A2A', collarShirt: '#9CC2E8',
+  pants: '#3E4E72', pantsShade: '#323F5E', sole: '#8A5A3A', soleShade: '#5A3A22', toe: '#8A5A3A', cuffFluff: '#F2E6CC',
 };
-D.grandpa = design({
-  hair: 'louBald', eyeStyle: 'dot', top: 'louCardigan', sleeve: 'long', pantsShape: 'straight', size: 1.1, torsoW: 108, taper: -6, shoe: 'loafer', bicep: true,
-  eye: { pupil: 1.0 }, brows: false, browBase: { L: [-6, 4], R: [-6, 4] }, neutralMouth: 'smile',
-  acc: { droopBrows: '#F4F4F8', hugeWalrus: 1.24, cheekBlush: '#FF9F8F' },
-  col: LOU_COL,
-});
-
-// Max — 5: SMALL (size 0.56, a big head), ginger curls like his brother, the hero's big round eyes, freckles, a green dinosaur onesie
-// (cream belly, orange back spikes, a tail, claw mittens, dino feet) whose hood has teeth, googly eyes and spikes
-const MAX_COL = {
-  skin: '#FFF4EC', skinShade: '#F0DED2', hair: '#D2601E', hairShade: '#A84A12', hairHi: '#F08A3A', brow: '#A84A12',
-  dino: '#5DBB4A', dinoShade: '#459A36', dinoHi: '#8AD872', belly: '#FFE9A8', bellyShade: '#E8CC80', spike: '#FFB43A', teeth: '#FFFFFF',
-  top: '#5DBB4A', topShade: '#459A36', sleeve: '#5DBB4A', cuff: '#459A36', pants: '#5DBB4A', pantsShade: '#459A36', sole: '#5DBB4A', soleShade: '#459A36', toe: '#5DBB4A',
+const DAD = {
+  hair: 'dadShort', eyeStyle: 'dot', top: 'dadSweater', sleeve: 'long', cuffRibs: true, pantsShape: 'straight', shoe: 'moccasin', size: 1.16, headK: 0.94,
+  torsoW: 112, belly: 40, armW: 1.08, legW: 1.1, brows: false, brow8: { col: '#7E3812', h: 22 }, eye: { pupil: 1.05 }, neutralMouth: 'smile',
+  acc: { beard8: { col: '#A8501E', shade: '#7E3812' } }, col: DAD_COL,
 };
-const MAX = {
-  hair: 'maxHood', eyeStyle: 'big', top: 'dinoOnesie', sleeve: 'long', gloveCol: '#5DBB4A', claws: '#FFFFFF', pantsShape: 'straight', shoe: 'dinoFoot',
-  size: 0.56, headK: 1.16, torsoW: 100, blush: true, eye: { pupil: 1.15, sparkle: true }, brows: false, neutralMouth: 'smile',
-  acc: { freckles6: '#E8A07A' }, col: MAX_COL,
-};
-D.max = design({ ...MAX, col: { ...MAX_COL, hairHi: MAX_COL.dinoHi } });
-D.maxHoodDown = design({ ...MAX, hair: 'maxCurls', brows: null });
+D.dad = design(DAD);
+// Dad's pajamas: blue plaid flannel (same head, moccasins)
+D.dadPJ = design({ ...DAD, top: 'dadPJ', sleevePat: 'plaid', pantsPat: 'plaid', cuffRibs: false, col: { ...DAD_COL, top: '#5576AA', topShade: '#405E8E', sleeve: '#5576AA', cuff: '#405E8E', plaid: '#FFFFFF', plaid2: '#1E2A44', piping: '#FFFFFF', pants: '#5576AA', pantsShade: '#405E8E' } });
 
 // ================================================================= SCHOOL
-// Benji — best friend: skinny (thin arms/legs) in an oversized purple rocket hoodie (baggy sleeves, hem over the hips), a teal +
-// mustard bobble hat, HUGE round glasses, braces (visible whenever his mouth shows teeth), brown high-water cords, red-striped socks,
-// sneakers with untied laces
-const BENJI_COL = {
-  skin: '#B07450', skinShade: '#9A6242', hair: '#2A1E1A', hairShade: '#1A1210', hairHi: '#6ED6D0', brow: '#2A1E1A',
-  hat: '#2BB5B0', hat2: '#FFC93C', hatCuff: '#1E8E8A', pom: '#FFC93C',
-  top: '#7E63C9', topShade: '#6450A8', sleeve: '#7E63C9', cuff: '#6450A8',
-  pants: '#8A6A3E', pantsShade: '#6E522E', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#E8453C', lace: '#FFFFFF',
+// MIA — best friend: afro puffs with teal scrunchies, round tortoiseshell glasses, a dry half-lidded look, a mustard hoodie (kangaroo
+// pocket with the tiny box-cat keychain peeking out, drawstrings, ribbed hem), charcoal joggers, chunky white-and-teal sneakers
+const MIA_COL = {
+  skin: '#8D5A3B', skinShade: '#784A30', hair: '#2A1C18', hairShade: '#1A100C', hairHi: '#5A4036', brow: '#1E1410', scrunchie: '#2BB5A0',
+  top: '#E8A82E', topShade: '#C98A1E', sleeve: '#E8A82E', cuff: '#C98A1E', cord: '#FFF6E0', pocket: '#E8A82E',
+  pants: '#34384A', pantsShade: '#282B3A', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#FFFFFF', soleBand: '#2BB5A0', swoosh: '#2BB5A0',
 };
-D.benji = design({
-  hair: 'benjiBobble', eyeStyle: 'mid', top: 'benjiHoodie', sleeve: 'baggy', pantsShape: 'straight', size: 0.98, torsoW: 100, armW: 0.8, legW: 0.78,
-  eye: { iris: '#5A3A22', pupil: 1.12, sparkle: true }, brows: { L: [-6, 0], R: [-6, 0] }, neutralMouth: 'smile',
-  acc: { bigSpecs: { col: '#3A2A22', r: 70, x: 70, y: -706 }, braces: true, cheekBlush: '#E8806A' },
-  socks: '#FFFFFF', sockStripe: '#E8453C', sockH: 66, laces: true, shoe: 'sneaker',
-  ext7: { kind: 'hoodieHem', top: -330, len: 62, flare: 10, col: '#7E63C9', shade: '#6450A8' },
-  col: BENJI_COL,
+D.mia = design({
+  hair: 'miaPuffs', eyeStyle: 'mid', top: 'miaHoodie', sleeve: 'long', cuffRibs: true, pantsShape: 'straight', shoe: 'chunky', size: 0.98, torsoW: 98,
+  eye: { iris: '#5A3422', pupil: 1.0, upper: 0.16 }, brows: { L: [4, 0], R: [4, 0] }, neutralMouth: 'line',
+  acc: { roundSpecs8: { col: '#8A5230', r: 60 } }, ext8: { kind: 'hem', top: -322, len: 40 }, col: MIA_COL,
 });
 
-// Tank — the bully: huge (size 1.35), a smallish head on a wide body, square buzz cut, heavy block brows, a band-aid on his cheek,
-// a charcoal tee under a patched, frayed denim vest, olive cargo pants, boots, big brick fists
-const TANK_COL = {
-  skin: '#E8B48C', skinShade: '#D49C74', skinShade2: '#B8805A', hair: '#3A2A22', hairShade: '#241812', hairHi: '#5A463A', brow: '#2A1E18',
-  top: '#3B3F4A', topShade: '#2C2F38', shirtShade: '#2C2F38', sleeve: '#3B3F4A', cuff: '#2C2F38',
-  vest: '#6D93C4', vestShade: '#557AAB', vestStitch: '#F2D38A',
-  pants: '#5E6B3E', pantsShade: '#4A5530', sole: '#5A3E2C', soleShade: '#2E2420', toe: '#6E4C36', lace: '#E8D8B0',
+// CHASE — "the number one thief on every server": a violet backwards cap (strap opening, yellow brim peeking up), blond tufts,
+// freckles, one brow up + a smirk, a two-tone windbreaker (royal blue, violet yoke, yellow lightning zigzag, lightning down the
+// sleeves), black joggers with a white stripe, red-and-white high-tops, the grappling-hook backpack
+const CHASE_COL = {
+  skin: '#F2C8A4', skinShade: '#E0AE88', hair: '#E8B84A', hairShade: '#B88A26', hairHi: '#FFD878', brow: '#A87A20',
+  cap: '#6B3CFF', capShade: '#4E26C8', capBrim: '#FFE14D', capLogo: '#FFE14D', strap: '#2A2A35',
+  top: '#2E5BFF', topShade: '#2246CC', yoke: '#7B3CFF', zig: '#FFE14D', sleeve: '#2E5BFF', cuff: '#7B3CFF',
+  pants: '#24252E', pantsShade: '#1A1B22', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#E8453C', shaft: '#FFFFFF', lace: '#151515',
 };
-D.tank = design({
-  hair: 'tankBuzz', eyeStyle: 'dot', top: 'tankVest', sleeve: 'short', pantsShape: 'straight', size: 1.35, headK: 0.9, torsoW: 128, taper: 8, armW: 1.22, legW: 1.2, hipK: 1.42, fist: true, shoe: 'boot',
-  eye: { pupil: 0.85 }, brows: false, browBase: { L: [10, -4], R: [10, -4] }, neutralMouth: 'line',
-  acc: { blockBrows: '#2A1E18', tankBandaid: true }, col: TANK_COL,
-});
-
-// Mrs. Krump — the teacher: tall, a tall grey beehive, plum cat-eye glasses, a red pen behind her ear, red lips, a long plum
-// cardigan to the knees over a cream ruffled blouse with a cameo, a grey skirt, dark stockings, low heels
-const KRUMP_COL = {
-  skin: '#F3DDD0', skinShade: '#E2C4B2', hair: '#B8BCC8', hairShade: '#8E93A2', hairHi: '#E4E6EE', hairBand: '#5A3A6A', brow: '#5E6270',
-  top: '#7A3E6E', topShade: '#5E2C54', sleeve: '#7A3E6E', cuff: '#5E2C54', shirt: '#FFF6E6', shirtShade: '#E8D8C0',
-  pants: '#3E3848', pantsShade: '#2E2838', sole: '#2A2230', soleShade: '#1A141E', toe: '#2A2230',
+const CHASE = {
+  hair: 'chaseBackCap', eyeStyle: 'mid', top: 'chaseJacket', sleeve: 'long', sleeveZig: '#FFE14D', pantsShape: 'straight', legStripe: '#FFFFFF', shoe: 'hightop',
+  size: 1.02, torsoW: 100, eye: { iris: '#3A8A5A', upper: 0.14 }, brows: { L: [-16, -16], R: [6, 2] }, neutralMouth: 'smirk',
+  acc: { freckles8: '#D9895A' }, ext8: { kind: 'hem', top: -322, len: 34, col: '#7B3CFF' }, col: CHASE_COL,
 };
-D.teacher = design({
-  hair: 'krumpHive', eyeStyle: 'mid', lashes: true, top: 'krumpCardigan', sleeve: 'long', pantsShape: 'straight', size: 1.12, torsoW: 96, taper: -4, armW: 0.95, legW: 0.9, shoe: 'heel',
-  eye: { iris: '#4A6A8A', pupil: 0.82, upper: 0.24, tilt: 8 }, brows: { L: [14, -8], R: [14, -8] }, neutralMouth: 'line',
-  acc: { catEye: { col: '#5A2A6A' }, lipTint: '#C8405A', glareSpecs: true },
-  ext7: { kind: 'longCard', top: -330, len: 236, flare: 24, col: '#7A3E6E', shade: '#5E2C54', inner: '#6F6A80' },
-  col: KRUMP_COL,
-});
-// her beehive: an unfiltered layer behind the head (front / side) or over the back hair (back) — keeps the volume filter cheap
-D.teacher.under = (face, t, shade, v) => (v === 'back' ? '' : L7.krumpHive(v, t, KRUMP_COL));
-D.teacher.over = (face, t, shade, v) => (v === 'back' ? L7.krumpHive('back', 0, KRUMP_COL) : '');
-
-// the lunch lady ("secret skill: mystery meat"): big auburn curls in a hairnet, mint uniform + stained apron with a name tag, a ladle
-D.lunchLady = design({
-  hair: 'netCurls', eyeStyle: 'dot', top: 'lunchUniform', sleeve: 'short', pantsShape: 'straight', size: 1.06, torsoW: 118, armW: 1.1, legW: 1.08, shoe: 'sneaker',
-  eye: { pupil: 0.95 }, brows: { L: [-4, 2], R: [-4, 2] }, neutralMouth: 'smirk', acc: { cheekBlush: '#FF8F8F', lipTint: '#E05A6A' },
-  ext7: { kind: 'apron', top: -330, len: 170, flare: 16, col: '#FFFFFF', trim: '#7FCFB0' },
-  col: { skin: '#F2C0A0', skinShade: '#E0A888', hair: '#C2452D', hairShade: '#962E1A', hairHi: '#E06A4A', brow: '#962E1A', top: '#7FCFB0', topShade: '#5EAF92', sleeve: '#7FCFB0', cuff: '#5EAF92', apron: '#FFFFFF', tag: 'DOT', pants: '#3A4A5E', pantsShade: '#2E3A4A', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#7FCFB0' },
-});
-// the gym coach (dodgeball): cap, tracksuit with a whistle (looks4)
-D.coach = design({
-  hair: 'coachCap', eyeStyle: 'dot', top: 'tracksuit', sleeve: 'long', trackStripe: '#FFFFFF', pantsShape: 'straight', legStripe: '#FFFFFF', size: 1.08, torsoW: 112, shoe: 'sneaker',
-  eye: { pupil: 0.9 }, brows: { L: [6, 0], R: [6, 0] }, neutralMouth: 'line', acc: { stubble: '#3A2A22' },
-  col: { skin: '#C98D6A', skinShade: '#B0754F', hair: '#2A1E1A', hairShade: '#1A1210', brow: '#2A1E1A', cap: '#E8453C', capShade: '#B82626', capBrim: '#B82626', capLogo: '#FFFFFF', top: '#2E4A9A', topShade: '#24397A', sleeve: '#2E4A9A', cuff: '#24397A', panel: '#FFFFFF', lanyard: '#E8453C', pants: '#2E4A9A', pantsShade: '#24397A', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#E8453C' },
-});
+D.chase = design(CHASE);
+D.chaseNoCap = design({ ...CHASE, hair: 'chaseMessy' });
+// disguises: the pizza guy (red polo + cap), the window cleaner (sky-blue overalls + bucket hat), the plumber (navy overalls, orange
+// beanie, a fake moustache stuck on UPSIDE DOWN)
+D.chasePizza = design({ ...CHASE, hair: 'pizzaCap', top: 'pizzaPolo', sleeve: 'short', sleeveZig: null, ext8: null, col: { ...CHASE_COL, cap: '#E8453C', capShade: '#B82626', capBrim: '#B82626', capPanel: '#FFFFFF', top: '#E8453C', topShade: '#C23630', sleeve: '#E8453C', collar: '#FFFFFF' } });
+D.chaseWindow = design({ ...CHASE, hair: 'bucket8', top: 'overalls8', sleeve: 'short', sleeveZig: null, legStripe: null, ext8: null, col: { ...CHASE_COL, hat: '#FFE14D', hatBand: '#2E5BFF', top: '#FFFFFF', topShade: '#E4E4EC', sleeve: '#FFFFFF', overall: '#5AB4E8', overallShade: '#3E94C8', overallStitch: '#FFFFFF', pocketText: 'SHINY', pocketItem: 'rag', pants: '#5AB4E8', pantsShade: '#3E94C8' } });
+D.chasePlumber = design({ ...CHASE, hair: 'beanie8', top: 'overalls8', sleeve: 'short', sleeveZig: null, legStripe: null, ext8: null, acc: { freckles8: '#D9895A', fakeStache8: '#3A2418' }, col: { ...CHASE_COL, hat: '#FF8A2A', hatCuff: '#E06A10', top: '#E8DCC0', topShade: '#CFC2A4', sleeve: '#E8DCC0', overall: '#34508A', overallShade: '#26406E', pocketItem: 'wrench', pants: '#34508A', pantsShade: '#26406E' } });
 
 // ================================================================= TOWN
-// Mrs. Wells (the neighbour with the groceries — "Nice hat, Mrs. Wells!"): white curls under a lilac cloche with a big pink flower,
-// a dusty-rose coat with big buttons, pearls, stockings, low shoes
+// MR. GRUBB — the grumpy neighbour: a floppy canvas gardening hat (band, seed packet, sprig), grey tufts, big ears, bushy grey brows,
+// a bulbous pink nose, a bushy drooping moustache, a brown cardigan (patch pockets, a trowel, leather elbow patches) over a green
+// checked shirt, olive trousers, green wellies
+const GRUBB_COL = {
+  skin: '#F4C6AA', skinShade: '#E2AE90', skinShade2: '#C98A6E', hair: '#E4E4EC', hairShade: '#B8B8C8', hairHi: '#FFFFFF', hat: '#C9B888', hatBand: '#6A7A4A', stacheShade: '#A8A8B8',
+  top: '#9C6B3A', topShade: '#7E5428', sleeve: '#9C6B3A', cuff: '#7E5428', shirt: '#C4E0AA', shirtCheck: '#6E9A58', button: '#5A3A1E',
+  pants: '#6A7448', pantsShade: '#545C38', sole: '#2E5E34', soleShade: '#22472A', toe: '#3E8E4A', welly: '#3E8E4A',
+};
 D.neighbor = design({
-  hair: 'wellsHat', eyeStyle: 'mid', lashes: true, top: 'wellsCoat', sleeve: 'long', pantsShape: 'straight', size: 0.92, torsoW: 104, taper: -6, shoe: 'heel', legW: 0.92,
-  eye: { iris: '#5A7AB8', pupil: 0.9, upper: 0.12 }, brows: { L: [-6, 0], R: [-6, 0] }, neutralMouth: 'smile', acc: { cheekBlush: '#FF9FB0', lipTint: '#E0607A' },
-  ext7: { kind: 'coat', top: -330, len: 200, flare: 26, col: '#D88A9A', shade: '#B86E7E', inner: '#8A7AA8' },
-  col: { skin: '#F8DCCB', skinShade: '#E8C2AE', hair: '#F4F2F8', hairShade: '#C9C4D8', hairHi: '#FFFFFF', brow: '#B8B4C4', hat: '#B9A6E8', hatBand: '#8A74C8', flower: '#FF7FA8', top: '#D88A9A', topShade: '#B86E7E', sleeve: '#D88A9A', cuff: '#B86E7E', shirt: '#FFF6F0', button: '#F2E6C8', pants: '#C9B8B0', pantsShade: '#B0A098', sole: '#6A4A5A', soleShade: '#4E3442', toe: '#6A4A5A' },
+  hair: 'grubbHat', eyeStyle: 'dot', top: 'grubbCardigan', sleeve: 'long', cuffRibs: true, elbowPatch: '#6A4224', pantsShape: 'straight', shoe: 'welly', boots8: { col: '#3E8E4A', h: 128 },
+  size: 1.04, headK: 0.96, torsoW: 104, taper: -4, brows: false, brow8: { col: '#E4E4EC', h: 26, bushy: true, x0: 16, x1: 104 }, browBase: { L: [14, -4], R: [14, -4] },
+  eye: { pupil: 0.92 }, neutralMouth: 'frown', acc: { nose8: '#F29A8A', bushyStache8: '#E4E4EC' },
+  ext8: { kind: 'coat', top: -334, len: 104, flare: 10, ribs: true, pockets: 'patch', trowel: true }, col: GRUBB_COL,
 });
-// the fair worker: red-and-white striped shirt, a cap
-D.fairWorker = design({
-  hair: 'logoCap', eyeStyle: 'dot', top: 'stripeTee', sleeve: 'short', pantsShape: 'straight', size: 1.04, torsoW: 106, shoe: 'sneaker', eye: { pupil: 0.95 }, brows: { L: [0, 0], R: [0, 0] }, neutralMouth: 'smile',
-  col: { skin: '#E0A878', skinShade: '#C98D6A', hair: '#5A3A22', hairShade: '#3A2414', brow: '#3A2414', cap: '#E8453C', capShade: '#B82626', capBrim: '#B82626', capLogo: '#FFD23F', top: '#FFFFFF', topShade: '#E4E4EC', sleeve: '#E8453C', stripe: '#E8453C', pants: '#3A4A6A', pantsShade: '#2E3A56', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#E8453C' },
+// the TV NEWS ANCHOR: perfect glossy helmet hair, a TV smile, a navy suit, white shirt, red tie with gold stripes, pocket square
+const ANCHOR_COL = {
+  skin: '#F2C29A', skinShade: '#E0A880', hair: '#3A2418', hairShade: '#24140C', hairHi: '#6A4A36', brow: '#24140C',
+  top: '#24305A', topShade: '#1A2444', sleeve: '#24305A', cuff: '#FFFFFF', shirt: '#FFFFFF', tie: '#D7263D', tieStripe: '#FFD23F', button: '#151A2E',
+  pants: '#24305A', pantsShade: '#1A2444', toe: '#1E1E26', sole: '#1E1E26', soleShade: '#101014',
+};
+D.anchor = design({
+  hair: 'anchorHelmet', eyeStyle: 'mid', top: 'anchorSuit', sleeve: 'long', pantsShape: 'straight', shoe: 'dress', size: 1.1, headK: 0.96, torsoW: 106,
+  eye: { iris: '#3A6AB8', pupil: 0.95 }, brows: { L: [-10, 0], R: [-10, 0] }, neutralMouth: 'grin', acc: { chin8: true },
+  ext8: { kind: 'coat', top: -334, len: 66, flare: 6, pockets: 'flap', hemBand: false }, col: ANCHOR_COL,
+});
+// the delivery guys (SC 04: the giant TV, the gaming chair, the hot tub): teal ZOOM-BOX polo + cap, khakis, work boots; i: 0 | 1
+const DELIV = { hair: 'zoomCap', eyeStyle: 'dot', top: 'deliveryPolo', sleeve: 'short', pantsShape: 'straight', shoe: 'boot', size: 1.1, torsoW: 108, armW: 1.1, legW: 1.06, brows: { L: [0, 0], R: [0, 0] }, neutralMouth: 'smile' };
+const DELIV_COL = { cap: '#1FA38A', capShade: '#167A66', capBrim: '#167A66', top: '#1FA38A', topShade: '#167A66', sleeve: '#1FA38A', collar: '#FFFFFF', pants: '#C8B48A', pantsShade: '#A8946A', toe: '#7A5A3A', soleShade: '#3A2A22' };
+D.deliveryGuy = design({ ...DELIV, col: { ...DELIV_COL, skin: '#C98D6A', skinShade: '#B0754F', hair: '#2A1E1A', hairShade: '#1A1210', brow: '#2A1E1A' } });
+D.deliveryGuy2 = design({ ...DELIV, size: 1.04, torsoW: 114, acc: { stubble: '#5A3A22' }, col: { ...DELIV_COL, skin: '#F2C9A0', skinShade: '#E0B088', hair: '#C2452D', hairShade: '#962E1A', brow: '#962E1A' } });
+// the jogger (SC 01: the flying sock dives at him): sweatband, pink tank top with a race number, black shorts, neon sneakers
+D.jogger = design({
+  hair: 'sweatband', eyeStyle: 'dot', top: 'joggerTank', sleeve: 'none', pantsShape: 'straight', shorts: 92, socks: '#FFFFFF', sockH: 60, shoe: 'chunky', size: 1.06, torsoW: 100,
+  brows: { L: [0, 0], R: [0, 0] }, neutralMouth: 'smile',
+  col: { skin: '#E8B48C', skinShade: '#D49C74', hair: '#5A3A22', hairShade: '#3A2414', brow: '#3A2414', band: '#FFFFFF', band2: '#FF4F8A', top: '#FF4F8A', topShade: '#E0306A', trim: '#FFFFFF', num: '26', pants: '#24252E', pantsShade: '#1A1B22', sole: '#FFFFFF', soleShade: '#E0E0EA', toe: '#3DF2FF', soleBand: '#FF4F8A', swoosh: '#FF4F8A' },
+});
+// the mail carrier: navy cap, light-blue shirt with pockets + badge, navy trousers, a messenger bag
+D.mailman = design({
+  hair: 'mailCap', eyeStyle: 'dot', top: 'mailShirt', sleeve: 'short', pantsShape: 'straight', shoe: 'dress', size: 1.06, torsoW: 104,
+  brows: { L: [0, 0], R: [0, 0] }, neutralMouth: 'smile',
+  col: { skin: '#E0A878', skinShade: '#C98D6A', hair: '#3A2414', hairShade: '#24140C', brow: '#3A2414', cap: '#2E4A7A', capShade: '#1E3460', capBrim: '#1E3460', top: '#8EC0E8', topShade: '#6EA0CC', sleeve: '#8EC0E8', collar: '#8EC0E8', pants: '#2E4A7A', pantsShade: '#1E3460', toe: '#1E1E26', sole: '#1E1E26', soleShade: '#101014' },
 });
 
 // ================================================================= CROWDS: flat lite humans (no clips, no filters)
-const hashK = (i, k) => { const v = Math.sin((i + 1) * 91.7 + k * 13.3) * 43758.5453; return v - Math.floor(v); };
+const hashK = (i, k) => { const v = Math.sin((i + 1) * 57.3 + k * 17.9) * 43758.5453; return v - Math.floor(v); };
 const pickK = (i, arr, k) => arr[Math.floor(hashK(i, k) * arr.length) % arr.length];
-const PAL = ['#FF6B6B', '#4ECDC4', '#FFD166', '#9B5DE5', '#1982C4', '#8AC926', '#FF924C', '#F15BB5', '#00BBF9', '#F94144', '#43AA8B', '#3A86FF', '#FFB703', '#06D6A0', '#EF476F', '#7B2CBF'];
+const PAL = ['#FF6B6B', '#4ECDC4', '#FFD166', '#9B5DE5', '#1982C4', '#8AC926', '#FF924C', '#F15BB5', '#00BBF9', '#F94144', '#43AA8B', '#3A86FF', '#FFB703', '#06D6A0', '#EF476F', '#7B2CBF', '#2BB5A0', '#E8A82E'];
 const SKINS = ['#FFE3CF', '#F8D9C0', '#F2C9A0', '#E9B38B', '#E0A878', '#C98D6A', '#B07450', '#8D5A3B', '#6B4430'];
 const HAIRC = ['#1E1A1C', '#3A2A22', '#5A3A22', '#7A4A2A', '#B86A2A', '#E0A23A', '#F2D06A', '#C2452D', '#2A2230'];
 const OLDHAIR = ['#F4F2F8', '#C9C4D8', '#9A9AA8', '#E8E4F0'];
 const PANTS = ['#2E3A55', '#5A6070', '#3A6A9A', '#2B2B33', '#6E7891', '#4A5A3A', '#8A6A4A', '#3E5C8A'];
-// kid i: special designs at fixed indices (documented): 0 = the homework kid ("My dog ate it!" — KID voice), 1 = the quiet kid
-// (dodgeball, 85 STRENGTH: grey hoodie, shy), 2 / 3 = the "smart kids" (INT 95: glasses, sweater, bun / side part)
+const BAGS = ['#3B82C4', '#E8453C', '#2BB5A0', '#9B5DE5', '#FFB703', '#43AA8B', '#F15BB5'];
+// kid i: story kids at fixed indices (docs/CAST.md): 0 = the hype kid ("You're the GOAT!" / "W! W! W!" — the KID voice: blue-tipped
+// mohawk, orange #1 tee), 1 = the toaster-tiger buyer (glasses, striped tee), 2 = "Can it do my homework?" (afro puffs, purple
+// hoodie, backpack)
 const KID_SPECIAL = {
-  0: { skin: '#F2C9A0', hair: '#5A3A22', hairStyle: 'spiky', shirt: '#43AA8B', pants: '#2E3A55', logo: 'num', num: '9', logoCol: '#FFFFFF', size: 0.82, mouth: 'smile', blush: true, brows: true },
-  1: { skin: '#E0A878', hair: '#1E1A1C', hairStyle: 'crop', shirt: '#8A8F9B', sleeve: '#8A8F9B', longSleeve: true, pants: '#2B2B33', jacket: '#6E7380', size: 0.86, mouth: 'line', brows: true },
-  2: { skin: '#FFE3CF', hair: '#2A2230', hairStyle: 'bun', shirt: '#FFFFFF', jacket: '#3A6A9A', pants: '#2E3A55', size: 0.8, glasses: true, mouth: 'smallSmile', skirt: '#3A4A6A', skirtLen: -170 },
-  3: { skin: '#C98D6A', hair: '#1E1A1C', hairStyle: 'buzz', shirt: '#FFFFFF', jacket: '#7A2A3A', pants: '#2B2B33', size: 0.84, glasses: true, mouth: 'line' },
+  0: { skin: '#E0A878', hair: '#2A1E1A', hair2: '#3DA8FF', hairStyle: 'mohawk', shirt: '#FF924C', pants: '#2E3A55', logo: 'num', num: '1', logoCol: '#FFFFFF', size: 0.84, mouth: 'grin', blush: true, brows: true },
+  1: { skin: '#FFE3CF', hair: '#B86A2A', hairStyle: 'crop', shirt: '#4ECDC4', sleeve: '#4ECDC4', pants: '#3A6A9A', logo: 'stripe', logoCol: '#FFFFFF', size: 0.8, glasses: true, mouth: 'smallSmile', brows: true },
+  2: { skin: '#8D5A3B', hair: '#1E1A1C', hairStyle: 'puffs', shirt: '#9B5DE5', sleeve: '#9B5DE5', longSleeve: true, hoodie: true, bag: '#FFB703', pants: '#2B2B33', size: 0.78, mouth: 'smile', blush: true, brows: true },
 };
 function kidSpec(i) {
   if (KID_SPECIAL[i]) return KID_SPECIAL[i];
   const girl = hashK(i, 1) > 0.5;
   const shirt = pickK(i, PAL, 2);
   return {
-    skin: pickK(i, SKINS, 3), hair: pickK(i, HAIRC, 4), hairStyle: girl ? pickK(i, ['pony', 'pigtails', 'bob', 'long', 'curly', 'bun'], 5) : pickK(i, ['crop', 'spiky', 'buzz', 'curly', 'afro', 'crop'], 5),
+    skin: pickK(i, SKINS, 3), hair: pickK(i, HAIRC, 4), hairStyle: girl ? pickK(i, ['pony', 'pigtails', 'bob', 'long', 'curly', 'bun', 'puffs'], 5) : pickK(i, ['crop', 'spiky', 'buzz', 'curly', 'afro', 'crop', 'mohawk'], 5),
+    hair2: pickK(i, ['#3DA8FF', '#FF4FA0', '#7ED957', '#FFE14D'], 26),
     shirt, sleeve: hashK(i, 6) > 0.6 ? pickK(i, PAL, 7) : shirt, pants: pickK(i, PANTS, 8), logo: pickK(i, ['star', 'heart', 'stripe', 'num', '', 'dot'], 9), num: String(1 + Math.floor(hashK(i, 10) * 30)), logoCol: hashK(i, 11) > 0.5 ? '#FFFFFF' : pickK(i, PAL, 12),
-    jacket: hashK(i, 13) > 0.8 ? pickK(i, PAL, 14) : null, skirt: girl && hashK(i, 15) > 0.6 ? pickK(i, PAL, 16) : null, skirtLen: -180,
-    hat: hashK(i, 17) > 0.86 ? pickK(i, ['cap', 'beanie', 'headband'], 18) : null, hatCol: pickK(i, PAL, 19), glasses: hashK(i, 20) > 0.85,
+    jacket: hashK(i, 13) > 0.82 ? pickK(i, PAL, 14) : null, skirt: girl && hashK(i, 15) > 0.6 ? pickK(i, PAL, 16) : null, skirtLen: -180,
+    hat: hashK(i, 17) > 0.86 ? pickK(i, ['cap', 'beanie', 'headband'], 18) : null, hatCol: pickK(i, PAL, 19), glasses: hashK(i, 20) > 0.84,
+    hoodie: hashK(i, 27) > 0.72, bag: hashK(i, 28) > 0.55 ? pickK(i, BAGS, 29) : null,
     size: 0.76 + hashK(i, 21) * 0.12, mouth: pickK(i, ['smile', 'smallSmile', 'smile', 'grin', 'line'], 22), blush: hashK(i, 23) > 0.6, brows: hashK(i, 24) > 0.5, longSleeve: hashK(i, 25) > 0.7,
   };
 }
 function adultSpec(i) {
-  const woman = hashK(i, 31) > 0.5, old = hashK(i, 32) > 0.8;
+  const woman = hashK(i, 31) > 0.5, old = hashK(i, 32) > 0.78;
   const shirt = pickK(i, PAL, 33);
   return {
     skin: pickK(i, SKINS, 34), hair: old ? pickK(i, OLDHAIR, 35) : pickK(i, HAIRC, 35),
-    hairStyle: woman ? pickK(i, ['long', 'bob', 'pony', 'bun', 'curly', 'afro'], 36) : pickK(i, ['crop', 'buzz', 'bald', 'curly', 'crop', 'spiky'], 36),
+    hairStyle: woman ? pickK(i, ['long', 'bob', 'pony', 'bun', 'curly', 'afro', 'puffs'], 36) : pickK(i, ['crop', 'buzz', 'bald', 'curly', 'crop', 'spiky'], 36),
     shirt, sleeve: shirt, pants: pickK(i, PANTS, 37), logo: pickK(i, ['', 'stripe', '', 'star', 'dot', ''], 38), logoCol: '#FFFFFF',
     jacket: hashK(i, 39) > 0.55 ? pickK(i, ['#3A4A6A', '#7A4A2A', '#4A5A3A', '#8A2A3A', '#2A2A33', '#C98A3A'], 40) : null,
     skirt: woman && hashK(i, 41) > 0.55 ? pickK(i, PAL, 42) : null, skirtLen: -130, longSleeve: hashK(i, 43) > 0.4,
     hat: hashK(i, 44) > 0.78 ? pickK(i, ['cap', 'sunhat', 'beanie', 'sunhat'], 45) : null, hatCol: pickK(i, PAL, 46), glasses: hashK(i, 47) > 0.7,
-    beard: !woman && hashK(i, 48) > 0.75, size: 1.0 + hashK(i, 49) * 0.14, mouth: pickK(i, ['smile', 'smallSmile', 'line', 'smile'], 50), blush: woman && hashK(i, 51) > 0.5, brows: true,
+    beard: !woman && hashK(i, 48) > 0.72, size: 1.0 + hashK(i, 49) * 0.14, mouth: pickK(i, ['smile', 'smallSmile', 'line', 'smile'], 50), blush: woman && hashK(i, 51) > 0.5, brows: true,
   };
 }
 const kidCache = {}, adultCache = {};
-const kidDesign = (i) => (kidCache[i] = kidCache[i] || L7.liteHuman(kidSpec(i)));
-const adultDesign = (i) => (adultCache[i] = adultCache[i] || L7.liteHuman(adultSpec(i)));
+const kidDesign = (i) => (kidCache[i] = kidCache[i] || L8.liteHuman8(kidSpec(i)));
+const adultDesign = (i) => (adultCache[i] = adultCache[i] || L8.liteHuman8(adultSpec(i)));
 
 // ================================================================= helpers: hands, props, overlays
 const rad = (d) => (d * Math.PI) / 180;
@@ -229,17 +217,22 @@ function handAt(dsg, pose, side, grip = 236) {
   const ax = side * W + (far ? -side * 30 * at : 8 * at * dir);
   return [ax + side * (lx * Math.cos(ra) + ly * Math.sin(ra)), Y + (-lx * Math.sin(ra) + ly * Math.cos(ra))];
 }
-// the same hand in SCREEN space for a draw call's pose: handPos('mom', { x, y, s, armR: 22, bendR: -128 }, 1) -> [x, y]
-// (follows x, y, s, size, flip, lift, bodyY, lean, rot) — e.g. to start a coffee-steam effect or a thrown object at the hand
-function handPos(key, pose = {}, side = 1, grip = 236) {
+// body-space point -> screen space for a draw call's pose (x, y, s, size, flip, lift, bodyY, lean, rot); torso: the point moves with
+// the torso (lean / bodyY)
+function toScreen(key, pose, pt, torso = true) {
   const dsg = D[key] || D.you;
   const p = { ...BASE_DEFAULTS, ...pose };
   const Z = (dsg.dims && dsg.dims.size) || 1, fs = p.flip ? -1 : 1, s = p.s * Z;
-  let [hx, hy] = handAt(dsg, p, side, grip);
-  const rl = rad(p.lean || 0), dy = hy + 306;
-  [hx, hy] = [hx * Math.cos(rl) - dy * Math.sin(rl), hx * Math.sin(rl) + dy * Math.cos(rl) - 306 + (p.bodyY || 0)];
+  let [hx, hy] = pt;
+  if (torso) { const rl = rad(p.lean || 0), dy = hy + 306; [hx, hy] = [hx * Math.cos(rl) - dy * Math.sin(rl), hx * Math.sin(rl) + dy * Math.cos(rl) - 306 + (p.bodyY || 0)]; }
   if (p.rot) { const rr = rad(p.rot), ry = hy - p.rotY; [hx, hy] = [hx * Math.cos(rr) - ry * Math.sin(rr), hx * Math.sin(rr) + ry * Math.cos(rr) + p.rotY]; }
   return [p.x + fs * s * hx * (p.sx ?? 1), p.y - (p.lift || 0) + s * hy * (p.sy ?? 1)];
+}
+// the same hand in SCREEN space for a draw call's pose: handPos('dad', { x, y, s, armR: 22, bendR: -128 }, 1) -> [x, y]
+// (option presets that set the arms — mug, bbqFork, keychain, fishingRod, can... — are applied first, see presetPose)
+function handPos(key, pose = {}, side = 1, grip = 236) {
+  const p = presetPose(key, pose);
+  return toScreen(key, p, handAt(D[key] || D.you, p, side, grip));
 }
 // the forearm's direction (deg, 0 = pointing down the screen, + = clockwise) — to rotate held props with the hand
 function forearmAngle(pose, side) {
@@ -267,314 +260,458 @@ function drawWith(dsg, pose, props) {
   const p = { ...pose, nametag: null };
   return drawCharacter(dsg, props && props.length ? withProps(p, props) : p);
 }
-// run a draw with looks7 per-draw state (reset afterwards even if the draw throws)
+// run a draw with looks8 / looks7 per-draw state (reset afterwards even if the draw throws)
 function withState(st, fn) {
-  const prev = { ...L7.STATE };
-  Object.assign(L7.STATE, st);
-  try { return fn(); } finally { Object.assign(L7.STATE, prev); }
+  const p8 = { ...L8.STATE8 }, p7 = { ...L7.STATE };
+  Object.assign(L8.STATE8, st);
+  L7.STATE.t = st.t || 0;
+  try { return fn(); } finally { Object.assign(L8.STATE8, p8); Object.assign(L7.STATE, p7); }
 }
-// a prop held at a hand: fn(x, y, rotDeg) -> svg, in body space; layer by view
+// a prop held at a hand: fn(x, y) -> svg, in body space; layer by view
 function held(dsg, p, side, fn, grip = 236, layer) {
   const h = handAt(dsg, p, side, grip);
   return { svg: fn(h[0], h[1]), layer: layer || layerFor(viewOf(p)) };
 }
 const bentArms = (p) => !!(p.bendL || p.bendR);
-// option presets: arm fields (armL/armR/bendL/bendR) of a preset WIN over the pose (so auto-acting gestures can't pull a held prop or a
-// flex apart) unless the pose has freeArms: true; every other preset field is just a default (explicit pose fields win)
+// option presets: arm fields (armL/armR/bendL/bendR) of a preset WIN over the pose (so auto-acting gestures can't pull a held prop
+// apart) unless the pose has freeArms: true; every other preset field is just a default (explicit pose fields win)
 const ARM_FIELDS = ['armL', 'armR', 'bendL', 'bendR'];
 function keep(p, preset) {
   const out = { ...preset, ...p };
   if (!p.freeArms) for (const k of ARM_FIELDS) if (k in preset) out[k] = preset[k];
   return out;
 }
-// default arm angle + elbow bend for a held prop: front / back view use `side` (+1 = armR); the side view uses the near arm (armL),
-// where + bends forward. Explicit pose fields always win.
+// default arm angle + elbow bend for a held prop: front / back view use `side` (+1 = armR); the side view uses the near arm (armL)
 function armPose(p, side, front, sideView) {
   if (viewOf(p) === 'side') return sideView ? keep(p, { armL: sideView[0], bendL: sideView[1] }) : p;
   return side < 0 ? keep(p, { armL: front[0], bendL: front[1] }) : keep(p, { armR: front[0], bendR: front[1] });
 }
 const handSide = (p, side) => (viewOf(p) === 'side' ? -1 : side);
+const sizeOf = (key) => (D[key] && D[key].dims && D[key].dims.size) || 1;
+// a world-sized prop inside a character's body space: compensate the character's size (props are authored at the hero's scale)
+const inv = (dsg) => 1 / ((dsg.dims && dsg.dims.size) || 1);
+// props that must not lean / bob with the torso (bike under a rider, skateboard, coins on the floor): undo the torso transform
+const unTorso = (p, svg) => S.g(svg, `rotate(${f(-(p.lean || 0))} 0 -306) translate(0 ${f(-(p.bodyY || 0))})`);
+
+// ---------------------------------------------------------------- shared option: a shovel (you / dad / mia)
+// shovel: true | 'hold' (across the body in both hands) | 'dig' (blade down in front, digging), shovelCoins 0..1
+const SHOVEL_ARMS = {
+  side: { hold: { armL: 40, bendL: 50, armR: 70, bendR: 30 }, dig: { armL: 34, bendL: 40, armR: 50, bendR: 20 } },
+  front: { hold: { armL: 52, bendL: -118, armR: 26, bendR: -36 }, dig: { armL: 30, bendL: -86, armR: 14, bendR: -30 } },
+};
+function shovelPreset(dsg, p, mode) {
+  const view = viewOf(p);
+  const dig = mode === 'dig';
+  p = keep(p, { ...SHOVEL_ARMS[view === 'side' ? 'side' : 'front'][dig ? 'dig' : 'hold'], ...(dig && view === 'side' ? { lean: p.lean ?? -6 } : {}) });
+  const a = handAt(dsg, p, -1, 236), b = handAt(dsg, p, 1, 236);
+  const up = a[1] < b[1] ? a : b, lo = a[1] < b[1] ? b : a;
+  let vx = up[0] - lo[0], vy = up[1] - lo[1];
+  const l = Math.hypot(vx, vy) || 1;
+  vx /= l; vy /= l;
+  const k = inv(dsg);
+  const grip = 470 * k;
+  const tip = [up[0] - vx * grip, up[1] - vy * grip];
+  const rot = (Math.atan2(vx, -vy) * 180) / Math.PI;
+  return { p, prop: { svg: X.shovel({ x: tip[0], y: tip[1], s: k, rot, coins: p.shovelCoins || 0 }), layer: view === 'back' ? 'back' : 'front' } };
+}
 
 // ================================================================= draw functions + options
 const draw = {};
 
-// YOU — the hero. Options: headset: true|0..1 (night gaming; a number animates putting it on), pajamas: true (waking up),
-// backpack: true (school; col via backpack: '#hex'), apron: true (making breakfast), hood: true (red hood over the bob),
-// tablet: true (held in both hands; tabletFace 'back'|'screen', screen, glow). Elbows bend with bendL / bendR (all characters).
+// YOU — the hero. Options: pajamas: true (night: navy coin + box-cat pyjamas, slippers), headset: true|0..1 (gaming; a number animates
+// putting it on), backpack: true|'#hex' (+ coins: 0..1 spilling out of it, with t), hood: 'up'|true (red hood over the bob; navy in
+// pajamas) | 'down' (lying round the neck / on his back — Scatolino's hiding place: hoodPocket()), tinyHat: true (Lulu's tea-party hat),
+// shovel: true|'dig' (+ shovelCoins). Elbows bend with bendL / bendR (all characters).
 draw.you = (pose = {}) => {
   const view = viewOf(pose);
   let d = pose.pajamas ? D.youPJ : D.you, p = pose;
-  if (!pose.pajamas && bentArms(p)) d = { ...d, arm: (o) => ((o.side < 0 ? p.bendL : p.bendR) ? heroBentArm(o) : D.you.arm(o)) };
+  if (!pose.pajamas && (bentArms(p) || pose.shovel)) d = { ...d, arm: (o) => ((o.side < 0 ? o.pose.bendL : o.pose.bendR) ? heroBentArm(o) : D.you.arm(o)) };
   const overs = [];
-  if (pose.hood) overs.push((face, t, shade, v) => L6.heroHood(v, t));
+  const hood = pose.hood === true ? 'up' : pose.hood;
+  if (hood === 'up') overs.push((face, t, shade, v) => (pose.pajamas ? L6.heroHood(v, t, '#24376E', '#3E5AA8') : L6.heroHood(v, t)));
   if (pose.headset) overs.push((face, t, shade, v) => L6.gamingHeadset(v, t, { earX: 222, top: -1120, k: pose.headset === true ? 1 : +pose.headset }));
+  if (pose.tinyHat) overs.push((face, t, shade, v) => L8.tinyHat(v, t, null, hood === 'up' ? 1.5 : 1.35));
   if (overs.length) d = withOver(d, (face, t, shade, v) => overs.map((fn) => fn(face, t, shade, v)).join(''));
   const props = [];
+  if (hood === 'down') props.push({ svg: pose.pajamas ? L8.hoodDown(view, turnOf(p)) : L8.hoodDown(view, turnOf(p), '#D8262E', '#9E1A20'), layer: 'mid' });
   if (pose.backpack) {
     const col = typeof pose.backpack === 'string' ? pose.backpack : '#3B82C4';
     if (view === 'front') props.push({ svg: L7.backpackBehind(turnOf(p), col), layer: 'back' }, { svg: L7.backpack('front', turnOf(p), col), layer: 'mid' });
     else if (view === 'side') props.push({ svg: L7.backpack('side', 0, col), layer: 'back' });
     else props.push({ svg: L7.backpack('back', 0, col), layer: 'mid' });
+    if (pose.coins) {
+      const k = clamp(+pose.coins, 0, 1), t = pose.t || 0;
+      const sp = view === 'side' ? { from: [150, -560], dx: 260 } : view === 'back' ? { from: [110, -320], dx: 90 } : { from: [-128, -560], dx: -130 };
+      props.push({ svg: unTorso(p, X.coinSpill({ ...sp, k, t, r: 22, floor: 0 })), layer: view === 'back' ? 'front' : 'back' });
+    }
   }
-  if (pose.apron && view === 'front') props.push({ svg: L7.heroApron(turnOf(p)), layer: 'mid' });
-  if (pose.apron && view === 'back') props.push({ svg: L6.band('M-74 -530 L62 -340 M74 -530 L-62 -340 M-108 -330 L108 -330', 9, '#FFF3DC', 6), layer: 'mid' });
-  if (pose.apron && view === 'side') props.push({ svg: S.path('M-80 -490 L-50 -490 L-40 -150 L-90 -150 Z', { fill: '#FFF3DC', stroke: '#151515', 'stroke-width': 6, 'stroke-linejoin': 'round' }), layer: 'mid' });
-  if (pose.tablet) {
-    p = keep(p, { armL: view === 'side' ? 40 : 26, armR: view === 'side' ? 50 : 26 });
-    props.push({ svg: X.tablet({ x: view === 'side' ? -150 : turnOf(p) * 40, y: -380, s: 0.6, rot: view === 'side' ? 0 : 4, face: pose.tabletFace || 'back', screen: pose.screen || null, glow: pose.glow || 0 }), layer: view === 'back' ? 'back' : 'front' });
-  }
-  return drawWith(d, p, props);
+  if (pose.shovel) { const r = shovelPreset(d, p, pose.shovel); p = r.p; props.push(r.prop); }
+  return withState({ t: pose.t || 0 }, () => drawWith(d, p, props));
 };
-
-// MOM — options: coffee: true|'sip' (mug at her chest / raised to her cheek; steam with t), flour: 0..1 (default 0.5: the cheek
-// smudge + dust on the apron + in her hair; 0 = clean), phone: true|'ear' (looking at it / on the phone), tired: 0..1 (droopier
-// eyes, darker circles, slumped shoulders), asleep: true (dozing standing up: eyes shut, head drooping, floating zzz with t),
-// dayoff: true (striped tee + jeans + straw sunhat — the fair), pan: true (frying pan with an egg, right hand)
-draw.mom = (pose = {}) => {
-  const view = viewOf(pose);
-  let d = pose.dayoff ? D.momDayoff : D.mom, p = pose;
-  const tired = clamp(pose.asleep ? 1 : +pose.tired || 0, 0, 1);
-  if (tired > 0) {
-    p = { bodyY: 10 * tired, lean: 2 * tired, armL: 5, armR: 5, headRot: 4 * tired, ...p };
-    if (p.face !== undefined || !pose.asleep) p = { ...p, face: faceWith(p.face || 'happy', { eyes: { upper: 0.3 + 0.35 * tired, tilt: -6 * tired }, ...(p.face && p.face.brows ? {} : { brows: { L: [-30 * tired, 10 * tired], R: [-30 * tired, 10 * tired] } }) }) };
-  }
-  if (pose.asleep) p = { ...p, face: faceWith(pose.face && typeof pose.face === 'object' ? pose.face : { name: 'sleepy', fx: [] }, { eyes: { type: 'closed' }, mouth: (pose.face && pose.face.mouth) || 'o', fx: [] }), headRot: pose.headRot ?? 12, bodyY: pose.bodyY ?? 14, lean: pose.lean ?? 3 };
-  if (pose.dayoff) d = withOver(d, (face, t, shade, v) => L7.sunhat(v, t));
-  if (pose.asleep) d = withOver(d, () => L7.zzz(pose.t || 0, 190, -980));
-  const props = [];
-  if (pose.coffee) {
-    const sip = pose.coffee === 'sip';
-    p = sip ? armPose(p, 1, [140, 175], [120, 120]) : armPose(p, 1, [22, -128], [30, 80]);
-    props.push(held(d, p, handSide(p, 1), (x, y) => X.coffeeMug({ x: x + (sip ? -10 : 0), y: y - 46, s: 0.62, t: pose.t || 0, steam: pose.asleep ? 0 : 1 }), 250));
-  }
-  if (pose.phone) {
-    const ear = pose.phone === 'ear';
-    p = ear ? armPose(p, -1, [140, 175], [160, 150]) : armPose(p, -1, [20, -126], [40, 70]);
-    const sv = viewOf(p) === 'side';
-    props.push(held(d, p, handSide(p, -1), (x, y) => X.phone({ x: x + (ear ? (sv ? 10 : 6) : 0), y: y - (ear ? (sv ? 110 : 40) : 60), s: 0.5, rot: ear ? (sv ? -10 : 10) : -6, face: ear ? 'back' : (pose.phoneFace || 'back'), screen: pose.screen || null })));
-  }
-  if (pose.pan) {
-    p = armPose(p, 1, [70, -30], [80, 20]);
-    props.push(held(d, p, handSide(p, 1), (x, y) => X.fryingPan({ x, y, s: 0.7, rot: viewOf(p) === 'side' ? 0 : 30 })));
-  }
-  const flour = pose.flour ?? (pose.dayoff ? 0 : 0.5);
-  return withState({ flour, tired, t: pose.t || 0 }, () => drawWith(d, p, props));
-};
-
-// GRANDPA LOU — options: glasses: 'up' (default, on his forehead) | 'on' | 'off', sash: true (his old red CHAMP '79 sash),
-// cane: true (wooden cane, left hand), armwrestle: true|'flex' (double-biceps flex, elbows bent up, biceps bulge) | 'one' (one arm),
-// flex: same as armwrestle
-draw.grandpa = (pose = {}) => {
-  const view = viewOf(pose);
-  let d = D.grandpa, p = pose;
-  const gl = pose.glasses === undefined ? 'up' : pose.glasses;
-  if (gl && gl !== 'off') d = withOver(d, (face, t, shade, v) => L6.readers(v, t, gl, '#3A3A48'));
-  const fx = pose.armwrestle || pose.flex;
-  if (fx) {
-    p = fx === 'one' ? keep(p, { armR: 96, bendR: 104, armL: 8 }) : keep(p, { armL: 96, armR: 96, bendL: 104, bendR: 104 });
-    if (view === 'side') p = keep(pose, { armL: 80, bendL: 100 });
-    if (pose.face === undefined) p.face = 'determined';
-  }
-  const props = [];
-  if (pose.sash) props.push({ svg: L7.champSash(view, turnOf(p)), layer: view === 'back' ? 'mid' : 'mid' });
-  if (pose.cane) {
-    p = keep(p, { armL: view === 'side' ? 18 : 12 });
-    props.push(held(d, p, view === 'side' ? 1 : -1, (x, y) => X.woodCane({ x: x - (view === 'side' ? 30 : 4), y: y - 6, s: 0.62, len: Math.max(120, (-y + 6) / 0.62 - 10) }), 236, view === 'side' ? 'back' : layerFor(view)));
-  }
-  return drawWith(d, p, props);
-};
-
-// MAX — options: hood: 'up' (default) | 'down' (ginger curls, the hood lying behind his neck), balloon: true (the dinosaur balloon
-// on a string in his right hand; sways with t), roar: true (RAWR: claws up beside his head, mouth wide), tablet: true (holding the
-// hero's tablet up, screen toward us; screen, glow)
-draw.max = (pose = {}) => {
-  const view = viewOf(pose);
-  const down = pose.hood === 'down' || pose.hood === false;
-  let d = down ? D.maxHoodDown : D.max, p = pose;
-  if (pose.roar) {
-    p = keep(p, { armL: 108, armR: 108, bendL: 66, bendR: 66, lean: -3 });
-    if (view === 'side') p = keep(pose, { armL: 120, bendL: 50, armR: 100, bendR: 60 });
-    if (pose.face === undefined) p.face = { name: 'angry', mouth: 'scream', fx: [] };
-  }
-  if (down) d = withUnder(d, (face, t, shade, v) => (v === 'front' ? L7.hoodDownBehind(MAX_COL, 'front') : ''));
-  const props = [];
-  if (pose.balloon) {
-    p = armPose(p, 1, [34, 0], [50, 0]);
-    props.push(held(d, p, handSide(p, 1), (x, y) => X.dinoBalloon({ x, y, s: 1.3, t: pose.t || 0, string: 560 }), 236, 'front'));
-  }
-  if (pose.tablet) {
-    p = view === 'side' ? keep(p, { armL: 40, bendL: 60 }) : keep(p, { armL: 30, armR: 30, bendL: -110, bendR: -110 });
-    props.push({ svg: X.tablet({ x: view === 'side' ? -170 : turnOf(p) * 40, y: -440, s: view === 'side' ? 0.5 : 0.62, face: view === 'side' ? 'back' : (pose.tabletFace || 'screen'), screen: pose.screen || null, glow: pose.glow ?? 1, rot: view === 'side' ? 0 : 0 }), layer: layerFor(view) });
-  }
-  return withState({ hoodDown: down, t: pose.t || 0 }, () => drawWith(d, p, props));
-};
-
-// BISCUIT — the corgi (non-rig, rig/extras.js): { x, y, s, t, pose: 'sit'|'walk'|'beg'|'sleep', look, tongue, wag, face, flip, ears }
-draw.biscuit = (pose = {}) => {
-  let face = pose.face;
-  if (face && typeof face === 'object') face = face.name;
-  const map = { neutral: 'neutral', happy: 'happy', joy: 'good', love: 'love', shocked: 'shocked', scared: 'shocked', sad: 'sad', sleepy: 'sleepy', good: 'good', cute: 'good' };
-  return X.biscuit({ ...pose, pose: pose.pose || 'sit', face: map[face] || face || 'happy' });
-};
-
-// BENJI — options: books: true (an armful of books hugged to his chest; books: 'drop' + bookFall 0..1 sends them flying),
-// fallen: true|'sit'|'flat' (sat down hard / flat on his back, hat askew, "I'm okay!"), potato: true (holds the potato battery),
-// map: true (the fair map held open), laces: false (tied for once)
-draw.benji = (pose = {}) => {
-  const view = viewOf(pose);
-  let d = D.benji, p = pose;
-  const props = [];
-  if (pose.fallen) {
-    const flat = pose.fallen === 'flat';
-    p = flat ? keep(p, { rot: -90, rotY: -300, bodyY: 0, lift: 0, armL: 150, armR: 120, legL: 20, legR: 40, kneeL: 30, kneeR: 10, shadow: false }) :
-      keep(p, { bodyY: 250, legL: 72, legR: 72, kneeL: 0, kneeR: 0, armL: 60, armR: 64, bendL: 30, bendR: 30, headRot: -8 });
-    if (flat) p = { ...p, y: (p.y || 0) + 150 * (p.s ?? 1) * 0.98 };
-    if (pose.face === undefined) p.face = { name: 'dizzy', mouth: 'grin' };
-  }
-  if (pose.books) {
-    const fall = pose.books === 'drop' ? clamp(pose.bookFall ?? 1, 0, 1) : 0;
-    p = view === 'side' ? keep(p, { armL: 34, bendL: 70 }) : keep(p, { armL: 22, armR: 22, bendL: -116, bendR: -116 });
-    props.push({ svg: X.bookStack({ x: turnOf(p) * 30 + (view === 'side' ? -150 : 0), y: -330, s: 0.62, n: 5, fall, t: pose.t || 0 }), layer: layerFor(view) });
-  }
-  if (pose.potato) {
-    p = view === 'side' ? keep(p, { armL: 40, bendL: 60 }) : keep(p, { armL: 30, armR: 30, bendL: -100, bendR: -100 });
-    props.push({ svg: X.potatoBattery({ x: turnOf(p) * 30 + (view === 'side' ? -190 : 0), y: -350, s: 0.42, glow: pose.glow ?? 0.3, t: pose.t || 0, sign: false }), layer: layerFor(view) });
-  }
-  if (pose.map) {
-    p = view === 'side' ? keep(p, { armL: 60, bendL: 40 }) : keep(p, { armL: 34, armR: 34, bendL: -80, bendR: -80 });
-    props.push({ svg: X.fairMap({ x: turnOf(p) * 30 + (view === 'side' ? -220 : 0), y: -440, s: view === 'side' ? 0.5 : 0.62, fold: view === 'side' ? 0.8 : 0, back: view === 'back' }), layer: layerFor(view) });
-  }
-  return withState({ laces: pose.laces !== false, t: pose.t || 0 }, () => drawWith(d, p, props));
-};
-
-// TANK — options: lunch: true (a stolen lunch bag dangling from his fist; lunchName writes a name on it), sandwich: true (sandwich
-// at his chest), ketchupLunch: true (his dad's ketchup-soaked sandwich), shy: true (softer face + posture: brows up, blush, eyes
-// down, hands fidgeting), carry: true|{ face, armL, armR, ... } (the hero on his shoulders — Tank's arms hold the hero's shins;
-// see carryAt() for your own rider)
-draw.tank = (pose = {}) => {
-  const view = viewOf(pose);
-  let d = D.tank, p = pose;
-  if (pose.shy) {
-    p = view === 'side' ? keep(p, { armL: 20, bendL: 70, headRot: 6, lean: 3 }) : keep(p, { armL: 16, armR: 16, bendL: -120, bendR: -112, headRot: 6, lean: 3 });
-    p.face = faceWith(p.face || 'nervous', { brows: { L: [-46, 8], R: [-46, 8] }, eyes: { look: [0.2, 0.6], pupil: 1.1 }, fx: ['blush'], mouth: (p.face && p.face.mouth) || undefined });
-    if (!p.face.mouth) delete p.face.mouth;
-  }
-  const props = [];
-  let rider = '';
-  if (pose.carry) {
-    p = keep(p, { armL: 168, armR: 168, bendL: 0, bendR: 0 });
-    const c = carryAt(p);
-    const rp = typeof pose.carry === 'object' ? pose.carry : {};
-    rider = draw.you({ x: c.x, y: c.y, s: c.s, legL: 74, legR: 74, kneeL: 80, kneeR: 80, armL: 40, armR: 150, face: 'joy', shadow: false, flip: false, ...rp, view: 'front' });
-  }
-  if (pose.lunch) {
-    p = armPose(p, 1, [14, 0], [20, 0]);
-    props.push(held(d, p, handSide(p, 1), (x, y) => X.lunchBag({ x, y: y + 6, s: 0.62, name: pose.lunchName || '' }), 250));
-  }
-  if (pose.sandwich || pose.ketchupLunch) {
-    p = armPose(p, 1, [22, -118], [30, 80]);
-    props.push(held(d, p, handSide(p, 1), (x, y) => X.sandwich({ x: x - 10, y: y - 30, s: 0.62, ketchup: !!pose.ketchupLunch, bite: pose.bite || 0 }), 250, 'front'));
-  }
-  return drawWith(d, p, props) + rider;
-};
-// where a rider sits on Tank's shoulders: { x, y, s } = the feet position + scale to pass to draw.you (or any rig actor)
-function carryAt(pose = {}) {
-  const s = pose.s ?? 1, Z = D.tank.dims.size || 1.35;
-  const x = (pose.x || 0) + (pose.flip ? -1 : 1) * 0, y = (pose.y || 0) - (pose.lift || 0) + (pose.bodyY || 0) * s * Z;
-  return { x, y: y - (880 * Z - 300) * s, s };
+// where Scatolino peeks out of the hero's hood ('down'): screen point at the hood opening for the same pose
+function hoodPocket(pose = {}) {
+  const v = viewOf(pose);
+  return toScreen('you', pose, v === 'side' ? [80, -606] : v === 'back' ? [0, -590] : [turnOf(pose) * 30 - 110, -600]);
 }
 
-// MRS. KRUMP — options: pointer: true (pointer stick in her right hand; pointerRot to aim it), papers: true (a stack of marked
-// papers on her left arm), glare: 0..1|true (white glint across her cat-eye glasses + a stern face), pen in hand: redPen: true
-draw.teacher = (pose = {}) => {
+// LULU — options: shoebox: true (carries Scatolino's shoe-box bed in both hands; occupied: true|0..1 shows his ears), teaset: true
+// (teapot in her right hand — pour: true tilts it —, a cup + saucer in her left), drawing: true (holds up her crayon drawing of
+// Scatolino), crying: true|0..1 (teary-eyed: welling tears that spill; a face is chosen unless given) | 'wail' (full crying face),
+// t (blinking shoe lights, tears)
+draw.lulu = (pose = {}) => {
   const view = viewOf(pose);
-  let d = D.teacher, p = pose;
-  const glare = pose.glare === true ? 1 : clamp(+pose.glare || 0, 0, 1);
-  if (glare && p.face === undefined) p = { ...p, face: { name: 'determined', mouth: 'line', brows: { L: [24, -10], R: [24, -10] } } };
+  const d = D.lulu, k = inv(d);
+  let p = pose;
+  let tears = 0;
+  if (pose.crying) {
+    tears = pose.crying === true || pose.crying === 'wail' ? 1 : clamp(+pose.crying, 0, 1);
+    if (pose.face === undefined) p = { ...p, face: pose.crying === 'wail' ? { name: 'crying' } : { name: 'sad', eyes: { upper: 0.06, pupil: 1.3, sparkle: true, look: [0, 0.25], tilt: -14 }, mouth: 'wavy', fx: [] } };
+    else if (typeof pose.face === 'object' && pose.crying !== 'wail') p = { ...p, face: faceWith(pose.face, { fx: (pose.face.fx || []).filter((x) => x !== 'tears') }) };
+    if (pose.crying === 'wail') tears = 0;
+  }
   const props = [];
-  if (pose.pointer) {
-    p = view === 'side' ? keep(p, { armL: 80, bendL: 20 }) : keep(p, { armR: 64, bendR: 30 });
-    const h = handAt(d, p, view === 'side' ? -1 : 1, 236);
-    const rot = pose.pointerRot ?? (view === 'side' ? -64 : 26);
-    props.push({ svg: X.pointer({ x: h[0], y: h[1], s: 0.9, rot }), layer: layerFor(view) });
+  if (pose.shoebox) {
+    p = view === 'side' ? keep(p, { armL: 34, bendL: 60 }) : keep(p, { armL: 24, armR: 24, bendL: -96, bendR: -96 });
+    const bx = view === 'side' ? -150 : turnOf(p) * 40;
+    props.push({ svg: X.shoeboxBed({ x: bx, y: -250, s: k * 0.92, occupied: pose.occupied ?? false, t: pose.t || 0 }), layer: layerFor(view) });
   }
-  if (pose.papers) {
-    p = armPose(p, -1, [24, -110], [36, 70]);
-    props.push(held(d, p, handSide(p, -1), (x, y) => X.paperStack({ x: x + (view === 'side' ? -40 : 40), y: y - 30, s: 0.6, rot: -8 }), 236, 'front'));
+  if (pose.teaset) {
+    p = armPose(p, 1, [62, -40], [70, 10]);
+    if (view !== 'side') p = keep(p, { armL: 26, bendL: -100 });
+    props.push(held(d, p, handSide(p, 1), (x, y) => X.teapot({ x, y, s: k * 0.9, tilt: pose.pour ? 34 : 6, flip: view !== 'side' }), 236, view === 'back' ? 'back' : 'front'));
+    if (view !== 'side') props.push(held(d, p, -1, (x, y) => X.teacup({ x: x + 20, y: y + 14, s: k * 0.82 }), 236, view === 'back' ? 'back' : 'front'));
   }
-  if (pose.redPen) {
-    p = armPose(p, 1, [30, -60], [40, 60]);
-    props.push(held(d, p, handSide(p, 1), (x, y) => X.redPen({ x, y: y - 10, s: 0.8, rot: -50 })));
+  if (pose.drawing) {
+    p = view === 'side' ? keep(p, { armL: 70, bendL: 40 }) : keep(p, { armL: 34, armR: 34, bendL: -94, bendR: -94 });
+    props.push({ svg: X.crayonDrawing({ x: view === 'side' ? -220 : turnOf(p) * 40, y: -470, s: k * 0.86, rot: view === 'side' ? -6 : 3, back: view === 'back' }), layer: view === 'back' ? 'mid' : 'front' });
   }
-  return withState({ glare, t: pose.t || 0 }, () => drawWith(d, p, props));
+  return withState({ t: pose.t || 0, tears }, () => drawWith(d, p, props));
 };
 
-// the lunch lady — ladle: true (default true: a ladle in her right hand)
-draw.lunchLady = (pose = {}) => {
+// DAD — options: glasses: 'up' (default — on his forehead) | 'on' | 'off', mug: true|'sip' (WORLD'S OKAYEST DAD mug at his chest /
+// raised to his mouth; steams with t; mugText), pajamas: true (blue plaid flannel), headset: true|0..1 (gaming at the end), bbqFork:
+// true (the giant barbecue fork raised like a hero — "I GOT THE NOODLE!"; noodle 0..1 winds spaghetti on it, noodleDir) | 'pull'
+// (both hands, leaning back, pulling), shovel: true|'dig'
+const FORK_ARMS = {
+  side: { up: { armL: 166, bendL: 0, armR: 120, bendR: 40 }, pull: { armL: 78, bendL: 26, armR: 64, bendR: 44 } },
+  front: { up: { armR: 164, bendR: 0, armL: 66, bendL: 88 }, pull: { armR: 30, bendR: -104, armL: 128, bendL: -26 } },
+};
+function forkPose(p, mode) {
+  const sv = viewOf(p) === 'side', pull = mode === 'pull';
+  return keep(p, { ...FORK_ARMS[sv ? 'side' : 'front'][pull ? 'pull' : 'up'], ...(pull ? { lean: p.lean ?? (sv ? 8 : 5) } : {}) });
+}
+// where the fork goes: 'up' = gripped in one raised hand pointing up; 'pull' = along the line through both hands
+function forkPlace(d, p, mode) {
+  const view = viewOf(p), k = inv(d);
+  if (mode === 'pull') {
+    const a = handAt(d, p, -1, 236), b = handAt(d, p, 1, 236);
+    const sv = view === 'side';
+    const lo = sv ? (a[0] > b[0] ? a : b) : b, hi = sv ? (a[0] > b[0] ? b : a) : a;
+    let vx = hi[0] - lo[0], vy = hi[1] - lo[1];
+    const l = Math.hypot(vx, vy) || 1; vx /= l; vy /= l;
+    return { x: lo[0] - vx * 60 * k, y: lo[1] - vy * 60 * k, rot: (Math.atan2(vx, -vy) * 180) / Math.PI, s: 1.25 * k };
+  }
+  const h = handAt(d, p, view === 'side' ? -1 : 1, 236);
+  return { x: h[0], y: h[1] + 40 * k, rot: view === 'side' ? -14 : 12, s: 0.9 * k };
+}
+draw.dad = (pose = {}) => {
   const view = viewOf(pose);
+  let d = pose.pajamas ? D.dadPJ : D.dad, p = pose;
+  const k = inv(d);
+  const gl = pose.glasses === undefined ? 'up' : pose.glasses;
+  const overs = [];
+  if (gl && gl !== 'off') overs.push((face, t, shade, v) => L8.dadSpecs(v, t, gl));
+  if (pose.headset) overs.push((face, t, shade, v) => L6.gamingHeadset(v, t, { earX: 172, top: -1010, k: pose.headset === true ? 1 : +pose.headset }));
+  if (overs.length) d = withOver(d, (face, t, shade, v) => overs.map((fn) => fn(face, t, shade, v)).join(''));
+  const props = [];
+  if (pose.mug) {
+    const sip = pose.mug === 'sip';
+    p = sip ? armPose(p, 1, [140, 176], [120, 120]) : armPose(p, 1, [22, -126], [30, 80]);
+    props.push(held(d, p, handSide(p, 1), (x, y) => X.mug({ x: x + (sip ? -14 : 0), y: y - 50 * k, s: 0.66 * k, t: pose.t || 0, steam: pose.steam ?? 1, text: pose.mugText || undefined, flip: viewOf(p) === 'side' }), 250));
+  }
+  if (pose.bbqFork) {
+    p = forkPose(p, pose.bbqFork);
+    const fp = forkPlace(d, p, pose.bbqFork);
+    props.push({ svg: X.bbqFork({ ...fp, noodle: pose.noodle ?? 0.8, noodleDir: pose.noodleDir ?? (pose.bbqFork === 'pull' ? 8 : 60), t: pose.t || 0 }), layer: layerFor(view) });
+  }
+  if (pose.shovel) { const r = shovelPreset(d, p, pose.shovel); p = r.p; props.push(r.prop); }
+  return withState({ t: pose.t || 0 }, () => drawWith(d, p, props));
+};
+
+// MIA — options: bike: true (riding her bicycle: side view, pedalling with t or pedal; flip to ride right; bikeCol) — X.bicycle is the
+// same bike parked, book: true (a book hugged to her chest) | 'open' (reading it, both hands), keychain: true (holds out the tiny
+// box-cat keychain — the one in her pocket disappears; t sways it), shovel: true|'dig'
+draw.mia = (pose = {}) => {
+  const d = D.mia, k = inv(d);
   let p = pose;
   const props = [];
-  if (pose.ladle !== false) {
-    p = armPose(p, 1, [40, -40], [40, 40]);
-    props.push(held(D.lunchLady, p, handSide(p, 1), (x, y) => X.ladle({ x, y: y + 10, s: 0.55, rot: -10 })));
+  let keychain = true;
+  if (pose.bike) { const r = bikeRide(d, p); p = r.p; props.push(...r.props); }
+  const view = viewOf(p);
+  if (pose.book) {
+    const open = pose.book === 'open';
+    if (open) p = view === 'side' ? keep(p, { armL: 60, bendL: 50 }) : keep(p, { armL: 30, armR: 30, bendL: -100, bendR: -100, headRot: p.headRot ?? 4 });
+    else p = view === 'side' ? keep(p, { armL: 30, bendL: 70 }) : keep(p, { armL: 18, bendL: -120 });
+    const bx = view === 'side' ? -120 : open ? turnOf(p) * 40 : turnOf(p) * 30 - 40;
+    props.push({ svg: X.book({ x: bx, y: open ? -420 : -430, s: k * 0.62, rot: open ? 0 : -8, open, col: pose.bookCol || '#2E6B9A' }), layer: view === 'back' ? 'back' : 'front' });
   }
-  return drawWith(D.lunchLady, p, props);
+  if (pose.keychain) {
+    keychain = false;
+    p = armPose(p, 1, [70, -60], [86, 10]);
+    props.push(held(d, p, handSide(p, 1), (x, y) => X.keychain({ x, y: y - 16, s: k * 2.2, t: pose.t || 0 }), 240, view === 'back' ? 'back' : 'front'));
+  }
+  if (pose.shovel) { const r = shovelPreset(d, p, pose.shovel); p = r.p; props.push(r.prop); }
+  return withState({ t: pose.t || 0, keychain }, () => drawWith(d, p, props));
 };
-// the coach — whistleUp: true (whistle in the mouth)
-draw.coach = (pose = {}) => drawWith(D.coach, pose);
-// Mrs. Wells — bags: true (default: grocery bags in both hands; bags: 1 = one bag), spill 0..1
+// riding a bike: legs on the pedals (2-bone IK), hips on the saddle, hands on the grips (arm IK), the bike in the 'back' layer
+// (over the far leg, under the torso and the near leg), not affected by lean / bodyY
+function legIK(T, L1, L2) {
+  const d = clamp(Math.hypot(T[0], T[1]), 20, L1 + L2 - 0.5);
+  const kb = Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1));
+  const knee = 180 - (kb * 180) / Math.PI;
+  const th = (Math.atan2(-T[0], T[1]) * 180) / Math.PI;
+  const beta = (Math.asin(clamp((L2 * Math.sin(Math.PI - kb)) / d, -1, 1)) * 180) / Math.PI;
+  return { angle: th + beta, knee };
+}
+function armIK(target, shoulder, el = 124, grip = 236) {
+  const L2 = grip - el, v = [target[0] - shoulder[0], target[1] - shoulder[1]];
+  const dd = clamp(Math.hypot(v[0], v[1]), Math.abs(el - L2) + 1, el + L2 - 0.5);
+  const cB = clamp((dd * dd - el * el - L2 * L2) / (2 * el * L2), -1, 1), B = Math.acos(cB);
+  const h = [-Math.sin(B) * L2, el + Math.cos(B) * L2];
+  const a = Math.atan2(v[1], v[0]) - Math.atan2(h[1], h[0]);
+  return { arm: (a * 180) / Math.PI, bend: (B * 180) / Math.PI };
+}
+function bikeRide(dsg, pose) {
+  const Z = (dsg.dims && dsg.dims.size) || 1, k = 1 / Z;
+  const pedal = pose.pedal ?? -(pose.t || 0) * Math.PI * 2 * (pose.cadence ?? 1);
+  const lean = pose.lean ?? -16;
+  const B = X.BIKE, [p1, p2] = X.bikePedals(pedal);
+  const bx = 4 - B.saddle[0] * k;   // the bike's origin in body space so the saddle sits under the hip joint (x 4)
+  const W = (pt) => [bx + pt[0] * k, pt[1] * k];
+  const hip = W(B.saddle);
+  const bodyY = hip[1] + 306 - 8;
+  const hipJ = [4, -306 + bodyY];
+  const legs = [p1, p2].map((pp) => { const a = W(pp); return legIK([a[0] - hipJ[0], a[1] - 34 - hipJ[1]], dsg.dims.sideThigh || 136, dsg.dims.sideShin || 124); });
+  // arm IK in the torso frame (rotated by lean around the hip, shifted by bodyY)
+  const g = W(B.grips);
+  const r = rad(-lean), rel = [g[0], g[1] - bodyY + 306];
+  const gt = [rel[0] * Math.cos(r) - rel[1] * Math.sin(r), rel[0] * Math.sin(r) + rel[1] * Math.cos(r) - 306];
+  const sh = (dsg.dims && dsg.dims.sideShoulder) || [4, -505];
+  const ik = armIK(gt, sh);
+  // the near leg (legL) pushes pedal 1, the far leg (legR) pedal 2
+  const p = keep({ ...pose, view: 'side', lean, bodyY, legL: legs[0].angle, kneeL: legs[0].knee, legR: legs[1].angle, kneeR: legs[1].knee }, { armL: ik.arm, bendL: ik.bend, armR: ik.arm + 6, bendR: ik.bend - 4 });
+  const bike = X.bicycle({ x: bx, y: 0, s: k, pedal, col: pose.bikeCol || '#2BB5A0' });
+  return { p, props: [{ svg: unTorso(p, bike), layer: 'back' }] };
+}
+
+// CHASE — options: disguise: 'pizza' (delivery cap + red polo + a pizza box in his hands; boxes, open) | 'window' (window-cleaner
+// overalls + bucket hat + squeegee + fishing rod) | 'plumber' (overalls, beanie, plunger, the UPSIDE-DOWN fake moustache);
+// fishingRod: true (rod raised, line + hook swaying with t: anchor('chase', pose, 'rodHook')), skateboard: true (standing on it) |
+// 'hold' (under his arm), hook: true (swinging the grappling hook, rope down; t), capInHands: true (cap off, held at his chest — the
+// humble ending; face defaults to a small sheepish smile), backpack: false (hide the hook backpack — on by default without a disguise)
+draw.chase = (pose = {}) => {
+  const view = viewOf(pose);
+  const dg = pose.disguise;
+  const d = dg === 'pizza' ? D.chasePizza : dg === 'window' ? D.chaseWindow : dg === 'plumber' ? D.chasePlumber : pose.capInHands ? D.chaseNoCap : D.chase;
+  let p = pose;
+  const k = inv(d), t = pose.t || 0;
+  const props = [];
+  if (!dg && pose.backpack !== false) {
+    if (view === 'front') props.push({ svg: X.hookPack('behind', turnOf(p)), layer: 'back' }, { svg: X.hookPack('front', turnOf(p)), layer: 'mid' });
+    else props.push({ svg: X.hookPack(view, 0), layer: view === 'back' ? 'mid' : 'back' });
+  }
+  if (pose.capInHands) {
+    p = view === 'side' ? keep(p, { armL: 40, bendL: 60 }) : keep(p, { armL: 20, armR: 20, bendL: -112, bendR: -112 });
+    if (pose.face === undefined) p.face = { name: 'sad', mouth: 'smallSmile', eyes: { look: [0.1, 0.45], upper: 0.22 }, brows: { L: [-40, 6], R: [-40, 6] } };
+    props.push({ svg: X.capProp({ x: view === 'side' ? -130 : turnOf(p) * 40, y: -400, s: 0.8 * k, rot: view === 'side' ? -70 : 0 }), layer: view === 'back' ? 'back' : 'front' });
+  }
+  if (dg === 'pizza') {
+    p = view === 'side' ? keep(p, { armL: 70, bendL: 26 }) : keep(p, { armL: 30, armR: 30, bendL: -88, bendR: -88 });
+    props.push({ svg: X.pizzaBox({ x: view === 'side' ? -200 : turnOf(p) * 40, y: -400, s: 0.8 * k, n: pose.boxes || 1, open: pose.open || 0 }), layer: view === 'back' ? 'back' : 'front' });
+  }
+  if (dg === 'plumber') {
+    p = armPose(p, 1, [40, 70], [80, 70]);
+    props.push(held(d, p, handSide(p, 1), (x, y) => X.plunger({ x, y, s: 0.8 * k, rot: view === 'side' ? 150 : -160 }), 236));
+  }
+  const rod = pose.fishingRod || (dg === 'window' && pose.fishingRod !== false);
+  if (dg === 'window') {
+    p = armPose(p, -1, [20, -20], [30, 20]);
+    if (!rod || view !== 'side') props.push(held(d, p, handSide(p, -1), (x, y) => X.squeegee({ x, y, s: 0.8 * k, rot: view === 'side' ? -20 : -14 }), 236));
+  }
+  if (rod) {
+    p = view === 'side' ? keep(p, { armL: 100, bendL: 20, armR: 80, bendR: 40 }) : keep(p, ROD_ARMS);
+    const side = view === 'side' ? -1 : 1;
+    const h = handAt(d, p, side, 236);
+    props.push({ svg: X.fishingRod({ ...rodOpts(d, p, view), x: h[0], y: h[1] }), layer: view === 'back' ? 'back' : 'front' });
+  }
+  if (pose.hook) {
+    p = armPose(p, 1, [150, 20], [150, 10]);
+    props.push(held(d, p, handSide(p, 1), (x, y) => X.grapplingHook({ x, y, s: 0.8 * k, rot: Math.sin(t * 6) * 30, rope: 300, t }), 236, view === 'back' ? 'back' : 'front'));
+  }
+  if (pose.skateboard === 'hold') {
+    if (view === 'side') { p = keep(p, { armL: 14, bendL: 30 }); props.push({ svg: X.skateboard({ x: 30, y: -300, s: 0.85 * k, rot: -8 }), layer: 'mid' }); }
+    else { p = keep(p, { armR: 16, bendR: 6 }); const h = handAt(d, p, 1, 236); props.push({ svg: X.skateboard({ x: h[0] + 30 * k, y: h[1] + 120 * k, s: 0.85 * k, rot: -86 }), layer: layerFor(view) }); }
+  } else if (pose.skateboard) {
+    p = { ...p, lift: (p.lift || 0) + SKATE_H * (p.s ?? 1) };
+    props.push({ svg: X.skateboard({ x: 0, y: SKATE_H * k, s: k, view: view === 'side' ? 'side' : 'front' }), layer: 'top' });
+  }
+  return withState({ t }, () => drawWith(d, p, props));
+};
+const SKATE_H = 82; // deck top above the ground (hero units): standing on the board lifts him by this
+const ROD_ARMS = { armR: 120, bendR: -10, armL: 40, bendL: -70 };
+function rodOpts(d, p, view) {
+  const k = inv(d);
+  return { s: 0.86 * k, rot: view === 'side' ? -38 : 26, line: (p.line ?? 320) / 0.86, t: p.t || 0, sway: 1 };
+}
+// the rod tip / hook point (screen space) for draw.chase({ fishingRod: true, ... }) with the same pose — hang the catch there
+function rodTipAt(pose = {}, which = 'hook') {
+  const p0 = presetPose('chase', pose), view = viewOf(p0);
+  const d = D.chase, side = view === 'side' ? -1 : 1;
+  const h = handAt(d, p0, side, 236);
+  const o = { ...rodOpts(d, p0, view), x: h[0], y: h[1] };
+  return toScreen('chase', p0, which === 'tip' ? X.rodTip(o) : X.rodHook(o));
+}
+
+// MR. GRUBB — options: can: true (watering can in his right hand) | 'pour' (tilted, pouring with t), petunias: true (a pot of petunias in
+// both hands; eaten 0..1 = what the snail left), parmesan: 0..1 (parmesan snow on his hat, shoulders and petunias)
 draw.neighbor = (pose = {}) => {
   const view = viewOf(pose);
+  const d = D.neighbor, k = inv(d);
   let p = pose;
   const props = [];
-  const nb = pose.bags === undefined ? 2 : pose.bags === false ? 0 : pose.bags === true ? 2 : +pose.bags;
-  if (nb) {
-    p = keep(p, { armL: 10, armR: 10 });
-    for (const side of nb > 1 ? [-1, 1] : [1]) props.push(held(D.neighbor, p, view === 'side' ? -side : side, (x, y) => X.groceryBags({ x, y: y - 20, s: 0.6, spill: pose.spill || 0 }), 236, 'front'));
+  const pm = clamp(+pose.parmesan || 0, 0, 1);
+  if (pose.can) {
+    const pour = pose.can === 'pour';
+    p = armPose(p, 1, pour ? [64, -10] : [12, 0], pour ? [70, 0] : [16, 0]);
+    props.push(held(d, p, handSide(p, 1), (x, y) => X.wateringCan({ x, y: y + 10, s: 0.62 * k, pour: pour ? 1 : 0, t: pose.t || 0, flip: view !== 'side' }), 236));
   }
-  return drawWith(D.neighbor, p, props);
+  if (pose.petunias) {
+    p = view === 'side' ? keep(p, { armL: 40, bendL: 54 }) : keep(p, { armL: 22, armR: 22, bendL: -96, bendR: -96 });
+    props.push({ svg: X.petuniaPot({ x: view === 'side' ? -160 : turnOf(p) * 40, y: -270, s: 0.62 * k, eaten: pose.eaten || 0, parmesan: pm }), layer: layerFor(view) });
+  }
+  if (pm > 0.02) {
+    const n = Math.round(4 + 18 * pm);
+    let flakes = '';
+    for (let i = 0; i < n; i++) { const u = Math.sin(i * 91.7) * 0.5 + 0.5; flakes += `M${f(-110 + u * 220 - 5)} ${f(-540 - (i % 3) * 8)} a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z `; }
+    props.push({ svg: S.path(flakes, { fill: '#FFFBEA', stroke: '#151515', 'stroke-width': 2 }) + (pm > 0.4 && view !== 'side' ? L3.puffs([[-96, -536, 18 * pm], [-70, -540, 14 * pm], [96, -536, 18 * pm], [72, -540, 14 * pm]], '#FFFBEA', 4) : ''), layer: 'front' });
+  }
+  return withState({ t: pose.t || 0, parmesan: pm }, () => drawWith(d, p, props));
 };
-draw.fairWorker = (pose = {}) => drawWith(D.fairWorker, pose);
+
+// the NEWS ANCHOR — options: papers: true (a stack of papers in both hands; shuffle 0..1), losingIt: 0..1 (stray locks spring out of the
+// helmet hair, the tie loosens and slides, a sweat drop + a twitching eye + a wobbly smile when he isn't talking)
+draw.anchor = (pose = {}) => {
+  const view = viewOf(pose);
+  const d = D.anchor, k = inv(d);
+  let p = pose;
+  const lose = clamp(+pose.losingIt || 0, 0, 1);
+  if (lose > 0.35) {
+    const fo = typeof p.face === 'object' && p.face ? p.face : { name: p.face || 'happy' };
+    const fx = [...(fo.fx || []), 'sweat'];
+    p = { ...p, face: { ...fo, fx, eyeR: { upper: 0.1 + 0.3 * lose, ...(fo.eyeR || {}) }, ...(fo.mouth ? {} : { mouth: lose > 0.7 ? 'wavy' : 'grin' }) } };
+  }
+  const props = [];
+  if (pose.papers) {
+    p = view === 'side' ? keep(p, { armL: 50, bendL: 50 }) : keep(p, { armL: 26, armR: 26, bendL: -96, bendR: -96 });
+    props.push({ svg: X.papers({ x: view === 'side' ? -150 : turnOf(p) * 40, y: -360, s: 0.6 * k, rot: view === 'side' ? -70 : -4, shuffle: pose.shuffle || 0 }), layer: layerFor(view) });
+  }
+  return withState({ t: pose.t || 0, losing: lose }, () => drawWith(d, p, props));
+};
+
+// crowd extras with props — deliveryGuy: i 0|1, box: true|'tv'|'chair'|'tub' (carrying a labelled delivery box in both hands) ·
+// jogger (run with acting.run()) · mailman: bag: false hides the messenger bag
+draw.deliveryGuy = (pose = {}) => {
+  const view = viewOf(pose);
+  const d = pose.i ? D.deliveryGuy2 : D.deliveryGuy, k = inv(d);
+  let p = pose;
+  const props = [];
+  if (pose.box) {
+    p = view === 'side' ? keep(p, { armL: 60, bendL: 40 }) : keep(p, { armL: 36, armR: 36, bendL: -60, bendR: -60 });
+    const lbl = typeof pose.box === 'string' ? { tv: 'TV', chair: 'CHAIR', tub: 'HOT TUB' }[pose.box] || pose.box : '';
+    props.push({ svg: X.deliveryBox({ x: view === 'side' ? -170 : turnOf(p) * 40, y: -250, s: 0.9 * k, w: 300, h: 220, label: lbl }), layer: layerFor(view) });
+  }
+  return drawWith(d, p, props);
+};
+draw.jogger = (pose = {}) => drawWith(D.jogger, pose);
+draw.mailman = (pose = {}) => {
+  const view = viewOf(pose);
+  const props = pose.bag === false ? [] : [{ svg: X.mailBag(view, turnOf(pose)), layer: view === 'side' ? 'front' : 'mid' }];
+  return drawWith(D.mailman, pose, props);
+};
 
 // crowds: kid(i, pose) / adult(i, pose), or actor('kid', t, { i, ... }) (the KID voice lip-syncs). Flat lite humans.
-// kid specials: 0 = the homework kid (KID voice), 1 = the quiet strong kid, 2/3 = the smart kids (glasses)
-function lite(dsgFn) {
+function lite(dsgFn, specFn) {
   return (i, pose) => {
     if (typeof i === 'object' && i) { pose = i; i = i.i ?? i.seed ?? 0; }
-    return drawCharacter(dsgFn(i), { ...(pose || {}), nametag: null });
+    const sp = specFn(i), view = (pose && pose.view) || 'front';
+    const props = sp.bag && (!pose || pose.bag !== false) ? [{ svg: L8.liteBag(view, (pose && pose.turn) || 0, sp.bag), layer: view === 'side' ? 'back' : 'mid' }] : [];
+    return drawCharacter(dsgFn(i), { ...(pose || {}), nametag: null, props: [...((pose && pose.props) || []), ...props] });
   };
 }
-draw.kid = lite(kidDesign);
-draw.adult = lite(adultDesign);
+draw.kid = lite(kidDesign, kidSpec);
+draw.adult = lite(adultDesign, adultSpec);
 
 const NAMES = {
-  you: 'YOU', mom: 'Mom', grandpa: 'Grandpa Lou', max: 'Max', biscuit: 'Biscuit', benji: 'Benji', tank: 'Tank', teacher: 'Mrs. Krump',
-  lunchLady: 'Lunch lady', coach: 'Coach', neighbor: 'Mrs. Wells', fairWorker: 'Fair worker', kid: 'Kid', adult: 'Adult',
+  you: 'YOU', lulu: 'Lulu', dad: 'Dad', mia: 'Mia', chase: 'Chase', neighbor: 'Mr. Grubb', anchor: 'News anchor',
+  deliveryGuy: 'Delivery guy', jogger: 'Jogger', mailman: 'Mail carrier', kid: 'Kid', adult: 'Adult',
 };
 
-// ================================================================= HUD anchors: head tops (stat plates sit above these)
-// body units at s 1, size already applied, from the feet to the highest point of the head (hair / hood / hat), default options
+// the pose a draw function really uses for its options (arm presets etc.) — for anchors (handPos, rodTipAt)
+function presetPose(key, pose = {}) {
+  const pr = { ...pose };
+  const view = viewOf(pose);
+  if (key === 'dad' && pose.mug) return pose.mug === 'sip' ? armPose(pr, 1, [140, 176], [120, 120]) : armPose(pr, 1, [22, -126], [30, 80]);
+  if (key === 'dad' && pose.bbqFork) return forkPose(pr, pose.bbqFork);
+  if (key === 'mia' && pose.bike) return bikeRide(D.mia, pr).p;
+  if (key === 'mia' && pose.keychain) return armPose(pr, 1, [70, -60], [86, 10]);
+  if (key === 'chase' && (pose.fishingRod || (pose.disguise === 'window' && pose.fishingRod !== false))) return view === 'side' ? keep(pr, { armL: 100, bendL: 20, armR: 80, bendR: 40 }) : keep(pr, ROD_ARMS);
+  if (key === 'chase' && pose.hook) return armPose(pr, 1, [150, 20], [150, 10]);
+  if (key === 'chase' && pose.skateboard && pose.skateboard !== 'hold') return { ...pr, lift: (pr.lift || 0) + SKATE_H * (pr.s ?? 1) };
+  if (key === 'neighbor' && pose.can) return armPose(pr, 1, pose.can === 'pour' ? [64, -10] : [12, 0], pose.can === 'pour' ? [70, 0] : [16, 0]);
+  if (key === 'lulu' && pose.teaset) { const q = armPose(pr, 1, [62, -40], [70, 10]); return view !== 'side' ? keep(q, { armL: 26, bendL: -100 }) : q; }
+  if (key === 'lulu' && pose.shoebox) return view === 'side' ? keep(pr, { armL: 34, bendL: 60 }) : keep(pr, { armL: 24, armR: 24, bendL: -96, bendR: -96 });
+  if (pose.shovel && ['you', 'dad', 'mia'].includes(key)) return shovelPreset(D[key], pr, pose.shovel).p;
+  return pr;
+}
+// named anchors in SCREEN space for a draw call's pose: anchor('dad', pose, 'mugRim' | 'forkTip'), anchor('chase', pose, 'rodTip' |
+// 'rodHook'), anchor('you', pose, 'hoodPocket'), anchor('lulu', pose, 'shoebox') (the bed where Scatolino lies)
+function anchor(key, pose = {}, name) {
+  const p = presetPose(key, pose), view = viewOf(p);
+  const dsg = D[key] || D.you, k = inv(dsg);
+  if (key === 'you' && name === 'hoodPocket') return hoodPocket(pose);
+  if (key === 'chase' && (name === 'rodTip' || name === 'rodHook')) return rodTipAt(pose, name === 'rodTip' ? 'tip' : 'hook');
+  if (key === 'dad' && name === 'mugRim') { const sip = pose.mug === 'sip', h = handAt(dsg, p, handSide(p, 1), 250); return toScreen('dad', p, X.mugRim({ x: h[0] + (sip ? -14 : 0), y: h[1] - 50 * k, s: 0.66 * k })); }
+  if (key === 'dad' && name === 'forkTip') return toScreen('dad', p, X.bbqForkTip(forkPlace(dsg, p, pose.bbqFork)));
+  if (key === 'lulu' && name === 'shoebox') { const bx = view === 'side' ? -150 : turnOf(p) * 40; return toScreen('lulu', p, [bx + X.SHOEBOX.bed[0] * k * 0.92, -250 + X.SHOEBOX.bed[1] * k * 0.92]); }
+  throw new Error(`cast.anchor: unknown anchor ${key}.${name}`);
+}
+
+// ================================================================= head tops (for floating labels, $/s counters, name tags)
+// body units at s 1, size already applied, from the feet to the highest point of the head (hair / hat / pigtails), default options
+// (measured with `node tools/concept.js measure` — re-measure after changing a design)
 const HEAD_TOP = {
-  you: 951, youHood: 1064, youHeadset: 1120, mom: 1059, momDayoff: 1073, grandpa: 982, max: 664, maxHoodDown: 621,
-  biscuit: X.BISCUIT_TOP.sit, benji: 1081, tank: 1237, teacher: 1340, lunchLady: 1113, coach: 1129, neighbor: 1005, fairWorker: 1071,
-  kid: 840, adult: 1080,
+  you: 951, youHood: 1064, youHeadset: 1120, youTinyHat: 1216,
+  lulu: 728, dad: 1140, dadHeadset: 1140, mia: 1024, chase: 1035, chaseNoCap: 1044, chasePizza: 1060, chaseWindow: 1029, chasePlumber: 1043,
+  neighbor: 1038, anchor: 1158, deliveryGuy: 1143, deliveryGuy2: 1081, jogger: 1032, mailman: 1101, kid: 840, adult: 1080,
 };
-// screen point just above a character's head for a stat plate: headTop('mom', { x, y, s, lift, bodyY, headY, sy, i, pose: (biscuit) })
 function headTop(key, pose = {}) {
   const s = pose.s ?? 1;
   let top = HEAD_TOP[key] ?? 951;
-  if (key === 'you' && pose.hood) top = HEAD_TOP.youHood;
+  if (key === 'you' && pose.hood && pose.hood !== 'down') top = HEAD_TOP.youHood;
+  if (key === 'you' && pose.tinyHat) top = Math.max(top, HEAD_TOP.youTinyHat);
   if (key === 'you' && pose.headset) top = HEAD_TOP.youHeadset;
-  if (key === 'mom' && pose.dayoff) top = HEAD_TOP.momDayoff;
-  if (key === 'max' && (pose.hood === 'down' || pose.hood === false)) top = HEAD_TOP.maxHoodDown;
-  if (key === 'biscuit') top = X.BISCUIT_TOP[pose.pose || 'sit'] || X.BISCUIT_TOP.sit;
+  if (key === 'dad' && pose.headset) top = HEAD_TOP.dadHeadset;
+  if (key === 'chase' && pose.disguise) top = HEAD_TOP['chase' + pose.disguise[0].toUpperCase() + pose.disguise.slice(1)] || top;
+  else if (key === 'chase' && pose.capInHands) top = HEAD_TOP.chaseNoCap;
+  if (key === 'deliveryGuy' && pose.i) top = HEAD_TOP.deliveryGuy2;
   if (key === 'kid' || key === 'adult') { const dd = (key === 'kid' ? kidDesign : adultDesign)(pose.i || 0); top = dd.dims.top * dd.dims.size; }
-  const Z = key === 'kid' || key === 'adult' || key === 'biscuit' ? 1 : ((D[key] && D[key].dims && D[key].dims.size) || 1);
+  const Z = key === 'kid' || key === 'adult' ? 1 : sizeOf(key);
   const bob = ((pose.bodyY || 0) + (pose.headY || 0)) * Z;
-  return { x: pose.x || 0, y: (pose.y || 0) - (pose.lift || 0) - (top - bob) * s * (pose.sy ?? 1) };
+  const lift = (pose.lift || 0) + (key === 'chase' && pose.skateboard && pose.skateboard !== 'hold' ? SKATE_H * s : 0);
+  return { x: pose.x || 0, y: (pose.y || 0) - lift - (top - bob) * s * (pose.sy ?? 1) };
 }
 
 module.exports = {
-  D, draw, NAMES, kidDesign, adultDesign, kidSpec, adultSpec, handAt, handPos, forearmAngle, carryAt, headTop, HEAD_TOP, withOver, withUnder, armPose,
-  extras: X, looks: L7,
+  D, draw, NAMES, kidDesign, adultDesign, kidSpec, adultSpec, handAt, handPos, toScreen, forearmAngle, armPose, presetPose, anchor, hoodPocket, rodTipAt,
+  headTop, HEAD_TOP, withOver, withUnder, extras: X, looks: L8,
 };

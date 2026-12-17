@@ -31,20 +31,21 @@
 // Screens take an svg centred on (0,0) of the screen box, or fn(w, h) => svg.
 //
 // Index:
-//   bedroom(t, o)      o: time 'evening'|'night'|'morning'|'day', screen, monitor, glow, glowCol, flicker, alert, coins,
-//                      luxury, defense, alarm, buried, dig, empty, roofHole, drawer, win, door, plug, backpack, chair, lamp,
-//                      led, clock, mess, curtains
+//   bedroom(t, o)      o: time 'evening'|'night'|'morning'|'day', screen, tvScreen, monitor, glow, glowCol, flicker, alert,
+//                      coins, coinsDepth, luxury, defense, alarm, buried, dig, empty, roofHole, storm, drawer, win, door, plug,
+//                      backpack, chair, lamp, led, clock, mess, curtains
 //   luluRoom(t, o)     o: time 'day'|'evening'|'night'|'morning', empty, tea, shoebox, wiggle, door, nightLight, rain, lamp
 //   kitchen(t, o)      o: time 'morning'|'evening'|'day'|'night', fridge 'normal'|'eaten'|'teethMarks', fridgeOpen, food,
-//                      meal 'breakfast'|'dinner'|false, coins, lamp, steam, chairs
-//   hallway(t, o)      o: time 'night'|'morning'|'day'|'evening', lasers, alarm, coins, heroDoor, doorCoins, bathDoor,
-//                      luluDoor, lamp
-//   frontDoor(t, cam, o)       o: time 'day'|'evening'|'night'|'morning', door, wet, coins, trucks, porchLight, lockGlow
+//                      meal 'breakfast'|'dinner'|false, coins, coinsDepth, lamp, chairs
+//   hallway(t, o)      o: time 'night'|'morning'|'day'|'evening', lasers, alarm, coins, coinsDepth, heroDoor, doorCoins,
+//                      bathDoor, railFront, lamp
+//   frontDoor(t, cam, o)       o: time 'day'|'evening'|'night'|'morning', door, wet, coins, trucks, porchLight, lockGlow, lockCol
 //   houseExterior(t, cam, o)   o: time 'night'|'day'|'evening'|'morning'|'storm', coins, roofHole, dragonCoil, heroWindow,
-//                      luluWindow, trucks, belt, stars, smoke, birds
-//   props: brainrotTitle, poster, figurine, gamingChair, throneChair, hotTub, giantTV, padlock, siren, energyCan, piggyBank,
-//          shoeBoxBed, teaSet, nightLight, crayonSheet, deliveryTruck, heroHouse, nbHouse, roundTree, shCloud, shBird,
-//          streetLamp, coinFloor, coinWade, coinHeap, coinMountain
+//                      luluWindow, trucks, belt, alert, stars, smoke, birds
+//   props: brainrotTitle, poster, figurine, gamingChair, throneChair, hotTub, giantTV, padlock, chain, siren, energyCan,
+//          piggyBank, shoeBoxBed, teaSet, nightLight, crayonSheet, retroFridge, doorPanel, deliveryTruck, heroHouse, nbHouse,
+//          skyline, roundTree, shCloud, shBird, streetLamp, windowFrame (the "seen from outside through the window" overlay),
+//          coinFloor, coinWade, coinHeap, coinMountain
 //   helpers: toScreen, camTf, vis, mix, tone, frameIn, glow, pool, darkRing, seatPose, makeSet, layersOf
 'use strict';
 
@@ -199,16 +200,16 @@ def(pat('shPorch', 900, 26, '<path d="M0 25 H900" stroke="#000" stroke-width="2.
 // the coin flood: near (big) + far (small) coin carpets on a dark-gold base
 const coinTile = (w, h, r, ry) => {
   const cs = [[0.25, 0.3], [0.75, 0.8], [0.75, -0.2], [-0.25, 0.8], [1.25, 0.3], [0.5, 0.55], [0, 0.05], [1, 0.05], [0, 1.05], [1, 1.05]];
-  let o = `<rect width="${w}" height="${h}" fill="#D99A1C"/>`;
+  let o = `<rect width="${w}" height="${h}" fill="#D9900F"/>`;
   for (const [u, v] of cs) {
     const x = f(u * w), y = f(v * h);
-    o += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="#FFCF45" stroke="#B87A0E" stroke-width="${f(r * 0.12)}"/><ellipse cx="${x}" cy="${f(v * h - ry * 0.18)}" rx="${f(r * 0.62)}" ry="${f(ry * 0.5)}" fill="none" stroke="#E8A82A" stroke-width="${f(r * 0.09)}"/>`;
+    o += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${ry}" fill="#FFC93C" stroke="#B97A0E" stroke-width="${f(r * 0.12)}"/><ellipse cx="${x}" cy="${f(v * h - ry * 0.18)}" rx="${f(r * 0.62)}" ry="${f(ry * 0.5)}" fill="none" stroke="#E09A00" stroke-width="${f(r * 0.09)}"/>`;
   }
   return o;
 };
 def(pat('shCoinSea', 96, 52, coinTile(96, 52, 22, 9.5)));
 def(pat('shCoinSeaFar', 58, 30, coinTile(58, 30, 13.5, 5.6)));
-def(pat('shCoinWall', 70, 70, '<rect width="70" height="70" fill="#D99A1C"/><circle cx="18" cy="18" r="15" fill="#FFCF45" stroke="#B87A0E" stroke-width="2.6"/><circle cx="53" cy="53" r="15" fill="#FFCF45" stroke="#B87A0E" stroke-width="2.6"/><ellipse cx="53" cy="16" rx="15" ry="6" fill="#FFD95A" stroke="#B87A0E" stroke-width="2.6"/><ellipse cx="16" cy="52" rx="6" ry="15" fill="#F2B832" stroke="#B87A0E" stroke-width="2.6"/><path d="M14 14 h8 M14 19 h8 M49 49 h8 M49 54 h8" stroke="#C98A12" stroke-width="2"/>'));
+def(pat('shCoinWall', 70, 70, '<rect width="70" height="70" fill="#D9900F"/><circle cx="18" cy="18" r="15" fill="#FFC93C" stroke="#B97A0E" stroke-width="2.6"/><circle cx="53" cy="53" r="15" fill="#FFC93C" stroke="#B97A0E" stroke-width="2.6"/><ellipse cx="53" cy="16" rx="15" ry="6" fill="#FFD95A" stroke="#B97A0E" stroke-width="2.6"/><ellipse cx="16" cy="52" rx="6" ry="15" fill="#F2B832" stroke="#B97A0E" stroke-width="2.6"/><path d="M14 14 h8 M14 19 h8 M49 49 h8 M49 54 h8" stroke="#C98A12" stroke-width="2"/>'));
 def(pat('shCheckLaser', 26, 26, '<path d="M0 0 L26 26 M26 0 L0 26" stroke="#FF2A2A" stroke-width="1.5" opacity="0.3"/>'));
 
 // ---------------------------------------------------------------- camera helpers (same conventions as scenes/env.js)
@@ -310,7 +311,7 @@ function coinFloor(k, o = {}) {
       const x = lerp(Math.max(x0, -100), Math.min(x1, 2000), hash(i * 5.3 + seed * 7)), y = lerp(base + 40, floor + 40, hash(i * 2.1 + seed)), h = 3 + Math.floor(hash(i * 4.4) * 6), r = 17 + 8 * (y - base) / (floor - base);
       for (let j = 0; j < h; j++) st += dE(x + (hash(i * 7 + j) - 0.5) * 3, y - j * r * 0.32, r, r * 0.4);
     }
-    back += G(P(d + st, gol(tn, '#FFCF45', 2.6)) + P(dh, gln(tn, 2.2, '#FFF2B0', 0.8)), null, sc < 1 ? { opacity: f(sc) } : {});
+    back += G(P(d + st, gol(tn, '#FFC93C', 2.6)) + P(dh, gln(tn, 2.2, '#FFF2B0', 0.8)), null, sc < 1 ? { opacity: f(sc) } : {});
   }
   const lv = sm(0.15, 1, k) * depth;
   if (lv > 0.5) {
@@ -442,7 +443,7 @@ function brainrotTitle(w = 460, h = 258, t = 0, o = {}) {
   g += G(R(-88, -6, 176, 44, 14, { fill: '#FF4FA0', stroke: LINE, 'stroke-width': 5 }) + T('BASE', 0, 30, 38, '#FFFFFF', OUTX(6)), `translate(0 ${f(-34 + wob * 0.5)})`);
   g += G(T('BRAINROT', 0, 0, 62, '#FFE34A', OUTX(10)) + P('M-118 -40 l-8 -12 M126 -42 l10 -10', { stroke: '#FFE34A', 'stroke-width': 5, 'stroke-linecap': 'round' }), `translate(0 ${f(-48 + wob)}) rotate(-3)`);
   // coins
-  for (let i = 0; i < 4; i++) { const a = t * 1.6 + i * 1.6, x = -170 + i * 110, y = -100 + Math.sin(a) * 8; g += G(CI(0, 0, 11, { fill: '#FFC93C', stroke: LINE, 'stroke-width': 3 }) + T('$', 0, 6, 15, '#B87A0E'), `translate(${f(x)} ${f(y)}) scale(${f(Math.max(0.15, Math.abs(Math.cos(a))))} 1)`); }
+  for (let i = 0; i < 4; i++) { const a = t * 1.6 + i * 1.6, x = -170 + i * 110, y = -100 + Math.sin(a) * 8; g += G(CI(0, 0, 11, { fill: '#FFC93C', stroke: LINE, 'stroke-width': 3 }) + T('$', 0, 6, 15, '#B97A0E'), `translate(${f(x)} ${f(y)}) scale(${f(Math.max(0.15, Math.abs(Math.cos(a))))} 1)`); }
   if (o.lucky) g += G(R(-110, -16, 220, 32, 12, { fill: '#2BD46A', stroke: LINE, 'stroke-width': 4 }) + TF('LUCKY HOUR x1000', 0, 8, 20, '#FFFFFF'), 'translate(0 108)');
   else if (Math.floor(t * 1.6) % 2 === 0) g += TF('PRESS START', 0, 116, 20, '#FFFFFF', OUTX(5, '#2A1450'));
   if (o.dark) g += R(-230, -129, 460, 258, 0, { fill: '#000', opacity: f(o.dark) });
@@ -955,7 +956,7 @@ function bedroomLayers(t, o = {}) {
   // ---- backpack + mess (clothes, snack bags, a controller)
   if (o.backpack !== false && !empty) m += G(R(-48, -104, 96, 104, 24, O('#FF7A3A', 4.5)) + R(-32, -52, 64, 40, 10, O('#E05A2A', 3.5)) + P('M-28 -104 Q0 -140 28 -104', LN(7)) + P('M-28 -104 Q0 -140 28 -104', LN(3.5, '#5B47A8')) + R(-34, -100, 14, 70, 6, FL('#5B47A8')) + G(R(-20, -10, 40, 20, 3, O('#FFFFFF', 2.5)) + P('M-14 -2 h28 M-14 4 h20', LN(2, '#4AB8FF')), 'translate(14 -112) rotate(14)'), `translate(${BR.backpack.x} ${BR.backpack.y}) rotate(-6)`);
   if (mess > 0.1) m += G(P('M-60 0 Q-40 -30 20 -24 Q70 -26 60 4 Q0 16 -60 0 Z', O('#E84A5A', 4)) + P('M-30 -14 Q10 -20 40 -12', LN(3, '#B8303A')), 'translate(1420 920)');
-  if (mess > 0.3) m += G(R(-26, -36, 52, 36, 8, O('#FFD84A', 3)) + P('M-26 -36 l8 -8 h36 l8 8', O('#FFE680', 3)) + TF('CHIPS', 0, -12, 13, C('#E84A5A')), 'translate(1180 880) rotate(-12)') + G(R(-30, -8, 60, 16, 8, O('#5A5470', 3)) + CI(-14, 0, 4, FL('#FF5A7A')) + CI(14, 0, 4, FL('#5ADF8A')), 'translate(560 960) rotate(8)');
+  if (mess > 0.3) m += G(R(-26, -36, 52, 36, 8, O('#FFD84A', 3)) + P('M-26 -36 l8 -8 h36 l8 8', O('#FFE680', 3)) + TF('CHIPS', 0, -12, 13, C('#E84A5A')), 'translate(1196 846) rotate(-12)') + G(R(-30, -8, 60, 16, 8, O('#5A5470', 3)) + CI(-14, 0, 4, FL('#FF5A7A')) + CI(14, 0, 4, FL('#5ADF8A')), 'translate(560 960) rotate(8)');
   if (mess > 0.6) m += G(P('M-40 0 L-30 -30 L30 -30 L40 0 Z', O('#4AB8FF', 3.5)) + P('M-20 -30 v-10 h40 v10', LN(3, '#2A6EBA')), 'translate(1500 900) rotate(10)');
   // ---- defense: energy cans, chains + the giant padlock on the dresser, the siren, laser emitters on the window
   if (D_CAN > 0.01) {
@@ -1196,7 +1197,7 @@ const LU = {
 function luluRoomLayers(t, o = {}) {
   const time = o.time || 'day', nite = time === 'night', morn = time === 'morning', eve = time === 'evening';
   const empty = !!o.empty;
-  const tn = timeTone(time, { sad: empty ? 0.32 : 0 });
+  const tn = timeTone(time, { sad: empty ? 0.32 : 0, ...(nite ? { night: 0.66 } : {}) });
   const C = tn.c, O = tn.ol, LN = tn.ln, FL = tn.fl;
   const W = LU.win, B = LU.bed, Tb = LU.table;
   const tea = !!o.tea, doorK = b01(o.door), nl = b01(o.nightLight, nite || eve ? 1 : 0), rain = o.rain === undefined ? empty : !!o.rain;
@@ -1934,7 +1935,7 @@ function frontDoorLayers(t, cam = {}, o = {}) {
     }
   }
   // house number, lantern, doorbell, mailbox slot
-  m += G(R(-46, -30, 92, 60, 8, O('#FFFFFF', 4)) + T('27', 0, 18, 44, C('#5E4C92')), `translate(${Dd.x0 - 120} 420)`);
+  m += G(R(-40, -28, 80, 56, 8, O('#FFFFFF', 4)) + T('27', 0, 16, 40, C('#5E4C92')), `translate(${Dd.x0 - 92} 250)`);
   m += G(P('M-10 -60 h20 v14 h-20 Z', O('#2A2D38', 3)) + P('M-28 -46 L28 -46 L22 30 L-22 30 Z', O('#2A2D38', 4)) + R(-16, -38, 32, 60, 4, O(porchOn ? '!#FFE28A' : '#F2E2B8', 3)) + P('M-28 30 L0 44 L28 30', O('#2A2D38', 3.5)), `translate(${Dd.x1 + 100} 430)`);
   m += G(R(-20, -30, 40, 60, 8, O('#FFFFFF', 3.5)) + CI(0, 0, 11, O('#FFD23A', 3)), `translate(${Dd.x1 + 80} 610)`);
   // two windows with teal shutters + flower boxes
@@ -2239,7 +2240,7 @@ SPOTS.frontDoor = {
   door: { x0: FD.door.x0, x1: FD.door.x1, top: FD.door.top, base: FD.base, cx: (FD.door.x0 + FD.door.x1) / 2, knock: { x: FD.door.x0 + 60, y: FD.base - 40 }, k: 1 },
   lock: { x: FD.lock.x, y: FD.lock.y, w: 360, h: 170, s: 1, k: 1 },     // the game's base-lock timer floats on the clean wall above the door
   mat: { x: FD.mat.x, y: FD.mat.y, s: 0.5, k: 1, cam: { zoom: 2.6, x: -70, y: 260 } },   // wet Scatolino knocks here (bottom-centre on the mat); cam = the low close-up
-  bell: { x: FD.door.x1 + 80, y: 610, k: 1 }, lantern: { x: FD.door.x1 + 100, y: 430, k: 1 }, number: { x: FD.door.x0 - 120, y: 420, k: 1 },
+  bell: { x: FD.door.x1 + 80, y: 610, k: 1 }, lantern: { x: FD.door.x1 + 100, y: 430, k: 1 }, number: { x: FD.door.x0 - 92, y: 250, k: 1 },
   windows: { left: { x: 400, y: 515 }, right: { x: 1380, y: 515 } }, bench: { x: 420, y: FD.base + 20, sit: { x: 420, hip: FD.base - 64, s: 0.5 } },
   steps: { x: 890, y: FD.edge + 40 }, posts: [FD.postL, FD.postR],
   trucks: [0, 1, 2].map((i) => ({ x: 2000 + i * 560, y: 900, s: 0.62, k: 0.78 })),   // the delivery trucks at the curb (pan cams.street); movers walk at k .78: s .4, y 880

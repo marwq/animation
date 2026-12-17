@@ -110,11 +110,11 @@ const SHEETS = {
       let o = bg(3520, 3880, 'THE HUMANS — EXPRESSIONS', 'eight faces each + side and back · every face lip-syncs through actor() · object faces mix: { name, mouth, eyes, brows, fx }');
       const CW = 316, X0 = 250, Y0 = 186, RH = 370;
       const rows = {
-        you: ['neutral', 'happy', { name: 'amazed', label: 'amazed (REAL?)' }, { name: 'rich', label: 'rich ($ eyes)' }, 'shocked', { name: 'nervous', label: 'my fault...' }, 'sad', { name: 'determined', label: 'just one more' }],
+        you: ['neutral', 'happy', { name: 'amazed', label: 'amazed (REAL?)' }, { name: 'rich', eyes: { type: 'coin' }, label: 'rich (coin eyes)' }, 'shocked', { name: 'nervous', label: 'my fault...' }, 'sad', { name: 'determined', label: 'just one more' }],
         lulu: ['neutral', { name: 'cute', label: 'cute' }, 'joy', { name: 'love', label: 'love forever' }, { name: 'sad', label: 'crying: 0.5', crying: 0.5 }, { name: 'crying', label: "crying 'wail'", crying: 'wail' }, { name: 'determined', label: 'I\'ll help.' }, 'shocked'],
         dad: [{ name: 'happy', label: 'neutral (smile)' }, 'talkHappy', { name: 'deadpan', label: 'deadpan: oh.' }, 'confused', { name: 'determined', label: 'NOODLE!' }, 'scared', { name: 'joy', label: "glasses 'on'", glasses: 'on' }, { name: 'sleepy', label: 'sleepy' }],
         mia: [{ name: 'neutral', label: 'neutral (dry)' }, { name: 'deadpan', label: 'not a personality' }, { name: 'amazed', label: 'incredible' }, { name: 'sneaky', label: 'suspicious' }, 'happy', { name: 'nervous', label: 'busted' }, { name: 'sad', label: 'it\'s an L' }, 'joy'],
-        chase: [{ name: 'neutral', label: 'neutral (smirk)' }, 'smug', 'talkHappy', { name: 'sneaky', label: 'heist mode' }, { name: 'rich', label: 'W.' }, 'confused', { name: 'shocked', label: 'a SECRET?' }, { name: 'sad', label: 'capInHands', capInHands: true }],
+        chase: [{ name: 'neutral', label: 'neutral (smirk)' }, 'smug', 'talkHappy', { name: 'sneaky', label: 'heist mode' }, { name: 'rich', eyes: { type: 'coin' }, label: 'W.' }, 'confused', { name: 'shocked', label: 'a SECRET?' }, { name: 'sad', label: 'capInHands', capInHands: true }],
         neighbor: [{ name: 'neutral', label: 'neutral (grump)' }, 'angry', { name: 'scream', label: 'MY PETUNIAS!' }, 'talkHappy', 'shocked', { name: 'deadpan', label: 'young man.' }, { name: 'happy', label: 'grudging' }, { name: 'neutral', label: 'parmesan 1', parmesan: 1 }],
         anchor: [{ name: 'neutral', label: 'TV smile' }, 'talkHappy', { name: 'determined', label: 'serious' }, { name: 'happy', label: 'losingIt 0.4', losingIt: 0.4 }, { name: 'nervous', label: 'losingIt 0.8', losingIt: 0.8 }, { name: 'confused', label: 'losingIt 1', losingIt: 1 }, 'shocked', { name: 'love', label: 'delicious' }],
         kid: [{ name: 'joy', label: 'kid 0: GOAT', i: 0 }, { name: 'excited', label: 'kid 1: $50', i: 1 }, { name: 'happy', label: 'kid 2: homework', i: 2 }, { name: 'happy', label: 'kid 7', i: 7 }, { name: 'shocked', label: 'kid 12', i: 12 }, { name: 'happy', label: 'delivery 1', i: 1, kind: 'deliveryGuy' }, { name: 'scared', label: 'jogger', kind: 'jogger' }, { name: 'happy', label: 'mail carrier', kind: 'mailman' }],
@@ -265,9 +265,10 @@ const SHEETS = {
           const i = 40 + r * 10 + j, x = 140 + j * 185 + (r % 2) * 40, up = (j + r) % 3 !== 0;
           o += draw.kid(i, { x, y: yy, s, face: up ? 'joy' : 'excited', armL: up ? 160 : 20, armR: up ? 150 : 30, t: 0.3 });
         }
-        o += S.rect(80, yy - 120 * (s / 0.2), 1840, 40 * (s / 0.2), 8, { fill: '#C9A06A', stroke: '#151515', 'stroke-width': 5 });
+        o += S.rect(70, yy - 240 * s, 1860, 250 * s + 10, 10, { fill: '#C9A06A', stroke: '#151515', 'stroke-width': 5 }) + S.rect(70, yy - 240 * s, 1860, 34 * s, 8, { fill: '#E0BC86', stroke: '#151515', 'stroke-width': 5 });
+        for (let j = 0; j < 6; j++) o += S.ellipse(200 + j * 330 + (r % 2) * 90, yy - 240 * s + 4, 60 * s * 3, 12 * s * 3, { fill: '#FFFFFF', stroke: '#151515', 'stroke-width': 4 }) + S.path(`M${200 + j * 330 + (r % 2) * 90 - 40 * s * 3} ${yy - 240 * s - 4} L${200 + j * 330 + (r % 2) * 90 + 40 * s * 3} ${yy - 240 * s - 4} L${200 + j * 330 + (r % 2) * 90} ${yy - 240 * s - 60 * s * 3} Z`, { fill: '#FFC24A', stroke: '#151515', 'stroke-width': 4 });
       }
-      o += draw.you({ x: 1000, y: y0 + 1780, s: 0.42, face: 'rich', armL: 150, armR: 160 }) + coinAt(900, y0 + 1350) + coinAt(1110, y0 + 1300) + coinAt(1060, y0 + 1400);
+      o += draw.you({ x: 1000, y: y0 + 1780, s: 0.42, face: { name: 'rich', eyes: { type: 'coin' } }, armL: 150, armR: 160 }) + coinAt(900, y0 + 1350) + coinAt(1110, y0 + 1300) + coinAt(1060, y0 + 1400);
       // town square crowd at night
       const x0 = 2020;
       o += crop(S.rect(x0, y0, 1960, 1810, 0, { fill: '#2A2A6A' }) + S.rect(x0, y0 + 1000, 1960, 810, 0, { fill: '#5A5A8A' }) + S.circle(x0 + 1600, y0 + 260, 120, { fill: '#FFF2B0', opacity: 0.9 }), x0, y0, 1960, 1810);
@@ -316,8 +317,9 @@ async function perf() {
     const a = (await time(fill(k, 0.5)) - base) / 6;
     const jsT0 = Date.now(); for (let i = 0; i < 20; i++) { S.resetIds(); KIND(k, 0, { s: 0.5, face: 'talkHappy' }); } const js = (Date.now() - jsT0) / 20;
     S.resetIds();
-    const big = await time(ST.DEFS + S.rect(0, 0, 1920, 1080, 0, { fill: '#DDE' }) + KIND(k, 0, { x: 960, y: 2400, s: 1.8, face: 'talkHappy' })) - base;
-    const bigNV = await time(ST.DEFS + S.rect(0, 0, 1920, 1080, 0, { fill: '#DDE' }) + KIND(k, 0, { x: 960, y: 2400, s: 1.8, face: 'talkHappy', volume: false })) - base;
+    const cy = 300 + 1.8 * sizeOf(k) * 900;   // close-up framed on the head and chest
+    const big = await time(ST.DEFS + S.rect(0, 0, 1920, 1080, 0, { fill: '#DDE' }) + KIND(k, 0, { x: 960, y: cy, s: 1.8, face: 'talkHappy' })) - base;
+    const bigNV = await time(ST.DEFS + S.rect(0, 0, 1920, 1080, 0, { fill: '#DDE' }) + KIND(k, 0, { x: 960, y: cy, s: 1.8, face: 'talkHappy', volume: false })) - base;
     rows.push(`${k.padEnd(12)} s0.5: ${a.toFixed(1)} ms (js ${js.toFixed(1)})   close-up s1.8: ${big} ms, volume:false ${bigNV} ms`);
   }
   let crowd = S.rect(0, 0, 1920, 1080, 0, { fill: '#DDE' });

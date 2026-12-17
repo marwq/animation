@@ -131,7 +131,7 @@ function layersOf(o) {
 // ROOM set: layersFn(t, o) -> { bg, mid, frontRows, fg, light }
 function makeSet(layersFn, bgK = 0.6) {
   const L = (t = 0, o = {}) => { const r = layersFn(t, o || {}); r.front = r.front ?? (r.frontRows || []).join(''); return r; };
-  const fn = (t = 0, o = {}) => { const r = L(t, o); return (r.bg || '') + (r.mid || '') + (r.front || '') + (r.fg || '') + (r.light || ''); };
+  const fn = (t = 0, o = {}, cam = null) => { if (cam) return fn.compose(t, o, '', '', cam); const r = L(t, o); return (r.bg || '') + (r.mid || '') + (r.front || '') + (r.fg || '') + (r.light || ''); };
   fn.layers = L;
   fn.compose = (t = 0, o = {}, between = '', after = '', cam = null) => {
     const r = L(t, o);
@@ -954,6 +954,10 @@ function streetLayers(t, cam, o) {
   jt = '';
   for (let x = Math.floor(gx0 / 220) * 220; x < gx1; x += 220) jt += `M${x} ${SL.nsw}L${x - 30} ${SL.vg}`;
   m += P(jt, ln(3, pc('#D6CFBF'))) + P(`M${gx0} ${SL.nsw}H${gx1}`, ln(2.5, pc('#C9C2B2'))) + R(gx0, SL.vg, GW, Math.max(600, vy1 - SL.vg + 100), 0, { fill: pc('#6CB85E') }) + R(gx0, SL.vg, GW, 8, 0, { fill: pc('#58A04E') });
+  // ground decals: storm drains, chalk hopscotch, leaves
+  for (const dx of [-2200, -300, 1650, 3300, 5600]) if (vis(dx - 80, dx + 80)) m += R(dx - 50, SL.near - 2, 100, 18, 3, ol(pc('#5A6070'), 3)) + P(`M${dx - 36} ${SL.near + 2}v10M${dx - 18} ${SL.near + 2}v10M${dx} ${SL.near + 2}v10M${dx + 18} ${SL.near + 2}v10M${dx + 36} ${SL.near + 2}v10`, ln(3, pc('#2A2E3A')));
+  if (vis(150, 700)) { let hs = ''; [[220, 1000], [310, 1000], [265, 1046], [400, 1000], [490, 1000], [445, 1046]].forEach(([hx_, hy]) => { hs += dP([[hx_ - 44, hy - 20], [hx_ + 40, hy - 20], [hx_ + 46, hy + 22], [hx_ - 50, hy + 22]]); }); m += P(hs, ln(5, pc('#FF9EC4'), 0.8)) + TF('1', 220, 1010, 26, pc('#7FB8E8')) + TF('2', 310, 1010, 26, pc('#7FB8E8')) + CI(600, 1020, 34, ln(5, pc('#FFE14D'), 0.8)); }
+  { let lv = ''; for (let i = 0; i < 26; i++) { const lx = md(i * 463 + 120, 11600) - 4200; if (!vis(lx - 20, lx + 20)) continue; const ly = SL.nsw + 20 + hash(i * 3.1) * 120; lv += `M${f(lx)} ${f(ly)}q10 -12 22 0q-10 10 -22 0Z`; } m += P(lv, { fill: pc(pc.eve ? '#E8743C' : '#E8A03C'), opacity: 0.8 }); }
   // lamp pools on the ground (night/evening)
   const lampOn = (x) => lightAt(lampsV, x, 0, 0, 0);
   for (const lx of ST_LAMPS) if (vis(lx - 400, lx + 500)) { const on = lampOn(lx); if (on > 0.01) m += lampPool(lx + 100 * stScale(700), 724, 230, 34, on) + lampPool(lx + 60, 830, 300, 60, on * 0.6); }
@@ -1485,6 +1489,591 @@ function skylineLayers(t, cam, o) {
 const skyline = makeCamSet(skylineLayers, ['bg', '@back', 'mid', 'front', '@after', 'fg', 'light']);
 skyline.blink = blink;
 
+// ================================================================= SCHOOL PROPS — BRIGHTVALE MIDDLE (the Comets)
+const TEAL = '#2FB3B0', TEAL_D = '#1E8A88', TANG = '#FF9A3C', TANG_D = '#D9761E', CORAL = '#FF7A62', SKYW = '#DDF0FA', NAVY = '#24305E';
+// the school logo: a comet (gold star with a teal/coral tail); origin = star centre, s 1 ~ 120 px
+function comet(x, y, s = 1, rot = -20) {
+  let o = P('M-10 -14 Q-80 -40 -150 -20 Q-90 -6 -40 12 Q-90 18 -140 40 Q-70 40 -6 20 Z', ol(TEAL, 4)) + P('M-14 -6 Q-70 -16 -120 -6 Q-70 2 -30 10 Z', { fill: CORAL });
+  o += P('M0 -34 L10 -11 L34 -10 L15 5 L21 30 L0 16 L-21 30 L-15 5 L-34 -10 L-10 -11 Z', ol('#FFC93C', 4)) + CI(-6, -2, 3, { fill: LINE }) + CI(6, -2, 3, { fill: LINE }) + P('M-5 7 Q0 11 5 7', ln(2.5));
+  return G(o, tr(x, y, s, rot));
+}
+// tiny brainrot keychains (Mia's 11) — origin = the ring at the top, ~ 44 px tall
+const KEYCHAINS = ['scatolino', 'pancake', 'sock', 'fridge', 'bulb', 'spaghetti', 'banana', 'toaster', 'gum', 'cactus', 'flamingo'];
+function keychain(kind, x, y, s = 1, swing = 0) {
+  let b = CI(0, 0, 5, ln(2.5, '#C9D1DC')) + P('M0 5 V12', ln(2.5, '#C9D1DC'));
+  switch (kind) {
+    case 'scatolino': b += R(-12, 14, 24, 20, 2, ol('#C8955A', 2.5)) + P('M-12 14 L-9 7 L-4 14 M4 14 L9 7 L12 14', ol('#C8955A', 2.5)) + CI(-5, 23, 2, { fill: LINE }) + CI(5, 23, 2, { fill: LINE }) + P('M12 28 q8 -2 6 -10', ln(2.5)); break;
+    case 'pancake': for (let i = 0; i < 3; i++) b += E(0, 32 - i * 6, 12, 4, ol('#F2C27A', 2)); b += CI(0, 14, 7, ol('#2A2633', 2)) + CI(-2, 13, 1.6, { fill: '#FFF' }) + R(-3, 6, 6, 4, 1, ol('#FFE47A', 1.5)); break;
+    case 'sock': b += P('M-6 12 H6 V26 Q14 28 14 34 Q14 40 4 40 Q-6 40 -6 32 Z', ol('#FFFFFF', 2.5)) + P('M-6 17 H6 M-6 22 H6', ln(2.5, '#E8505B')) + P('M-6 16 L-18 10 L-14 20 Z M6 16 L18 10 L14 20 Z', ol('#5A4A7A', 1.5)); break;
+    case 'fridge': b += R(-10, 12, 20, 30, 3, ol('#EEF2F6', 2.5)) + P('M-10 24 H10', ln(2)) + P('M-7 26 l2 3 l2 -3 l2 3 l2 -3 l2 3', ln(1.5)) + CI(-4, 18, 1.6, { fill: LINE }) + CI(4, 18, 1.6, { fill: LINE }); break;
+    case 'bulb': b += CI(0, 22, 10, ol('#FFF3A0', 2.5)) + R(-5, 31, 10, 6, 1, ol('#B8C0CC', 2)) + E(-2, 38, 10, 4, ol('#9ED07A', 2)) + CI(-3, 20, 1.6, { fill: LINE }) + CI(3, 20, 1.6, { fill: LINE }); break;
+    case 'spaghetti': b += P('M-12 30 q4 -14 8 0 q4 -14 8 0 q4 -14 8 0', ln(4, '#F2C94C')) + CI(-5, 20, 5, ol('#A0442A', 2)) + CI(5, 20, 5, ol('#A0442A', 2)) + CI(-5, 19, 1.6, { fill: '#FFF' }) + CI(5, 19, 1.6, { fill: '#FFF' }); break;
+    case 'banana': b += P('M-10 14 Q-14 30 0 34 Q12 32 12 20 Q6 28 -2 26 Q-8 22 -10 14 Z', ol('#FFE14D', 2.5)) + P('M-4 33 V42 M4 33 V42', ln(2.5)) + CI(2, 24, 1.5, { fill: LINE }); break;
+    case 'toaster': b += R(-12, 16, 24, 20, 5, ol('#C9D1DC', 2.5)) + P('M-6 16 V12 M4 16 V12', ln(3, '#C88A5A')) + P('M-8 22 l3 6 M0 22 l3 6 M8 22 l-3 6', ln(2, '#FF8A3C')) + CI(-4, 30, 1.4, { fill: LINE }) + CI(4, 30, 1.4, { fill: LINE }); break;
+    case 'gum': b += P('M-10 26 Q-12 14 0 14 Q12 14 10 26 Q10 36 0 36 Q-10 36 -10 26 Z', ol('#FF8AC8', 2.5)) + CI(-3, 24, 1.6, { fill: LINE }) + CI(4, 24, 1.6, { fill: LINE }) + CI(6, 18, 2.5, { fill: '#FFFFFF', opacity: 0.6 }); break;
+    case 'cactus': b += R(-6, 20, 12, 20, 4, ol('#5DBB63', 2.5)) + P('M-6 28 H-11 V22 M6 30 H11 V24', ln(3, '#5DBB63')) + P('M-9 21 Q0 8 9 21 Z', ol('#8A5A3A', 2)) + R(-10, 18, 20, 4, 2, ol('#F4E4C8', 1.5)); break;
+    case 'flamingo': b += P('M-12 22 Q0 8 12 22 Z', ol('#FF8AB0', 2.5)) + P('M0 22 V38 M0 38 q-4 2 -2 -3', ln(2.5, '#E8508A')) + CI(0, 13, 2.5, ol('#FF8AB0', 1.5)); break;
+    default: b += CI(0, 22, 9, ol('#B8BEC8', 2.5));
+  }
+  return G(b, tr(x, y, s, swing));
+}
+// classroom door (side view): centre x, floor y base. o: { label, name, open 0..1, col, inside }
+function schoolDoor(x, base, o = {}) {
+  const w = 230, h = 520, top = base - h, k = b01(o.open), col = o.col || '#C98A52';
+  let s = R(x - w / 2 - 22, top - 22, w + 44, h + 22, 6, ol('#F4F7F8', 6)) + R(x - w / 2 - 22, top - 22, w + 44, 10, 4, { fill: '#FFFFFF', opacity: 0.7 });
+  if (k > 0.01) s += R(x - w / 2, top, w, h, 0, { fill: o.inside || '#FFE9B8' }) + R(x - w / 2, top + h * 0.55, w, h * 0.45, 0, { fill: mix(o.inside || '#FFE9B8', '#000000', 0.1) }) + P(`M${x - w / 2} ${top}L${x - w / 2 - w * 0.5 * k} ${top + 26 * k}V${base + 10 * k}L${x - w / 2} ${base}Z`, ol(col, 5));
+  else {
+    s += R(x - w / 2, top, w, h, 3, ol(col, 6)) + R(x - w / 2 + 10, top, 14, h, 0, { fill: '#FFFFFF', opacity: 0.22 }) + R(x + 18, top + 50, 56, 190, 4, ol('#BFE6FF', 4)) + P(`M${x + 26} ${top + 220}L${x + 60} ${top + 62}`, ln(6, '#FFFFFF', 0.6));
+    s += R(x - w / 2 + 22, top + h * 0.5, 22, 50, 8, ol('#D8DDE6', 3.5)) + R(x - w / 2 + 16, top + h - 40, w - 32, 30, 4, ol(mix(col, '#000000', 0.2), 3));
+  }
+  s += R(x - 90, top - 92, 180, 52, 8, ol(TEAL, 5)) + T(o.label || 'ROOM 101', x, top - 56, 30, '#FFFFFF');
+  if (o.name) s += R(x - 74, top + 20, 148, 30, 4, ol('#FFFFFF', 3)) + TF(o.name, x, top + 41, 18, NAVY);
+  return s;
+}
+// a run of tall lockers (110 px columns) from x0, top..bot (340). cols: array of 't'|'o' colours per column (cycled)
+function lockerRun(x0, n, top, bot, cols = ['t'], stickers = []) {
+  const h = bot - top;
+  let tD = '', oD = '';
+  for (let i = 0; i < n; i++) { const d = dR(x0 + i * 110, top, 110, h); if (cols[i % cols.length] === 'o') oD += d; else tD += d; }
+  let s = P(tD, { fill: TEAL }) + P(oD, { fill: TANG }) + G(R(0, 0, n * 110, h, 0, { fill: 'url(#stnLocker)' }), tr(x0, top)) + R(x0, top, n * 110, h, 0, ln(5));
+  s += R(x0 - 6, top - 18, n * 110 + 12, 20, 4, ol('#E9EEF3', 4)) + R(x0, bot - 16, n * 110, 16, 0, { fill: NAVY });
+  for (const [c, kind] of stickers) s += G(kind === 'comet' ? comet(0, 0, 0.32, -10) : kind === 'star' ? P('M0 -18 L5 -6 L18 -5 L8 3 L11 16 L0 9 L-11 16 L-8 3 L-18 -5 L-5 -6 Z', ol('#FFE14D', 3)) : kind === 'heart' ? P('M0 14 C-22 0 -18 -18 -2 -10 L0 -8 L2 -10 C18 -18 22 0 0 14 Z', ol('#FF6F91', 3)) : R(-16, -12, 32, 24, 4, ol('#FFFFFF', 3)) + TF('W', 0, 8, 20, '#3BD16F'), tr(x0 + c * 110 + 55, top + 240, 1, (hash(c) - 0.5) * 20));
+  return s;
+}
+// paper poster: lines centred at (x, y). o: w, h, col, ink, head (header band colour), size, rot, icon (svg at the bottom)
+function poster(lines, x, y, o = {}) {
+  const w = o.w || 200, h = o.h || 160, col = o.col || '#FFF4C8', ink = o.ink || NAVY, L = Array.isArray(lines) ? lines : [lines];
+  let s = R(-w / 2, -h / 2, w, h, 8, ol(col, 5));
+  let y0 = -h / 2 + 10, body = L;
+  if (o.head) { const hs = Math.min(32, (w - 26) / (L[0].length * 0.56 + 0.4)); s += R(-w / 2 + 8, -h / 2 + 8, w - 16, 44, 5, { fill: o.head }) + T(L[0], 0, -h / 2 + 30 + hs * 0.36, hs, '#FFFFFF'); y0 = -h / 2 + 58; body = L.slice(1); }
+  const room = (h / 2 - (o.icon ? 70 : 12)) - y0;
+  const size = o.size || Math.max(12, Math.min(40, (w - 24) / Math.max(1, ...body.map((l) => l.length * 0.56 + 0.4)), room / Math.max(1, body.length * 1.12)));
+  const by = y0 + (room - body.length * size * 1.12) / 2 + size * 0.86;
+  body.forEach((l, i) => { s += T(l, 0, by + i * size * 1.12, size, i === 0 && o.accent ? o.accent : ink); });
+  if (o.icon) s += G(o.icon, `translate(0 ${f(h / 2 - 36)})`);
+  s += R(-14, -h / 2 - 10, 28, 14, 2, { fill: '#F4EFDF', opacity: 0.9 });
+  return G(s, tr(x, y, o.s || 1, o.rot || 0));
+}
+function wallClock(x, y, r, time = '8:05', t) {
+  const [hh, mm] = String(time).split(':').map(Number);
+  let s = CI(0, 0, r, ol(TEAL, Math.max(4, r * 0.12))) + CI(0, 0, r * 0.8, { fill: '#FFFDF6' });
+  let d = '';
+  for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; d += `M${f(Math.sin(a) * r * 0.6)} ${f(-Math.cos(a) * r * 0.6)}L${f(Math.sin(a) * r * 0.72)} ${f(-Math.cos(a) * r * 0.72)}`; }
+  const hand = (deg, len, w, c) => P(`M0 0L${f(Math.sin((deg * Math.PI) / 180) * len)} ${f(-Math.cos((deg * Math.PI) / 180) * len)}`, ln(w, c));
+  s += P(d, ln(Math.max(2, r * 0.06), '#5A5470')) + hand(((hh % 12) + (mm || 0) / 60) * 30, r * 0.4, r * 0.11, LINE) + hand((mm || 0) * 6, r * 0.62, r * 0.08, LINE);
+  if (t !== undefined) s += hand((Math.floor(t) * 6) % 360, r * 0.66, r * 0.035, CORAL);
+  return G(s + CI(0, 0, r * 0.08, { fill: '#FFC93C', stroke: LINE, 'stroke-width': 2 }), tr(x, y));
+}
+function trophy(kind, x, y, s = 1) {
+  let o = '';
+  if (kind === 'cup') o = P('M-30 -90 H30 Q30 -40 0 -34 Q-30 -40 -30 -90 Z', ol('#FFC93C', 4)) + P('M-30 -80 Q-50 -80 -46 -62 Q-42 -50 -24 -52 M30 -80 Q50 -80 46 -62 Q42 -50 24 -52', ln(5, '#E0A21A')) + R(-6, -36, 12, 18, 2, ol('#FFC93C', 3)) + R(-24, -18, 48, 18, 3, ol('#8A5A3A', 3));
+  else if (kind === 'robot') o = R(-22, -70, 44, 40, 6, ol('#C9D1DC', 4)) + CI(-9, -52, 5, { fill: '#3DA5FF' }) + CI(9, -52, 5, { fill: '#3DA5FF' }) + P('M0 -70 V-84', ln(3)) + CI(0, -88, 5, ol('#FF4D6D', 2)) + R(-18, -30, 36, 12, 2, ol('#FFC93C', 3)) + R(-26, -18, 52, 18, 3, ol('#8A5A3A', 3));
+  else if (kind === 'star') o = P('M0 -84 L10 -60 L36 -58 L16 -42 L22 -16 L0 -30 L-22 -16 L-16 -42 L-36 -58 L-10 -60 Z', ol('#FFC93C', 4)) + R(-22, -18, 44, 18, 3, ol('#8A5A3A', 3));
+  else if (kind === 'shoe') o = P('M-36 -20 V-56 Q-20 -60 -10 -50 L20 -40 Q38 -36 38 -20 Z', ol('#FFC93C', 4)) + R(-40, -18, 80, 18, 3, ol('#8A5A3A', 3));
+  else o = R(-30, -60, 60, 42, 4, ol('#FFFFFF', 3)) + TF('A+', 0, -32, 24, '#E8505B') + R(-34, -18, 68, 18, 3, ol('#8A5A3A', 3));
+  return G(o, tr(x, y, s));
+}
+
+// ================================================================= 4. SCHOOL HALLWAY — BRIGHTVALE MIDDLE (camera set)
+// Side view of the locker wall; pan along x (world −3200…5800). Ceiling with round dome lights (y < 110), sky-blue upper
+// wall with a coral stripe, tall TEAL / TANGERINE lockers (y 460…800, 110 px columns), terrazzo floor (junction y 800).
+// Stand lines (feet): back 850 (s .45, along the lockers) · main 960 (.5) · front 1050 (.54); scaleAt(y) = .5 (y + 140) / 1100.
+// Features (x): courtyard window −2880…−1720 (bench) · ROOM 101 SCIENCE −1520 · bulletin board −860 · ART ROOM −160 ·
+//   MIA'S LOCKER x 700 (column 600…710; o.lockerOpen) · BRAINROT BASE CLUB poster 420 · LOCK YOUR LOCKER poster 1000 ·
+//   fountain 1260 · trophy case 1390…1960 · ROOM 107 MATH 2140 · NO TRADING IN CLASS! 2640 · CAFETERIA doors 3760 ·
+//   SCIENCE FAIR / LOST: RETAINER 4300… · EXIT stairs 5300.
+// Layers: bg (courtyard k .5) · mid (k 1: wall, lockers, doors, floor, cheap crowd at the lockers) · [back] · front ('' + coins
+//   on the floor) · [after] · fg (GO COMETS bunting k 1.1, plants/bins k 1.3) · light.
+// o: { crowd 0..1 (kids at the lockers + walking on the back line), coins 0..1 (coins on the floor: a trail -> drifts),
+//      lockerOpen 0..1 (Mia's locker: door swings open, 11 brainrot keychains), clock ('8:10'), fg (default true), doorOpen }
+const HS = { x0: -3200, x1: 5800, lockTop: 460, base: 800, mia: 600 };
+const hsScale = (y) => r3(0.5 * (y + 140) / 1100);
+const HS_RUNS = [[-3150, 2, ['t']], [-1360, 9, ['t', 't', 'o']], [40, 11, ['o', 't'], [[1, 'comet'], [4, 'heart'], [8, 'w']]], [2320, 10, ['t', 'o', 'o'], [[2, 'star'], [6, 'comet']]], [3960, 11, ['o', 't', 't'], [[3, 'heart']]], [5520, 3, ['t']]];
+function hallCrowd(t, o) {
+  const k = b01(o.crowd);
+  if (k <= 0) return [];
+  const list = [], gaps = [[-2950, -1650], [-1650, -1380], [-300, -20], [540, 860], [1360, 2000], [2000, 2280], [3600, 3920], [5160, 5480]];
+  let i = 0;
+  for (let x = -3100; x < 5700; x += 230 + 130 * hash(i * 1.7), i++) {
+    if (gaps.some(([a, b]) => x > a && x < b)) continue;
+    if (hash(i * 5.1 + 2) > k) continue;
+    const y = 836 + Math.round(hash(i * 2.9) * 26), walking = hash(i * 7.7) < 0.4;
+    const p = { x: Math.round(x), y, s: hsScale(y), i: i * 3 + 11, back: !walking && hash(i * 3.3) < 0.25, look: hash(i * 9.1) - 0.5 };
+    if (walking) { const dir = hash(i * 4.4) < 0.5 ? -1 : 1; p.walk = true; p.ph = i; p.x = Math.round(md(x + dir * t * 75 + 3200, 9000) - 3200); }
+    list.push(p);
+  }
+  return list;
+}
+function miaLocker(x, top, bot, k, t) {
+  const w = 110, h = bot - top;
+  let s = '';
+  // the cavity: books on the top shelf, a cork board PACKED with keychains (6), a mirror strip, math binder
+  if (k > 0.02) {
+    s += R(x, top, w, h, 0, { fill: '#2A2F4A' }) + R(x + 6, top + 84, w - 12, 8, 2, { fill: '#5A6488' }) + R(x + 6, top + 262, w - 12, 8, 2, { fill: '#5A6488' });
+    s += R(x + 12, top + 30, 26, 54, 3, ol('#5AA8F0', 2.5)) + R(x + 40, top + 38, 24, 46, 3, ol('#FF8A5C', 2.5)) + R(x + 66, top + 26, 30, 58, 3, ol('#FFC93C', 2.5)) + TF('MIA', x + 81, top + 62, 11, NAVY);
+    s += R(x + 8, top + 96, w - 16, 160, 4, ol('#D9A66A', 3)) + R(x + 12, top + 100, w - 24, 152, 2, { fill: 'url(#stnPeg)' });
+    for (let i = 0; i < 6; i++) s += keychain(KEYCHAINS[5 + i], x + 32 + (i % 2) * 48, top + 106 + Math.floor(i / 2) * 50, 0.92, Math.sin(t * 3 + i) * 8 * k);
+    s += R(x + 14, top + 276, 82, 50, 3, ol('#E9EEF3', 2.5)) + TF('MATH', x + 55, top + 306, 14, NAVY);
+  }
+  // the door: closed face -> swings open to the left, showing its inner face (mirror, photo, 5 keychains on hooks)
+  const a = k * 150, rad = (a * Math.PI) / 180, cw = Math.cos(rad) * w * (k > 0.5 ? 1.12 : 1), skew = Math.sin(rad) * 16;
+  if (cw > 2) {
+    s += P(`M${x} ${top}L${x + cw} ${top + skew}V${bot - skew}L${x} ${bot}Z`, ol(TANG, 4));
+    if (k < 0.05) s += G(R(0, 0, w, h, 0, { fill: 'url(#stnLocker)' }), tr(x, top)) + R(x + 28, top + 120, 54, 22, 4, ol('#FFFFFF', 2.5)) + TF('MIA', x + 55, top + 137, 16, '#A86BF2') + G(comet(0, 0, 0.26, -12), tr(x + 55, top + 200));
+  } else if (cw < -2) {
+    const ix = x + cw, iw = -cw, sc = iw / w;
+    s += P(`M${x} ${top}L${ix} ${top + skew}V${bot - skew}L${x} ${bot}Z`, ol(mix(TANG, '#FFFFFF', 0.25), 4));
+    s += G(R(14, 14, 82, 62, 4, ol('#BFE6FF', 3)) + P('M22 70 L48 22 L60 22 L34 70 Z', { fill: '#FFFFFF', opacity: 0.5 }) + R(30, 276, 50, 40, 3, ol('#FFFFFF', 2.5)) + CI(55, 294, 8, { fill: '#FF9EC4' }) + P('M36 310 l8 -8 l6 4 l10 -10 l10 14', ln(2, '#5DBB63')), `translate(${f(ix)} ${f(top + skew)}) scale(${f(sc)} 1)`);
+    s += P(Array.from({ length: 5 }, (_, i) => { const hx = ix + iw * (i % 2 ? 0.7 : 0.3), hy = top + skew + 92 + i * 34; return `M${f(hx - 6)} ${f(hy)}h12`; }).join(''), ln(4, '#C9D1DC'));
+    for (let i = 0; i < 5; i++) s += keychain(KEYCHAINS[i], ix + iw * (i % 2 ? 0.7 : 0.3), top + skew + 92 + i * 34, 0.86 * Math.max(0.6, sc), Math.sin(t * 3 + i * 1.3) * 12 * k);
+  }
+  return s;
+}
+function schoolHallLayers(t, cam, o) {
+  const [vx0, vx1, , vy1] = viewRect(cam, 1, 200);
+  const vis = (a, b) => b > vx0 && a < vx1;
+  // ---------- bg: the courtyard (k .5)
+  let bg = skyBands('day', -300, 700, 10);
+  bg += P('M-4800 560 Q-3200 470 -2000 540 Q-800 600 400 520 L400 1500 L-4800 1500 Z', { fill: '#A9DCA0' }) + R(-4800, 640, 5600, 900, 0, { fill: '#86CC7E' });
+  for (const [cx, cy, cs] of [[-3200, 140, 0.8], [-2200, 220, 0.6], [-1300, 120, 0.7]]) bg += cloud(md(cx + t * 8 + 3800, 5200) - 3800, cy, cs);
+  for (const [x, s] of [[-3000, 0.7], [-2300, 0.55], [-1700, 0.75], [-900, 0.6]]) bg += tree(x, 700, s);
+  bg += G(R(-110, -56, 220, 16, 5, ol('#C98A52', 4)) + R(-110, -28, 220, 14, 5, ol('#C98A52', 4)) + P('M-90 -14 V20 M90 -14 V20', ln(8, '#5A5470')), tr(-2400, 760, 0.8)) + G(P('M-80 0 V-60 Q-80 -80 -60 -80 H60 Q80 -80 80 -60 V0 M-26 0 V-80 M26 0 V-80', ln(8, '#8A93A6')) + CI(-50, -30, 26, ln(5, CORAL)) + CI(10, -30, 26, ln(5, CORAL)), tr(-1950, 780, 0.7));
+  // ---------- mid
+  let m = '';
+  const W = HS.x1 - HS.x0, WIN = [-2880, -1720];
+  m += P(`M${HS.x0} -1000 H${HS.x1} V${HS.base + 10} H${HS.x0} Z M${WIN[0]} 200 V770 H${WIN[1]} V200 Z`, { fill: SKYW, 'fill-rule': 'evenodd' });
+  m += R(HS.x0, 400, W, 34, 0, { fill: CORAL }) + R(HS.x0, 434, W, 8, 0, { fill: '#FFC93C' }) + P(`M${HS.x0} 400H${HS.x1}M${HS.x0} 442H${HS.x1}`, ln(3, LINE, 0.5));
+  // ceiling + dome lights
+  m += R(HS.x0, -1000, W, 1100, 0, { fill: 'url(#stnCeil)' }) + R(HS.x0, 96, W, 16, 0, { fill: TEAL }) + P(`M${HS.x0} 96H${HS.x1}M${HS.x0} 112H${HS.x1}`, ln(3, LINE, 0.6));
+  let lights = '';
+  for (let x = HS.x0 + 200; x < HS.x1; x += 440) if (vis(x - 120, x + 120)) lights += `M${x - 80} 60 A80 30 0 0 1 ${x + 80} 60 Z`;
+  m += P(lights, ol('#FFFDF0', 4));
+  // courtyard window
+  m += R(WIN[0] - 18, 182, WIN[1] - WIN[0] + 36, 606, 10, { fill: 'none', stroke: '#FFFFFF', 'stroke-width': 22 }) + R(WIN[0] - 28, 172, WIN[1] - WIN[0] + 56, 626, 12, ln(5)) + R(WIN[0], 200, WIN[1] - WIN[0], 570, 0, ln(4));
+  let mul = '';
+  for (let x = WIN[0] + 290; x < WIN[1]; x += 290) mul += `M${x} 200V770`;
+  m += P(mul + `M${WIN[0]} 420H${WIN[1]}`, ln(14, '#FFFFFF')) + P(`M${WIN[0] + 40} 750L${WIN[0] + 160} 440L${WIN[0] + 200} 440L${WIN[0] + 80} 750Z M${WIN[1] - 220} 400L${WIN[1] - 170} 230L${WIN[1] - 150} 230L${WIN[1] - 200} 400Z`, { fill: '#FFFFFF', opacity: 0.25 });
+  m += R(WIN[0] - 40, 774, WIN[1] - WIN[0] + 80, 28, 6, ol('#E9EEF3', 5)) + G(R(-300, -84, 600, 22, 6, ol(TANG, 5)) + R(-300, -52, 600, 20, 6, ol(TANG_D, 5)) + P('M-260 -30 V0 M260 -30 V0', ln(12)) + P('M-260 -30 V0 M260 -30 V0', ln(6, '#6A7286')), tr(-2300, 800));
+  // lockers
+  for (const [x0, n, cols, st] of HS_RUNS) if (vis(x0, x0 + n * 110)) m += lockerRun(x0, n, HS.lockTop, HS.base, cols, st || []);
+  if (vis(HS.mia - 60, HS.mia + 200)) m += miaLocker(HS.mia, HS.lockTop, HS.base - 16, b01(o.lockerOpen), t);
+  // doors
+  if (vis(-1700, -1340)) m += schoolDoor(-1520, 806, { label: 'ROOM 101', name: 'SCIENCE', open: o.doorOpen, inside: '#DFF4E8' });
+  if (vis(-340, 20)) m += schoolDoor(-160, 806, { label: 'ART ROOM', col: '#7FB8E8', inside: '#FFE0EC' });
+  if (vis(1960, 2320)) m += schoolDoor(2140, 806, { label: 'ROOM 107', name: 'MATH', col: '#C98A52' });
+  if (vis(5120, 5480)) m += schoolDoor(5300, 806, { label: 'STAIRS', col: '#8A93A6' }) + G(R(-60, -24, 120, 48, 8, ol('#FFFFFF', 4)) + T('EXIT', 0, 14, 34, '#3BD16F'), tr(5300, 150));
+  // cafeteria double doors with portholes
+  if (vis(3580, 3940)) {
+    m += R(3600, 266, 320, 540, 6, ol('#F4F7F8', 6)) + R(3618, 286, 140, 520, 3, ol(CORAL, 5)) + R(3762, 286, 140, 520, 3, ol(CORAL, 5)) + CI(3688, 420, 38, ol('#BFE6FF', 5)) + CI(3832, 420, 38, ol('#BFE6FF', 5)) + R(3738, 560, 16, 70, 6, ol('#D8DDE6', 3)) + R(3766, 560, 16, 70, 6, ol('#D8DDE6', 3));
+    m += G(R(-170, -44, 340, 88, 12, ol(TEAL, 5)) + TF('CAFETERIA', -24, 14, 36, '#FFFFFF') + P('M96 -16 H124 V-30 L150 0 L124 30 V16 H96 Z', ol('#FFFFFF', 3)), tr(3760, 200));
+  }
+  // bulletin board + posters
+  if (vis(-1140, -580)) {
+    let bb = R(-260, -110, 520, 230, 8, ol('#B97A44', 6)) + R(-246, -96, 492, 202, 4, { fill: 'url(#stnPeg)' });
+    bb += poster(['LOST:', 'CALCULATOR', 'reward: gum'], -150, 0, { w: 150, h: 160, col: '#FFF59A', rot: -4, size: 20 }) + poster(['CHESS', 'CLUB', 'TUESDAYS'], 20, -10, { w: 130, h: 140, col: '#FFFFFF', rot: 3, size: 22 }) + poster(['BOOK', 'FAIR!'], 165, 10, { w: 130, h: 150, col: '#C8F0E0', rot: -2, size: 28 });
+    m += G(bb, tr(-860, 270));
+  }
+  const brIcon = G(R(-26, -18, 52, 36, 3, ol('#C8955A', 3)) + P('M-26 -18 L-20 -32 L-10 -18 M10 -18 L20 -32 L26 -18', ol('#C8955A', 3)) + CI(-9, -2, 3, { fill: LINE }) + CI(9, -2, 3, { fill: LINE }), 'scale(0.9)');
+  if (vis(250, 600)) m += poster(['BRAINROT BASE', 'CLUB', 'THURS · RM 14', 'NO STEALING!'], 420, 290, { w: 250, h: 220, col: '#FFFFFF', head: '#A24BFF', icon: brIcon, size: 22, rot: -2 });
+  if (vis(840, 1160)) m += poster(['LOCK YOUR', 'LOCKER!'], 1000, 300, { w: 200, h: 170, col: '#FFE9A8', ink: '#C0262E', rot: 2, icon: G(R(-16, -6, 32, 26, 4, ol('#FFC93C', 3)) + P('M-10 -6 V-16 Q0 -28 10 -16 V-6', ln(4)), 'scale(1.1)') });
+  if (vis(2450, 2830)) m += poster(['NO TRADING', 'IN CLASS!', 'W  /  L'], 2640, 290, { w: 230, h: 190, col: '#FFFFFF', ink: NAVY, head: null, rot: -3 }) + P('M2565 360 L2715 310', ln(8, '#E8333C'));
+  if (vis(2850, 3200)) m += poster(['SPRING', 'DANCE', 'FRI 7PM'], 3020, 280, { w: 190, h: 200, col: '#FFC6DA', rot: 3, size: 30 });
+  if (vis(4150, 4500)) m += poster(['SCIENCE', 'FAIR', 'MAY 12'], 4320, 290, { w: 210, h: 200, col: '#FFFFFF', head: TEAL, rot: -2 });
+  if (vis(4620, 4900)) m += poster(['LOST:', 'RETAINER', '(purple)'], 4760, 300, { w: 150, h: 150, col: '#FFF59A', rot: 4, size: 22 });
+  if (vis(3280, 3480)) m += wallClock(3380, 210, 50, o.clock || '8:10', t);
+  m += G(comet(0, 0, 0.9, -15) + T('GO COMETS!', 30, 90, 46, '#FFC93C', OUTL(8, NAVY)), tr(-480, 230));
+  // water fountain + trophy case
+  if (vis(1180, 1340)) m += G(R(-50, -300, 100, 120, 12, ol('#DDE2EA', 5)) + R(-34, -282, 68, 50, 8, { fill: '#4FA6E8' }) + TF('FILL', 0, -250, 18, '#FFFFFF') + R(-70, -170, 140, 44, 16, ol('#C9D1DC', 5)) + P('M-40 -170 Q-24 -198 -6 -176', ln(5, '#7FD0FF')) + R(-26, -126, 52, 112, 6, ol('#BCC4D2', 4)), tr(1260, 800));
+  if (vis(1380, 1980)) {
+    const a = 1390, b = 1960, top = 300;
+    m += R(a, top, b - a, 500, 8, ol('#C98A52', 7)) + R(a + 14, top + 14, b - a - 28, 330, 4, { fill: '#E4F2FA' }) + R(a + 14, top + 360, b - a - 28, 126, 4, ol('#B97A44', 4));
+    m += P(`M${a + 14} ${top + 124}H${b - 14}M${a + 14} ${top + 234}H${b - 14}`, ln(6, '#FFFFFF')) + R(a + 120, top - 50, b - a - 240, 50, 8, ol(TEAL, 5)) + T('HALL OF FAME', (a + b) / 2, top - 14, 32, '#FFFFFF');
+    const ks = ['cup', 'robot', 'star', 'shoe', 'cert', 'cup', 'star', 'robot'];
+    ks.forEach((k_, i) => { m += trophy(k_, a + 70 + (i % 4) * 140, top + 118 + Math.floor(i / 4) * 110, i % 4 === 1 ? 0.9 : 0.8); });
+    m += P(`M${a + 30} ${top + 320}L${a + 140} ${top + 20}L${a + 180} ${top + 20}L${a + 70} ${top + 320}Z`, { fill: '#FFFFFF', opacity: 0.35 });
+  }
+  // floor: terrazzo + border stripe + reflections
+  const fy1 = Math.max(1400, vy1 + 60);
+  m += R(vx0, HS.base, vx1 - vx0, fy1 - HS.base, 0, { fill: 'url(#stnTerrazzo)' }) + R(vx0, HS.base + 40, vx1 - vx0, 14, 0, { fill: TEAL, opacity: 0.85 }) + R(vx0, HS.base, vx1 - vx0, 40, 0, { fill: NAVY, opacity: 0.08 });
+  let refl = '';
+  for (let x = HS.x0 + 200; x < HS.x1; x += 440) if (vis(x - 200, x + 200)) refl += dE(x, 930, 180, 18);
+  m += P(refl, { fill: '#FFFFFF', opacity: 0.5 }) + R(HS.x0, HS.base - 2, W, 10, 0, { fill: NAVY }) + P(`M${vx0} ${HS.base + 8}H${vx1}`, ln(3, LINE, 0.6));
+  m += P(`M${WIN[0]} 806L${WIN[1]} 806L${WIN[1] + 500} 1300L${WIN[0] + 350} 1300Z`, { fill: '#FFF6D8', opacity: 0.35 });
+  // coins on the floor
+  let fr = '';
+  const ck = b01(o.coins);
+  if (ck > 0) {
+    const L = [];
+    for (let x = Math.floor(vx0 / 30) * 30; x < vx1; x += 30) for (let r = 0; r < 3; r++) if (hash(x * 0.37 + r * 3.1) < ck * (r === 0 ? 0.6 : 0.35)) L.push([x + hash(x + r) * 24, 830 + r * 90 + hash(x * 1.7 + r) * 70, 10 + 4 * hash(x * 2.3 + r)]);
+    fr += coinBatch(L);
+    if (ck > 0.6) for (const [px, pw] of [[-1100, 320], [300, 360], [2600, 300], [4300, 340]]) if (vis(px - pw, px + pw)) fr += coinPile(px - pw / 2, px + pw / 2, 822, 40 * (ck - 0.4) * 2, px, 0, 16);
+  }
+  m += fr + crowd(hallCrowd(t, o), { t, zoom: cam.zoom ?? 1 });
+  fr = '';
+  // ---------- fg: bunting (k 1.1) + planters / recycle bins (k 1.3)
+  let fg = '', fg2 = '';
+  if (o.fg !== false) {
+    const [bx0, bx1] = viewRect(cam, 1.1, 300);
+    let d1 = '', d2 = '', d3 = '', st = '';
+    for (const [a, b] of [[-2600, -600], [700, 2700], [3500, 5500]]) {
+      if (b < bx0 || a > bx1) continue;
+      st += `M${a} 126Q${(a + b) / 2} 210 ${b} 126`;
+      const n = Math.round((b - a) / 70);
+      for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, x = a + (b - a) * u, y = 126 + 84 * 4 * u * (1 - u) * 0.98, sw = Math.sin(t * 2 + i) * 3; const d = dP([[x - 26, y], [x + 26, y], [x + sw, y + 56]]); if (i % 3 === 0) d1 += d; else if (i % 3 === 1) d2 += d; else d3 += d; }
+    }
+    fg += P(st, ln(4, LINE)) + P(d1, ol(TEAL, 3)) + P(d2, ol(TANG, 3)) + P(d3, ol('#FFC93C', 3));
+    const [px0, px1] = viewRect(cam, 1.3, 300);
+    for (const x of [-2100, 2700, 5000]) if (x > px0 - 200 && x < px1 + 200) fg2 += G(R(-70, -150, 140, 150, 14, ol('#3F7AD8', 6)) + R(-60, -170, 120, 26, 8, ol('#2E5EB0', 5)) + P('M-20 -100 l14 -20 l14 20 M-6 -120 v36', ln(6, '#FFFFFF')), tr(x, 1330, 1.6));
+    for (const x of [-700, 3900]) if (x > px0 - 200 && x < px1 + 200) fg2 += G(P('M-70 0 L-56 -120 H56 L70 0 Z', ol(CORAL, 6)) + bush(0, -110, 0.9), tr(x, 1330, 1.6));
+  }
+  return layersOf({
+    bg: layer(bg, cam, 0.5), mid: layer(m, cam, 1), front: layer(fr, cam, 1), fg: layer(fg, cam, 1.1) + layer(fg2, cam, 1.3), light: '',
+    order: ['bg', 'mid', 'front', 'fg', 'light'],
+  });
+}
+const schoolHall = makeCamSet(schoolHallLayers, ['bg', 'mid', '@back', 'front', '@after', 'fg', 'light']);
+schoolHall.crowdAt = (t, o = {}) => hallCrowd(t, o);
+
+// ================================================================= 5. CAFETERIA — the COMET CAFÉ (room set)
+// view 'wide' (default): butter-yellow walls over mint tiles, three tall windows (bg k .6 = the courtyard), the COMET CAFÉ
+// mural, a ceiling of tiles with three PIZZA HATCHES (pizzas drop from SPOTS.cafeteria.ceiling.hatches) and orange dome
+// lamps, the lunch line on the right (counter with pizza / tacos / salad / jello, TODAY: PIZZA DAY board, register).
+// Three long teal tables back -> front: A (top 640, s .34) · B (top 770, s .42) · C (top 900, s .5: the hero + Mia,
+// SPOTS.cafeteria.hero / mia), the near bench of C (Chase sits OPPOSITE on it, back to us: SPOTS.cafeteria.chaseOpp).
+// Order: bg · mid (room + table A crowd) · [between[0]: table-A people] · frontRows[0] (table A) · [between[1]: table-B
+//   people, aisle] · frontRows[1] (table B) · [between[2]: hero + Mia + table-C people] · frontRows[2] (table C) ·
+//   [between[3]: Chase opposite] · frontRows[3] (near bench) · [after: front line] · fg · light (spotlight).
+// view 'trade': a small table between the hero (left stool, faces right) and Chase (right stool, faces left), the card
+//   spot on the table, the trade-window spot above it, the cafeteria crowd behind (stands + chants W! W! W!).
+//   Order: bg · mid (room + crowd) · [between[0]: Mia / people behind] · frontRows[0] (stools) · [between[1]: hero + Chase]
+//   · frontRows[1] (the table) · [after] · light (spotlight).
+// o: { view, crowd 0..1 (default .8), stand 0..1 (the seated crowd stands up), chant 0..1 (arms pump, O mouths — "W! W! W!"),
+//      spotlight 0..1 (room dims, a cone on the hero's table), pizza 0..1 (pizza-party mess), hatches 0..1 (ceiling hatches
+//      open), menu ('PIZZA DAY!'), clock ('12:15'), trays (default true) }
+const CF = { floor: 700, A: { top: 640, s: 0.34, x0: -900, x1: 1260 }, B: { top: 770, s: 0.42, x0: -900, x1: 1340 }, C: { top: 910, s: 0.5, x0: -700, x1: 1460 } };
+const cfScale = (y) => r3(0.5 * (y - 420) / (1060 - 420));
+// feet y for a character seated behind a table (front view, pose bodyY 150): feet = top + 100 s/.5
+const seatFeet = (top, s) => Math.round(top + 100 * s / 0.5);
+const standFeet = (top, s) => Math.round(top + 150 * s / 0.5);
+// cheap crowd behind a table: seated feet (no bend) / standing feet
+const crowdSeat = (top, s) => Math.round(top + 185 * s / 0.5), crowdStand = (top, s) => Math.round(top + 115 * s / 0.5);
+function cafTable(x0, x1, top, s, o = {}) {
+  const k = s / 0.5, th = 22 * k, ap = o.panel ?? 205 * k;
+  let d = R(x0 + 10, top + th, x1 - x0 - 20, ap, 0, ol(TEAL_D, 5)) + R(x0 + 10, top + th, x1 - x0 - 20, 16 * k, 0, { fill: '#000', opacity: 0.18 }) + R(x0 + 10, top + th + ap - 26 * k, x1 - x0 - 20, 26 * k, 0, ol(TANG, 4));
+  d += R(x0, top, x1 - x0, th, 6 * k, ol(TEAL, 5)) + R(x0 + 6, top + 3, x1 - x0 - 12, 5 * k, 3, { fill: '#FFFFFF', opacity: 0.35 });
+  for (let x = x0 + 260 * k; x < x1 - 100; x += 520 * k) d += G(comet(0, 0, 0.42 * k, -10), tr(x, top + th + ap * 0.42));
+  return d;
+}
+function trayAt(x, y, s, items, t) {
+  const k = s / 0.5;
+  let o = R(-70, -16, 140, 26, 6, ol('#F4A3B8', 4));
+  for (const [i, it] of items.entries()) {
+    const ix = -40 + i * 40;
+    if (it === 'pizza') o += P(`M${ix - 18} -10 L${ix + 18} -10 L${ix} -46 Z`, ol('#FFD45A', 3)) + P(`M${ix - 18} -10 L${ix + 18} -10`, ln(6, '#E0A060')) + CI(ix - 4, -24, 4, { fill: '#E8443C' }) + CI(ix + 5, -18, 3.5, { fill: '#E8443C' });
+    else if (it === 'milk') o += R(ix - 10, -40, 20, 30, 2, ol('#FFFFFF', 3)) + P(`M${ix - 10} -40 L${ix} -50 L${ix + 10} -40`, ol('#5AA8F0', 2.5));
+    else if (it === 'apple') o += CI(ix, -24, 12, ol('#E8443C', 3)) + P(`M${ix} -36 v-8`, ln(3, '#6A4A2A'));
+    else if (it === 'jello') o += P(`M${ix - 14} -10 L${ix - 10} -36 L${ix + 10} -36 L${ix + 14} -10 Z`, ol('#3BD16F', 3)) + P(`M${ix - 8} -30 h8`, ln(3, '#FFFFFF', 0.6));
+  }
+  return G(o, tr(x, y, k));
+}
+function pizzaBox(x, y, s, open = true, rot = 0) {
+  const k = s / 0.5;
+  let o = R(-80, -24, 160, 24, 4, ol('#F2E6CC', 4)) + TF('PIZZA', 0, -6, 16, '#E8333C');
+  if (open) o += P('M-80 -24 L-70 -110 L70 -110 L80 -24 Z', ol('#F2E6CC', 4)) + P('M-60 -30 L60 -30 L50 -96 L-50 -96 Z', { fill: '#FFD45A', stroke: '#E0A060', 'stroke-width': 6 }) + P(dC(-24, -56, 8) + dC(16, -70, 8) + dC(30, -46, 7) + dC(-10, -82, 7), { fill: '#E8443C' });
+  return G(o, tr(x, y, k, rot));
+}
+function cafCrowd(t, o) {
+  const k = b01(o.crowd, 0.8), st = b01(o.stand), view = o.view || 'wide';
+  if (k <= 0) return { A: [], B: [], C: [], wall: [] };
+  const mk = (row, gaps, seed, dx) => crowdRow(row.x0 + 60, row.x1 - 60, 0, row.s, { seed, density: k, dx, gaps, jit: 0, backs: 0 }).map((p) => ({ ...p, y: Math.round(lerp(crowdSeat(row.top, row.s), crowdStand(row.top, row.s), st)) }));
+  if (view === 'trade') return { A: [], B: [], C: [], wall: [] };
+  const A = mk(CF.A, [[1180, 1300]], 3, 250), B = mk(CF.B, [[540, 780]], 5, 270), C = mk(CF.C, [[520, 1120]], 7, 300);
+  const wall = st > 0.3 || b01(o.chant) > 0.3 ? crowdRow(-800, 1300, 712, cfScale(712), { seed: 9, density: k * Math.max(st, b01(o.chant)), dx: 280, jit: 10, backs: 0 }) : [];
+  return { A, B, C, wall };
+}
+function cafRoom(t, o, pc) {
+  const view = o.view || 'wide';
+  let m = '';
+  // wall + wainscot + ceiling
+  m += R(-1700, -1000, 5000, CF.floor + 1000, 0, { fill: '#FFE6A0' }) + R(-1700, 470, 5000, 22, 0, { fill: TEAL }) + R(-1700, 492, 5000, CF.floor - 492, 0, { fill: 'url(#stnTileW)' }) + P(`M-1700 470H3300M-1700 492H3300`, ln(3, LINE, 0.5));
+  m += R(-1700, -1000, 5000, 1112, 0, { fill: 'url(#stnCeil)' }) + R(-1700, 100, 5000, 18, 0, { fill: CORAL }) + P('M-1700 100H3300M-1700 118H3300', ln(3, LINE, 0.6));
+  // pizza hatches in the ceiling
+  const hk = b01(o.hatches ?? o.pizza);
+  for (const hx_ of [400, 1000, 1600]) { m += R(hx_ - 70, 22, 140, 70, 4, ol('#E9E4DA', 4)); if (hk > 0.05) m += R(hx_ - 64, 28, 128, 58 * hk, 2, { fill: '#2A2236' }) + P(`M${hx_ - 70} 22 L${hx_ - 70 - 20 * hk} ${f(22 + 60 * hk)}`, ln(6, '#E9E4DA')); }
+  // windows (courtyard = bg)
+  for (const [a, b] of CF_WIN) {
+    m += R(a - 16, 150, b - a + 32, 316, 10, { fill: 'none', stroke: '#FFFFFF', 'stroke-width': 20 }) + R(a - 26, 140, b - a + 52, 336, 12, ln(5)) + R(a, 160, b - a, 296, 0, ln(4));
+    m += P(`M${(a + b) / 2} 160V456M${a} 300H${b}`, ln(12, '#FFFFFF')) + P(`M${a + 20} 440L${a + 100} 180L${a + 130} 180L${a + 50} 440Z`, { fill: '#FFFFFF', opacity: 0.25 }) + R(a - 30, 456, b - a + 60, 16, 4, ol('#F4F1EA', 4));
+  }
+  // the COMET CAFÉ mural (left)
+  m += R(-820, 150, 860, 300, 18, ol(TEAL, 7)) + R(-800, 170, 820, 260, 12, { fill: '#BFEFEA' }) + comet(-560, 290, 1.4, -18) + T('COMET', -150, 280, 84, '#FFC93C', OUTL(10, NAVY)) + T('CAFÉ', -150, 380, 84, '#FFFFFF', OUTL(10, NAVY));
+  // clock + posters
+  m += wallClock(1250, 230, 54, o.clock || '12:15', t) + poster(['EAT YOUR', 'VEGGIES!'], 1250, 400, { w: 180, h: 110, col: '#CDEBC9', size: 26, rot: -3 });
+  // the lunch line (right)
+  const lx0 = 1420, lx1 = 2900;
+  m += R(lx0, 180, lx1 - lx0, 300, 0, { fill: '#F4F1EA' }) + R(lx0, 180, lx1 - lx0, 300, 0, ln(5)) + R(lx0 + 40, 240, 640, 200, 6, { fill: '#3A3F56' }) + R(lx0 + 40, 240, 640, 200, 6, ln(5));
+  m += P(`M${lx0 + 100} 300 h80 v40 h-80 Z M${lx0 + 260} 290 h60 v60 h-60 Z M${lx0 + 420} 310 h120 v30 h-120 Z`, { fill: '#8A93A6' }) + CI(lx0 + 600, 290, 26, ol('#C9D1DC', 3)) + P(`M${lx0 + 220} 260 q10 -30 0 -50 M${lx0 + 240} 260 q10 -30 0 -50`, ln(5, '#FFFFFF', 0.5 + 0.3 * Math.sin(t * 3)));
+  m += R(lx0 + 760, 200, 640, 250, 12, ol('#2E3A2E', 7)) + R(lx0 + 776, 216, 608, 218, 6, { fill: '#3A4A3A' }) + T('TODAY:', lx0 + 1080, 270, 40, '#FFFFFF') + T(o.menu || 'PIZZA DAY!', lx0 + 1080, 340, 64, '#FFC93C') + TF('TACOS · SALAD · JELLO', lx0 + 1080, 400, 28, '#BFEFEA');
+  // counter + sneeze guard + food pans
+  m += R(lx0 - 20, 560, lx1 - lx0 + 40, 30, 4, ol('#D8DDE6', 5)) + R(lx0, 590, lx1 - lx0, 120, 0, ol('#B8C0CC', 5)) + P(Array.from({ length: Math.round((lx1 - lx0) / 120) }, (_, i) => `M${lx0 + 60 + i * 120} 600V700`).join(''), ln(3, '#9AA3B5'));
+  const foods = [['#FFD45A', 'pizza'], ['#E9B36A', 'tacos'], ['#7ACB5A', 'salad'], ['#3BD16F', 'jello'], ['#FFD45A', 'pizza']];
+  foods.forEach(([c, kind], i) => {
+    const fx = lx0 + 110 + i * 260;
+    m += R(fx - 100, 532, 200, 34, 4, ol('#C9D1DC', 4));
+    if (kind === 'pizza') m += P(dP([[fx - 90, 540], [fx + 90, 540], [fx + 80, 524], [fx - 80, 524]]), ol('#FFD45A', 3)) + P(dC(fx - 40, 532, 7) + dC(fx + 10, 530, 7) + dC(fx + 50, 534, 6), { fill: '#E8443C' });
+    else if (kind === 'tacos') m += P(Array.from({ length: 4 }, (_, k) => `M${fx - 80 + k * 44} 540 a20 18 0 0 1 40 0 Z`).join(''), ol('#E9B36A', 3));
+    else if (kind === 'salad') m += P(Array.from({ length: 6 }, (_, k) => dC(fx - 70 + k * 28, 532, 14)).join(''), ol('#7ACB5A', 3));
+    else m += P(Array.from({ length: 5 }, (_, k) => dR(fx - 80 + k * 34, 514, 26, 24)).join(''), ol('#3BD16F', 3));
+  });
+  m += R(lx0 - 10, 440, lx1 - lx0 + 20, 12, 4, ol('#D8DDE6', 4)) + R(lx0, 452, lx1 - lx0, 80, 0, { fill: '#DFF4FF', opacity: 0.35 }) + P(`M${lx0} 532H${lx1}`, ln(4, '#FFFFFF', 0.7));
+  m += G(R(-60, -120, 120, 80, 8, ol('#3A3F56', 5)) + R(-48, -108, 96, 34, 4, { fill: '#3BD16F' }) + TF('$2.00', 0, -84, 22, '#0E241A') + R(-70, -40, 140, 40, 6, ol('#8A93A6', 4)), tr(2760, 560));
+  // trays stack + floor
+  m += R(lx0 - 120, 470, 90, 120, 6, ol('#8A93A6', 4)) + P(Array.from({ length: 8 }, (_, i) => `M${lx0 - 116} ${480 + i * 12}h82`).join(''), ln(5, '#F4A3B8'));
+  m += R(-1700, CF.floor, 5000, 1400, 0, { fill: 'url(#stnCafFloor)' }) + R(-1700, CF.floor, 5000, 30, 0, { fill: '#000', opacity: 0.08 }) + P(`M-1700 ${CF.floor}H3300`, ln(4, LINE, 0.6));
+  for (const x of [300, 900, 1500, 2100]) m += E(x, 860, 220, 22, { fill: '#FFFFFF', opacity: 0.35 });
+  // hanging dome lamps
+  let lamps = '';
+  for (const x of [300, 900, 1500, 2100]) lamps += P(`M${x} 118V170`, ln(4, '#5A5470')) + P(`M${x - 60} 214 Q${x - 56} 166 ${x} 164 Q${x + 56} 166 ${x + 60} 214 Z`, ol(TANG, 5)) + E(x, 214, 40, 8, { fill: '#FFF6C8' });
+  m += lamps;
+  if (b01(o.pizza) > 0.3) m += P('M300 214 q-6 40 4 70 M310 214 q4 50 -2 90 M900 214 q8 36 0 64 M1500 214 q-4 46 6 80', ln(5, '#FFE47A')) + P('M1820 180 l40 -24 l14 34 Z', ol('#FFD45A', 3)) + P(dC(150, 360, 22) + dC(1680, 320, 18) + dC(-300, 520, 16), { fill: '#E8443C', opacity: 0.75 });
+  return m;
+}
+const CF_WIN = [[160, 440], [520, 800], [880, 1160]];
+function cafeteriaLayers(t, o) {
+  const pc = painter('day'), view = o.view || 'wide', chant = b01(o.chant), pz = b01(o.pizza), spot = b01(o.spotlight);
+  // bg: the courtyard through the windows (k .6)
+  let bg = skyBands('day', -200, 500, 8) + R(-600, 360, 2600, 600, 0, { fill: '#86CC7E' }) + R(-600, 350, 2600, 14, 0, { fill: '#6FBA68' });
+  for (const [x, s] of [[200, 0.55], [700, 0.7], [1150, 0.5]]) bg += tree(x, 380, s);
+  for (const [cx, cy, cs] of [[300, 120, 0.6], [1100, 90, 0.5]]) bg += cloud(md(cx + t * 7 + 600, 2400) - 600, cy, cs);
+  const room = cafRoom(t, o, pc);
+  const cr = cafCrowd(t, o);
+  const cOpt = { t, cheer: chant, dim: spot * 0.5, dimCol: '#4A4060' };
+  if (view === 'trade') {
+    // the room seen closer behind the trade table (scaled), crowd rows standing
+    let m = G(room, 'translate(-210 -40) scale(1.22)');
+    m += G(cafTable(-900, 1260, CF.A.top, CF.A.s, { panel: 60 }), 'translate(-210 -40) scale(1.22)');
+    const k = b01(o.crowd, 0.8), st = Math.max(b01(o.stand), chant);
+    const rows = [
+      crowdRow(-400, 2300, lerp(760, 720, st), cfScale(740) * 1.1, { seed: 21, density: k, dx: 250, jit: 8, backs: 0 }),
+      crowdRow(-400, 2300, lerp(850, 800, st), cfScale(830) * 1.12, { seed: 23, density: k, dx: 280, jit: 8, backs: 0, gaps: [[760, 1160]] }),
+    ];
+    m += crowd(rows[0], cOpt) + cafTable(-900, 2900, 770, 0.46, { panel: 120 });
+    m += crowd(rows[1], cOpt);
+    if (pz > 0.01) m += pizzaBox(300, 830, 0.42, true, -4) + pizzaBox(1650, 836, 0.42, true, 6);
+    // the trade table + stools
+    const stoolL = R(TR.hero.x - 70, TR.seat, 140, 22, 10, ol(TANG, 5)) + R(TR.hero.x - 12, TR.seat + 22, 24, TR.floor - TR.seat - 26, 4, ol('#8A93A6', 4)) + E(TR.hero.x, TR.floor - 4, 60, 12, ol('#8A93A6', 4));
+    const stoolR = R(TR.chase.x - 70, TR.seat, 140, 22, 10, ol(TANG, 5)) + R(TR.chase.x - 12, TR.seat + 22, 24, TR.floor - TR.seat - 26, 4, ol('#8A93A6', 4)) + E(TR.chase.x, TR.floor - 4, 60, 12, ol('#8A93A6', 4));
+    const floorShade = E(960, TR.floor + 6, 620, 40, { fill: '#000', opacity: 0.12 });
+    let table = P(dP([[TR.x0 + 40, TR.top - 34], [TR.x1 - 40, TR.top - 34], [TR.x1, TR.top], [TR.x0, TR.top]]), ol(TEAL, 6)) + P(dP([[TR.x0 + 60, TR.top - 30], [TR.x1 - 60, TR.top - 30], [TR.x1 - 40, TR.top - 22], [TR.x0 + 40, TR.top - 22]]), { fill: '#FFFFFF', opacity: 0.3 });
+    table += R(TR.x0, TR.top, TR.x1 - TR.x0, 22, 4, ol(TEAL_D, 5)) + R(TR.x0 + 20, TR.top + 22, TR.x1 - TR.x0 - 40, 56, 0, ol(TANG, 5)) + G(comet(0, 0, 0.5, -10), tr(960, TR.top + 50));
+    table += R(TR.x0 + 30, TR.top + 78, 26, TR.floor - TR.top - 82, 4, ol('#8A93A6', 4)) + R(TR.x1 - 56, TR.top + 78, 26, TR.floor - TR.top - 82, 4, ol('#8A93A6', 4));
+    if (b01(o.trays ?? 1) > 0.5) table += trayAt(TR.x0 + 110, TR.top - 14, 0.42, ['pizza', 'milk'], t) + trayAt(TR.x1 - 110, TR.top - 14, 0.42, ['apple', 'jello'], t);
+    let light = '';
+    if (spot > 0.01) light = spotlightOverlay(960, 700, 560, 380, spot) + P(`M860 -100 L1060 -100 L${1300} ${TR.floor} L${620} ${TR.floor} Z`, { fill: '#FFF6C8', opacity: op(0.14 * spot) });
+    return { bg, mid: m + floorShade, frontRows: [stoolL + stoolR, table], fg: '', light };
+  }
+  // ---------- WIDE
+  let m = room;
+  m += crowd(cr.wall, cOpt);
+  if (pz > 0.01) m += pizzaBox(1700, 760, 0.42, true, -6) + pizzaBox(-260, 690, 0.36, false) + pizzaBox(-230, 666, 0.36, false);
+  // table A
+  let fA = cafTable(CF.A.x0, CF.A.x1, CF.A.top, CF.A.s);
+  if (pz > 0.01) fA += pizzaBox(-400, CF.A.top + 4, CF.A.s, true, 4) + pizzaBox(700, CF.A.top + 4, CF.A.s, true, -3);
+  let fB = cafTable(CF.B.x0, CF.B.x1, CF.B.top, CF.B.s);
+  if (b01(o.trays ?? 1) > 0.5) for (const x of [-700, -300, 100, 940, 1180]) fB += trayAt(x, CF.B.top + 6, CF.B.s, ['pizza', 'milk'], t);
+  if (pz > 0.01) fB += pizzaBox(-500, CF.B.top + 6, CF.B.s, true, -5) + pizzaBox(300, CF.B.top + 6, CF.B.s, true, 3);
+  let fC = cafTable(CF.C.x0, CF.C.x1, CF.C.top, CF.C.s);
+  if (b01(o.trays ?? 1) > 0.5) fC += trayAt(CF_SP.hero.x, CF.C.top + 8, 0.5, ['pizza', 'milk', 'apple'], t) + trayAt(CF_SP.mia.x + 20, CF.C.top + 8, 0.5, ['jello', 'milk'], t) + trayAt(-300, CF.C.top + 8, 0.5, ['pizza', 'jello'], t) + trayAt(1300, CF.C.top + 8, 0.5, ['pizza', 'milk'], t);
+  if (pz > 0.01) fC += pizzaBox(-560, CF.C.top + 8, 0.5, true, -4) + pizzaBox(1180, CF.C.top + 8, 0.5, false, 2);
+  // near bench of table C (Chase sits on it, back to us)
+  const nb = R(-760, CF_SP.bench.y, 2300, 34, 10, ol(TANG, 6)) + R(-740, CF_SP.bench.y + 34, 2260, 20, 0, ol(TANG_D, 5)) + P(`M-600 ${CF_SP.bench.y + 54}V1200M300 ${CF_SP.bench.y + 54}V1200M1300 ${CF_SP.bench.y + 54}V1200`, ln(16, '#8A93A6'));
+  let light = '';
+  if (spot > 0.01) light = spotlightOverlay(CF_SP.spot.x, CF_SP.spot.y, 520, 360, spot) + P(`M${CF_SP.spot.x - 90} -100 L${CF_SP.spot.x + 90} -100 L${CF_SP.spot.x + 420} 1100 L${CF_SP.spot.x - 420} 1100 Z`, { fill: '#FFF6C8', opacity: op(0.12 * spot) });
+  return {
+    bg, mid: m + crowd(cr.A, cOpt),
+    frontRows: [fA + crowd(cr.B, cOpt), fB + crowd(cr.C, cOpt), fC, nb],
+    fg: '', light,
+  };
+}
+// dim everything except an elliptical pool (even-odd ring stack, no masks); centre (x, y), radii rx, ry, k 0..1
+function spotlightOverlay(x, y, rx, ry, k, col = '#140E28') {
+  const big = 'M-3000 -2000H5000V3000H-3000Z';
+  let o = '';
+  [[1.3, 0.42], [1.14, 0.12], [1, 0.1]].forEach(([sc, a]) => { o += P(big + dE(x, y, rx * sc, ry * sc), { fill: col, 'fill-rule': 'evenodd', opacity: op(a * k) }); });
+  return o;
+}
+const cafeteria = makeSet(cafeteriaLayers);
+const TR = { floor: 990, seat: 944, top: 866, x0: 670, x1: 1250, hero: { x: 610 }, chase: { x: 1310 } };
+const CF_SP = {
+  hero: { x: 700, y: seatFeet(CF.C.top, 0.5), s: 0.5 }, mia: { x: 940, y: seatFeet(CF.C.top, 0.5), s: 0.5 },
+  bench: { y: 1010 }, spot: { x: 820, y: 760 },
+};
+
+// ================================================================= 6. CHASE'S HOUSE — the garage "base" (room set)
+// Chase's garage turned base: dark slate walls with purple/green LED strips, a spray-painted CHASE'S BASE · KEEP OUT banner,
+// a pink neon W, a pegboard with his hook-backpack + flashlight, three shelves of STOLEN · W slots (SPOTS.chaseHouse.shelf —
+// put stolen brainrots there), the CARRIER CAGE on the floor (SPOTS.chaseHouse.cage: creatures go INSIDE, i.e. in
+// between[0]; the bars are frontRows[0]; Scatolino slips between bars ~26 px apart), a gaming desk with BRAINROT BASE on the
+// monitor, a skateboard, and the WINDOW (x 1300…1720, y 200…520) looking out to the chaotic town (bg, k .6).
+// Order: bg (the town through the window) · mid (garage, shelves, desk) · [between[0]: inside the cage] · frontRows[0] (cage
+//   bars + door) · [after: Chase, creatures on the floor] · fg (toolbox + cables, k 1) · light (LED + monitor glow).
+// o: { time 'night' (default: chaotic town, dragon silhouette, gold rivers, parmesan snow) | 'day' (calm), escaped (cage
+//      empty corner + cardboard prints to the window, window ajar), chaos 0..1 (outside, default 1 at night), lights 0..1 }
+const CH = { floor: 790, win: [1300, 200, 420, 320], cage: { x0: 700, x1: 1120, top: 560, bot: 800 } };
+function chaseLayers(t, o) {
+  const night = (o.time || 'night') !== 'day', esc_ = !!o.escaped, chaos = b01(o.chaos, night ? 1 : 0);
+  const pc = painter('day');
+  // ---------- bg: the town through the window (k .6)
+  const [wx, wy, ww, wh] = CH.win;
+  let bg = skyBands(night ? 'night' : 'day', -200, 620, 10);
+  if (night) {
+    bg += stars(t, 40, 1000, 2000, -100, 400, 9) + moon(1640, 210, 46);
+    // dragon silhouette drifting across + parmesan snow
+    const dx = md(t * 40, 900) + 1150;
+    bg += P(`M${dx} 260 q60 -50 120 -10 q50 -40 110 0 q-30 10 -60 30 q50 10 90 50 q-70 -10 -110 -30 q-40 30 -110 10 q30 -20 30 -30 q-50 -10 -70 -20 Z`, { fill: '#141A38', opacity: 0.85 });
+  } else bg += sunDisc(1600, 200, 40, t);
+  let town = '';
+  for (let i = 0; i < 9; i++) { const x = 1180 + i * 70, h = 60 + 90 * hash(i * 2.3); town += dR(x, 520 - h, 60, h + 200); }
+  bg += P(town, { fill: night ? '#22306A' : '#A9C3E8' });
+  if (night) { let wl = ''; for (let i = 0; i < 60; i++) { const x = 1190 + hash(i * 1.7) * 620, y = 400 + hash(i * 3.1) * 110; if (Math.sin(t * 2 + i) > -0.4) wl += dR(x, y, 7, 9); } bg += P(wl, { fill: '#FFD36E' }); }
+  bg += R(1100, 520, 900, 400, 0, { fill: night ? '#2A3A6A' : '#7CC86C' });
+  if (chaos > 0.01) {
+    bg += P('M1100 560 Q1300 540 1500 566 T1900 556 V610 Q1700 600 1500 616 T1100 606 Z', { fill: '#FFBE2E', opacity: op(chaos) }) + P('M1140 580h60M1320 590h50M1560 584h70', ln(4, '#FFF0A8', 0.8 * chaos));
+    if (night) { let d = ''; for (let i = 0; i < 26; i++) { const x = 1200 + hash(i * 1.3) * 600, y = md(hash(i * 7.7) * 500 + t * 60, 500) + 120; d += dC(x, y, 3); } bg += P(d, { fill: '#FFF6D6', opacity: op(chaos) }); }
+    bg += glow(1500, 300, 90, 90, '#FFE47A', 0.8 * chaos * (Math.sin(t * 2.4) > 0 ? 1 : 0.4));
+  }
+  // ---------- mid: the garage
+  let m = '';
+  m += P(`M-1400 -1000H3200V${CH.floor}H-1400Z M${wx} ${wy}V${wy + wh}H${wx + ww}V${wy}Z`, { fill: '#3E4A6E', 'fill-rule': 'evenodd' }) + R(-1400, -1000, 4600, 1100, 0, { fill: '#323C5C' }) + P('M-1400 100H3200', ln(5, LINE, 0.5));
+  m += P('M-1400 40H3200M-1400 70H3200', ln(10, '#2A3250')) + R(560, 20, 200, 50, 6, ol('#5A6488', 4)) + CI(660, 76, 6, { fill: '#FF4A4A' }) + P('M1100 0V60', ln(3, '#1A1E2A')) + CI(1100, 78, 20, ol(night ? '#FFF3B0' : '#F4F1EA', 4));
+  // LED strips (purple + green)
+  m += R(-1400, 96, 4600, 10, 0, { fill: '#B06BFF' }) + R(-1400, 106, 4600, 6, 0, { fill: '#5AFFB0', opacity: 0.8 });
+  // window (frame + town + optional ajar)
+  m += P(`M${wx - 18} ${wy - 18}h${ww + 36}v${wh + 36}h${-ww - 36}Z M${wx} ${wy}v${wh}h${ww}v${-wh}Z`, { fill: '#E9E4DA', 'fill-rule': 'evenodd', stroke: LINE, 'stroke-width': 6, 'stroke-linejoin': 'round' }) + P(`M${wx + ww / 2} ${wy}V${wy + wh}M${wx} ${wy + wh / 2}H${wx + ww}`, ln(10, '#E9E4DA')) + R(wx - 30, wy + wh + 14, ww + 60, 18, 4, ol('#D8D2C6', 4));
+  if (esc_) m += P(`M${wx + ww / 2} ${wy}L${wx + ww / 2 + 70} ${wy + 20}V${wy + wh / 2 + 10}L${wx + ww / 2} ${wy + wh / 2}Z`, ol('#E9E4DA', 4)) + P(`M${wx + ww / 2 + 70} ${wy + 20}V${wy + wh / 2 + 10}`, ln(4, '#BFE6FF'));
+  // curtain (half)
+  m += P(`M${wx - 30} ${wy - 30} H${wx + 70} Q${wx + 60 + Math.sin(t * 2) * (esc_ ? 12 : 3)} ${wy + 160} ${wx + 80} ${wy + wh + 10} H${wx - 30} Z`, ol('#5A3E9A', 5));
+  // banner + neon W + rank poster
+  m += P('M60 140 L860 120 L870 250 L70 262 Z', ol('#F4F1EA', 5)) + T("CHASE'S BASE", 460, 210, 70, '#E8333C', { transform: 'rotate(-1.5 460 200)' }) + TF('KEEP OUT · NO REFUNDS', 460, 246, 26, NAVY, { transform: 'rotate(-1.5 460 240)' });
+  const neon = 0.75 + 0.25 * Math.sin(t * 9) * (hash(Math.floor(t * 4)) < 0.15 ? 1 : 0);
+  m += glow(1050, 210, 110, 90, '#FF5ACF', neon) + T('W', 1050, 250, 120, 'none', { stroke: '#FF5ACF', 'stroke-width': 10 }) + T('W', 1050, 250, 120, 'none', { stroke: '#FFD0F2', 'stroke-width': 3 });
+  m += poster(['RANK #1', 'THIEF', 'ALL SERVERS'], 1910, 330, { w: 200, h: 200, col: '#FFE14D', head: '#E8333C', size: 24, rot: 3 });
+  // shelves with STOLEN · W slots
+  for (const [i, sy] of CH_SHELVES.entries()) {
+    m += R(40, sy, 640, 18, 3, ol('#8A5A3A', 5)) + P(`M70 ${sy + 18} l20 26 M650 ${sy + 18} l-20 26`, ln(8, '#5A5470'));
+    for (let k = 0; k < 4; k++) { const sx = 120 + k * 150; m += R(sx - 54, sy + 24, 108, 28, 5, ol('#FFFFFF', 3)) + TF('STOLEN · W', sx, sy + 44, 15, '#E8333C'); }
+    // some loot already on the shelves
+    if (i === 0) m += trophy('cup', 120, sy, 0.55) + G(R(-30, -40, 60, 40, 4, ol('#E8505B', 3)) + TF('W', 0, -12, 22, '#FFFFFF'), tr(420, sy, 0.9));
+    if (i === 1) m += G(R(-46, -34, 92, 34, 4, ol('#FFFFFF', 3)) + P('M-46 -20 H46', ln(3, '#E8333C')), tr(570, sy)) + CI(270, sy - 22, 22, ol('#FF8A3C', 3));
+    if (i === 2) m += G(R(-40, -50, 80, 50, 6, ol('#3F7AD8', 3)) + TF('LOOT', 0, -18, 18, '#FFFFFF'), tr(420, sy));
+  }
+  // pegboard: hook-backpack + flashlight + rope
+  m += R(1820, 470, 300, 280, 6, ol('#D9A66A', 5)) + R(1832, 482, 276, 256, 0, { fill: 'url(#stnPeg)' });
+  m += P('M1880 520 q-10 60 10 100 q30 20 50 0 q20 -40 0 -100 Z', ol('#2A2A3A', 4)) + P('M1906 512 V470 q30 -20 40 10', ln(6, '#C9D1DC')) + R(1990, 540, 90, 26, 8, ol('#FFC93C', 3)) + P('M2000 620 q40 40 0 80 q-40 40 0 80', ln(7, '#C89A5A'));
+  // gaming desk + monitor (BRAINROT BASE: CHASE)
+  m += R(1380, 620, 400, 24, 4, ol('#3A3D48', 5)) + R(1400, 644, 20, CH.floor - 644, 3, ol('#3A3D48', 4)) + R(1740, 644, 20, CH.floor - 644, 3, ol('#3A3D48', 4));
+  m += R(1450, 520, 260, 96, 8, ol('#1A1E2A', 5)) + R(1460, 528, 240, 80, 4, { fill: night ? '#2A1A4A' : '#3A2A6A' }) + TF('BRAINROT BASE', 1580, 556, 22, '#FFC93C') + TF('CHASE · $40,000/s', 1580, 590, 18, '#FF3D6E') + R(1570, 616, 20, 8, 2, { fill: '#1A1E2A' });
+  m += glow(1580, 570, 200, 90, '#B06BFF', 0.5);
+  // gaming chair
+  m += G(P('M-80 190 L-60 140 L60 140 L80 190 Z', ol('#2A2A3A', 4)) + R(-70, 0, 140, 150, 30, ol('#E8333C', 5)) + R(-40, 20, 80, 100, 16, ol('#2A2A3A', 3)) + R(-60, 130, 120, 24, 8, ol('#C8262E', 4)), tr(1830, 600, 1, 8));
+  // skateboard leaning on the wall
+  m += G(R(-20, -240, 40, 240, 20, ol('#FF8A3C', 4)) + P('M-12 -200 H12 M-12 -40 H12', ln(4, '#2A2A3A')) + CI(-16, -220, 8, ol('#FFFFFF', 3)) + CI(-16, -20, 8, ol('#FFFFFF', 3)), tr(1260, CH.floor, 1, -12));
+  // floor
+  m += R(-1400, CH.floor, 4600, 1200, 0, { fill: 'url(#stnConcrete)' }) + P(`M-1400 ${CH.floor}H3200`, ln(5, LINE, 0.7)) + E(1580, 900, 380, 40, { fill: '#B06BFF', opacity: 0.12 }) + P('M300 930 h300 l-40 30 h-300 Z', { fill: '#2A2A3A', opacity: 0.12 });
+  // the carrier cage: interior (behind creatures)
+  const c = CH.cage;
+  m += E((c.x0 + c.x1) / 2, c.bot + 6, (c.x1 - c.x0) * 0.6, 22, { fill: '#000', opacity: 0.3 });
+  m += R(c.x0, c.top, c.x1 - c.x0, c.bot - c.top, 24, ol('#8A93A6', 7)) + R(c.x0 + 20, c.top + 20, c.x1 - c.x0 - 40, c.bot - c.top - 34, 12, { fill: '#2A2F4A' }) + R(c.x0 + 30, c.bot - 50, c.x1 - c.x0 - 60, 30, 10, { fill: '#5A6488' });
+  m += E(c.x0 + 90, c.bot - 36, 40, 10, ol('#FF8A3C', 3)) + P(`M${c.x1 - 160} ${c.bot - 26} q40 -30 80 0 Z`, ol('#A86BF2', 3));
+  if (esc_) m += R(c.x0 + 40, c.bot - 40, 30, 22, 3, ol('#C8955A', 2.5));
+  // escape prints: tiny cardboard paw prints from the cage to the window wall
+  if (esc_) { let pr = ''; for (let i = 0; i < 7; i++) { const u = i / 6, x = lerp(c.x1 + 20, 1330, u), y = lerp(c.bot + 10, CH.floor + 4, u) + (i % 2 ? 8 : -8); pr += dE(x, y, 10, 5) + dC(x - 8, y - 7, 3) + dC(x + 8, y - 7, 3); } m += P(pr, { fill: '#8A5A2A', opacity: 0.7 }); }
+  // ---------- front row: cage bars + top handle + door frame
+  let bars = '';
+  const nb = Math.floor((c.x1 - c.x0 - 60) / 30);
+  for (let i = 0; i <= nb; i++) bars += dRR(c.x0 + 30 + i * 30 - 4, c.top + 24, 8, c.bot - c.top - 44, 4);
+  let fr = P(bars, ol('#C9D1DC', 3)) + R(c.x0 + 22, c.top + 18, c.x1 - c.x0 - 44, 14, 6, ol('#8A93A6', 4)) + R(c.x0 + 22, c.bot - 32, c.x1 - c.x0 - 44, 14, 6, ol('#8A93A6', 4));
+  fr += P(`M${(c.x0 + c.x1) / 2 - 80} ${c.top} Q${(c.x0 + c.x1) / 2} ${c.top - 70} ${(c.x0 + c.x1) / 2 + 80} ${c.top}`, ln(16, LINE)) + P(`M${(c.x0 + c.x1) / 2 - 80} ${c.top} Q${(c.x0 + c.x1) / 2} ${c.top - 70} ${(c.x0 + c.x1) / 2 + 80} ${c.top}`, ln(9, '#5A6488'));
+  fr += R(c.x1 - 40, (c.top + c.bot) / 2 - 30, 30, 60, 6, ol('#FFC93C', 4)) + G(R(-60, -18, 120, 36, 6, ol('#FFFFFF', 3)) + TF('STOLEN · W', 0, 7, 18, '#E8333C'), tr((c.x0 + c.x1) / 2, c.top - 6, 0.9, -3));
+  // ---------- fg: toolbox + cable
+  const fg = G(R(-110, -90, 220, 90, 8, ol('#E8333C', 6)) + R(-110, -100, 220, 20, 6, ol('#C8262E', 5)) + P('M-40 -100 V-124 H40 V-100', ln(8, '#2A2A3A')), tr(220, 1100, 1.1)) + P('M-200 1040 Q300 980 700 1060 T1500 1030 T2300 1070', ln(12, '#1A1A22'));
+  // ---------- light
+  let li = '';
+  li += P(`M-1400 112H3200V200H-1400Z`, { fill: '#B06BFF', opacity: 0.08 }) + P(`M${wx} ${wy + wh}L${wx + ww} ${wy + wh}L${wx + ww + 200} ${CH.floor + 160}L${wx - 300} ${CH.floor + 160}Z`, { fill: night ? '#7FA0FF' : '#FFF6C8', opacity: 0.1 }) + glow(1100, 90, 120, 90, '#FFF3B0', night ? 0.8 : 0.4);
+  return { bg, mid: m, frontRows: [fr], fg, light: li };
+}
+const CH_SHELVES = [330, 480, 630];
+const chaseHouse = makeSet(chaseLayers);
+
+// ================================================================= 7. NEWS STUDIO — CHANNEL 7 · BRIGHTVALE NEWS (room set)
+// A curved backdrop: the glowing TOWN MAP of Brightvale (streets, the river, City Hall, the school, the power plant, the
+// hero's street ★) on the left, the BREAKING NEWS monitor on the right (SPOTS.newsStudio.screen — your picture goes in via
+// o.screen, clipped), the orange "7" + navy BRIGHTVALE NEWS logo (matches B.newsFrame), studio lights, and the curved news
+// desk in front (frontRows[0]) — the anchor sits behind it (SPOTS.newsStudio.anchor). Leave y > 820 for the kit's
+// lower-third / ticker (drawn on top by the scene).
+// Order: mid · [between[0]: the anchor] · frontRows[0] (desk) · [after] · light.
+// o: { alert 0..1 (map pulses red + brainrot markers, screen border flashes), screen (svg inside the monitor rect),
+//      screenTitle ('BREAKING NEWS'), mapPins (default true) }
+const NS = { screen: { x: 1190, y: 150, w: 640, h: 360 }, anchor: { x: 760, y: 1060, s: 0.75 }, desk: { y: 760 } };
+def(`<clipPath id="stnNewsClip"><rect x="${NS.screen.x}" y="${NS.screen.y}" width="${NS.screen.w}" height="${NS.screen.h}" rx="10"/></clipPath>`);
+function newsLayers(t, o) {
+  const alert = b01(o.alert), pulse = alert * (0.5 + 0.5 * Math.sin(t * 6));
+  let m = R(-900, -900, 3800, 2900, 0, { fill: '#0B1A44' });
+  // curved backdrop panels
+  m += P('M-900 -900 H2800 V820 Q960 700 -900 820 Z', { fill: '#10245C' });
+  for (let i = 0; i < 14; i++) { const x = -800 + i * 260; m += P(`M${x} -900 V${790 - 80 * Math.cos((x - 960) / 1400)}`, ln(3, '#1E3A80')); }
+  // the town map (left)
+  const mx = 90, my = 120, mw = 980, mh = 560;
+  let map = R(mx, my, mw, mh, 22, { fill: '#12306E', stroke: '#7FE3FF', 'stroke-width': 5 }) + R(mx, my, mw, mh, 22, { fill: 'url(#stnMapGrid)' });
+  map += P(`M${mx} ${my + 380} Q${mx + 300} ${my + 300} ${mx + 520} ${my + 360} T${mx + mw} ${my + 300}`, ln(34, '#2A6AD8')) + P(`M${mx} ${my + 380} Q${mx + 300} ${my + 300} ${mx + 520} ${my + 360} T${mx + mw} ${my + 300}`, ln(4, '#7FE3FF', 0.6));
+  let roads = '';
+  for (const yy of [my + 120, my + 230, my + 470]) roads += `M${mx + 20} ${yy}H${mx + mw - 20}`;
+  for (const xx of [mx + 180, mx + 420, mx + 650, mx + 860]) roads += `M${xx} ${my + 20}V${my + mh - 20}`;
+  map += P(roads, ln(14, '#3A5AA8')) + P(roads, ln(3, '#9FD8FF', 0.6));
+  let blocks = '';
+  for (let i = 0; i < 26; i++) { const bx = mx + 40 + hash(i * 2.3) * (mw - 120), by = my + 40 + hash(i * 3.7) * (mh - 100); if (Math.abs(by - (my + 360)) < 40) continue; blocks += dR(bx, by, 40 + 30 * hash(i), 28 + 20 * hash(i * 5)); }
+  map += P(blocks, { fill: '#2A4A94', opacity: 0.9 });
+  // landmarks: city hall dome, school (star), power plant (bolt), the hero's street (house)
+  const pin = (x, y, col, icon) => G(CI(0, 0, 30, ol(col, 4)) + icon, tr(x, y));
+  if (o.mapPins !== false) {
+    map += pin(mx + 420, my + 230, '#7FD6C2', P('M-16 8 H16 V2 Q16 -18 0 -20 Q-16 -18 -16 2 Z', ol('#F4EEDF', 2.5)));
+    map += pin(mx + 650, my + 120, '#FF9A2E', P('M0 -16 L5 -5 L16 -4 L7 3 L10 15 L0 8 L-10 15 L-7 3 L-16 -4 L-5 -5 Z', ol('#FFC93C', 2)));
+    map += pin(mx + 860, my + 470, '#FFC93C', P('M2 -18 L-10 2 H0 L-4 18 L10 -4 H0 Z', ol('#FFF4A0', 2)));
+    map += pin(mx + 180, my + 470, '#FF7A62', P('M-12 14 V-2 L0 -14 L12 -2 V14 Z', ol('#F4D58A', 2.5)));
+    map += TF('CITY HALL', mx + 420, my + 290, 22, '#BFEFFF') + TF('SCHOOL', mx + 650, my + 180, 22, '#BFEFFF') + TF('POWER', mx + 860, my + 530, 22, '#BFEFFF') + TF('JUNIPER LN', mx + 180, my + 530, 22, '#BFEFFF');
+  }
+  if (alert > 0.01) {
+    map += R(mx, my, mw, mh, 22, { fill: '#FF3B4E', opacity: op(0.25 * pulse) });
+    for (const [px, py] of [[mx + 300, my + 170], [mx + 560, my + 420], [mx + 760, my + 260], [mx + 120, my + 300], [mx + 900, my + 120]]) map += CI(px, py, 18 + 26 * pulse, { fill: 'none', stroke: '#FF3B4E', 'stroke-width': 5, opacity: op(1 - pulse * 0.6) }) + CI(px, py, 12, ol('#FF3B4E', 3)) + T('!', px, py + 7, 20, '#FFFFFF');
+  }
+  m += map + TF('BRIGHTVALE', mx + 26, my + 44, 30, '#BFEFFF', { 'text-anchor': 'start', opacity: 0.85 });
+  // the monitor (BREAKING NEWS screen)
+  const S_ = NS.screen;
+  m += R(S_.x - 22, S_.y - 22, S_.w + 44, S_.h + 44, 18, ol('#1A1E2A', 7)) + R(S_.x, S_.y, S_.w, S_.h, 10, { fill: '#123A8A' });
+  if (o.screen) m += G(o.screen, null, { 'clip-path': 'url(#stnNewsClip)' });
+  else m += G(R(S_.x, S_.y, S_.w, S_.h, 0, { fill: '#1E50B8' }) + rays7(S_.x + S_.w / 2, S_.y + S_.h / 2, t) + T(o.screenTitle || 'BREAKING NEWS', S_.x + S_.w / 2, S_.y + S_.h / 2 + 26, 76, '#FFFFFF', OUTL(10, '#0E2A6A')), null, { 'clip-path': 'url(#stnNewsClip)' });
+  if (alert > 0.01) m += R(S_.x - 8, S_.y - 8, S_.w + 16, S_.h + 16, 14, { fill: 'none', stroke: '#FF3B4E', 'stroke-width': 10, opacity: op(pulse) });
+  m += R(S_.x + S_.w / 2 - 40, S_.y + S_.h + 22, 80, 70, 0, ol('#2A2F3A', 5));
+  // logo: orange 7 + navy plate
+  m += G(CI(0, 0, 60, ol('#FF9A2E', 6)) + T('7', 0, 26, 78, '#FFFFFF', OUTL(8, LINE)) + R(70, -34, 330, 68, 14, ol('#0E2A6A', 6)) + T('BRIGHTVALE NEWS', 235, 14, 38, '#FFFFFF'), tr(1230, 640));
+  // studio lights (top) + floor
+  let lights = '';
+  for (const x of [200, 620, 1040, 1460, 1880]) lights += R(x - 40, -10, 80, 50, 8, ol('#2A2F3A', 5)) + E(x, 44, 34, 10, { fill: '#FFF6C8' });
+  m += lights + R(-900, 820, 3800, 600, 0, { fill: '#0A1230' }) + E(960, 900, 900, 60, { fill: '#2A4A9A', opacity: 0.35 });
+  // ---------- desk (front)
+  let desk = P(`M-200 ${NS.desk.y + 30} Q960 ${NS.desk.y - 40} 2120 ${NS.desk.y + 30} L2120 ${NS.desk.y + 70} Q960 ${NS.desk.y} -200 ${NS.desk.y + 70} Z`, ol('#DDE6F2', 6));
+  desk += P(`M-200 ${NS.desk.y + 70} Q960 ${NS.desk.y} 2120 ${NS.desk.y + 70} L2120 1400 L-200 1400 Z`, ol('#0E2A6A', 6)) + P(`M-200 ${NS.desk.y + 140} Q960 ${NS.desk.y + 74} 2120 ${NS.desk.y + 140}`, ln(16, '#FF9A2E')) + P(`M-200 ${NS.desk.y + 150} Q960 ${NS.desk.y + 84} 2120 ${NS.desk.y + 150}`, ln(3, LINE, 0.6));
+  desk += G(CI(0, 0, 44, ol('#FF9A2E', 5)) + T('7', 0, 20, 58, '#FFFFFF', OUTL(6, LINE)), tr(960, NS.desk.y + 210)) + R(900, NS.desk.y - 6, 120, 18, 4, ol('#F4F1EA', 3)) + R(1120, NS.desk.y - 30, 40, 36, 6, ol('#FF9A2E', 3)) + P(`M1132 ${NS.desk.y - 30} v-14 h16 v14`, ln(3));
+  const light = P('M560 -100 L960 -100 L1180 900 L360 900 Z', { fill: '#FFF6C8', opacity: 0.06 });
+  return { bg: '', mid: m, frontRows: [desk], fg: '', light };
+}
+function rays7(cx, cy, t) {
+  let o = '';
+  for (let i = 0; i < 16; i++) { const a0 = (i / 16) * TAU + t * 0.3, a1 = a0 + TAU / 32; o += `M${cx} ${cy}L${f(cx + Math.cos(a0) * 900)} ${f(cy + Math.sin(a0) * 900)}L${f(cx + Math.cos(a1) * 900)} ${f(cy + Math.sin(a1) * 900)}Z`; }
+  return P(o, { fill: '#2A64D8' });
+}
+const newsStudio = makeSet(newsLayers);
+
 // ================================================================= anchors + exports
 const STREET_CAMS = {
   wide: { x: 0, y: 0, zoom: 1 },
@@ -1506,7 +2095,7 @@ const STREET_CAMS = {
   corner: camAt(4600, 520, 1),
   pan: [{ x: -1200, y: 0, zoom: 1 }, { x: 2600, y: 0, zoom: 1 }],
 };
-const FLOOR = { street: SL.main, townSquare: 960, skyline: SKY_ROOF.y };
+const FLOOR = { street: SL.main, townSquare: 960, skyline: SKY_ROOF.y, schoolHall: 960, cafeteria: seatFeet(CF.C.top, 0.5), cafeteriaTrade: TR.floor, chaseHouse: 1000, newsStudio: NS.anchor.y };
 const SPOTS = {
   street: {
     scaleAt: stScale,
@@ -1563,6 +2152,64 @@ const SPOTS = {
       pan: [{ x: -1500, y: 0, zoom: 1 }, { x: 1700, y: 0, zoom: 1 }],
     },
   },
+  schoolHall: {
+    scaleAt: hsScale,
+    lines: { back: { y: 850, s: hsScale(850) }, main: { y: 960, s: 0.5 }, front: { y: 1050, s: hsScale(1050) } },
+    walk: { x0: -3000, x1: 5600, y: 960, s: 0.5 },
+    miaLocker: { x: HS.mia + 55, x0: HS.mia, x1: HS.mia + 110, top: HS.lockTop, bot: HS.base - 16, keychains: { x: HS.mia - 40, y: 640 }, mia: { x: HS.mia - 140, y: 860, s: hsScale(860) }, open: { door: { x0: HS.mia - 48, x1: HS.mia } } },
+    walkers: [-1000, -600, 200, 1100, 2500, 2900, 4400].map((x, i) => ({ x, y: i % 2 ? 960 : 880, s: hsScale(i % 2 ? 960 : 880) })),
+    posters: { brainrotClub: { x: 420, y: 290 }, lockYourLocker: { x: 1000, y: 300 }, noTrading: { x: 2640, y: 290 }, scienceFair: { x: 4320, y: 290 } },
+    doors: { science: { x: -1520, y: 812, s: hsScale(812) }, art: { x: -160, y: 812, s: hsScale(812) }, math: { x: 2140, y: 812, s: hsScale(812) }, cafeteria: { x: 3760, y: 812, s: hsScale(812) }, stairs: { x: 5300, y: 812, s: hsScale(812) } },
+    trophy: { x: 1675, y: 400, x0: 1390, x1: 1960 }, fountain: { x: 1230, y: 840, s: hsScale(840) },
+    bench: { x: -2300, y: 800, seats: [-2460, -2300, -2140].map((x) => ({ x, y: 858, s: 0.44 })) },
+    cams: {
+      wide: { x: 0, y: 0, zoom: 1 }, mia: camAt(640, 600, 1.6), locker: camAt(HS.mia + 10, 640, 2.8), keychains: camAt(HS.mia - 10, 650, 3.6),
+      club: camAt(420, 300, 2.2), trophy: camAt(1675, 520, 1.4), cafDoors: camAt(3760, 560, 1.2), long: camAt(900, 560, 0.62), low: camAt(960, 780, 1.3),
+      window: camAt(-2300, 500, 1), pan: [{ x: -1400, y: 0, zoom: 1 }, { x: 2600, y: 0, zoom: 1 }],
+    },
+  },
+  cafeteria: {
+    scaleAt: cfScale,
+    tables: Object.fromEntries(['A', 'B', 'C'].map((k) => [k, { ...CF[k], seatY: seatFeet(CF[k].top, CF[k].s), standY: standFeet(CF[k].top, CF[k].s) }])),
+    seatPose: { bodyY: 150 },                // front-view seated behind a table: feet = seatY with pose bodyY 150
+    hero: { ...CF_SP.hero }, mia: { ...CF_SP.mia },
+    heroStand: { x: CF_SP.hero.x, y: standFeet(CF.C.top, 0.5), s: 0.5 }, miaStand: { x: CF_SP.mia.x, y: standFeet(CF.C.top, 0.5), s: 0.5 },
+    chaseOpp: { x: 470, y: 1150, s: 0.58, view: 'back', pose: { bodyY: 150 } },
+    chaseFar: { x: 1330, y: 712, s: cfScale(712) },
+    rowB: [600, 700].map((x) => ({ x, y: seatFeet(CF.B.top, CF.B.s), s: CF.B.s })),
+    lines: { wall: { y: 712, s: cfScale(712) }, aisle: { y: 840, s: cfScale(840) }, front: { y: 1060, s: 0.5 } },
+    lunchLine: [1500, 1700, 1900, 2100, 2300].map((x) => ({ x, y: 800, s: cfScale(800), view: 'side', flip: true })), register: { x: 2760, y: 520 }, server: { x: 2100, y: 640, s: 0.34 },
+    ceiling: { y: 118, hatches: [400, 1000, 1600].map((x) => ({ x, y: 90 })), dropTo: { y: 900 } },
+    tray: { x: CF_SP.hero.x, y: CF.C.top + 8 }, miaTray: { x: CF_SP.mia.x + 20, y: CF.C.top + 8 }, table: { x: 820, y: CF.C.top },
+    spotlight: { ...CF_SP.spot },
+    trade: {
+      floor: TR.floor, stools: { hero: { x: TR.hero.x, y: TR.seat }, chase: { x: TR.chase.x, y: TR.seat } },
+      hero: { x: TR.hero.x, y: TR.floor, s: 0.52, view: 'side', flip: true, pose: { legL: 90, legR: 90, kneeL: 90, kneeR: 90, bodyY: 150 } },
+      chase: { x: TR.chase.x, y: TR.floor, s: 0.52, view: 'side', pose: { legL: 90, legR: 90, kneeL: 90, kneeR: 90, bodyY: 150 } },
+      mia: { x: 330, y: 960, s: 0.48 }, card: { x: 960, y: TR.top - 20 }, window: { x: 960, y: 360 }, table: { x0: TR.x0, x1: TR.x1, top: TR.top },
+      crowd: { y: 720, s: r3(cfScale(740) * 1.1) },
+    },
+    cams: {
+      wide: { x: 0, y: 0, zoom: 1 }, room: { x: 300, y: -40, zoom: 0.8 }, table: camAt(820, 700, 1.6), hero: camAt(700, 640, 2.2), mia: camAt(940, 640, 2.2),
+      chaseOpp: camAt(820, 760, 1.25), line: camAt(1900, 560, 1.3), ceiling: camAt(1000, 260, 1.2), chaseFar: camAt(1330, 560, 2),
+      trade: { x: 0, y: 0, zoom: 1 }, tradeHero: camAt(620, 640, 1.8), tradeChase: camAt(1300, 640, 1.8), card: camAt(960, 840, 2.6),
+    },
+  },
+  chaseHouse: {
+    floor: CH.floor,
+    cage: { x0: CH.cage.x0, x1: CH.cage.x1, top: CH.cage.top, bot: CH.cage.bot, inside: { x: (CH.cage.x0 + CH.cage.x1) / 2, y: CH.cage.bot - 30, s: 0.26 }, bars: Array.from({ length: Math.floor((CH.cage.x1 - CH.cage.x0 - 60) / 30) + 1 }, (_, i) => CH.cage.x0 + 30 + i * 30), gap: 22, out: { x: CH.cage.x1 + 60, y: CH.floor + 10, s: 0.26 } },
+    shelf: CH_SHELVES.flatMap((sy, r) => [0, 1, 2, 3].map((k) => ({ x: 120 + k * 150, y: sy, s: 0.2, row: r }))),
+    window: { x0: CH.win[0], y0: CH.win[1], w: CH.win[2], h: CH.win[3], cx: CH.win[0] + CH.win[2] / 2, cy: CH.win[1] + CH.win[3] / 2, k: 0.6 },
+    chase: { x: 1000, y: 1000, s: 0.5 }, chaseWindow: { x: 1240, y: 960, s: 0.48, view: 'side', flip: true }, desk: { x: 1580, y: 620 }, monitor: { x: 1580, y: 568 },
+    hookBag: { x: 1900, y: 560 },
+    cams: { wide: { x: 0, y: 0, zoom: 1 }, cage: camAt(910, 660, 2), bars: camAt(980, 680, 3.2), shelves: camAt(360, 480, 1.6), window: camAt(1510, 360, 2.2), chase: camAt(1100, 560, 1.4) },
+  },
+  newsStudio: {
+    anchor: { ...NS.anchor }, screen: { ...NS.screen }, desk: { y: NS.desk.y }, map: { x0: 90, y0: 120, w: 980, h: 560 },
+    pins: { cityHall: { x: 510, y: 350 }, school: { x: 740, y: 240 }, power: { x: 950, y: 590 }, juniper: { x: 270, y: 590 } },
+    lowerThird: { y0: 820 },
+    cams: { wide: { x: 0, y: 0, zoom: 1 }, anchor: camAt(760, 520, 1.5), screen: camAt(1510, 330, 2.4), map: camAt(580, 400, 1.6) },
+  },
   skyline: {
     moon: { ...SKY_MOON, clip: 'stnMoonClip' },
     roof: { x: 640, y: SKY_ROOF.y, s: 0.5, x0: 260, x1: 1100, chimney: { x: SKY_ROOF.chimney, top: SKY_ROOF.y - 276 }, antenna: { x: SKY_ROOF.antenna, top: SKY_ROOF.y - 370 } },
@@ -1575,8 +2222,9 @@ const SPOTS = {
 const DEFS = `<defs>${DEF.join('')}</defs>`;
 
 module.exports = {
-  street, townSquare, skyline, blink, wave,
+  street, townSquare, skyline, schoolHall, cafeteria, chaseHouse, newsStudio, blink, wave,
   FLOOR, SPOTS, DEFS,
   camTf, layer, toScreen, camAt, viewRect, makeSet, makeCamSet, mix, glow, painter,
   crowd, crowdRow, coinBatch, coinFeet, coinPile, riverLip, parmHeaps, tree, bush, cloud, lampPost, car, bin, hydrant, picketFence, petunias, iceVan, moon, stars, house, shopBlock, plazaLamp, powerPlant, fountain, cityHall,
+  comet, keychain, KEYCHAINS, schoolDoor, lockerRun, poster, wallClock, trophy, trayAt, pizzaBox, spotlightOverlay,
 };

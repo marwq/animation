@@ -341,7 +341,9 @@ function creatureFit(key, o = {}) {
 // drawn height (px) of creatureFit(key, { w, h }) — to put counters / tags right above a fitted creature
 function fitHeight(key, w, h) {
   const br = BRmod();
-  if (br && br.fitScale && br.SIZE && br.SIZE[key]) { try { return br.SIZE[key].h * br.fitScale(key, w, h); } catch (e) { /* fall back */ } }
+  if (br && br.fitScale && br.SIZE && br.SIZE[key]) {
+    try { const bb = br.BBOX && br.BBOX[key], hh = bb ? bb[3] - bb[1] : br.SIZE[key].h; return Math.min(h, hh * br.fitScale(key, w, h)); } catch (e) { /* fall back */ }
+  }
   const sz = phSize(key);
   return sz.h * Math.min(w / Math.max(1, sz.w), h / Math.max(1, sz.h));
 }
