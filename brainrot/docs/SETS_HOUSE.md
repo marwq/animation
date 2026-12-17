@@ -299,7 +299,9 @@ YOUR window; draw the belt on `beltPath`) · `trucks` 0..3 (at the curb, k 1) ·
 | `.cams` | establish {zoom 1} · wide {zoom .6} · window {zoom 3, x 173, y −56} · **roof {zoom 3.2, x −58, y −425}** · lulu {zoom 3, x −194, y −52} · street {zoom .8, x 700, y 60} | |
 
 **Camera tips:** the cold open / SC08 roof: `cams.roof` (the skyline + moon behind YOU; the town at k .2 moves a little
-with pans), pull back to `cams.establish` for "technically… my fault"; the belt leaving the window `cams.window` with
+with pans), pull back to `cams.establish` for "technically… my fault". For a CLOSE roof-over-the-town shot (YOU at s .5 on
+the ridge, the whole town below) use btown's `ST.skyline` (`SPOTS.skyline.roof`, docs/SETS_TOWN.md) — same plum roof,
+chimney + antenna; the far #27 facade on the street is `SPOTS.street.heroHouse` there; the belt leaving the window `cams.window` with
 `heroWindow: 'rainbow'`; SC04 deliveries `{zoom .85, x 300}` with `trucks: 3, time: 'day'`; SC08 the coil `{zoom .7, y −40}`
 with `time: 'storm', roofHole: 1, dragonCoil: 1, coins: 1`.
 
