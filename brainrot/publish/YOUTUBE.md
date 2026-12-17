@@ -4,7 +4,7 @@ The video runs **13:31**. Thumbnails: `thumbs/thumb_1…4.jpg` (1280×720, under
 
 ## Title
 
-**Main title, used with thumbnail 1:**
+**Main title, used with thumbnail 2 (the strongest hook):**
 
 > What If Your BRAINROTS Came to Life? 🧠
 
@@ -12,10 +12,11 @@ The video runs **13:31**. Thumbnails: `thumbs/thumb_1…4.jpg` (1280×720, under
 
 | # | Title | Thumbnail |
 |---|---|---|
-| A | What If Your BRAINROTS Came to Life? 🧠 | `thumb_1`: MY BRAINROTS ARE REAL?! (the belt out of the monitor, coins everywhere) |
-| B | My Brainrots Make REAL Money… $1,000,000 a Second 💰 | `thumb_2`: $1,000,000/SEC! (coin avalanche, the SECRET dragon) |
-| C | I Traded My First Brainrot… Huge L 💔 | `thumb_3`: W OR L?! (the trade window, Scatolino looking back) |
-| D | A SECRET Brainrot Took Over My Town 🐉 | `thumb_4`: SECRET BRAINROT!? (spaghetti dragon on City Hall) |
+| A | What If Your BRAINROTS Came to Life? 🧠 | `thumb_2`: $1,000,000 A SECOND! (coin-eyed hero, the SECRET dragon pouring coins) |
+| B | A SECRET Brainrot Took Over My Town 🐉 | `thumb_4`: SECRET BRAINROT?! (the spaghetti dragon on City Hall at night, hero + Scatolino on the roof) |
+| C | I Traded My First Brainrot… Huge L 💔 | `thumb_3`: W OR L?! (the trade window $1/s vs $40,000/s, crying Scatolino) |
+| D | My Brainrots Came Out of My Monitor… 😳 | `thumb_1`: MY BRAINROTS ARE REAL?! (the belt out of the monitor, Scatolino riding out first) |
+
 
 ---
 

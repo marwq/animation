@@ -6,11 +6,9 @@ const path = require('path');
 const fs = require('fs');
 const { execFileSync } = require('child_process');
 const S = require('../rig/svg');
-const F = require('../rig/face');
 const STY = require('../rig/style');
 const C = require('../rig/cast');
 const BR = require('../rig/brainrots');
-const X = require('../rig/extras');
 const B = require('../scenes/brkit');
 const H = require('../scenes/sets_house');
 const ST = require('../scenes/sets_town');
@@ -33,20 +31,15 @@ const DEFS = `<defs>
 <linearGradient id="tY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7A1"/><stop offset="0.45" stop-color="#FFD21F"/><stop offset="1" stop-color="#FF9A12"/></linearGradient>
 <linearGradient id="tG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4FFB0"/><stop offset="0.45" stop-color="#7BEA4F"/><stop offset="1" stop-color="#22B34A"/></linearGradient>
 <linearGradient id="tR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD0D0"/><stop offset="0.45" stop-color="#FF4D5E"/><stop offset="1" stop-color="#C8102E"/></linearGradient>
-<linearGradient id="tP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0F2"/><stop offset="0.45" stop-color="#FF5FA8"/><stop offset="1" stop-color="#D12F86"/></linearGradient>
 <linearGradient id="tRb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4D5E"/><stop offset="0.2" stop-color="#FFB020"/><stop offset="0.4" stop-color="#FFE14D"/><stop offset="0.6" stop-color="#4DE36B"/><stop offset="0.8" stop-color="#3DA9FF"/><stop offset="1" stop-color="#B05CFF"/></linearGradient>
 <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 <radialGradient id="haloWhite" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.4" stop-color="#FFF6C8" stop-opacity="0.55"/><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"/></radialGradient>
 <radialGradient id="haloGold" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF8D0" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFC93C" stop-opacity="0.6"/><stop offset="1" stop-color="#FF9A12" stop-opacity="0"/></radialGradient>
 <radialGradient id="haloPink" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE6F4" stop-opacity="0.9"/><stop offset="0.35" stop-color="#FF5FA8" stop-opacity="0.55"/><stop offset="1" stop-color="#A24BFF" stop-opacity="0"/></radialGradient>
-<radialGradient id="haloCyan" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#DFFFFF" stop-opacity="0.9"/><stop offset="0.35" stop-color="#3BE8FF" stop-opacity="0.5"/><stop offset="1" stop-color="#1188FF" stop-opacity="0"/></radialGradient>
-<radialGradient id="haloRed" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE0E0" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FF4D5E" stop-opacity="0.6"/><stop offset="1" stop-color="#C8102E" stop-opacity="0"/></radialGradient>
-<radialGradient id="haloGreen" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2FFD8" stop-opacity="0.95"/><stop offset="0.35" stop-color="#9BFF5A" stop-opacity="0.6"/><stop offset="1" stop-color="#2BD14A" stop-opacity="0"/></radialGradient>
 <radialGradient id="haloSecret" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2A0E4A" stop-opacity="0.95"/><stop offset="0.55" stop-color="#3A1260" stop-opacity="0.75"/><stop offset="1" stop-color="#3A1260" stop-opacity="0"/></radialGradient>
 <radialGradient id="haloMoon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6D0" stop-opacity="0.85"/><stop offset="0.4" stop-color="#FFE7A0" stop-opacity="0.35"/><stop offset="1" stop-color="#8C7BFF" stop-opacity="0"/></radialGradient>
 <filter id="bgBlur" filterUnits="userSpaceOnUse" x="-40" y="-40" width="${W + 80}" height="${H_ + 80}"><feGaussianBlur stdDeviation="2.6"/></filter>
 <filter id="bgBlur2" filterUnits="userSpaceOnUse" x="-40" y="-40" width="${W + 80}" height="${H_ + 80}"><feGaussianBlur stdDeviation="4.5"/></filter>
-<filter id="bgBlur3" filterUnits="userSpaceOnUse" x="-40" y="-40" width="${W + 80}" height="${H_ + 80}"><feGaussianBlur stdDeviation="7"/></filter>
 <radialGradient id="vigT" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0A0620" stop-opacity="0.55"/></radialGradient>
 <radialGradient id="vigP" cx="0.55" cy="0.45" r="0.8"><stop offset="0.5" stop-color="#1A0630" stop-opacity="0"/><stop offset="1" stop-color="#1A0630" stop-opacity="0.62"/></radialGradient>
 <radialGradient id="vigG" cx="0.5" cy="0.5" r="0.8"><stop offset="0.55" stop-color="#3A1A00" stop-opacity="0"/><stop offset="1" stop-color="#3A1A00" stop-opacity="0.55"/></radialGradient>
@@ -86,7 +79,6 @@ function bigText(lines, x, y, { rot = -3, gap = 0.96, depth = 12 } = {}) {
   return S.g(o, `translate(${f(x)} ${f(y)}) rotate(${f(rot)})`);
 }
 const rim = (inner, id = 'rim') => S.g(inner, null, { filter: `url(#${id})` });
-const sparkles = (pts) => pts.map(([x, y, r, c]) => F.sparkle(x, y, r, c || '#FFFFFF')).join('');
 const halo = (x, y, rx, ry, id, op = 1) => S.ellipse(x, y, rx, ry, { fill: `url(#${id})`, opacity: op });
 const vig = (id = 'vigT') => S.rect(0, 0, W, H_, 0, { fill: `url(#${id})` });
 const blur = (inner, id = 'bgBlur') => S.g(inner, null, { filter: `url(#${id})` });
@@ -111,7 +103,7 @@ function rainbowRays(cx, cy, n, r, op, rot = 0) {
 // a set drawn in its own world, pushed in: world point (wx, wy) lands on screen (sx, sy) at zoom z
 const push = (inner, wx, wy, z, sx, sy) => S.g(inner, `translate(${f(sx - wx * z)} ${f(sy - wy * z)}) scale(${f(z)})`);
 const pushPt = (wx, wy, z, sx, sy, px, py) => ({ x: sx + (px - wx) * z, y: sy + (py - wy) * z });
-// big loose coins for the foreground (sharp, a few blurred ones for depth)
+// loose coins placed by hand: [x, y, r, spin, rot]
 const coins = (list) => list.map(([x, y, r, spin, rot]) => B.coin(x, y, r, spin || 0, rot || 0)).join('');
 
 // a stream of coins pouring out of (x, y) with velocity (vx, vy), gravity g, n coins over `dur` seconds of flight
@@ -150,21 +142,24 @@ function thumb1() {
   o += BR.frigorifero(rex);
   const rm = BR.anchor('frigorifero', rex, 'mouth');
   o += B.coinFountain({ x: rm.x - 30, y: rm.y + 90, t: 2.2, n: 14, power: 620, spread: 0.5, r: 26, floorY: 1150, seed: 9 });
-  o += B.perSec({ x: rm.x - 10, y: rm.y - 250, value: 2500, t: 0, s: 1.05, bob: false, rarity: 'legendary' });
+  const rexTag = B.perSec({ x: rm.x - 10, y: rm.y - 250, value: 2500, t: 0, s: 1.05, bob: false, rarity: 'legendary' });
   // the belt: out of the glass, over the desk, straight at the camera
   const pth = [{ x: ex.x, y: ex.y, w: 1 }, { x: ex.x + 30, y: ex.y + 150, w: 1.2 }, { x: ex.x - 90, y: ex.y + 330, w: 1.7 }, { x: ex.x - 260, y: ex.y + 520, w: 2.4 }, { x: ex.x - 430, y: ex.y + 800, w: 3.4 }];
   const geo = B.beltGeom(pth, 120);
+  // a rainbow glow under the belt (stacked translucent discs: no filter)
+  for (let i = 0; i <= 40; i++) { const q = B.beltPoint(geo, i / 40); o += S.circle(q.x, q.y, 130 * q.w, { fill: i % 2 ? '#FF6FD0' : '#7FE8FF', opacity: 0.07 }); }
   o += B.beltFromScreen({ screenRect: sr, exit: ex, path: pth, t, k: 1, width: 150, mode: 'lucky', glass: 0.9, speed: 0, glow: 1,
     items: [{ key: 'pancakini', u: 0.27, s: 0.5, pose: 'wave' }] });
   // the sock flies out over the desk
   o += BR.calzino({ x: 1640, y: 300, s: 0.85, t, pose: 'fly', face: 'grin', stink: 0.5 });
-  // coins popping out of the screen
-  o += B.coinFountain({ x: ex.x, y: ex.y - 10, t: 1.7, n: 26, power: 1150, spread: 0.75, r: 28, floorY: 1150, seed: 4 });
+  // coins spraying out of the breach (hand-placed: clear of every face and label)
+  o += coins([[1190, 330, 30, 0.4, -14], [1120, 250, 34, 1.2, 10], [1250, 230, 28, 2.2, 0], [1405, 300, 30, 0.9, 16], [1500, 300, 26, 1.6, -8],
+    [1010, 420, 38, 0.2, -20], [940, 300, 30, 2.6, 12], [1560, 380, 34, 0.7, 20], [1690, 470, 30, 1.9, -6], [1180, 470, 26, 1.3, 8], [1330, 150, 24, 0.5, 4]]);
   // Scatolino riding out first, big, on the front of the belt
   const P = B.beltPoint(geo, 0.62);
   o += halo(P.x, P.y - 150, 280, 210, 'haloWhite', 0.85);
   o += rim(BR.scatolino({ x: P.x, y: P.y + 10, s: 2.7, t, pose: 'stand', face: 'joy', turn: -0.25, shadow: false }), 'rimS');
-  o += B.perSec({ x: P.x + 20, y: P.y - 372, value: 1, t: 0, s: 1.3, bob: false });
+  o += rexTag + B.perSec({ x: P.x + 20, y: P.y - 372, value: 1, t: 0, s: 1.3, bob: false });
   // the hero, huge, amazed
   const yp = { x: 400, y: 1660, s: 1.22, armL: 150, armR: 150, headRot: -4, shade: true, shadow: false,
     face: { name: 'amazed', mouth: 'O', eyes: { look: [0.6, 0.1] }, fx: ['sparkles'] } };
@@ -186,7 +181,7 @@ function thumb2() {
   o += rainbowRays(1380, 330, 30, 2300, 0.22, 4);
   o += halo(700, 760, 900, 520, 'haloGold', 0.7);
   o += B.coinRain({ t, density: 0.5, r: 30, seed: 11 });
-  // the SECRET dragon's head comes down through the roof, jaw wide, coins pouring out of it
+  // the SECRET dragon looms over the gold, jaw wide, coins pouring out of it
   const d = { x: 1957, y: 1315, s: 0.54, t: 1, pose: 'sit', face: 'roar', jaw: 1 };
   o += BR.spaghettone(d);
   o += coinStream(1330, 560, -520, 260, 1500, 34, 0.9, 7);
@@ -216,7 +211,7 @@ function bubble(x, y, txt, s = 1, rot = 0, red = false) {
 }
 
 // the trade UI rebuilt from brkit pieces (same look as B.tradeWindow) but with phone-size values and no buttons:
-// grape striped panel, TRADE tab, the W/L meter, YOUR OFFER vs CHASE'S OFFER cards, the swap button. Centre (x, y), 1180 × 620 at s 1.
+// grape striped panel, TRADE tab, the W/L meter, YOUR OFFER vs CHASE'S OFFER cards, the swap button. Centre (x, y), 1180 × 640 at s 1.
 const ol = (fill, w = 6) => ({ fill, stroke: '#151515', 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
 const ln = (w, c = '#151515', op) => ({ fill: 'none', stroke: c, 'stroke-width': f(w), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...(op !== undefined ? { opacity: f(op) } : {}) });
 function tradePanel({ x, y, s = 1, t = 0, meter = 0.86 }) {
@@ -256,18 +251,17 @@ function tradePanel({ x, y, s = 1, t = 0, meter = 0.86 }) {
 function thumb3() {
   const t = 1.2;
   let o = DEFS;
-  o += blur(ST.cafeteria(t, { view: 'trade', crowd: 1, stand: 1, chant: 1, spotlight: 0.4 }), 'bgBlur2');
-  o += S.rect(0, 0, W, H_, 0, { fill: '#1A0830', opacity: 0.3 });
+  o += blur(push(ST.cafeteria(t, { crowd: 1, stand: 1, chant: 1, pizza: 0.6 }), 1000, 560, 1.12, 900, 560), 'bgBlur2');
+  o += S.rect(0, 0, W, H_, 0, { fill: '#1A0830', opacity: 0.14 });
   // the trade window, lit like a stage
   const tw = { x: 1390, y: 500, s: 0.78 };
-  o += rays(tw.x, tw.y, 26, 1800, '#FFE6FF', 0.1, 2);
-  o += halo(tw.x, tw.y, 760, 520, 'haloPink', 0.9);
+  o += rays(tw.x, tw.y, 26, 1800, '#FFF4C8', 0.12, 2);
+  o += halo(tw.x, tw.y, 820, 560, 'haloGold', 0.55);
   o += tradePanel({ ...tw, t });
-  // the cafeteria chants W (two kids in the near row, out of focus)
-  o += blur([[1560, 1690, 0, 0.95, -4], [1830, 1650, 7, 1.0, 5]].map(([x, y, i, sc, r]) => draw.kid(i, { x, y, s: sc, armL: 160, armR: 160, headRot: r, shade: true, shadow: false, face: { name: 'excited', mouth: 'O' } })).join(''), 'bgBlur');
-  [[1040, 200, 'W!!', 1.25, -8], [1800, 170, 'W', 1.5, 6], [1520, 120, 'HUGE W', 1.05, -3], [1890, 900, 'W', 1.3, 10], [1830, 410, 'W TRADE', 0.85, 6]]
+  // the cafeteria chants W
+  [[1040, 200, 'W!!', 1.25, -8], [1800, 170, 'W', 1.5, 6], [1520, 120, 'HUGE W', 1.05, -3], [1840, 1050, 'W', 1.25, 10], [1700, 920, 'W TRADE', 1.0, 5]]
     .forEach(([x, y, tx, sc, r]) => { o += bubble(x, y, tx, sc, r); });
-  o += bubble(1440, 1030, 'L?', 1.3, -6, true);
+  o += bubble(1420, 1040, 'L?', 1.3, -6, true);
   // Scatolino, offered up, looks back at you with tears in his eyes
   const sp = { x: 990, y: 1060, s: 3.4, t: 1, pose: 'stand', face: { name: 'sad', eye: { look: [-0.7, -0.4] }, fx: ['tears'] }, turn: -0.35, ears: 0.7, shadow: false };
   o += halo(sp.x, sp.y - 180, 300, 230, 'haloWhite', 0.75);
@@ -281,7 +275,81 @@ function thumb3() {
   return o;
 }
 
-const ALL = { 1: thumb1, 2: thumb2, 3: thumb3 };
+// ---------------------------------------------------------------- 4: SECRET BRAINROT?! — the spaghetti dragon on City Hall, the town drowning in coins
+// the dragon's 'perch' loops (rig/brainrots.js) with the neck arched over so the head looms forward-left, roaring
+function resampleZ(raw, zz, N) {
+  const cum = [0];
+  for (let i = 1; i < raw.length; i++) cum.push(cum[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]));
+  const tot = cum[cum.length - 1], pts = [], z = [];
+  for (let k = 0; k < N; k++) {
+    const v = (k / (N - 1)) * tot;
+    let j = 0;
+    while (j < cum.length - 2 && cum[j + 1] < v) j++;
+    const u = (v - cum[j]) / ((cum[j + 1] - cum[j]) || 1);
+    pts.push([raw[j][0] + (raw[j + 1][0] - raw[j][0]) * u, raw[j][1] + (raw[j + 1][1] - raw[j][1]) * u]);
+    z.push(zz[j]);
+  }
+  return { pts, z };
+}
+function catmull(pts, n = 8) {
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < n; k++) {
+      const u = k / n, u2 = u * u, u3 = u2 * u;
+      out.push([0, 1].map((c) => 0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * u + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * u2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * u3)));
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+function loomSpine(neck, hang = 900) {
+  const a0 = -Math.PI * 0.55, raw = [], zz = [];
+  for (const p of catmull([...neck, [-80, -760], [640 * Math.cos(a0), -470 + 190 * Math.sin(a0)]])) { raw.push(p); zz.push(1); }
+  for (const [cy, rx, ry, b0, fr] of [[-470, 640, 190, a0, 1], [-200, 860, 230, Math.PI * 0.45, 0.9]]) {
+    for (let i = 1; i <= 36; i++) { const a = b0 + (i / 36) * Math.PI * 2 * fr; raw.push([Math.cos(a) * rx, cy + Math.sin(a) * ry]); zz.push(Math.sin(a) > -0.1 ? 1 : -1); }
+  }
+  raw.push([900, -40]); zz.push(1); raw.push([940, hang * 0.5]); zz.push(1); raw.push([880, hang]); zz.push(1);
+  return resampleZ(raw, zz, 110);
+}
+
+function thumb4() {
+  const t = 1.6;
+  let o = DEFS;
+  const TS = ST.SPOTS.townSquare;
+  const DX = 1530, DY = 560;   // where the dome's perch lands on screen
+  const cam = ST.camAt(TS.dome.perch.x, TS.dome.perch.y, 1.0, DX, DY);
+  const town = ST.townSquare(t, cam, { time: 'night', coins: 1, parmesan: 0.35, crowd: 0.9, look: 'up' });
+  o += blur(town, 'bgBlur');
+  o += S.rect(0, 0, W, H_, 0, { fill: '#0A0A30', opacity: 0.2 });
+  // moonlight + a rainbow SECRET aura behind the dragon
+  o += halo(DX - 150, 300, 760, 560, 'haloMoon', 0.9);
+  o += rainbowRays(DX - 150, 330, 32, 2200, 0.12, 2);
+  // City Hall's dome + clock stay sharp under the dragon
+  const [ox, oy] = ST.toScreen(cam, 0, 0, 1);
+  const hid = S.uid('tHall');
+  const hallD = 'M794 200 Q794 36 960 24 Q1126 36 1126 200 Z M924 -12 H996 V40 H924 Z M806 186 H1114 V310 H806 Z';
+  o += S.clipDef(hid, S.path(hallD, { transform: `translate(${f(ox)} ${f(oy)})` })) + S.g(town, null, { 'clip-path': `url(#${hid})` });
+  // the dragon on the dome, neck arched over the town, roaring at you
+  const sp = loomSpine([[-1660, -1250], [-1200, -1620], [-560, -1900], [0, -1600]]);
+  const d = { x: DX, y: DY + 40, s: 0.28, t: 1, spine: sp.pts, z: sp.z, face: 'roar', headScale: 1.95 };
+  o += BR.spaghettone(d);
+  // the streets: a sea of gold rising between the buildings
+  o += B.coinFlood({ t, rect: [-100, 0, 2120, 1180], level: 880, layers: 3, seed: 7, flow: 60 });
+  o += B.coinRain({ t, density: 0.3, r: 24, seed: 8, rect: [1180, -80, 760, 1000] });
+  // the hero's roof, behind him
+  o += ST.skyline.layers(t, { x: -300, y: 163, zoom: 2.6 }, { time: 'night', coins: 0.6, smoke: false }).mid;
+  // the hero in pajamas, panicking; Scatolino next to him on the roof, shaking
+  const yp = { x: 400, y: 1640, s: 1.2, pajamas: true, armL: 100, armR: 100, bendL: 100, bendR: 100, headRot: -5, shade: true, shadow: false,
+    face: { name: 'scream', mouth: 'scream', eyes: { pupil: 0.4, look: [0.7, -0.3] }, fx: ['sweat', 'sweat2'] } };
+  o += rim(draw.you(yp));
+  o += rim(BR.scatolino({ x: 820, y: 1060, s: 2.2, t: 1, pose: 'stand', face: { name: 'scared', eye: { look: [0.6, -0.8] }, fx: ['sweat'] }, turn: 0.35, ears: 0.6, shadow: false }), 'rimS');
+  o += vig();
+  o += bigText([{ t: 'SECRET', size: 190, fill: 'url(#tRb)', gap: 0.92 }, { t: 'BRAINROT?!', size: 136, fill: 'url(#tW)' }], 430, 200, { rot: -4 });
+  return o;
+}
+
+const ALL = { 1: thumb1, 2: thumb2, 3: thumb3, 4: thumb4 };
 
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
@@ -290,12 +358,13 @@ async function main() {
   for (const k of which) {
     S.resetIds();
     const png = path.join(OUT, `thumb_${k}.png`);
-    fs.writeFileSync(png, await r.render(ALL[k]()));
+    // lossless recompression (Chromium's PNG is ~2.4 MB; this keeps the 1920 master under 2 MB too)
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'png_pipe', '-i', '-', '-compression_level', '100', '-pred', 'mixed', png], { input: await r.render(ALL[k]()) });
     const jpg = path.join(OUT, `thumb_${k}.jpg`);
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '2', jpg]);
-    console.log('wrote', png, jpg, `${(fs.statSync(jpg).size / 1024).toFixed(0)} KB`);
+    console.log('wrote', png, `${(fs.statSync(png).size / 1024).toFixed(0)} KB`, jpg, `${(fs.statSync(jpg).size / 1024).toFixed(0)} KB`);
   }
   await r.close();
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { ALL };
+module.exports = { ALL, STATIC_DEFS };
