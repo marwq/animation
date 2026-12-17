@@ -119,7 +119,9 @@ const { START, END, C, B: BT } = TM;
 
 // close-ups render rig characters without the body-volume filter (perf); the router sets VOL_OFF per shot
 let VOL_OFF = false;
-const actor = (name, t, pose = {}, act) => K.actor(name, t, VOL_OFF && pose.volume === undefined ? { ...pose, volume: false } : pose, act);
+// the body-volume filter is off for every rig character here: its look is subtle and its cost is the biggest item of a
+// frame with 4-5 characters (perf budget)
+const actor = (name, t, pose = {}, act) => K.actor(name, t, pose.volume === undefined ? { ...pose, volume: false } : pose, act);
 const io = (t, a, b) => ease.inOut(seg(t, a, b));
 
 // ================================================================ shared bits
@@ -233,7 +235,8 @@ function scaEscapePos(t) {
 }
 function shotEscape(t) {
   const p = scaEscapePos(t);
-  const cam = camLerp(camAt(1180, 720, 1.9), camAt(1420, 560, 2.1), ease.inOut(seg(t, C.escape, BT.gone)));
+  const pf = scaEscapePos(Math.min(t + 0.12, BT.sash));
+  const cam = camAt(lerp(1100, pf.x, 0.75), lerp(700, pf.y - 60, 0.8), 2.5);
   let me = '';
   if (p.op === undefined || p.op > 0) {
     me = sca({ x: p.x, y: p.y, s: p.s, t, pose: p.pose, hop: p.hop, flip: true, face: p.flat > 0.3 ? 'squish' : 'determined', flat: p.flat || 0, flatAxis: p.flatAxis || 'x', shadow: !p.air });
@@ -282,8 +285,8 @@ function windowFrame(t, cut = 1) {
 }
 function shotPOV(t) {
   const u = seg(t, C.pov, C.soft);
-  const cam = camLerp(camAt(2330, 700, 1.18), camAt(2280, 760, 1.36), ease.inOut(u));
-  const sx = 2080 + (t - C.pov) * 30;
+  const cam = camLerp(camAt(2480, 740, 1.4), camAt(2440, 790, 1.6), ease.inOut(u));
+  const sx = 2230 + (t - C.pov) * 30;
   const me = sca({ x: sx, y: 980, s: 0.5, t, pose: 'walk', flip: true, face: 'determined', wet: 0.2, dusty: 0.2 });
   const V_ = ST.SPOTS.street.van;
   const rex = BR.frigorifero({ x: V_.rexBehind.x - (t - C.pov) * 60, y: V_.rexBehind.y, s: V_.rexBehind.s, t, pose: 'stomp' });
@@ -512,7 +515,7 @@ function shotChase(t) {
   let top = E.beam(bx, by, sweep, 1300, 16, seg(t, C.chase, C.chase + 0.25));
   if (t >= BT.rise - 0.2) chars += E.flashlight(hp[0], hp[1], sweep, 0.5);
   // diggers frozen in the beam, far left (Mia at the edge)
-  const o = E.bedroom(t, cam, { ...BEDO, win, curtains: 1 }, { mid: E.sleepers(t), chars, top });
+  const o = E.bedroom(t, cam, { ...BEDO, win }, { mid: E.sleepers(t), chars, top });
   return o + E.rainFX(t, 0.3, { n: 30, op: 0.25, splash: 0 }) + whip(t, C.chase, 1, 0.1);
 }
 // 20 — "I'm kind of... a professional." — he hops down (coins puff), the hook rope swings, a PRO tag pops
@@ -533,7 +536,7 @@ function shotPro(t) {
   let near = '';
   const lk = seg(t, BT.hopDown + 0.38, BT.hopDown + 0.9);
   if (lk > 0 && lk < 1) near += B.coinBurst({ x: POS.chase, y: 985, age: lk * 0.5, n: 10, power: 420, spread: 1.0, r: 12, seed: 9 });
-  let o = E.bedroom(t, cam, { ...BEDO, win: 1, curtains: 1 }, { mid: E.sleepers(t), chars, near });
+  let o = E.bedroom(t, cam, { ...BEDO, win: 1 }, { mid: E.sleepers(t), chars, near });
   // the PRO tag over his head
   if (pro > 0) {
     const ht = CAST.headTop('chase', p);

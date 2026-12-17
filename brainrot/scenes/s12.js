@@ -65,6 +65,7 @@ BT.fade = END - 0.55;
 const NV = (zoom) => (zoom >= 2 ? { volume: false } : {});
 const countdown = (t) => Math.max(0, BT.luckyAt - t);
 const gameScr = (t, extra = {}) => (w_, h_) => B.gameScreen({ t, w: w_, h: h_, center: true, detail: 'lo', event: 'luckySoon', eventSec: countdown(t), ...extra });
+const luckyScr = (t) => (w_, h_) => H.brainrotTitle(w_, h_, t, { lucky: true });   // cheaper than the full game screen, for the wide shots
 const dadPose = (o = {}) => H.seatPose(SB.chairFront, 1.16, { headset: true, mug: true, volume: false, ...o });   // flat shading: Dad is big in every shot (the volume filter costs ~90 ms there)
 function room(t, cam, o = {}, seated = '', standing = '', over = '') {
   const Lb = H.bedroom.layers(t, { time: 'evening', chair: 'front', ...o });
@@ -119,7 +120,7 @@ function shDad(t) {
   cam = shakeCam(cam, t, [[BT.DAD, 0.5, 14]]);
   const pose = { ...SB.door.stand, tinyHat: true, face: 'scream', armL: 140, armR: 140, bendL: -30, bendR: -30, ...boing(t, BT.DAD, 0.25), volume: false };
   const hero = actor('you', t, pose, { arms: false });
-  let o = room(t, cam, { screen: gameScr(t, { event: 'lucky' }), glow: 1, glowCol: 'rainbow', door: 1 }, '', hero);
+  let o = room(t, cam, { screen: luckyScr(t), glow: 1, glowCol: 'rainbow', door: 1 }, '', hero);
   o += zoomLines(960, 420, 0.8 * bump(t, BT.DAD, BT.DAD + 0.6), t);
   return o + smash(t, CUT.dad, 0.12, 0.8);
 }
@@ -140,7 +141,7 @@ function divePose(t) {
     return { ...SB.door.exit, view: 'side', flip: true, bodyY: 34 * crouch, armL: 30, armR: 20, kneeL: 30 * crouch, kneeR: 30 * crouch, legL: 10 * crouch, legR: 10 * crouch, tinyHat: true };
   }
   const x = lerp(SB.door.exit.x, 520, prog);
-  const cy = u < 0.45 ? lerp(760, 600, ease.out(u / 0.45)) : lerp(600, 952, ease.in((u - 0.45) / 0.55));
+  const cy = u < 0.45 ? lerp(760, 500, ease.out(u / 0.45)) : lerp(500, 952, ease.in((u - 0.45) / 0.55));
   const rk = ease.out(seg(t, BT.launch, BT.launch + 0.25));
   return { x, y: cy + HC, s: 0.5, view: 'side', flip: true, rot: -82 * rk, armL: 40 + 138 * rk, armR: 30 + 130 * rk, legL: -12, legR: 14, tinyHat: true, shadow: false };
 }
@@ -163,7 +164,7 @@ function shDive(t) {
   if (t >= BT.yank) { const u = ease.out(seg(t, BT.yank, BT.yank + 0.2)); const px = lerp(SB.plug.x, hand[0], u), py = lerp(SB.plug.y, hand[1], u); plugSvg = E.plug(px, py, 0.9, lerp(0, -120, u), [[px + 80, py + 40], [1150, 840]]); }
   const dad = actor('dad', t, dadPose({ turn: -0.5, face: t < BT.land ? 'shocked' : 'confused' }), { arms: false });
   const on = plugged(t);
-  let o = room(t, cam, { screen: on ? gameScr(t, { event: 'lucky' }) : undefined, monitor: on ? undefined : 'off', plug: on, glow: on ? 1 : 0, glowCol: 'rainbow', belt: bulge(t, 0.12 + 0.04 * seg(t, CUT.dive, BT.yank)), door: 1 }, dad, hero + plugSvg, offFx(t));
+  let o = room(t, cam, { screen: on ? luckyScr(t) : undefined, monitor: on ? undefined : 'off', plug: on, glow: on ? 1 : 0, glowCol: 'rainbow', belt: bulge(t, 0.12 + 0.04 * seg(t, CUT.dive, BT.yank)), door: 1 }, dad, hero + plugSvg, offFx(t));
   if (on) o += tint(B.rainbowAt(t * 0.5), 0.08);
   // slow-mo look: letterbox + streaks while airborne
   const sm = seg(t, BT.launch, BT.launch + 0.15) * (1 - seg(t, BT.land - 0.1, BT.land + 0.1));
@@ -376,9 +377,6 @@ function shEnd(t) {
     o += S.g(B.pedestal(0, 0, 1.1, { n: 1, rarity: 'common', t }) + BR.scatolino({ x: 0, y: -42, s: 2.5, t, pose: 'wave', face: 'joy', turn: -0.2 }), `translate(1330 ${f(985 + 260 * (1 - pk))})`);
     o += S.g(BR.spaghettino({ x: 0, y: 0, s: 1.9, t, pose: 'mug', pop: 0.8 + 0.2 * Math.sin(t * 2), face: 'happy' }), `translate(600 ${f(990 + 260 * (1 - pk))})`);
   }
-  // the sock flies across once
-  const su = seg(a, 2.2, 4.2);
-  if (su > 0 && su < 1) o += BR.calzino({ x: lerp(2100, -300, su), y: 230 + 60 * Math.sin(su * 6), s: 0.55, t, pose: 'fly', face: 'grin', stink: 0.4, shadow: false });
   o += whip(t, CUT.end, 1, 0.12);
   o += tint('#000000', seg(t, BT.fade, END - 0.04));
   return o;

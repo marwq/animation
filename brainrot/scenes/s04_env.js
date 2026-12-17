@@ -94,12 +94,12 @@ function hearts(t, x, y, k = 1, n = 7, spread = 260, seed = 1, s = 1) {
   return o;
 }
 // a burst of hearts from a point (one-shot, age in s)
-function heartBurst(x, y, age, n = 10, r = 1, seed = 2) {
+function heartBurst(x, y, age, n = 10, r = 1, seed = 2, r0 = 0) {
   if (age < 0 || age > 1.1) return '';
   const u = age / 1.1;
   let o = '';
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + hash(i + seed) * 0.4, d = (120 + 160 * hash(i * 2 + seed)) * ease.out(u) * r;
+    const a = (i / n) * Math.PI * 2 + hash(i + seed) * 0.4, d = r0 + (120 + 160 * hash(i * 2 + seed)) * ease.out(u) * r;
     o += S.g(S.path('M0 6 C-14 -6 -10 -20 0 -12 C10 -20 14 -6 0 6 Z', ol(i % 3 ? '#FF5FA8' : '#FF3D6E', 3)), tf(x + Math.cos(a) * d, y + Math.sin(a) * d - 60 * u, (1.6 + hash(i) * 1.4) * r * (1 - u * 0.5)), { opacity: f(1 - u * u) });
   }
   return o;

@@ -41,13 +41,9 @@ function whip(t, tc, dir = 1, dur = 0.16) {
 const flash = (t, tc, dur = 0.22, k0 = 0.85, col = '#FFFFFF') => { const a = t - tc; return a < 0 || a > dur ? '' : S.rect(0, 0, 1920, 1080, 0, { fill: col, opacity: f(k0 * (1 - a / dur) ** 2) }); };
 const fill = (col, k) => (k > 0.002 ? S.rect(-10, -10, 1940, 1100, 0, { fill: col, opacity: f(clamp(k, 0, 1)) }) : '');
 const letterbox = (k, h = 86) => (k > 0.001 ? S.rect(-10, -10, 1940, 10 + h * k, 0, { fill: '#0C0818' }) + S.rect(-10, 1080 - h * k, 1940, h * k + 10, 0, { fill: '#0C0818' }) : '');
-// soft dark frame edges (cheap: 4 stacked rect rings), for emotional close-ups
-function edgeDark(k, col = '#0A0618') {
-  if (k <= 0.01) return '';
-  let d = '';
-  for (let i = 0; i < 4; i++) { const m = 40 + i * 70; d += S.path(`M-20 -20 H1940 V1100 H-20 Z M${m} ${m * 0.6} V${f(1080 - m * 0.6)} H${f(1920 - m)} V${m * 0.6} Z`, { fill: col, 'fill-rule': 'evenodd', opacity: f(0.16 * k) }); }
-  return d;
-}
+// soft dark frame edges — kept as an API but drawn by the frame vignette now (look().vignette): full-frame translucent
+// layers are expensive to raster
+function edgeDark() { return ''; }
 
 // ================================================================ composed sets
 // the hero's bedroom (room set): p = { outside (k .8, seen through window/roof hole), mid (after the room: belt, the tail,
@@ -85,20 +81,27 @@ function porch(t, cam, o, chars = '', top = '') {
 }
 
 // ================================================================ weather + light
-// rain streaks (screen space) + splash rings on a ground band [y0, y1] (screen)
+// rain streaks (screen space, ONE path) + splash rings on a ground band [y0, y1] (screen)
 function rainFX(t, k = 1, o = {}) {
   if (k <= 0.01) return '';
   const { n = 90, col = '#BFD4FF', op = 0.42, speed = 1700, len = 44, angle = 10, y0 = 900, y1 = 1070, splash = 18, seed = 1 } = o;
-  let s = K.rain(t, Math.round(n * k), { col, op: op * Math.min(1, k * 1.4), speed, len, angle });
+  const dx = Math.tan((angle * Math.PI) / 180) * len;
   let d = '';
+  for (let i = 0; i < Math.round(n * k); i++) {
+    const x = hash(i * 1.3 + seed) * 2200 - 140 + ((t * speed * Math.tan((angle * Math.PI) / 180)) % 200);
+    const y = ((t * speed * (0.85 + 0.3 * hash(i * 2.9)) + hash(i * 7.7 + seed) * 1300) % 1300) - 120;
+    d += `M${f(x)} ${f(y)}l${f(-dx)} ${len}`;
+  }
+  let s = S.path(d, ln(4, col, op * Math.min(1, k * 1.4)));
+  let r = '';
   for (let i = 0; i < Math.round(splash * k); i++) {
     const per = 0.5 + 0.5 * hash(i * 3.1 + seed), ph = ((t / per) + hash(i * 7.7 + seed)) % 1;
     const cyc = Math.floor(t / per + hash(i * 7.7 + seed));
     const x = hash(i * 1.9 + cyc * 0.37 + seed) * 1920, y = lerp(y0, y1, hash(i * 5.3 + cyc * 0.71 + seed));
-    const r = 6 + 22 * ph;
-    d += `M${f(x - r)} ${f(y)}a${f(r)} ${f(r * 0.3)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r * 0.3)} 0 1 0 ${f(-2 * r)} 0Z`;
+    const rr = 6 + 22 * ph;
+    r += `M${f(x - rr)} ${f(y)}a${f(rr)} ${f(rr * 0.3)} 0 1 0 ${f(2 * rr)} 0a${f(rr)} ${f(rr * 0.3)} 0 1 0 ${f(-2 * rr)} 0Z`;
   }
-  if (d) s += S.path(d, { fill: 'none', stroke: col, 'stroke-width': 2.5, opacity: f(0.5 * k) });
+  if (r) s += S.path(r, { fill: 'none', stroke: col, 'stroke-width': 2.5, opacity: f(0.5 * k) });
   return s;
 }
 // soft out-of-focus lights [[x, y, r, col]] (screen)

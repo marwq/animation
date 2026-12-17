@@ -572,42 +572,42 @@
    "the rex gobbles the fridge contents"
   ],
   [
-   302.7,
+   302.48,
    "blink",
    -8,
    0.2,
    "the handle-eyebrow goes up: it looks at the fridge"
   ],
   [
-   302.88,
+   302.62,
    "slide_up",
    -4,
    0.3,
    "the whole fridge sucked into its jaw"
   ],
   [
-   302.9,
+   302.64,
    "whoosh_up",
    -10,
    0.3,
    "suction"
   ],
   [
-   303.076,
+   303.07,
    "gulp",
    2,
    0,
    "GULP!"
   ],
   [
-   303.106,
+   303.1,
    "metal_clank",
    -6,
    0,
    "the fridge clanks down inside"
   ],
   [
-   303.126,
+   303.12,
    "impact",
    -6,
    0,

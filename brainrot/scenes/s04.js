@@ -83,9 +83,9 @@ const tBonk = tBonkPop + 0.86;                  // … and bonks Dad's forehead
 const tBrainrot = w(1, 'brainrot');
 const tDangerous = w(2, 'dangerous');
 const tFood = w(3, 'food');
-const tFoodEnd = tFood + 0.3;                   // the shelves are empty
-const tSuck = tFoodEnd + 0.12;                  // the rex looks at the fridge …
-const tSuck1 = tSuck + 0.18, tGulp = Math.min(CUT.well - 0.06, tSuck1 + 0.3);   // … opens wide, swallows it, GULP
+const tFoodEnd = tFood + 0.15;                  // the shelves are empty
+const tSuck = tFoodEnd + 0.05;                  // the rex looks at the fridge …
+const tSuck1 = tSuck + 0.14, tGulp = Math.min(CUT.well - 0.06, tSuck1 + 0.45);   // … opens wide, swallows it, GULP
 const tBurp = A[4].a + 0.18;
 const tReach = w(4, 'keep'), tPlace = w(4, 'milk') + 0.05, tCold = w(4, 'cold');
 const tShrug = A[4].b + 0.05, tSip = A[4].b + 0.6;
@@ -166,7 +166,7 @@ function bedroomMorning(t, cam, o = {}) {
   // the coins rush out of the door
   if (flood > 0) {
     over += B.coinPile({ x: SPB.door.x0 + 120, y: 990, w: 420, h: 260 * flood, t, seed: 6, slide: 1 });
-    over += B.coinFountain({ x: SPB.door.x0 + 150, y: 860, t, k: flood, power: 1400, spread: 0.6, floorY: 1000, seed: 5, n: 70 });
+    over += B.coinFountain({ x: SPB.door.x0 + 150, y: 860, t, k: flood, power: 1400, spread: 0.6, floorY: 1000, seed: 5, n: 45 });
     over += S.g(K.C.speedLines(-500, 900, 880, 16, 7, '#FFF3B0', 220), null, { opacity: f(0.9 * flood) });
   }
   const beltItems = riders(t, ['gommarello', 'tostapane'], T0 - 3.2, 2.6, 120);
@@ -206,7 +206,7 @@ function shSwept(t) {
   const u = seg(t, CUT.out, tLand);
   const cam = shakeAll(camLerp(t, CUT.out, tLand, camAt(860, 600, 1.18), camAt(1180, 640, 1.22), ease.out), t, [[tLand, 0.45, 18]]);
   const coins = lerp(0.4, 0.85, ease.out(u));
-  const fx = B.coinFountain({ x: SPH.heroDoor.mouth.x, y: SPH.heroDoor.mouth.y, t, k: 1, power: 1300, spread: 0.5, floorY: 990, seed: 3, n: 60 });
+  const fx = B.coinFountain({ x: SPH.heroDoor.mouth.x, y: SPH.heroDoor.mouth.y, t, k: 1, power: 1300, spread: 0.5, floorY: 990, seed: 3, n: 45 });
   const dp = { x: lerp(700, DAD_X, ease.out(u)), y: lerp(940, DAD_Y, u), s: 0.5, rot: lerp(-70, -20, u) + 30 * Math.sin(u * 7), lift: 160 * Math.sin(u * Math.PI), armL: 160, armR: 120, bendL: 30, volume: false, face: 'scream' };
   let stand = actor('dad', t, dp, { arms: false });
   // the mug tumbling through the air
@@ -394,7 +394,7 @@ function shSqueal(t) {
   const lp = { ...LULU_STAND, lift: 60 * jump, armL: 150, armR: 150, bendL: 30, bendR: 30, face: { name: 'love' }, volume: false, ...boing(t, CUT.squeal + 0.45, 0.2, 0.6) };
   const stand = actor('lulu', t, lp, { arms: false });
   const ht = CAST.headTop('lulu', lp);
-  let o = luluSet(t, cam, {}, { stand, over: heartBurst(ht.x, ht.y + 120, t - A[5].a, 12, 0.85) + hearts(t, ht.x, ht.y + 260, 1, 6, 420, 3, 0.8) });
+  let o = luluSet(t, cam, {}, { stand, over: heartBurst(ht.x, ht.y + 130, t - A[5].a, 12, 0.7, 2, 150) + hearts(t, ht.x, ht.y + 260, 1, 6, 420, 3, 0.8) });
   const p = toScr(cam, ht.x, ht.y + 150);
   o = zoomLines(p.x, p.y, 1 - seg(t, A[5].a + 0.3, CUT.real), t, '#FF9ACB', 26, 420) + o;
   return o + smash(t, CUT.squeal, 0.12, 0.8) + softFrame(0.8);
@@ -412,7 +412,7 @@ function shHug(t) {
   cam = shakeAll(cam, t, [[tReal2, 0.4, 12]]);
   const spin = (t - CUT.real) * 5.2;
   const h = luluHug(t, 640, spin, { lift: 26 * Math.abs(Math.sin((t - CUT.real) * 7)) });
-  let over = hearts(t, 640, 700, 1, 8, 460, 5, 0.8) + heartBurst(640, 640, t - tReal2, 12, 0.8, 7);
+  let over = hearts(t, 640, 700, 1, 8, 460, 5, 0.8) + heartBurst(640, 700, t - tReal2, 12, 0.6, 7, 130);
   if (t > tReal2 - 0.05 && t < tReal2 + 0.7) over += stamp('REAL!', 800, 740, seg(t, tReal2 - 0.05, tReal2 + 0.25), 64, 8, '#FF5FA8');
   return luluSet(t, cam, {}, { stand: h.svg, over }) + softFrame(0.6);
 }
@@ -636,7 +636,7 @@ function shBulb(t) {
   let yard = BR.lampadina(sn);
   const a = BR.anchor('lampadina', sn, 'card');
   let after = '';
-  if (on) after += B.nameplate({ key: 'lampadina', x: a.x, y: a.y + 170, s: 0.5, t, k: seg(t, tLight + 0.1, tLight + 0.5) }) + earn('lampadina', sn, t, { s: 0.45, dy: -110, t0: tLight + 0.5 });
+  if (on) after += B.nameplate({ key: 'lampadina', x: a.x, y: a.y + 240, s: 0.5, t, k: seg(t, tLight + 0.1, tLight + 0.5) }) + earn('lampadina', sn, t, { s: 0.45, dy: -110, t0: tLight + 0.5 });
   const back = grubb(t, { shake: 0.4, turn: 0.2, pose: { armL: 120, bendL: 10 } });
   return streetShot(t, cam, {}, { yard, back, road: streetBelt(t, items), after }) + flashCol(t, tLight, 0.18, '#FFF6B0', 0.55);
 }

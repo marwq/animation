@@ -1,0 +1,716 @@
+{
+ "scene": "SC 12",
+ "start": 776.8,
+ "end": 811.24,
+ "music": [
+  {
+   "start": 776.8,
+   "end": 777.8,
+   "mood": "homey",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 777.8,
+   "end": 781.06,
+   "mood": "install",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 781.06,
+   "end": 783.18,
+   "mood": "overload",
+   "energy": 0.95,
+   "in": "cut",
+   "out": "tapestop"
+  },
+  {
+   "start": 783.18,
+   "end": 784.71,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 784.71,
+   "end": 790.3,
+   "mood": "playful",
+   "energy": 0.4,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 790.3,
+   "end": 791.17,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 791.17,
+   "end": 798.32,
+   "mood": "brainrot",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 798.32,
+   "end": 802.09,
+   "mood": "mystery",
+   "energy": 0.25,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 802.09,
+   "end": 803.09,
+   "mood": "heist",
+   "energy": 0.9,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 803.09,
+   "end": 811.24,
+   "mood": "brainrot",
+   "energy": 0.7,
+   "in": "swell",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 776.8,
+   "end": 791.17,
+   "name": "room",
+   "gain_db": -20
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 802.29,
+   "end": 803.04,
+   "interval": 0.196,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": 0
+  }
+ ],
+ "sfx": [
+  [
+   776.8,
+   "whoosh",
+   -8,
+   0.3,
+   "whip in from the tea party"
+  ],
+  [
+   776.88,
+   "cloth",
+   -14,
+   -0.1,
+   "Dad waves at the door"
+  ],
+  [
+   777.1,
+   "click",
+   -16,
+   0.1,
+   "Dad clicking about in the game"
+  ],
+  [
+   777.8,
+   "zoom_in",
+   -8,
+   0,
+   "push into the monitor"
+  ],
+  [
+   777.85,
+   "ui_pop",
+   -6,
+   0,
+   "LUCKY HOUR banner"
+  ],
+  [
+   778.78,
+   "countdown_tick",
+   -10,
+   0,
+   "STARTS IN 0:08"
+  ],
+  [
+   779.34,
+   "portal_open",
+   -8,
+   0.1,
+   "the glass bulges like a drop"
+  ],
+  [
+   779.54,
+   "glass",
+   -12,
+   0.1,
+   "glass ripple"
+  ],
+  [
+   779.78,
+   "countdown_tick",
+   -10,
+   0,
+   "STARTS IN 0:07"
+  ],
+  [
+   780.4,
+   "sparkle",
+   -8,
+   0.1,
+   "the room goes rainbow"
+  ],
+  [
+   780.6,
+   "electric",
+   -14,
+   0,
+   "lights flicker"
+  ],
+  [
+   780.78,
+   "countdown_tick",
+   -10,
+   0,
+   "STARTS IN 0:06"
+  ],
+  [
+   781.06,
+   "boom",
+   -2,
+   -0.5,
+   "smash-zoom: the hero in the doorway (tiny hat)"
+  ],
+  [
+   781.78,
+   "countdown_tick",
+   -10,
+   0,
+   "STARTS IN 0:05"
+  ],
+  [
+   781.91,
+   "jump",
+   -6,
+   -0.6,
+   "he launches"
+  ],
+  [
+   781.96,
+   "whoosh_long",
+   -4,
+   -0.3,
+   "slow-motion dive across the room"
+  ],
+  [
+   782.06,
+   "reverse_swell",
+   -12,
+   0,
+   "slow-mo swell"
+  ],
+  [
+   782.69,
+   "body_fall",
+   -2,
+   0,
+   "belly-flop on the rug"
+  ],
+  [
+   782.74,
+   "skid",
+   -6,
+   0.1,
+   "slides to the socket"
+  ],
+  [
+   782.78,
+   "countdown_tick",
+   -10,
+   0,
+   "STARTS IN 0:04"
+  ],
+  [
+   783.18,
+   "pop",
+   0,
+   0.1,
+   "YANK: the plug pops out"
+  ],
+  [
+   783.2,
+   "tv_off",
+   -2,
+   0.1,
+   "the monitor collapses to a dot"
+  ],
+  [
+   783.23,
+   "powerdown",
+   -4,
+   0.1,
+   "the rainbow dies"
+  ],
+  [
+   783.81,
+   "cricket",
+   -16,
+   0.3,
+   "silence"
+  ],
+  [
+   784.11,
+   "gulp",
+   -10,
+   0.3,
+   "Dad sips his coffee"
+  ],
+  [
+   784.51,
+   "blink",
+   -8,
+   0.3,
+   "a blip on the dark glass"
+  ],
+  [
+   784.56,
+   "glass",
+   -12,
+   0.3,
+   "tiny ripple"
+  ],
+  [
+   784.71,
+   "jump_game",
+   -6,
+   0.3,
+   "a tiny noodle dragon pops out"
+  ],
+  [
+   784.76,
+   "whoosh_up",
+   -12,
+   0.2,
+   "it arcs through the air"
+  ],
+  [
+   784.86,
+   "chick_peep",
+   -8,
+   0.2,
+   "tiny CHANT \"Spaghettino.\""
+  ],
+  [
+   785.16,
+   "splash",
+   -2,
+   0,
+   "SPLOOSH into the coffee"
+  ],
+  [
+   785.16,
+   "sparkle",
+   -10,
+   0.2,
+   "rainbow sparkles on the tiny banner"
+  ],
+  [
+   786.319,
+   "zoom_in",
+   -10,
+   0,
+   "close on the mug"
+  ],
+  [
+   786.419,
+   "bubbles",
+   -14,
+   0,
+   "he rises out of the coffee"
+  ],
+  [
+   786.619,
+   "pop",
+   -10,
+   0,
+   "peek!"
+  ],
+  [
+   787.569,
+   "blush",
+   -14,
+   0,
+   "nose wrinkles (wind-up)"
+  ],
+  [
+   787.819,
+   "poof",
+   -2,
+   0,
+   "ACHOO! — parmesan burst"
+  ],
+  [
+   787.899,
+   "splat",
+   -12,
+   0,
+   "parmesan all over Dad's beard"
+  ],
+  [
+   788.119,
+   "blink",
+   -10,
+   0,
+   "Dad blinks"
+  ],
+  [
+   788.54,
+   "heart_pop",
+   -4,
+   0,
+   "heart eyes"
+  ],
+  [
+   789.04,
+   "blush",
+   -10,
+   0,
+   "delighted whisper"
+  ],
+  [
+   790.3,
+   "cricket",
+   -10,
+   -0.4,
+   "the hero's deadpan"
+  ],
+  [
+   791.17,
+   "whoosh_long",
+   -6,
+   0,
+   "whip to the outro stage"
+  ],
+  [
+   791.37,
+   "ui_pop",
+   -6,
+   -0.6,
+   "Scatolino's card"
+  ],
+  [
+   791.57,
+   "squeak",
+   -18,
+   -0.6,
+   "Scatolino trots out (tiny steps)"
+  ],
+  [
+   792.02,
+   "squeak",
+   -18,
+   -0.45,
+   "Scatolino trots out (tiny steps)"
+  ],
+  [
+   792.47,
+   "ui_pop",
+   -6,
+   -0.35,
+   "card 2 pops in"
+  ],
+  [
+   792.47,
+   "squeak",
+   -18,
+   -0.3,
+   "Scatolino trots out (tiny steps)"
+  ],
+  [
+   792.79,
+   "ui_pop",
+   -6,
+   -0.17,
+   "card 3 pops in"
+  ],
+  [
+   792.92,
+   "squeak",
+   -18,
+   -0.15,
+   "Scatolino trots out (tiny steps)"
+  ],
+  [
+   793.03,
+   "ui_pop",
+   -6,
+   0.01,
+   "card 4 pops in"
+  ],
+  [
+   793.71,
+   "ui_pop",
+   -6,
+   0.19,
+   "card 5 pops in"
+  ],
+  [
+   793.99,
+   "ui_pop",
+   -6,
+   0.37,
+   "card 6 pops in"
+  ],
+  [
+   795.04,
+   "click",
+   -8,
+   -0.2,
+   "the cursor hops card to card"
+  ],
+  [
+   795.24,
+   "click",
+   -8,
+   0,
+   "the cursor hops card to card"
+  ],
+  [
+   795.4,
+   "click",
+   -8,
+   0.2,
+   "the cursor hops card to card"
+  ],
+  [
+   795.76,
+   "boing",
+   -4,
+   0.4,
+   "YOU?"
+  ],
+  [
+   795.81,
+   "chick_peep",
+   -12,
+   0,
+   "Scatolino waves at the viewer"
+  ],
+  [
+   796.948,
+   "notify",
+   -6,
+   0.4,
+   "COMMENT! icon"
+  ],
+  [
+   797.048,
+   "chat_pop",
+   -8,
+   -0.4,
+   "comment bubble"
+  ],
+  [
+   797.268,
+   "chat_pop",
+   -10,
+   0.4,
+   "comment bubble"
+  ],
+  [
+   797.488,
+   "chat_pop",
+   -8,
+   -0.2,
+   "comment bubble"
+  ],
+  [
+   797.708,
+   "chat_pop",
+   -10,
+   0.3,
+   "comment bubble"
+  ],
+  [
+   797.928,
+   "chat_pop",
+   -8,
+   -0.5,
+   "comment bubble"
+  ],
+  [
+   798.148,
+   "chat_pop",
+   -10,
+   0.5,
+   "comment bubble"
+  ],
+  [
+   798.32,
+   "reverse_swell",
+   -14,
+   0,
+   "push in on Scatolino (whisper)"
+  ],
+  [
+   800.47,
+   "metal_clank",
+   -4,
+   0,
+   "the padlock slams on \"lock\""
+  ],
+  [
+   800.62,
+   "confirm",
+   -10,
+   0,
+   "LOCKED 0:60"
+  ],
+  [
+   801.69,
+   "countdown_tick",
+   -8,
+   0,
+   "the timer runs out in a blink"
+  ],
+  [
+   801.79,
+   "countdown_tick",
+   -8,
+   0,
+   "the timer runs out in a blink"
+  ],
+  [
+   801.89,
+   "countdown_tick",
+   -8,
+   0,
+   "the timer runs out in a blink"
+  ],
+  [
+   801.99,
+   "countdown_tick",
+   -8,
+   0,
+   "the timer runs out in a blink"
+  ],
+  [
+   802.09,
+   "alarm",
+   -2,
+   0,
+   "OPEN!"
+  ],
+  [
+   802.11,
+   "buzzer_wrong",
+   -10,
+   0,
+   "base open"
+  ],
+  [
+   802.29,
+   "whoosh",
+   -2,
+   0.7,
+   "xX_Chase_Xx dashes in"
+  ],
+  [
+   802.59,
+   "slide_up",
+   -4,
+   0,
+   "YOINK — he grabs a card"
+  ],
+  [
+   802.79,
+   "stamp",
+   -2,
+   0,
+   "STOLEN!"
+  ],
+  [
+   802.84,
+   "siren",
+   -8,
+   0,
+   "stolen sirens"
+  ],
+  [
+   803.09,
+   "whoosh",
+   -6,
+   0,
+   "into the end screen"
+  ],
+  [
+   803.29,
+   "ui_pop",
+   -8,
+   -0.4,
+   "WATCH NEXT box"
+  ],
+  [
+   803.41,
+   "ui_pop",
+   -8,
+   0.4,
+   "MORE BRAINROTS box"
+  ],
+  [
+   803.59,
+   "ui_pop",
+   -6,
+   0,
+   "subscribe circle + button"
+  ],
+  [
+   803.79,
+   "pop",
+   -8,
+   0.35,
+   "Scatolino hops onto his pedestal"
+  ],
+  [
+   803.84,
+   "pop",
+   -10,
+   -0.35,
+   "Spaghettino in his mug"
+  ],
+  [
+   804.29,
+   "squeak",
+   -12,
+   0.35,
+   "Scatolino waves"
+  ],
+  [
+   806.09,
+   "chick_peep",
+   -14,
+   -0.35,
+   "Spaghettino bobs in his mug"
+  ],
+  [
+   810.64,
+   "chime",
+   -10,
+   0,
+   "last chime before the fade"
+  ]
+ ]
+}

@@ -103,6 +103,11 @@ C.end = b[14].b + 0.42;
 // ================================================================= shared set pieces
 const BRM = H.SPOTS.bedroom, KIT = H.SPOTS.kitchen, LUR = H.SPOTS.luluRoom, SCH = ST.SPOTS.schoolHall;
 const monitorGame = (t, o = {}) => (w_, h_) => B.gameScreen({ t, w: w_, h: h_, detail: 'lo', center: true, ...o });
+// a lighter in-monitor game for wide shots (fewer creatures: Scatolino still on #1)
+const LITE = { base: [{ key: 'scatolino' }, { key: 'frigorifero' }, { key: 'frigorifero' }, { key: 'lampadina' }, null, { key: 'pancakini' }, null, null], belt: [{ key: 'tostapane', x: 700 }], players: [] };
+// after Chase stole one of the two Legendaries (SC 02 · 175 s): pedestal 3 stays empty in the night shots
+const NIGHT_BASE = B.DEFAULT_BASE.map((x, i) => (i === 2 ? null : x));
+const LITE_N = { ...LITE, base: LITE.base.map((x, i) => (i === 2 ? null : x)) };
 // bedroom with layers: seated (before front), standing (after front)
 function bedroom(t, cam, set, seated = '', standing = '', over = '', lightK = 1) {
   const Ly = H.bedroom.layers(t, set);
@@ -123,7 +128,7 @@ function heroCU(t, o = {}) {
   const night = o.time === 'night';
   const cam = o.cam || camAt(1540, 640, 1.95);
   const set = { time: o.time || 'evening', clock: o.clock, glow: 0, ...(o.set || {}) };
-  const pose = { x: CU.x, y: CU.y, s: 0.5, turn: -0.12, headset: o.headset ?? false, pajamas: !!o.pajamas, armL: 24, armR: 24, bendL: -100 + 8 * Math.sin(t * 13), bendR: -100 + 8 * Math.sin(t * 11 + 1), ...(o.pose || {}) };
+  const pose = { x: CU.x, y: CU.y, s: 0.5, turn: -0.12, volume: false, headset: o.headset ?? false, pajamas: !!o.pajamas, armL: 24, armR: 24, bendL: -100 + 8 * Math.sin(t * 13), bendR: -100 + 8 * Math.sin(t * 11 + 1), ...(o.pose || {}) };
   let st = actor('you', t, pose, { arms: false, ...(o.act || {}) });
   st += o.extra || '';
   let g = bedroom(t, cam, set, '', st, o.over || '', o.lightK ?? (night ? 0.6 : 1));
@@ -158,7 +163,7 @@ function drawYou(t) {
   const back = t < tSpin;
   const cam = back ? camKeys(t, [[C.you, camAt(930, 470, 1.6)], [tSpin, camAt(930, 470, 1.72)]], ease.out)
     : camKeys(t, [[tSpin, camAt(880, 640, 1.8)], [C.monitor, camAt(880, 635, 1.9)]], ease.out);
-  const set = { time: 'evening', chair: back ? 'back' : 'front', screen: monitorGame(t) };
+  const set = { time: 'evening', chair: back ? 'back' : 'front', screen: monitorGame(t, LITE) };
   let seated;
   if (back) seated = actor('you', t, H.seatPose(BRM.chair, 1, { headRot: 4 * Math.sin(t * 3) }));
   else {
@@ -534,7 +539,7 @@ const DAD_P = { x: 800, y: 884, s: 0.5 };
 const TAB_BASE = [{ key: 'scatolino' }, { key: 'frigorifero' }, null, { key: 'lampadina' }, null, { key: 'pancakini' }, null, null];
 function dinner(t, cam, o = {}) {
   const set = { time: 'evening' };
-  const NV = (cam.zoom || 1) >= 1.7 ? { volume: false } : {};   // big close-ups: flat rigs (the volume filter's cost grows with the on-screen area)
+  const NV = (cam.zoom || 1) >= 1.4 ? { volume: false } : {};   // close shots: flat rigs (the volume filter's cost grows with the on-screen area)
   const yp = H.seatPose(KIT.seats.you, 1, { turn: o.youTurn ?? 0.25, armL: 28, armR: 28, bendL: -122, bendR: -122, ...NV, ...(o.you || {}) });
   let seated = actor('you', t, yp, { arms: false, ...(o.youAct || {}) });
   // the tablet in his hands
@@ -784,7 +789,7 @@ function shBanana(t) {
     const sw = Math.sin(t * 4.5) * 14;
     g += ST.keychain('banana', 760, 90, 11, sw);
     g += B.twinkles([[560, 300, 30 * (0.6 + 0.4 * Math.sin(t * 7)), t * 40], [1080, 540, 24 * (0.6 + 0.4 * Math.sin(t * 6)), 0]], '#FFFFFF', 5);
-    g += E.chip(1180, 250, 'BANANINI GAMBINI', '#FFB020', { size: 44, k: seg(t, C.banana + 0.15, C.banana + 0.45), rot: 5 });
+    g += E.chip(1180, 250, 'GAMBANANA', '#FFB020', { size: 44, k: seg(t, C.banana + 0.15, C.banana + 0.45), rot: 5 });
     if (t < C.banana + 0.1) g += whip(t, C.banana, 1, 0.1);
     return g;
   }
@@ -860,17 +865,17 @@ function shOpen(t) {
 // ---- 32. "Your base was open, bro. That's not stealing. That's a gift. W." — YOUR BASE IS BEING STOLEN! chibi Chase + the Mythic
 function chaseRun(t) {
   const t0 = C.stolen + 0.1, tGrab = C.stolen + 0.45, tGate = w(b[9], "That's") - 0.05, tW = w(b[9], 'W'), tOut = tW + 0.45;
-  if (t < tGrab) return { x: lerp(1180, 1330, seg(t, t0, tGrab)), y: lerp(600, 660, seg(t, t0, tGrab)), run: t * 15, carry: null, flip: true };
-  if (t < tGate) { const u = ease.inOut(seg(t, tGrab + 0.1, tGate)); return { x: lerp(1330, 980, u), y: lerp(660, 540, u), run: u < 1 ? t * 15 : null, carry: 'lampadina', flip: false }; }
-  if (t < tOut) return { x: 980, y: 540, run: null, carry: 'lampadina', flip: false, wave: t > w(b[9], 'gift') - 0.2 ? 1 : 0 };
+  if (t < tGrab) return { x: lerp(1180, 1060, seg(t, t0, tGrab)), y: lerp(600, 660, seg(t, t0, tGrab)), run: t * 15, carry: null, flip: false };
+  if (t < tGate) { const u = ease.inOut(seg(t, tGrab + 0.1, tGate)); return { x: lerp(1060, 980, u), y: lerp(660, 540, u), run: u < 1 ? t * 15 : null, carry: 'frigorifero', flip: false }; }
+  if (t < tOut) return { x: 980, y: 540, run: null, carry: 'frigorifero', flip: false, wave: t > w(b[9], 'gift') - 0.2 ? 1 : 0 };
   const u = seg(t, tOut, tOut + 0.4);
-  return { x: 980, y: lerp(540, 470, u), run: t * 15, carry: 'lampadina', s: lerp(1, 0.7, u), op: 1 - u };
+  return { x: 980, y: lerp(540, 470, u), run: t * 15, carry: 'frigorifero', s: lerp(1, 0.7, u), op: 1 - u };
 }
 function shStolen(t) {
   const tGift = w(b[9], 'gift'), tW = w(b[9], 'W');
-  const cam = gcamKeys(t, [[C.stolen, { x: 1240, y: 520, zoom: 1.5 }], [w(b[9], "That's"), { x: 1000, y: 330, zoom: 1.6 }], [tW, { x: 990, y: 320, zoom: 1.7 }], [C.noo, { x: 990, y: 315, zoom: 1.75 }]]);
+  const cam = gcamKeys(t, [[C.stolen, { x: 1080, y: 520, zoom: 1.5 }], [w(b[9], "That's"), { x: 1000, y: 330, zoom: 1.6 }], [tW, { x: 990, y: 320, zoom: 1.7 }], [C.noo, { x: 990, y: 315, zoom: 1.75 }]]);
   const base = B.DEFAULT_BASE.slice();
-  if (t > C.stolen + 0.45) base[3] = null;
+  if (t > C.stolen + 0.45) base[2] = null;
   const c = chaseRun(t);
   const players = [{ who: 'chase', x: c.x, y: c.y, run: c.run, carry: c.carry, flip: c.flip, face: 'smug', wave: c.wave, s: c.s ?? 1.0 }];
   let g = B.gameScreen({ t, cam, base, players, hero: false, lockTimer: { value: 0, state: 'open' } });
@@ -952,13 +957,13 @@ function shNight(t) {
 function shClock(t) {
   const cam = camKeys(t, [[C.clock, { zoom: 4.6, x: -188, y: 24 }], [C.event, { zoom: 5.2, x: -188, y: 24 }]], ease.out);
   const tm = w(b[13], 'midnight');
-  let g = bedroom(t, cam, { time: 'night', clock: '23:41', screen: monitorGame(t, { event: 'luckySoon', eventSec: 1140 }) });
+  let g = bedroom(t, cam, { time: 'night', clock: '23:41', screen: monitorGame(t, { ...LITE_N, event: 'luckySoon', eventSec: 1140 }) });
   g += E.chip(1300, 300, 'MIDNIGHT = 00:00', '#5A2EA6', { size: 44, k: seg(t, tm, tm + 0.3), rot: 5 });
   return g + smash(t, C.clock, 0.08, 0.4);
 }
 function shEvent(t) {
   const cam = camKeys(t, [[C.event, { zoom: 3.6, x: 10, y: -180 }], [C.lucky, { zoom: 4.2, x: 10, y: -190 }]], ease.inOut);
-  return bedroom(t, cam, { time: 'night', clock: '23:41', screen: monitorGame(t, { event: 'luckySoon', eventSec: 1140 - (t - C.event) }) }) + whip(t, C.event, -1, 0.1);
+  return bedroom(t, cam, { time: 'night', clock: '23:41', screen: monitorGame(t, { base: NIGHT_BASE, event: 'luckySoon', eventSec: 1140 - (t - C.event) }) }) + whip(t, C.event, -1, 0.1);
 }
 
 // ---- 38. "Lucky Hour. A thousand times more luck." — the LUCKY HOUR event banner, full screen; LUCK ×1000 on "thousand"
@@ -994,7 +999,7 @@ function shTonight(t) {
 // ---- 40. (beat → SC 03) the back of his head at the glowing monitor; the clock reads 23:59
 function shEnd(t) {
   const cam = camKeys(t, [[C.end, camAt(960, 460, 1.5)], [RANGE[1], camAt(965, 420, 1.85)]], ease.inOut);
-  const set = { time: 'night', clock: '23:59', screen: monitorGame(t, { event: 'luckySoon', eventSec: Math.max(1, 59 - (t - C.end) * 2) }) };
+  const set = { time: 'night', clock: '23:59', screen: monitorGame(t, { ...LITE_N, event: 'luckySoon', eventSec: Math.max(1, 59 - (t - C.end) * 2) }) };
   const seated = actor('you', t, H.seatPose(BRM.chair, 1, { pajamas: true, headset: true, headRot: 2 * Math.sin(t * 2) }));
   let g = bedroom(t, cam, set, seated);
   if (t < C.end + 0.2) g += K.C.whiteFlash(0.5 * (1 - seg(t, C.end, C.end + 0.2)));

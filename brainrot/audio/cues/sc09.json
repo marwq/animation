@@ -1,0 +1,1008 @@
+{
+ "scene": "SC 09",
+ "start": 598.96,
+ "end": 655.44,
+ "music": [
+  {
+   "start": 598.96,
+   "end": 603.52,
+   "mood": "tender",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 603.52,
+   "end": 606.3,
+   "mood": "heist",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 606.3,
+   "end": 611.878,
+   "mood": "mystery",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 611.878,
+   "end": 621.36,
+   "mood": "journey",
+   "energy": 0.75,
+   "in": "swell",
+   "out": "fade"
+  },
+  {
+   "start": 621.36,
+   "end": 626.19,
+   "mood": "playful",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 626.19,
+   "end": 631.184,
+   "mood": "heist",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 631.184,
+   "end": 637.29,
+   "mood": "homey",
+   "energy": 0.45,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 637.29,
+   "end": 638.17,
+   "mood": "playful",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 638.17,
+   "end": 639.3,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 639.3,
+   "end": 648.9,
+   "mood": "tender",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 648.9,
+   "end": 653.44,
+   "mood": "wonder",
+   "energy": 0.5,
+   "in": "swell",
+   "out": "sting"
+  },
+  {
+   "start": 653.44,
+   "end": 655.44,
+   "mood": "secret",
+   "energy": 0.7,
+   "in": "swell",
+   "out": "cut"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 598.96,
+   "end": 600.22,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 598.96,
+   "end": 600.22,
+   "name": "wind",
+   "gain_db": -20
+  },
+  {
+   "start": 600.22,
+   "end": 611.878,
+   "name": "room",
+   "gain_db": -20
+  },
+  {
+   "start": 609.22,
+   "end": 610.18,
+   "name": "night",
+   "gain_db": -20
+  },
+  {
+   "start": 611.878,
+   "end": 621.36,
+   "name": "rain",
+   "gain_db": -14
+  },
+  {
+   "start": 611.878,
+   "end": 621.36,
+   "name": "night",
+   "gain_db": -20
+  },
+  {
+   "start": 621.36,
+   "end": 638.17,
+   "name": "room",
+   "gain_db": -18
+  },
+  {
+   "start": 621.36,
+   "end": 638.17,
+   "name": "wind",
+   "gain_db": -24
+  },
+  {
+   "start": 638.17,
+   "end": 653.44,
+   "name": "rain",
+   "gain_db": -18
+  },
+  {
+   "start": 653.44,
+   "end": 654.39,
+   "name": "rain",
+   "gain_db": -14
+  },
+  {
+   "start": 653.44,
+   "end": 655.44,
+   "name": "wind",
+   "gain_db": -16
+  },
+  {
+   "start": 654.39,
+   "end": 655.44,
+   "name": "room",
+   "gain_db": -18
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 604.997,
+   "end": 605.317,
+   "interval": 0.217,
+   "surface": "hard",
+   "gain_db": -20,
+   "pan": 0.1
+  },
+  {
+   "start": 613.64,
+   "end": 614.19,
+   "interval": 0.217,
+   "surface": "hard",
+   "gain_db": -20,
+   "pan": -0.3
+  },
+  {
+   "start": 614.56,
+   "end": 615,
+   "interval": 0.217,
+   "surface": "hard",
+   "gain_db": -18,
+   "pan": 0.2
+  },
+  {
+   "start": 615,
+   "end": 615.39,
+   "interval": 0.217,
+   "surface": "hard",
+   "gain_db": -20,
+   "pan": -0.1
+  },
+  {
+   "start": 616.58,
+   "end": 617.65,
+   "interval": 0.217,
+   "surface": "soft",
+   "gain_db": -18,
+   "pan": -0.2
+  },
+  {
+   "start": 618.61,
+   "end": 619.18,
+   "interval": 0.217,
+   "surface": "soft",
+   "gain_db": -16,
+   "pan": 0
+  },
+  {
+   "start": 619.83,
+   "end": 619.98,
+   "interval": 0.217,
+   "surface": "soft",
+   "gain_db": -16,
+   "pan": 0
+  },
+  {
+   "start": 633.23,
+   "end": 634.18,
+   "interval": 0.262,
+   "surface": "wood",
+   "gain_db": -12,
+   "pan": -0.6
+  }
+ ],
+ "sfx": [
+  [
+   598.96,
+   "whoosh_long",
+   -8,
+   0,
+   "cut across town (from the buried bedroom)"
+  ],
+  [
+   599.26,
+   "slide_up",
+   -12,
+   -0.5,
+   "the sock flaps across the moon"
+  ],
+  [
+   599.56,
+   "electric",
+   -16,
+   0.5,
+   "the snail's bulb flickering on the power plant"
+  ],
+  [
+   599.86,
+   "coins",
+   -16,
+   0.2,
+   "coins raining over the town"
+  ],
+  [
+   600.22,
+   "whoosh",
+   -10,
+   0.3,
+   "whip into Chase's base"
+  ],
+  [
+   600.42,
+   "typing",
+   -18,
+   0.5,
+   "Chase gaming at his desk (back to the room)"
+  ],
+  [
+   601.02,
+   "coin",
+   -18,
+   -0.1,
+   "a caged brainrot pops a coin"
+  ],
+  [
+   601.89,
+   "whoosh",
+   -14,
+   0,
+   "cut into the cage"
+  ],
+  [
+   603.06,
+   "blink",
+   -12,
+   0,
+   "the tiny box blinks up at the moon"
+  ],
+  [
+   603.6,
+   "squeak",
+   -12,
+   0,
+   "a determined little nod"
+  ],
+  [
+   604.04,
+   "paper",
+   -4,
+   0,
+   "cardboard folding FLAT (accordion)"
+  ],
+  [
+   604.36,
+   "swish",
+   -8,
+   0,
+   "sliding between the bars"
+  ],
+  [
+   604.62,
+   "pop",
+   -4,
+   0,
+   "pops out in front of the cage and unfolds"
+  ],
+  [
+   604.92,
+   "squeak",
+   -12,
+   0,
+   "shakes himself like a cat"
+  ],
+  [
+   604.997,
+   "whoosh",
+   -12,
+   0.2,
+   "cut wide"
+  ],
+  [
+   605.317,
+   "jump_game",
+   -10,
+   0.3,
+   "hop up onto the desk"
+  ],
+  [
+   605.657,
+   "jump_game",
+   -10,
+   0.4,
+   "hop onto the window sill"
+  ],
+  [
+   605.917,
+   "paper",
+   -8,
+   0.5,
+   "pancakes himself under the window sash"
+  ],
+  [
+   606.117,
+   "wind_gust",
+   -18,
+   0.5,
+   "the night air through the gap"
+  ],
+  [
+   606.47,
+   "record_scratch",
+   -6,
+   0.3,
+   "\"Wait.\" — the game stops"
+  ],
+  [
+   606.64,
+   "cloth",
+   -10,
+   0.3,
+   "Chase turns round"
+  ],
+  [
+   608.12,
+   "ui_pop",
+   -10,
+   0,
+   "a \"?\" pops over the empty spot"
+  ],
+  [
+   608.18,
+   "whoosh_long",
+   -18,
+   0.3,
+   "pan along the tiny cardboard prints to the window"
+  ],
+  [
+   609.52,
+   "thud",
+   -18,
+   0.6,
+   "the fridge-rex stomping far away"
+  ],
+  [
+   609.82,
+   "slide_up",
+   -20,
+   0.4,
+   "the sock far away"
+  ],
+  [
+   610.82,
+   "harp_up",
+   -16,
+   0.3,
+   "Chase's smirk softens"
+  ],
+  [
+   611.878,
+   "whoosh",
+   -10,
+   -0.4,
+   "cut to the journey"
+  ],
+  [
+   611.928,
+   "splash",
+   -8,
+   -0.3,
+   "the penguin slides into the river of coins"
+  ],
+  [
+   612.378,
+   "coin",
+   -12,
+   -0.1,
+   "the penguin's $25/s coin pop"
+  ],
+  [
+   612.39,
+   "ui_pop",
+   -14,
+   0.1,
+   "his tiny $1/s chip"
+  ],
+  [
+   612.778,
+   "splash",
+   -14,
+   0.2,
+   "coin splashes"
+  ],
+  [
+   612.84,
+   "coin",
+   -6,
+   0.1,
+   "ONE coin, on \"money\""
+  ],
+  [
+   613.178,
+   "coin",
+   -12,
+   0.05,
+   "the penguin's $25/s coin pop"
+  ],
+  [
+   613.64,
+   "whoosh",
+   -12,
+   0,
+   "cut"
+  ],
+  [
+   613.79,
+   "ui_pop",
+   -10,
+   0.6,
+   "LEGENDARY chip"
+  ],
+  [
+   613.978,
+   "coin",
+   -12,
+   0.2,
+   "the penguin's $25/s coin pop"
+  ],
+  [
+   614.167,
+   "thud",
+   -6,
+   0.5,
+   "fridge-rex footstep"
+  ],
+  [
+   614.24,
+   "boom",
+   -2,
+   0.1,
+   "a giant foot slams down right next to him"
+  ],
+  [
+   614.26,
+   "coins",
+   -8,
+   0.1,
+   "coins splash up"
+  ],
+  [
+   614.29,
+   "squeak",
+   -10,
+   -0.1,
+   "he flinches"
+  ],
+  [
+   614.32,
+   "ui_pop",
+   -12,
+   -0.1,
+   "COMMON chip"
+  ],
+  [
+   614.722,
+   "thud",
+   -6,
+   0.5,
+   "fridge-rex footstep"
+  ],
+  [
+   615,
+   "whoosh",
+   -12,
+   0,
+   "cut"
+  ],
+  [
+   615.19,
+   "whoosh_down",
+   -4,
+   0.6,
+   "the sock dives in"
+  ],
+  [
+   615.44,
+   "squeak",
+   -10,
+   0,
+   "he ducks FLAT"
+  ],
+  [
+   615.69,
+   "whoosh",
+   -6,
+   -0.5,
+   "the bat wing whooshes over him"
+  ],
+  [
+   616.04,
+   "boing",
+   -10,
+   0,
+   "pops back up"
+  ],
+  [
+   616.58,
+   "whoosh",
+   -14,
+   -0.2,
+   "cut"
+  ],
+  [
+   617.08,
+   "snore",
+   -16,
+   0.2,
+   "the coiled dragon snoring"
+  ],
+  [
+   617.7,
+   "harp_up",
+   -8,
+   0.2,
+   "he stops and looks up at his house, the window glows"
+  ],
+  [
+   618.61,
+   "whoosh",
+   -14,
+   -0.2,
+   "cut"
+  ],
+  [
+   619.23,
+   "splat",
+   -4,
+   0,
+   "a fat raindrop on his head — squish"
+  ],
+  [
+   619.58,
+   "squeak",
+   -10,
+   0,
+   "he shakes it off"
+  ],
+  [
+   620.23,
+   "thunder",
+   -4,
+   0,
+   "lightning over the coiled dragon"
+  ],
+  [
+   621.06,
+   "thud",
+   -18,
+   0,
+   "he sits down on the mat, exhausted"
+  ],
+  [
+   621.36,
+   "whoosh",
+   -10,
+   0.3,
+   "whip into the bedroom"
+  ],
+  [
+   621.72,
+   "cloth",
+   -8,
+   -0.5,
+   "Dad raises his shovel like a flag"
+  ],
+  [
+   622.74,
+   "orch_hit",
+   -2,
+   0,
+   "OPERATION banner slams in"
+  ],
+  [
+   623.6,
+   "punch",
+   -8,
+   -0.3,
+   "\"DIG\""
+  ],
+  [
+   623.76,
+   "punch",
+   -10,
+   0,
+   "\"TO THE\""
+  ],
+  [
+   624,
+   "punch",
+   -6,
+   0.3,
+   "\"COMPUTER!\""
+  ],
+  [
+   624.35,
+   "coins",
+   -8,
+   0,
+   "the shovels bite in"
+  ],
+  [
+   625.06,
+   "coins",
+   -12,
+   -0.4,
+   "shovelfuls flying"
+  ],
+  [
+   625.44,
+   "coins",
+   -12,
+   -0.15,
+   "shovelfuls flying"
+  ],
+  [
+   625.45,
+   "rumble",
+   -6,
+   0,
+   "the mountain shifts"
+  ],
+  [
+   625.6,
+   "coins",
+   0,
+   0,
+   "AVALANCHE — it slides right back over their feet"
+  ],
+  [
+   625.7,
+   "money_counter",
+   -10,
+   0,
+   "coins pouring"
+  ],
+  [
+   625.82,
+   "coins",
+   -12,
+   0.1,
+   "shovelfuls flying"
+  ],
+  [
+   626.2,
+   "coins",
+   -12,
+   0.35,
+   "shovelfuls flying"
+  ],
+  [
+   626.2,
+   "sad_trombone",
+   -12,
+   0,
+   "Dad's deadpan"
+  ],
+  [
+   626.24,
+   "stone",
+   -10,
+   0.7,
+   "the window sash slides up"
+  ],
+  [
+   626.27,
+   "click",
+   -6,
+   0.6,
+   "flashlight on"
+  ],
+  [
+   626.34,
+   "wind_gust",
+   -10,
+   0.7,
+   "storm air"
+  ],
+  [
+   626.49,
+   "cloth",
+   -12,
+   0.5,
+   "Chase rises onto the sill"
+  ],
+  [
+   629.14,
+   "land",
+   -6,
+   0.5,
+   "he hops down from the sill"
+  ],
+  [
+   629.16,
+   "coins",
+   -12,
+   0.5,
+   "coins puff"
+  ],
+  [
+   630.41,
+   "ui_pop",
+   -8,
+   0.4,
+   "PRO THIEF tag"
+  ],
+  [
+   630.46,
+   "shine",
+   -8,
+   0.4,
+   "sparkle"
+  ],
+  [
+   631.184,
+   "whoosh",
+   -12,
+   -0.3,
+   "cut"
+  ],
+  [
+   631.95,
+   "whoosh",
+   -8,
+   0.4,
+   "a spare shovel tossed to Chase"
+  ],
+  [
+   632.5,
+   "metal_clank",
+   -10,
+   0.7,
+   "caught (off-screen)"
+  ],
+  [
+   633.08,
+   "whoosh",
+   -12,
+   -0.5,
+   "whip to the doorway"
+  ],
+  [
+   635.97,
+   "sparkle",
+   -6,
+   -0.3,
+   "the toy spade raised: \"For the town.\""
+  ],
+  [
+   637.39,
+   "coins",
+   -12,
+   -0.2,
+   "everybody digging"
+  ],
+  [
+   637.77,
+   "coins",
+   -12,
+   0,
+   "everybody digging"
+  ],
+  [
+   638.15,
+   "coins",
+   -12,
+   0.2,
+   "everybody digging"
+  ],
+  [
+   638.17,
+   "door_knock",
+   -8,
+   -0.6,
+   "a tiny knock-knock from downstairs"
+  ],
+  [
+   638.27,
+   "gulp",
+   -14,
+   0,
+   "everybody freezes"
+  ],
+  [
+   638.67,
+   "whoosh",
+   -16,
+   0,
+   "cut to the porch"
+  ],
+  [
+   638.87,
+   "door_knock",
+   -4,
+   0,
+   "knock-knock (tiny paw)"
+  ],
+  [
+   639.3,
+   "door_open",
+   -6,
+   0,
+   "the door opens, warm light spills out"
+  ],
+  [
+   639.7,
+   "step_wood",
+   -14,
+   -0.1,
+   "slippers in the doorway"
+  ],
+  [
+   641.25,
+   "cloth",
+   -14,
+   -0.1,
+   "the hero kneels"
+  ],
+  [
+   644.36,
+   "heartbeat",
+   -14,
+   0,
+   "\"...traded you.\""
+  ],
+  [
+   645.796,
+   "heart_pop",
+   -8,
+   0,
+   "Lulu hugs him: hearts"
+  ],
+  [
+   646.096,
+   "blush",
+   -12,
+   0,
+   "his love face"
+  ],
+  [
+   649.36,
+   "ui_pop",
+   -4,
+   0.4,
+   "his card flies up"
+  ],
+  [
+   649.41,
+   "swish",
+   -10,
+   0.4,
+   ""
+  ],
+  [
+   650.12,
+   "chime",
+   -10,
+   0.4,
+   "\"ability?\" — the ??? row"
+  ],
+  [
+   651.24,
+   "swish",
+   -6,
+   0.4,
+   "the ability row flips over"
+  ],
+  [
+   651.91,
+   "achievement",
+   -2,
+   0.4,
+   "FITS ANYWHERE · NEW!"
+  ],
+  [
+   652.06,
+   "sparkle",
+   -8,
+   0.4,
+   "sparkles"
+  ],
+  [
+   653.44,
+   "thunder",
+   -4,
+   0,
+   "lightning — the house in the storm"
+  ],
+  [
+   653.64,
+   "monster_growl",
+   -8,
+   0.2,
+   "the dragon wakes, eyes glowing"
+  ],
+  [
+   653.74,
+   "rumble",
+   -8,
+   0,
+   "the house creaks"
+  ],
+  [
+   654.39,
+   "monster_growl",
+   -4,
+   0.7,
+   "a giant meatball eye fills the window"
+  ],
+  [
+   654.49,
+   "gulp",
+   -12,
+   -0.2,
+   "everybody freezes"
+  ],
+  [
+   654.79,
+   "slide_down",
+   -12,
+   -0.1,
+   "the noodle tail slides in through the roof hole"
+  ],
+  [
+   654.89,
+   "blink",
+   -2,
+   0.7,
+   "the eye BLINKS (comedic)"
+  ]
+ ]
+}

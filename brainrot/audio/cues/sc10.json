@@ -1,0 +1,840 @@
+{
+ "scene": "SC 10",
+ "start": 655.44,
+ "end": 714.78,
+ "music": [
+  {
+   "start": 655.44,
+   "end": 659.19,
+   "mood": "tarantella",
+   "energy": 0.9,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 659.19,
+   "end": 661.09,
+   "mood": "action",
+   "energy": 0.75,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 661.09,
+   "end": 671.92,
+   "mood": "epic",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "fade"
+  },
+  {
+   "start": 671.92,
+   "end": 673.32,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 673.32,
+   "end": 680.94,
+   "mood": "tender",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 680.94,
+   "end": 682.2,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 682.2,
+   "end": 697.81,
+   "mood": "anthem",
+   "energy": 0.9,
+   "in": "swell",
+   "out": "fade"
+  },
+  {
+   "start": 697.81,
+   "end": 702.11,
+   "mood": "tender",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "sting"
+  },
+  {
+   "start": 702.11,
+   "end": 706.2,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 706.2,
+   "end": 714.78,
+   "mood": "sad",
+   "energy": 0.22,
+   "in": "fade",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 655.44,
+   "end": 682.2,
+   "name": "room",
+   "gain_db": -18
+  },
+  {
+   "start": 655.44,
+   "end": 685.63,
+   "name": "wind",
+   "gain_db": -20
+  },
+  {
+   "start": 682.2,
+   "end": 702.11,
+   "name": "conveyor",
+   "gain_db": -14
+  },
+  {
+   "start": 682.2,
+   "end": 685.63,
+   "name": "portal_hum",
+   "gain_db": -18
+  },
+  {
+   "start": 685.63,
+   "end": 692.6,
+   "name": "night",
+   "gain_db": -18
+  },
+  {
+   "start": 692.6,
+   "end": 702.11,
+   "name": "room",
+   "gain_db": -20
+  },
+  {
+   "start": 706.2,
+   "end": 709.71,
+   "name": "night",
+   "gain_db": -20
+  },
+  {
+   "start": 709.71,
+   "end": 714.78,
+   "name": "room",
+   "gain_db": -24
+  }
+ ],
+ "footsteps": [],
+ "sfx": [
+  [
+   655.44,
+   "slide_down",
+   -8,
+   0.1,
+   "the noodle tail slithers down from the roof hole for the computer"
+  ],
+  [
+   655.49,
+   "whoosh",
+   -6,
+   -0.5,
+   "Dad lunges with the giant barbecue fork"
+  ],
+  [
+   655.76,
+   "metal_hit",
+   -4,
+   -0.2,
+   "STAB"
+  ],
+  [
+   655.81,
+   "splat",
+   -8,
+   -0.2,
+   "into the noodle"
+  ],
+  [
+   655.91,
+   "swish",
+   -6,
+   -0.2,
+   "twirl..."
+  ],
+  [
+   656.16,
+   "swish",
+   -6,
+   -0.2,
+   "...twirl, like spaghetti"
+  ],
+  [
+   657.44,
+   "monster_growl",
+   -6,
+   0.5,
+   "the dragon yanks back"
+  ],
+  [
+   657.49,
+   "whoosh_up",
+   -4,
+   -0.3,
+   "Dad flies off his feet"
+  ],
+  [
+   657.67,
+   "zoom_in",
+   -6,
+   0,
+   "smash zoom on \"GOT\""
+  ],
+  [
+   657.99,
+   "cloth",
+   -12,
+   -0.3,
+   "legs kicking"
+  ],
+  [
+   659.19,
+   "whoosh",
+   -12,
+   0,
+   "cut low"
+  ],
+  [
+   659.27,
+   "squeak",
+   -10,
+   0.1,
+   "a determined little nod"
+  ],
+  [
+   659.57,
+   "jump_game",
+   -8,
+   0.2,
+   "he dives head first"
+  ],
+  [
+   659.79,
+   "coins",
+   -4,
+   0.2,
+   "into the coin mountain (splash)"
+  ],
+  [
+   659.84,
+   "whoosh_up",
+   -10,
+   0,
+   "the cutaway"
+  ],
+  [
+   659.94,
+   "coins",
+   -12,
+   -0.4,
+   "rattling through the coins"
+  ],
+  [
+   660.19,
+   "paper",
+   -10,
+   0,
+   "folds flat through a narrow gap"
+  ],
+  [
+   660.44,
+   "paper",
+   -12,
+   0.3,
+   "another squeeze"
+  ],
+  [
+   660.78,
+   "pop",
+   -2,
+   0,
+   "pops up out of the coins"
+  ],
+  [
+   660.8,
+   "coins",
+   -10,
+   0,
+   "coin spray"
+  ],
+  [
+   660.88,
+   "click",
+   -6,
+   0,
+   "lands on the keys — the RGB lights up"
+  ],
+  [
+   660.98,
+   "tv_on",
+   -8,
+   0,
+   "the buried screen wakes"
+  ],
+  [
+   660.99,
+   "notify",
+   -6,
+   0,
+   "SYSTEM pop-up"
+  ],
+  [
+   661.09,
+   "ui_pop",
+   -4,
+   0,
+   "REBIRTH? dialog"
+  ],
+  [
+   661.14,
+   "typing",
+   -16,
+   0,
+   "the SYSTEM text types along"
+  ],
+  [
+   663.42,
+   "ui_pop",
+   -8,
+   0,
+   "the loss rows drop in"
+  ],
+  [
+   664.58,
+   "whoosh",
+   -10,
+   -0.3,
+   "tilt up the money mountain"
+  ],
+  [
+   664.7,
+   "money_counter",
+   -6,
+   0,
+   "CASH rolling..."
+  ],
+  [
+   665.7,
+   "money_counter",
+   -8,
+   0,
+   "...to $847,000,000"
+  ],
+  [
+   666.94,
+   "stamp",
+   -2,
+   0,
+   "✗ $847,000,000"
+  ],
+  [
+   668.02,
+   "whoosh",
+   -10,
+   0.4,
+   "cut to the window"
+  ],
+  [
+   668.29,
+   "orch_hit",
+   -4,
+   0.4,
+   "SPAGHETTONE DRAGONE · SECRET plate"
+  ],
+  [
+   668.64,
+   "stamp",
+   -4,
+   0,
+   "✗ 1 SECRET"
+  ],
+  [
+   669.36,
+   "whoosh",
+   -10,
+   -0.3,
+   "cut into the game"
+  ],
+  [
+   669.56,
+   "tada",
+   -10,
+   0,
+   "#1 BASE · ALL SERVERS"
+  ],
+  [
+   670.94,
+   "stamp",
+   -4,
+   0,
+   "✗ BEST BASE ON ANY SERVER"
+  ],
+  [
+   671.92,
+   "whoosh",
+   -12,
+   0,
+   "back on the dialog"
+  ],
+  [
+   672.27,
+   "sub_drop",
+   -6,
+   0,
+   "\"Gone.\""
+  ],
+  [
+   673.62,
+   "blink",
+   -10,
+   0,
+   "he looks back over his shoulder"
+  ],
+  [
+   675.26,
+   "chime",
+   -16,
+   -0.4,
+   "a memory card drifts in"
+  ],
+  [
+   675.42,
+   "countdown_tick",
+   -10,
+   0,
+   "NEXT SPAWN 0:03"
+  ],
+  [
+   675.61,
+   "chime",
+   -16,
+   -0.13,
+   "a memory card drifts in"
+  ],
+  [
+   675.96,
+   "chime",
+   -16,
+   0.14,
+   "a memory card drifts in"
+  ],
+  [
+   676.31,
+   "chime",
+   -16,
+   0.41,
+   "a memory card drifts in"
+  ],
+  [
+   676.42,
+   "countdown_tick",
+   -10,
+   0,
+   "NEXT SPAWN 0:02"
+  ],
+  [
+   677.388,
+   "whoosh",
+   -12,
+   0,
+   "cut into the game"
+  ],
+  [
+   677.42,
+   "countdown_tick",
+   -10,
+   0,
+   "NEXT SPAWN 0:01"
+  ],
+  [
+   678.42,
+   "pop",
+   -6,
+   0,
+   "another one rides out"
+  ],
+  [
+   678.47,
+   "ui_pop",
+   -6,
+   0,
+   "+1 MORE"
+  ],
+  [
+   679.9,
+   "riser",
+   -8,
+   0,
+   "riser into the jump"
+  ],
+  [
+   680.37,
+   "squeak",
+   -12,
+   0.2,
+   "he nods back"
+  ],
+  [
+   681.06,
+   "squeak",
+   -12,
+   0,
+   "crouch"
+  ],
+  [
+   681.36,
+   "whoosh_up",
+   -6,
+   0,
+   "the leap"
+  ],
+  [
+   681.9,
+   "impact",
+   2,
+   0,
+   "SLAM — ENTER"
+  ],
+  [
+   681.92,
+   "click",
+   0,
+   0,
+   "the key"
+  ],
+  [
+   681.95,
+   "glitch",
+   -8,
+   0,
+   "the screen whites out"
+  ],
+  [
+   682.12,
+   "notify",
+   -8,
+   0,
+   "SYSTEM: Rebirth complete."
+  ],
+  [
+   682.15,
+   "reverse_swell",
+   -6,
+   0,
+   "everything pulls toward the screen"
+  ],
+  [
+   682.3,
+   "portal_open",
+   -4,
+   0,
+   "the rainbow rings"
+  ],
+  [
+   682.35,
+   "whoosh",
+   -16,
+   -0.3,
+   "a sleeping brainrot sucked in"
+  ],
+  [
+   682.47,
+   "whoosh",
+   -16,
+   -0.15,
+   "a sleeping brainrot sucked in"
+  ],
+  [
+   682.5,
+   "coins",
+   -6,
+   0,
+   "the coin mountain streams into the monitor"
+  ],
+  [
+   682.59,
+   "whoosh",
+   -16,
+   0,
+   "a sleeping brainrot sucked in"
+  ],
+  [
+   682.71,
+   "whoosh",
+   -16,
+   0.15,
+   "a sleeping brainrot sucked in"
+  ],
+  [
+   682.83,
+   "whoosh",
+   -16,
+   0.3,
+   "a sleeping brainrot sucked in"
+  ],
+  [
+   682.87,
+   "slide_down",
+   -6,
+   -0.4,
+   "the noodle slips off the fork"
+  ],
+  [
+   683,
+   "money_counter",
+   -10,
+   0,
+   "coins flowing"
+  ],
+  [
+   683.22,
+   "thud",
+   -4,
+   -0.4,
+   "Dad drops on his butt"
+  ],
+  [
+   683.27,
+   "dizzy",
+   -12,
+   -0.4,
+   "dizzy Dad"
+  ],
+  [
+   684.02,
+   "whoosh_long",
+   -6,
+   0,
+   "the dragon slurped through the roof hole"
+  ],
+  [
+   684.12,
+   "rewind",
+   -8,
+   0,
+   "...like one long noodle (rewind)"
+  ],
+  [
+   684.22,
+   "dramatic",
+   -12,
+   0,
+   "CHANT echo (soft)"
+  ],
+  [
+   685.63,
+   "whoosh_long",
+   -6,
+   0.3,
+   "the coil unwinds into the window"
+  ],
+  [
+   686.13,
+   "monster_growl",
+   -14,
+   0.3,
+   "a surprised little growl"
+  ],
+  [
+   686.988,
+   "reverse_swell",
+   -10,
+   0,
+   "\"All over town\""
+  ],
+  [
+   687.188,
+   "whoosh",
+   -8,
+   0.5,
+   "riders rush past"
+  ],
+  [
+   687.98,
+   "whoosh",
+   -6,
+   0.6,
+   "the belt rushing backward"
+  ],
+  [
+   688.28,
+   "chick_peep",
+   -10,
+   0.2,
+   "the penguin waves goodbye"
+  ],
+  [
+   688.78,
+   "slide_up",
+   -8,
+   0.4,
+   "the sock spinning round"
+  ],
+  [
+   690.04,
+   "whoosh",
+   -8,
+   0.6,
+   "\"Every brainrot.\""
+  ],
+  [
+   690.58,
+   "chomp",
+   -10,
+   0.2,
+   ""
+  ],
+  [
+   690.73,
+   "boing",
+   -4,
+   0.2,
+   "the fridge-rex BURPS an ice cream"
+  ],
+  [
+   691.46,
+   "sparkle",
+   -6,
+   0,
+   "\"Every coin.\" — the river rises as sparkles"
+  ],
+  [
+   691.84,
+   "magic",
+   -6,
+   -0.3,
+   "sparkles streaming home"
+  ],
+  [
+   692.6,
+   "whoosh",
+   -10,
+   0,
+   "cut to the bedroom"
+  ],
+  [
+   693.68,
+   "pop",
+   -6,
+   0,
+   "+1 into the screen"
+  ],
+  [
+   694,
+   "pop",
+   -6,
+   0,
+   "+1 into the screen"
+  ],
+  [
+   694.6,
+   "pop",
+   -8,
+   0,
+   "+1"
+  ],
+  [
+   695.38,
+   "magic",
+   -6,
+   0.4,
+   "Scatolino glows, rises out of Lulu's arms"
+  ],
+  [
+   695.93,
+   "whoosh",
+   -10,
+   0.3,
+   "set down on the belt, carried away"
+  ],
+  [
+   696.08,
+   "cloth",
+   -10,
+   0.5,
+   "Lulu lunges"
+  ],
+  [
+   696.83,
+   "heartbeat",
+   -12,
+   0.3,
+   "her hand misses"
+  ],
+  [
+   699.512,
+   "music_box",
+   -10,
+   0,
+   "he turns and waves at the screen's edge"
+  ],
+  [
+   700.6,
+   "portal_enter",
+   -4,
+   0,
+   "pulled into the screen"
+  ],
+  [
+   701.15,
+   "whoosh_up",
+   -8,
+   0,
+   ""
+  ],
+  [
+   701.6,
+   "impact",
+   -2,
+   0,
+   "WHITE"
+  ],
+  [
+   702.16,
+   "tv_off",
+   -4,
+   0,
+   "the monitor goes dark"
+  ],
+  [
+   702.26,
+   "powerdown",
+   -6,
+   0,
+   "the room powers down — tidy, empty"
+  ],
+  [
+   707.94,
+   "ui_pop",
+   -12,
+   0,
+   "$0/s pops over the house (no coin)"
+  ],
+  [
+   714.13,
+   "cricket",
+   -18,
+   0,
+   "one lonely cricket in the quiet"
+  ]
+ ]
+}

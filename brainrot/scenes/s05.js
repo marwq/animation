@@ -189,8 +189,9 @@ function shGoat(t) {
   cam = shakeAll(cam, t, [[tGoat, 0.35, 10]]);
   const kid = { i: 0, x: kx, y: ky, s: CF.tables.B.s, armL: 150, armR: 150, bendL: -40, bendR: -40, face: { name: 'excited', eyes: { type: 'star' } }, ...boing(t, tGoat, 0.25, 0.6) };
   const h = CAST.handPos('kid', kid, 1);
-  let between = ['', actor('kid', t, kid, { arms: false }) + X.pizzaSlice({ x: h[0] + 6, y: h[1] - 30, s: 0.26, rot: 160 }), '', ''];
-  let o = cafWide(t, cam, { pizza: 1, hatches: 1, stand: 1 }, { between });
+  const kt = CAST.headTop('kid', kid), drop = ease.in(seg(t, CUT.goat, CUT.goat + 0.35));
+  let between = ['', actor('kid', t, kid, { arms: false }), '', ''];
+  let o = cafWide(t, cam, { pizza: 1, hatches: 1, stand: 1 }, { between, after: X.pizzaSlice({ x: kt.x + 4, y: lerp(kt.y - 300, kt.y - 30, drop), s: 0.28, rot: lerp(200, 170, drop) }) });
   if (t > tGoat - 0.05) o += stamp('GOAT!', 1350, 300, seg(t, tGoat - 0.05, tGoat + 0.2), 120, 8, '#FFD84A', { plate: '#2FBF4F' });
   return o;
 }
@@ -283,8 +284,7 @@ function shHomework(t) {
   for (let k = 4; k >= 1; k--) q += queueKid(t, 20 + k * 3 + 1, QUEUE_X + k * QUEUE_DX);
   const kp = { armL: 125 + 6 * Math.sin(t * 7), bendL: -60, armR: 20 };
   q += queueKid(t, 2, QUEUE_X, { speak: true, bill: false, face: { name: 'happy', eyes: { look: [-0.6, -0.2] } }, pose: kp });
-  const h = CAST.handPos('kid', { i: 2, x: QUEUE_X, y: SH.lines.main.y, s: 0.48, view: 'side', ...kp }, -1);
-  q += E.homeworkSheet(h[0] - 30, h[1] - 40, 0.42, -8 + 4 * Math.sin(t * 6));
+  q += E.homeworkSheet(QUEUE_X - 100, SH.lines.main.y - 335 + 6 * Math.sin(t * 7), 0.42, -8 + 4 * Math.sin(t * 6));
   const g = goods(t, { tiger1: false, t2x: STALL.x + 150, t2: { flip: true } });
   const s = seller(t, { flat: true, face: { name: 'neutral', eyes: { look: [0.9, 0] } } });
   return hallStall(t, cam, { seller: s, queue: q, goods: g });
@@ -311,9 +311,8 @@ function shEat(t) {
   q += queueKid(t, 2, QUEUE_X, { speak: true, bill: false, face: t > tToast ? { name: 'excited', eyes: { type: 'star' } } : ate ? { name: 'shocked' } : { name: 'happy' }, pose: kp });
   // the sheet: snatched from her hand into the toaster's top
   if (!ate) {
-    const h = CAST.handPos('kid', { i: 2, x: QUEUE_X, y: SH.lines.main.y, s: 0.48, view: 'side', ...kp }, -1);
     const u = seg(t, tEat - 0.15, tEat + 0.1);
-    q += E.homeworkSheet(lerp(h[0] - 30, tg.x + 40, u), lerp(h[1] - 40, top - 60, u), lerp(0.42, 0.15, u), -8 + 200 * u);
+    q += E.homeworkSheet(lerp(QUEUE_X - 100, tg.x + 40, u), lerp(SH.lines.main.y - 335, top - 60, u), lerp(0.42, 0.15, u), -8 + 200 * u);
   }
   // homework toast pops out of the slots
   let after = '';
@@ -470,7 +469,7 @@ function shPlan(t) {
   const cam = camLerp(t, CUT.plan, CUT.timer, camAt(960, 730, 2.5), camAt(960, 735, 2.65));
   const r = miaTable(t, cam, { mia: { turn: -0.25, face: { name: 'deadpan', eyes: { look: [-0.6, 0] } } } });
   let o = r.svg;
-  if (t > tPlan && t < tPlan + 0.5) { const p = toScr(cam, CF.mia.x + 40, 760); o += K.bang('SNAP!', p.x + 150, p.y - 60, pop(t, tPlan, 0.12), 54, 8, '#FFFFFF'); }
+  if (t > tPlan && t < tPlan + 0.5) { const p = toScr(cam, CF.mia.x - 40, 800); o += K.bang('SNAP!', p.x - 120, p.y + 40, pop(t, tPlan, 0.12), 54, -8, '#FFFFFF'); }
   return o + smash(t, CUT.plan, 0.1, 0.35);
 }
 // ---- 20. "That's a disaster with a timer." — a red countdown slams over the hero; his grin melts; a coin rolls away
@@ -497,7 +496,8 @@ function chaseShot(t, cam, o = {}) {
   let s = actor('chase', t, p, o.act || {});
   if (o.phone) { const h = CAST.handPos('chase', p, 1); s += X.phone({ x: h[0] - 4, y: h[1] - 20 * CH.s, s: 0.26 * CH.s / 0.5, rot: o.phoneRot || 0 }); }
   if (o.coinAt) s += o.coinAt(p);
-  return cafWide(t, cam, { crowd: 0.7 }, { between: ['', '', '', ''], after: s + (o.after || '') });
+  o = { ...o };
+  return cafWide(t, cam, { crowd: 0.7 }, { between: ['', o.floor ? o.floor(p) : '', '', ''], after: s + (o.after || '') });
 }
 // ---- 21. "Real brainrots... that make real money?" — the coin rolls to his sneaker; he picks it up and bites it
 function shChase(t) {
@@ -506,7 +506,7 @@ function shChase(t) {
   const lower = ease.inOut(seg(t, CUT.chase, CUT.chase + 0.5));
   const bend = bump(t, tPick - 0.35, tPick + 0.3);
   const holding = t > tPick;
-  const bite = bump(t, tBite - 0.15, tBite + 0.35);
+  const bite = clamp(seg(t, tBite - 0.25, tBite - 0.02) * (1 - seg(t, tBite + 0.6, tBite + 0.9)), 0, 1);
   const pose = holding ? { armR: lerp(20, 30, bite), bendR: lerp(-120, 150, Math.max(bite, 0.15)), lean: 0 } : { armR: lerp(140, 20, lower) + 40 * bend, bendR: lerp(-140, 0, lower), lean: 26 * bend };
   const face = bite > 0.3 ? { name: 'smug', mouth: 'teeth' } : holding ? { name: 'confused', eyes: { look: [0, 0] } } : t > tBump ? { name: 'confused', eyes: { look: [-0.4, 0.8] } } : 'smug';
   const coinAt = (p) => {
@@ -515,11 +515,15 @@ function shChase(t) {
       const c = [lerp(h[0] - 4, mo[0], 0.75 * bite), lerp(h[1] - 6, mo[1], 0.75 * bite)];
       return B.coin(c[0], c[1], 11, Math.sin(t * 3) * 0.6 * (1 - bite), 0) + (t > tBite && t < tBite + 0.5 ? K.sparkles([[c[0] + 12, c[1] - 10, 9 * (1 - seg(t, tBite, tBite + 0.5))]], t) : '');
     }
-    const u = seg(t, CUT.chase - 0.1, tBump);
-    const x = lerp(CH.x - 560, CH.x - 30, u), y = CH.y - 10 - (u >= 1 ? 0 : 8 * Math.abs(Math.sin(u * 12)));
-    return u >= 1 ? B.coinFlat(CH.x - 40, CH.y - 4, 11) : B.coin(x, y, 11, u * 40, 0);
+    return '';
   };
-  let o = chaseShot(t, cam, { volume: false, pose, face, phone: !holding && lower < 0.9, act: { arms: false }, coinAt });
+  const floor = () => {
+    if (t > tPick) return '';
+    const u = seg(t, CUT.chase - 0.1, tBump);
+    const x = lerp(CH.x - 560, CH.x - 30, u), y = CH.y - 14 - (u >= 1 ? 0 : 8 * Math.abs(Math.sin(u * 12)));
+    return u >= 1 ? B.coinFlat(CH.x - 40, CH.y - 4, 13) : B.coin(x, y, 13, u * 40, 0);
+  };
+  let o = chaseShot(t, cam, { volume: false, pose, face, phone: !holding && lower < 0.9, act: { arms: false }, coinAt, floor });
   if (t > tBite && t < tBite + 0.5) { const p = toScr(cam, CH.x + 40, CH.y - 150); o += K.bang('ting!', p.x + 90, p.y - 40, pop(t, tBite, 0.12), 44, -8, '#FFFFFF'); }
   return o + smash(t, CUT.chase, 0.12, 0.4);
 }

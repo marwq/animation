@@ -107,7 +107,9 @@ const TM = times(V);
 const { START, END, C, B: BT } = TM;
 
 let VOL_OFF = false;
-const actor = (name, t, pose = {}, act) => K.actor(name, t, VOL_OFF && pose.volume === undefined ? { ...pose, volume: false } : pose, act);
+// the body-volume filter is off for every rig character here: its look is subtle and its cost is the biggest item of a
+// frame with 4-5 characters (perf budget)
+const actor = (name, t, pose = {}, act) => K.actor(name, t, pose.volume === undefined ? { ...pose, volume: false } : pose, act);
 const sca = (o) => BR.scatolino(o);
 const PJ = { pajamas: true, hood: 'down' };
 
@@ -320,7 +322,7 @@ function shotPaw(t) {
 const MEM = ['pancakini', 'calzino', 'frigorifero', 'lampadina', 'spaghettone', 'tostapane', 'cactusko', 'ombrellino'];
 function shotOneMore(t) {
   const u = seg(t, C.oneMore, C.always);
-  const cam = camLerp(camAt(POS.you, 560, 2.45), camAt(POS.you, 570, 2.75), ease.inOut(u));
+  const cam = camLerp(camAt(POS.you, 620, 2.35), camAt(POS.you, 625, 2.6), ease.inOut(u));
   const pose = { x: POS.you, y: 990, s: 0.5, t, ...PJ, turn: 0.15, armL: 12, armR: 12, face: { name: 'sad', eyes: { look: [0.5, -0.3], upper: 0.25 } } };
   let o = E.bedroom(t, cam, room(t), { chars: actor('you', t, pose, { arms: false, energy: 0.35 }) });
   o += E.fill('#0C0820', 0.35);
@@ -538,7 +540,7 @@ function shotReach(t) {
 // 26 — "Bye, buddy." — the hero's tearful smile, a small wave, the rainbow light flickering on his face
 function shotBye(t) {
   const u = seg(t, C.bye, C.wave);
-  const cam = camLerp(camAt(POS.you + 250, 520, 2.4), camAt(POS.you + 250, 515, 2.65), ease.inOut(u));
+  const cam = camLerp(camAt(POS.you + 250, 610, 2.3), camAt(POS.you + 250, 605, 2.55), ease.inOut(u));
   const pose = { x: POS.you + 250, y: 990, s: 0.5, t, ...PJ, turn: 0.4, armR: 120 + Math.sin(t * 7) * 14, bendR: 30, armL: 14, face: { name: 'happy', eyes: { look: [0.9, -0.4] }, fx: ['tears'] } };
   let o = E.bedroom(t, cam, room(t), { chars: actor('you', t, pose, { arms: false, energy: 0.3 }) });
   o += S.ellipse(1300, 400, 520, 460, { fill: ['#FF6FAE', '#FFD23F', '#5CC6F2', '#B48CFF'][Math.floor(t * 6) % 4], opacity: 0.07 });
@@ -555,7 +557,7 @@ function shotWave(t) {
 }
 // 28 — the monitor dark, the room suddenly tidy and empty: "SCATOLINO!" — Lulu at the black screen
 function shotDark(t) {
-  const cam = camMove(t, C.dark, C.silence, camAt(980, 660, 1.45), camAt(980, 650, 1.6));
+  const cam = camMove(t, C.dark, C.silence, camAt(960, 700, 1.7), camAt(1000, 690, 2.0));
   const cry = t > V.L('10.9').a - 0.1;
   const pose = cry ? { x: 1060, y: 990, s: 0.5, t, turn: -0.2, armR: 160, armL: 40, bendR: 0, crying: 'wail', headRot: -6 } : { x: 1060, y: 990, s: 0.5, t, view: 'back', armL: 20, armR: 150, bendR: 0, crying: 1 };
   const chars = actor('you', t, { x: 720, y: 990, s: 0.5, t, ...PJ, turn: 0.4, face: { name: 'sad', fx: ['tears'] } }) + actor('lulu', t, pose, { arms: false, energy: 1.2 });

@@ -311,7 +311,7 @@ function shChant1(t) {
   if (tk > 0 && tk < 1) o += S.circle(cx, cy, r + 30, { fill: 'none', stroke: '#C9FF9A', 'stroke-width': 18, opacity: f(0.35 * Math.sin(tk * Math.PI)), 'stroke-dasharray': '40 30' });
   o += B.earner({ x: x - 20, y: y - 270, t, perSec: 300, t0: BT.volante + 0.1, period: 0.5, s: 1.0, rarity: 'epic', k: seg(t, BT.volante, BT.volante + 0.3) });
   o += B.chant({ line: A(2), rarity: 'epic', t, y: 250 });
-  o += B.card({ key: 'calzino', x: 1490, y: 650, s: 0.78, t, rot: 6, k: seg(t, BT.volante + 0.2, BT.volante + 0.7), out: seg(t, CUT.van - 0.4, CUT.van - 0.08) });
+  o += B.card({ key: 'calzino', x: 1490, y: 650, s: 0.78, t, rot: 6, k: seg(t, BT.volante + 0.2, BT.volante + 0.7), out: seg(t, CUT.van - 0.2, CUT.van - 0.02) });
   const sh = K.shake(t, w1(2, 'VOLANTE') - 0.2, 0.45, 12);
   if (sh.sx || sh.sy) o = S.g(o, `translate(${f(sh.sx)} ${f(sh.sy)})`);
   return o + smash(t, CUT.chant1, 0.1, 0.5);
@@ -329,8 +329,9 @@ function shVan(t) {
   cam = shakeCam(cam, t, [[BT.snap + 0.2, 0.3, 8]]);
   const brow = 0.9 * (bump(t, BT.fridge + 0.05, BT.fridge + 0.45) + bump(t, BT.fridge + 0.5, BT.fridge + 0.85));
   const look = t < BT.snap ? [-0.45, -0.5] : [0, 0];
-  const rex = BR.frigorifero({ ...pose, face: t < BT.snap ? 'hungry' : 'happy', brow, look });
-  const cs = crowdSlots(t, CUT.reveal, cam);
+  let rex = BR.frigorifero({ ...pose, face: t < BT.snap ? 'hungry' : 'happy', brow, look });
+  if (rexRise(t) > 1) rex = E.clipRect(-6000, -3000, 14000, 3925, rex);           // rising from behind the van: nothing below its roofline
+  const cs = crowdSlots(t, CUT.reveal, cam, { clear: [2250, 3500] });
   let o = street(t, cam, { coins: 0.25 }, { ...cs, road: cs.road + rex });
   if (t > BT.fridge) { const [hx, hy] = toScr(cam, head.x + 40, head.y - 30); o += star4(hx + 150, hy - 70, 40 * bump(t, BT.fridge + 0.1, BT.fridge + 0.5), t * 300, '#FFFFFF'); }
   o += badge('legendary', t, BT.legend, BT.snap + 0.1);
@@ -401,7 +402,7 @@ function shSlide(t) {
   const px = penX(t), standing = t >= BT.stand;
   const kz = ease.inOut(seg(t, BT.cakes - 0.15, BT.cakes + 0.3)) * (1 - ease.inOut(seg(t, BT.stand - 0.2, BT.stand + 0.3)));
   const kp = ease.inOut(seg(t, BT.stand, BT.penguin + 0.2));
-  let cam = camAt(px + lerp(110, 20, kz) - 20 * kp, lerp(790, 820, kz) - 10 * kp, lerp(1.9, 2.8, kz) + 0.5 * kp);
+  let cam = camAt(px + lerp(100, 20, kz) - 20 * kp, lerp(810, 820, kz) - 10 * kp, lerp(2.3, 2.9, kz) + 0.3 * kp);
   cam = shakeCam(cam, t, [[BT.stand + 0.18, 0.25, 8]]);
   let pen;
   if (!standing) pen = BR.pancakini({ x: px, y: PEN.y, s: PEN.s, t, pose: 'slide', face: kz > 0.3 ? 'excited' : 'joy', wobble: 1 + 1.5 * kz });
@@ -430,7 +431,7 @@ function shSlide(t) {
 
 // ================================================================= 10. "Nobody asked for this." — SPLAT on the lens
 function shNobody(t) {
-  const cam = camAt(1240, 700, 1.3);
+  const cam = camAt(penX(CUT.nobody) + 170, 760, 1.75);
   const px = penX(t);
   let road = BR.syrupTrail([[px + 30, PEN.y + 4], [PEN_X0 + 260, PEN.y + 4]], { s: PEN.s, k: 1 });
   const flying = t >= BT.drop;
@@ -626,8 +627,8 @@ function shSecond(t) {
   o += B.coinRain({ t, density: lerp(0.35, 0.75, seg(t, BT.every2 - 0.1, BT.every2 + 0.2)) * (1 - 0.4 * seg(t, CUT.sky - 0.8, CUT.sky)), seed: 13, speed: 700 });
   const ck = seg(t, BT.second - 0.05, BT.second + 0.25);
   if (ck > 0) o += B.cashCounter({ x: 960, y: 150, value: Math.round(42826 * 31 + 42826 * 7 * ease.out(seg(t, BT.second, CUT.sky))), roll: 0.4, from: 0, k: ck, t, perSec: 42826, s: 1.05, anchor: 'center', bump: bump(t, BT.second, BT.second + 0.4) });
-  o += E.burstWord('EVERY.', 560, 380, seg(t, BT.every2, BT.every2 + 0.12) * (1 - seg(t, BT.second - 0.1, BT.second)), { size: 120, bg: '#2FBF4F', col: '#FFFFFF', rot: -8 });
-  o += E.burstWord('SECOND.', 1380, 420, seg(t, BT.second, BT.second + 0.12) * (1 - seg(t, CUT.sky - 0.5, CUT.sky - 0.2)), { size: 120, bg: '#FFB020', col: '#FFFFFF', rot: 7 });
+  o += E.burstWord('EVERY.', 1440, 330, seg(t, BT.every2, BT.every2 + 0.12) * (1 - seg(t, BT.second - 0.1, BT.second)), { size: 120, bg: '#2FBF4F', col: '#FFFFFF', rot: -8 });
+  o += E.burstWord('SECOND.', 1500, 470, seg(t, BT.second, BT.second + 0.12) * (1 - seg(t, CUT.sky - 0.5, CUT.sky - 0.2)), { size: 104, bg: '#FFB020', col: '#FFFFFF', rot: 7 });
   return o + smash(t, CUT.second, 0.12, 0.7) + smash(t, BT.second, 0.1, 0.4);
 }
 
@@ -647,7 +648,7 @@ function shSky(t) {
   // SECRET "???" on "rarest"
   const bk = seg(t, BT.rarest - 0.05, BT.rarest + 0.25);
   if (bk > 0) {
-    const fl = Math.floor(t * 12) % 4 === 0 ? 0.4 : 1;
+    const fl = t < BT.rarest + 0.6 && Math.floor(t * 12) % 4 === 0 ? 0.4 : 1;
     o += S.g(B.rarityBadge({ rarity: 'secret', x: 0, y: 0, s: 1, t, text: 'SECRET · ???' }), tf(960, 700, 2.3 * ease.outBack(bk)), { opacity: f(fl) });
   }
   // parmesan flakes drifting down after "of all"

@@ -11,7 +11,7 @@
 // UNDERSTANDING 0% (buzzer), the thought bubble (pop per item, swish arrows), the tablet ROAR, the deadpan sip (rimshot), the sepia
 // 1991 stick (film projector = static, cheers, LEGENDARY card); Lulu's freeze card, AGE 6, #1 FAN, her sung syllables, the shoe-box
 // bed arrows; school: Mia's card, the SNAP of her book, the banana keychain, the locker (keychains jingle, ×11, the card flip) →
-// SLAM; Chase skates in (skate roll, skid) → WANTED (stamp); the open gate → chibi Chase steals the Mythic (siren, alarm, gift,
+// SLAM; Chase skates in (skate roll, skid) → WANTED (stamp); the open gate → chibi Chase steals a Legendary (siren, alarm, gift,
 // W stamp), the silent scream, the voice call (chat pops, HA HA, L buzzers, the HUGE L), "first one!", SELL → CALL ENDED; the
 // night house, the desk clock, LUCKY HOUR (harp, achievement, clovers) and "Tonight... I'm getting a Secret." (headset, shine).
 // Every time comes from the voice timeline exactly like scenes/s02.js: the cut list (C) is imported from the scene module itself
@@ -288,8 +288,8 @@ add(w(b[8], 'his'), 'dramatic', -4, 0.3, "it's his. (red flash)");
 // ---- 32. "Your base was open, bro. That's not stealing. That's a gift. W."
 add(C.stolen, 'siren', -4, 0, 'YOUR BASE IS BEING STOLEN!');
 add(C.stolen + 0.05, 'alarm', -8, 0, 'base alarm');
-add(C.stolen + 0.45, 'whoosh_up', -8, 0.4, 'he grabs the Mythic');
-add(C.stolen + 0.5, 'electric', -12, 0.4, 'the bulb-snail flickers');
+add(C.stolen + 0.45, 'whoosh_up', -8, 0.1, 'he grabs a Legendary (the fridge-rex) over his head');
+add(C.stolen + 0.5, 'metal_clank', -12, 0.1, 'the fridge rattles');
 add(w(b[9], "That's") - 0.05, 'skid', -10, 0, 'stops at the gate, turns');
 add(w(b[9], 'gift') - 0.1, 'pop', -6, 0, 'a gift bow');
 add(w(b[9], 'gift'), 'sparkle', -10, 0, 'gift sparkle');
