@@ -1,0 +1,2441 @@
+{
+ "scene": "SC 02",
+ "start": 56.67,
+ "end": 205.52,
+ "music": [
+  {
+   "start": 56.67,
+   "end": 62.63,
+   "mood": "brainrot",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 62.63,
+   "end": 71.75,
+   "mood": "explainer",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 71.75,
+   "end": 75.35,
+   "mood": "brainrot",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 75.35,
+   "end": 78.73,
+   "mood": "secret",
+   "energy": 0.45,
+   "in": "swell",
+   "out": "fade"
+  },
+  {
+   "start": 78.73,
+   "end": 80.95,
+   "mood": "montage",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "tapestop"
+  },
+  {
+   "start": 80.95,
+   "end": 82.25,
+   "mood": "sad",
+   "energy": 0.3,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 82.25,
+   "end": 93.11,
+   "mood": "heist",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 93.11,
+   "end": 97.09,
+   "mood": "brainrot",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 97.09,
+   "end": 98.942,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 98.942,
+   "end": 103.38,
+   "mood": "brainrot",
+   "energy": 1,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 103.38,
+   "end": 110.35,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 110.35,
+   "end": 116.6,
+   "mood": "tender",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 116.6,
+   "end": 130.52,
+   "mood": "homey",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 130.52,
+   "end": 131.4,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 131.4,
+   "end": 132.924,
+   "mood": "homey",
+   "energy": 0.4,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 132.924,
+   "end": 137.86,
+   "mood": "warm",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 137.86,
+   "end": 138.74,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 138.74,
+   "end": 153.58,
+   "mood": "homey",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 153.58,
+   "end": 167.06,
+   "mood": "quest",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 167.06,
+   "end": 168.02,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 168.02,
+   "end": 175.38,
+   "mood": "heist",
+   "energy": 0.7,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 175.38,
+   "end": 180.96,
+   "mood": "chaos",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 180.96,
+   "end": 182.74,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 182.74,
+   "end": 193.76,
+   "mood": "cold",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "tapestop"
+  },
+  {
+   "start": 193.76,
+   "end": 196.9,
+   "mood": "mystery",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 196.9,
+   "end": 200.704,
+   "mood": "install",
+   "energy": 0.85,
+   "in": "swell",
+   "out": "cut"
+  },
+  {
+   "start": 200.704,
+   "end": 205.52,
+   "mood": "install",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 56.67,
+   "end": 62.63,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 62.63,
+   "end": 71.75,
+   "name": "conveyor",
+   "gain_db": -20
+  },
+  {
+   "start": 78.73,
+   "end": 82.25,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 82.25,
+   "end": 98.942,
+   "name": "conveyor",
+   "gain_db": -24
+  },
+  {
+   "start": 116.6,
+   "end": 132.924,
+   "name": "kitchen",
+   "gain_db": -18
+  },
+  {
+   "start": 132.924,
+   "end": 137.86,
+   "name": "birds",
+   "gain_db": -16
+  },
+  {
+   "start": 137.86,
+   "end": 138.74,
+   "name": "kitchen",
+   "gain_db": -18
+  },
+  {
+   "start": 138.74,
+   "end": 153.58,
+   "name": "room",
+   "gain_db": -24
+  },
+  {
+   "start": 153.58,
+   "end": 172.66,
+   "name": "crowd",
+   "gain_db": -16
+  },
+  {
+   "start": 172.66,
+   "end": 180.96,
+   "name": "conveyor",
+   "gain_db": -24
+  },
+  {
+   "start": 180.96,
+   "end": 193.76,
+   "name": "room",
+   "gain_db": -22
+  },
+  {
+   "start": 193.76,
+   "end": 194.6,
+   "name": "night",
+   "gain_db": -14
+  },
+  {
+   "start": 194.6,
+   "end": 205.52,
+   "name": "room",
+   "gain_db": -24
+  },
+  {
+   "start": 194.6,
+   "end": 205.52,
+   "name": "night",
+   "gain_db": -20
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 83.89,
+   "end": 84.95,
+   "interval": 0.349,
+   "surface": "soft",
+   "gain_db": -18,
+   "pan": 0.4
+  },
+  {
+   "start": 85.1,
+   "end": 91.32,
+   "interval": 0.209,
+   "surface": "hard",
+   "gain_db": -14,
+   "pan": 0.6
+  },
+  {
+   "start": 86.97,
+   "end": 87.59,
+   "interval": 0.209,
+   "surface": "hard",
+   "gain_db": -14,
+   "pan": -0.6
+  },
+  {
+   "start": 153.58,
+   "end": 154.75,
+   "interval": 0.393,
+   "surface": "hard",
+   "gain_db": -16,
+   "pan": -0.3
+  },
+  {
+   "start": 156.9,
+   "end": 160.44,
+   "interval": 0.349,
+   "surface": "hard",
+   "gain_db": -14,
+   "pan": 0.4
+  },
+  {
+   "start": 174.24,
+   "end": 174.84,
+   "interval": 0.209,
+   "surface": "hard",
+   "gain_db": -14,
+   "pan": 0.6
+  },
+  {
+   "start": 175.48,
+   "end": 177.23,
+   "interval": 0.209,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": 0.2
+  }
+ ],
+ "sfx": [
+  [
+   56.67,
+   "whoosh",
+   -10,
+   0,
+   "out of the white: the evening bedroom"
+  ],
+  [
+   57.35,
+   "whoosh",
+   -4,
+   0,
+   "the gaming chair spins round"
+  ],
+  [
+   57.41,
+   "squeak",
+   -10,
+   -0.1,
+   "chair squeak"
+  ],
+  [
+   57.45,
+   "boing",
+   -12,
+   -0.1,
+   "squash + wave"
+  ],
+  [
+   57.72,
+   "camera_flash",
+   -2,
+   0,
+   "FREEZE: the snapshot"
+  ],
+  [
+   57.77,
+   "record_scratch",
+   -10,
+   0,
+   "freeze-frame"
+  ],
+  [
+   57.82,
+   "ui_pop",
+   -6,
+   0.1,
+   "PLAYER 1 banner"
+  ],
+  [
+   57.92,
+   "whoosh_up",
+   -8,
+   0.5,
+   "his card flies in (YOU · COMMON)"
+  ],
+  [
+   58.17,
+   "sparkle",
+   -12,
+   0.5,
+   "card sheen"
+  ],
+  [
+   58.63,
+   "whoosh",
+   -6,
+   0,
+   "unfreeze"
+  ],
+  [
+   58.87,
+   "whoosh",
+   -8,
+   -0.2,
+   "he spins back to the PC"
+  ],
+  [
+   59.07,
+   "zoom_in",
+   -10,
+   0,
+   "push into the monitor"
+  ],
+  [
+   61.66,
+   "impact",
+   -4,
+   0,
+   "BRAINROT BASE logo slams (rays)"
+  ],
+  [
+   61.71,
+   "tada",
+   -8,
+   0,
+   "title fanfare"
+  ],
+  [
+   62.27,
+   "boing",
+   -12,
+   0,
+   "the logo bounces"
+  ],
+  [
+   62.28,
+   "whoosh_long",
+   -6,
+   0,
+   "dive through the screen"
+  ],
+  [
+   62.58,
+   "pixel_wipe",
+   -10,
+   0,
+   "into the game (white)"
+  ],
+  [
+   62.73,
+   "portal_open",
+   -10,
+   -0.6,
+   "the SPAWN portal hums"
+  ],
+  [
+   63.91,
+   "pop",
+   -6,
+   -0.5,
+   "the umbrella-flamingo pops out of the portal"
+  ],
+  [
+   63.96,
+   "sparkle",
+   -12,
+   -0.5,
+   "spawn flash"
+  ],
+  [
+   64.73,
+   "ui_pop",
+   -8,
+   -0.4,
+   "OMBRELLINO FENICOTTERO plate"
+  ],
+  [
+   65.21,
+   "ui_pop",
+   -8,
+   0.1,
+   "CACTUSKO plate"
+  ],
+  [
+   65.77,
+   "ui_pop",
+   -8,
+   0.4,
+   "GOMMARELLO plate"
+  ],
+  [
+   66.17,
+   "boing",
+   -14,
+   0.4,
+   "the bubblegum blob bounces"
+  ],
+  [
+   66.95,
+   "ui_pop",
+   -6,
+   -0.05,
+   "BUY $180 button"
+  ],
+  [
+   67.27,
+   "click",
+   -2,
+   0,
+   "click!"
+  ],
+  [
+   67.3,
+   "ka_ching",
+   -2,
+   0,
+   "purchase — SOLD!"
+  ],
+  [
+   67.49,
+   "whoosh_up",
+   -8,
+   0,
+   "the pizza-chicken flies off the belt"
+  ],
+  [
+   68.02,
+   "land",
+   -8,
+   0.2,
+   "lands on pedestal 7"
+  ],
+  [
+   68.04,
+   "coins",
+   -8,
+   0.2,
+   "coin burst"
+  ],
+  [
+   68.07,
+   "level_up",
+   -12,
+   0.2,
+   "+1 BRAINROT!"
+  ],
+  [
+   68.91,
+   "coins",
+   -4,
+   0,
+   "the whole base pops coins"
+  ],
+  [
+   68.96,
+   "robux",
+   -10,
+   0,
+   "counters bling"
+  ],
+  [
+   69.113,
+   "coin",
+   -14,
+   -0.3,
+   "the CASH counter ticks +$45,361"
+  ],
+  [
+   69.72,
+   "impact",
+   -8,
+   -0.3,
+   "EVERY. slams"
+  ],
+  [
+   69.75,
+   "coins",
+   -8,
+   -0.2,
+   "coin pops"
+  ],
+  [
+   70.01,
+   "impact",
+   -6,
+   0.3,
+   "SECOND. slams"
+  ],
+  [
+   70.03,
+   "coin",
+   -6,
+   0.3,
+   "coin pops"
+  ],
+  [
+   70.113,
+   "coin",
+   -14,
+   -0.3,
+   "the CASH counter ticks +$45,361"
+  ],
+  [
+   70.78,
+   "zoom_in",
+   -8,
+   -0.5,
+   "push into the CASH counter"
+  ],
+  [
+   70.83,
+   "money_counter",
+   -8,
+   -0.5,
+   "CASH rolls"
+  ],
+  [
+   70.93,
+   "ka_ching",
+   -8,
+   -0.4,
+   "+$45,361"
+  ],
+  [
+   71.113,
+   "coin",
+   -14,
+   -0.3,
+   "the CASH counter ticks +$45,361"
+  ],
+  [
+   71.75,
+   "whoosh",
+   -6,
+   0,
+   "whip to the ladder"
+  ],
+  [
+   71.81,
+   "swish",
+   -10,
+   -0.292,
+   "COMMON tile flies in"
+  ],
+  [
+   71.85,
+   "ui_pop",
+   -12,
+   -0.8,
+   "facecam ● LIVE"
+  ],
+  [
+   71.91,
+   "ui_pop",
+   -6,
+   -0.292,
+   "card pop"
+  ],
+  [
+   72.45,
+   "swish",
+   -10,
+   -0.124,
+   "RARE tile flies in"
+  ],
+  [
+   72.55,
+   "ui_pop",
+   -5,
+   -0.124,
+   "card pop"
+  ],
+  [
+   73.01,
+   "swish",
+   -10,
+   0.044,
+   "EPIC tile flies in"
+  ],
+  [
+   73.11,
+   "ui_pop",
+   -4,
+   0.044,
+   "card pop"
+  ],
+  [
+   73.57,
+   "swish",
+   -10,
+   0.211,
+   "LEGENDARY tile flies in"
+  ],
+  [
+   73.67,
+   "ui_pop",
+   -3,
+   0.211,
+   "card pop"
+  ],
+  [
+   73.72,
+   "shine",
+   -10,
+   0.2,
+   "Legendary glow"
+  ],
+  [
+   74.37,
+   "swish",
+   -10,
+   0.379,
+   "MYTHIC tile flies in"
+  ],
+  [
+   74.47,
+   "ui_pop",
+   -2,
+   0.379,
+   "card pop"
+  ],
+  [
+   74.52,
+   "chime",
+   -10,
+   0.4,
+   "Mythic glow"
+  ],
+  [
+   75.25,
+   "reverse_swell",
+   -12,
+   0.6,
+   "into SECRET"
+  ],
+  [
+   75.35,
+   "orch_hit",
+   2,
+   0.6,
+   "SECRET — rainbow flash, shake"
+  ],
+  [
+   75.4,
+   "magic",
+   -8,
+   0.6,
+   "rainbow shimmer"
+  ],
+  [
+   75.8,
+   "stamp",
+   -6,
+   0.7,
+   "0 OWNERS sticker"
+  ],
+  [
+   76.4,
+   "whoosh",
+   -10,
+   0.4,
+   "push onto the SECRET tile"
+  ],
+  [
+   76.8,
+   "ui_pop",
+   -8,
+   0.4,
+   "GLOBAL STATS board"
+  ],
+  [
+   77.39,
+   "error",
+   -10,
+   0.4,
+   "SECRETS FOUND: 0 blinks"
+  ],
+  [
+   78.13,
+   "cricket",
+   -10,
+   0.3,
+   "awkward silence"
+  ],
+  [
+   78.73,
+   "ui_pop",
+   -8,
+   -0.4,
+   "DAYS PLAYED plaque"
+  ],
+  [
+   78.84,
+   "rewind",
+   -10,
+   0,
+   "time-lapse x10000 (day/night strobe)"
+  ],
+  [
+   78.84,
+   "money_counter",
+   -12,
+   -0.4,
+   "DAYS rolling 1 → 300"
+  ],
+  [
+   78.944,
+   "metal_clank",
+   -18,
+   0.5,
+   "energy can #1 lands on the desk"
+  ],
+  [
+   79.151,
+   "metal_clank",
+   -18,
+   0.5,
+   "energy can #2 lands on the desk"
+  ],
+  [
+   79.34,
+   "money_counter",
+   -12,
+   -0.4,
+   "DAYS rolling 1 → 300"
+  ],
+  [
+   79.359,
+   "metal_clank",
+   -18,
+   0.5,
+   "energy can #3 lands on the desk"
+  ],
+  [
+   79.566,
+   "metal_clank",
+   -18,
+   0.5,
+   "energy can #4 lands on the desk"
+  ],
+  [
+   79.774,
+   "metal_clank",
+   -18,
+   0.5,
+   "energy can #5 lands on the desk"
+  ],
+  [
+   79.84,
+   "money_counter",
+   -12,
+   -0.4,
+   "DAYS rolling 1 → 300"
+  ],
+  [
+   79.981,
+   "metal_clank",
+   -18,
+   0.5,
+   "energy can #6 lands on the desk"
+  ],
+  [
+   80.189,
+   "metal_clank",
+   -18,
+   0.5,
+   "energy can #7 lands on the desk"
+  ],
+  [
+   80.34,
+   "money_counter",
+   -12,
+   -0.4,
+   "DAYS rolling 1 → 300"
+  ],
+  [
+   80.5,
+   "ka_ching",
+   -8,
+   -0.4,
+   "DAY 300"
+  ],
+  [
+   80.9,
+   "slide_down",
+   -8,
+   0,
+   "he deflates"
+  ],
+  [
+   81.25,
+   "sad_trombone",
+   -8,
+   0,
+   "still no Secret"
+  ],
+  [
+   81.25,
+   "thunder",
+   -22,
+   0,
+   "the tiny rain cloud"
+  ],
+  [
+   81.58,
+   "ui_pop",
+   -10,
+   -0.4,
+   "SECRETS: 0 chip"
+  ],
+  [
+   83.01,
+   "record_scratch",
+   -2,
+   0,
+   "the game freezes: A CATCH!"
+  ],
+  [
+   83.08,
+   "dramatic",
+   -8,
+   0,
+   "\"A CATCH!\""
+  ],
+  [
+   84.29,
+   "step_soft",
+   -16,
+   0.6,
+   "the thief tiptoes in"
+  ],
+  [
+   84.95,
+   "whoosh_up",
+   -6,
+   -0.1,
+   "YOINK! — the penguin over his head"
+  ],
+  [
+   84.97,
+   "slide_up",
+   -8,
+   -0.1,
+   "YOINK!"
+  ],
+  [
+   85.05,
+   "shock",
+   -14,
+   0.3,
+   "your avatar: shock"
+  ],
+  [
+   85.25,
+   "whoosh",
+   -10,
+   0.7,
+   "the thief runs off"
+  ],
+  [
+   85.53,
+   "siren",
+   -6,
+   0,
+   "STOLEN! banner + alarm"
+  ],
+  [
+   85.63,
+   "orch_hit",
+   -6,
+   0,
+   "STOLEN! slams"
+  ],
+  [
+   87.07,
+   "step",
+   -16,
+   -0.7,
+   "the next thief sprints in"
+  ],
+  [
+   87.12,
+   "whoosh",
+   -14,
+   0.6,
+   "the cursor flies to LOCK BASE"
+  ],
+  [
+   87.27,
+   "click",
+   -2,
+   0.8,
+   "LOCK BASE"
+  ],
+  [
+   87.3,
+   "forcefield",
+   -2,
+   0,
+   "the pink force-field dome"
+  ],
+  [
+   87.59,
+   "bonk",
+   0,
+   -0.6,
+   "BONK! off the dome"
+  ],
+  [
+   87.64,
+   "boing",
+   -6,
+   -0.6,
+   "flung away"
+  ],
+  [
+   87.74,
+   "fall_whistle",
+   -12,
+   -0.7,
+   "spinning away"
+  ],
+  [
+   88.42,
+   "ui_pop",
+   -4,
+   0,
+   "LOCKED 0:60"
+  ],
+  [
+   88.97,
+   "countdown_tick",
+   -10,
+   0,
+   "0:60"
+  ],
+  [
+   89.69,
+   "countdown_tick",
+   -14,
+   0,
+   "fast-forward ticks"
+  ],
+  [
+   89.69,
+   "rewind",
+   -14,
+   0.4,
+   "▶▶ FAST"
+  ],
+  [
+   89.81,
+   "countdown_tick",
+   -14,
+   0,
+   "fast-forward ticks"
+  ],
+  [
+   89.93,
+   "countdown_tick",
+   -14,
+   0,
+   "fast-forward ticks"
+  ],
+  [
+   90.05,
+   "countdown_tick",
+   -14,
+   0,
+   "fast-forward ticks"
+  ],
+  [
+   90.17,
+   "countdown_tick",
+   -14,
+   0,
+   "fast-forward ticks"
+  ],
+  [
+   90.29,
+   "countdown_tick",
+   -14,
+   0,
+   "fast-forward ticks"
+  ],
+  [
+   90.41,
+   "countdown_tick",
+   -14,
+   0,
+   "fast-forward ticks"
+  ],
+  [
+   90.47,
+   "alarm_beep",
+   -2,
+   0,
+   "OPEN!"
+  ],
+  [
+   90.5,
+   "glass",
+   -6,
+   0,
+   "the dome shatters"
+  ],
+  [
+   91.82,
+   "step_soft",
+   -12,
+   -0.6,
+   "thief #1 tiptoes in"
+  ],
+  [
+   92.07,
+   "gulp",
+   -12,
+   0,
+   "uh-oh"
+  ],
+  [
+   92.17,
+   "step_soft",
+   -12,
+   0.6,
+   "thief #2 tiptoes in"
+  ],
+  [
+   92.52,
+   "step_soft",
+   -12,
+   0.4,
+   "thief #3 tiptoes in"
+  ],
+  [
+   93.11,
+   "whoosh",
+   -12,
+   0.4,
+   "pan across the base"
+  ],
+  [
+   94.82,
+   "pop",
+   -8,
+   -0.1,
+   "arrow over pedestal 2"
+  ],
+  [
+   94.93,
+   "shine",
+   -6,
+   0,
+   "LEGENDARY ×2 chip"
+  ],
+  [
+   95.02,
+   "pop",
+   -8,
+   0.1,
+   "arrow over pedestal 3"
+  ],
+  [
+   96.07,
+   "pop",
+   -8,
+   0.4,
+   "arrow over the Mythic"
+  ],
+  [
+   96.13,
+   "chime",
+   -6,
+   0.4,
+   "MYTHIC chip"
+  ],
+  [
+   97.09,
+   "whoosh_long",
+   -12,
+   -0.3,
+   "slow pan to pedestal 1"
+  ],
+  [
+   98.03,
+   "reverse_swell",
+   -14,
+   -0.3,
+   "the spotlight on pedestal 1"
+  ],
+  [
+   98.942,
+   "drumroll",
+   -8,
+   0,
+   "drumroll into the chant"
+  ],
+  [
+   99.392,
+   "dramatic",
+   -4,
+   0,
+   "CHANT banner: \"Scatolino...\""
+  ],
+  [
+   99.442,
+   "whoosh",
+   -10,
+   -0.3,
+   "the dark ribbon"
+  ],
+  [
+   100.79,
+   "jump_game",
+   -8,
+   -0.3,
+   "he hops on the pedestal"
+  ],
+  [
+   100.89,
+   "punch",
+   -10,
+   0,
+   "syllable slam GAT"
+  ],
+  [
+   101.24,
+   "punch",
+   -10,
+   0,
+   "syllable slam TO"
+  ],
+  [
+   101.39,
+   "land",
+   -10,
+   -0.3,
+   "lands"
+  ],
+  [
+   101.59,
+   "punch",
+   -10,
+   0,
+   "syllable slam LI"
+  ],
+  [
+   101.64,
+   "whoosh_up",
+   -8,
+   0.5,
+   "his card flies in"
+  ],
+  [
+   101.94,
+   "orch_hit",
+   2,
+   0,
+   "NO! — the payoff detonates (shake)"
+  ],
+  [
+   102.04,
+   "ui_pop",
+   -6,
+   0.5,
+   "SCATOLINO GATTOLINO · COMMON · $1/s · ABILITY ???"
+  ],
+  [
+   103.38,
+   "zoom_in",
+   -8,
+   -0.2,
+   "smash close-up"
+  ],
+  [
+   103.63,
+   "robux",
+   -12,
+   0.6,
+   "$1/s chip"
+  ],
+  [
+   103.68,
+   "blink",
+   -8,
+   -0.2,
+   "he blinks"
+  ],
+  [
+   104.89,
+   "whoosh",
+   -6,
+   0,
+   "whip to the blueprints"
+  ],
+  [
+   105.01,
+   "paper",
+   -6,
+   -0.5,
+   "THEORY A pops up"
+  ],
+  [
+   105.11,
+   "pop",
+   -8,
+   -0.5,
+   "THEORY A"
+  ],
+  [
+   106.88,
+   "paper",
+   -6,
+   0.5,
+   "THEORY B pops up"
+  ],
+  [
+   106.98,
+   "pop",
+   -8,
+   0.5,
+   "THEORY B"
+  ],
+  [
+   109.1,
+   "stamp",
+   -2,
+   -0.5,
+   "UNCONFIRMED"
+  ],
+  [
+   109.25,
+   "squeak",
+   -10,
+   0,
+   "Scatolino: \"?\""
+  ],
+  [
+   109.6,
+   "stamp",
+   -2,
+   0.5,
+   "UNCONFIRMED"
+  ],
+  [
+   110.35,
+   "whoosh",
+   -10,
+   0,
+   "whip back to the stage"
+  ],
+  [
+   111.21,
+   "coin",
+   -2,
+   -0.2,
+   "+$1 (tiny)"
+  ],
+  [
+   111.26,
+   "zoom_in",
+   -10,
+   -0.2,
+   "push in on the tiny coin"
+  ],
+  [
+   111.81,
+   "coin",
+   -2,
+   -0.2,
+   "+$1 again"
+  ],
+  [
+   111.96,
+   "ui_pop",
+   -10,
+   0.6,
+   "NEXT DOOR: $40,000/s"
+  ],
+  [
+   112.49,
+   "camera_flash",
+   -8,
+   0,
+   "the DAY 1 polaroid slides in"
+  ],
+  [
+   112.54,
+   "harp_up",
+   -8,
+   0,
+   "warm memory"
+  ],
+  [
+   113.45,
+   "achievement",
+   -8,
+   0.5,
+   "FIRST BRAINROT!"
+  ],
+  [
+   114.73,
+   "ui_pop",
+   -6,
+   0.4,
+   "SELL SCATOLINO? menu"
+  ],
+  [
+   114.93,
+   "tap",
+   -14,
+   0.3,
+   "hover SELL"
+  ],
+  [
+   115.21,
+   "swish",
+   -10,
+   0.5,
+   "the cursor slides to KEEP"
+  ],
+  [
+   115.57,
+   "click",
+   -4,
+   0.5,
+   "KEEP"
+  ],
+  [
+   115.92,
+   "heart_pop",
+   -6,
+   -0.2,
+   "a heart over Scatolino"
+  ],
+  [
+   115.97,
+   "ui_close",
+   -12,
+   0.4,
+   "the menu closes"
+  ],
+  [
+   116.6,
+   "whoosh",
+   -8,
+   0,
+   "whip to the kitchen"
+  ],
+  [
+   117.17,
+   "camera_flash",
+   -2,
+   0,
+   "FREEZE: Dad"
+  ],
+  [
+   117.27,
+   "ui_pop",
+   -6,
+   0,
+   "NEW CHARACTER!"
+  ],
+  [
+   117.37,
+   "whoosh_up",
+   -8,
+   0.5,
+   "DAD · RARE · DAD JOKES"
+  ],
+  [
+   119.45,
+   "whoosh",
+   -8,
+   0,
+   "unfreeze"
+  ],
+  [
+   119.88,
+   "buzzer_wrong",
+   -8,
+   -0.1,
+   "UNDERSTANDING: 0%"
+  ],
+  [
+   120.795,
+   "pop",
+   -8,
+   0.4,
+   "the thought bubble"
+  ],
+  [
+   121.22,
+   "coin",
+   -8,
+   0.1,
+   "money"
+  ],
+  [
+   122.42,
+   "pop",
+   -6,
+   0.5,
+   "a shark"
+  ],
+  [
+   122.47,
+   "swish",
+   -12,
+   0.4,
+   "arrow"
+  ],
+  [
+   123.59,
+   "pop",
+   -6,
+   0.7,
+   "FAKE money"
+  ],
+  [
+   123.64,
+   "swish",
+   -12,
+   0.6,
+   "arrow"
+  ],
+  [
+   125.05,
+   "pop",
+   -8,
+   0.3,
+   "more sharks #1"
+  ],
+  [
+   125.17,
+   "pop",
+   -9,
+   0.4,
+   "more sharks #2"
+  ],
+  [
+   125.29,
+   "pop",
+   -10,
+   0.5,
+   "more sharks #3"
+  ],
+  [
+   125.75,
+   "swish",
+   -12,
+   0.2,
+   "the loop closes"
+  ],
+  [
+   126.45,
+   "cloth",
+   -12,
+   -0.1,
+   "he turns, holds the tablet up"
+  ],
+  [
+   127.97,
+   "whoosh",
+   -8,
+   0,
+   "into the tablet screen"
+  ],
+  [
+   128.387,
+   "ui_pop",
+   -6,
+   0.5,
+   "FRIGORIFERO REX card"
+  ],
+  [
+   128.437,
+   "metal_clank",
+   -10,
+   -0.2,
+   "the fridge door-jaw creaks open"
+  ],
+  [
+   129.133,
+   "monster_roar",
+   -6,
+   -0.2,
+   "ROAR! (shake)"
+  ],
+  [
+   130.44,
+   "zoom_in",
+   -12,
+   -0.2,
+   "Dad close-up"
+  ],
+  [
+   132.39,
+   "gulp",
+   -10,
+   -0.2,
+   "a slow sip of coffee"
+  ],
+  [
+   132.51,
+   "rimshot",
+   -10,
+   0,
+   "ba-dum-tss"
+  ],
+  [
+   132.924,
+   "vhs_clunk",
+   -6,
+   0,
+   "film-burn into the 1991 flashback"
+  ],
+  [
+   132.974,
+   "static",
+   -22,
+   0,
+   "old film crackle"
+  ],
+  [
+   134.48,
+   "whoosh_up",
+   -8,
+   -0.1,
+   "mini-Dad raises the stick"
+  ],
+  [
+   134.68,
+   "shine",
+   -8,
+   -0.1,
+   "the stick glints"
+  ],
+  [
+   136.39,
+   "crowd_cheer",
+   -10,
+   0,
+   "the kids cheer"
+  ],
+  [
+   136.44,
+   "heart_pop",
+   -6,
+   0,
+   "hearts"
+  ],
+  [
+   136.75,
+   "whoosh_up",
+   -8,
+   0.6,
+   "the STICK card"
+  ],
+  [
+   137,
+   "achievement",
+   -6,
+   0.6,
+   "LEGENDARY STICK"
+  ],
+  [
+   137.86,
+   "record_scratch",
+   -6,
+   0,
+   "back to the kitchen"
+  ],
+  [
+   138.06,
+   "giggle",
+   -10,
+   0.4,
+   "Lulu giggles"
+  ],
+  [
+   138.74,
+   "whoosh",
+   -8,
+   -0.3,
+   "whip to Lulu's room"
+  ],
+  [
+   138.85,
+   "boing",
+   -6,
+   -0.4,
+   "she hops into the frame"
+  ],
+  [
+   139.42,
+   "camera_flash",
+   -2,
+   0,
+   "FREEZE: Lulu"
+  ],
+  [
+   139.52,
+   "ui_pop",
+   -6,
+   0,
+   "NEW CHARACTER!"
+  ],
+  [
+   139.62,
+   "whoosh_up",
+   -8,
+   0.5,
+   "LULU · MYTHIC · #1 FAN"
+  ],
+  [
+   141.22,
+   "whoosh",
+   -8,
+   0,
+   "unfreeze"
+  ],
+  [
+   141.39,
+   "pop",
+   -6,
+   0.3,
+   "AGE 6 badge"
+  ],
+  [
+   141.49,
+   "chime",
+   -12,
+   0.3,
+   "the candle"
+  ],
+  [
+   143.79,
+   "tada",
+   -8,
+   0.5,
+   "#1 FAN rosette"
+  ],
+  [
+   143.84,
+   "heart_pop",
+   -10,
+   -0.3,
+   "heart eyes"
+  ],
+  [
+   145.008,
+   "chat_pop",
+   -12,
+   -0.3,
+   "syllable bubble"
+  ],
+  [
+   145.356,
+   "chat_pop",
+   -12,
+   -0.15,
+   "syllable bubble"
+  ],
+  [
+   145.704,
+   "chat_pop",
+   -12,
+   0,
+   "syllable bubble"
+  ],
+  [
+   145.968,
+   "chat_pop",
+   -8,
+   0.15,
+   "syllable bubble"
+  ],
+  [
+   146.72,
+   "chat_pop",
+   -12,
+   -0.3,
+   "syllable bubble"
+  ],
+  [
+   146.77,
+   "zoom_in",
+   -12,
+   -0.3,
+   "push in for the second round"
+  ],
+  [
+   147.06,
+   "chat_pop",
+   -12,
+   -0.15,
+   "syllable bubble"
+  ],
+  [
+   147.4,
+   "chat_pop",
+   -12,
+   0,
+   "syllable bubble"
+  ],
+  [
+   147.658,
+   "chat_pop",
+   -8,
+   0.15,
+   "syllable bubble"
+  ],
+  [
+   147.78,
+   "sparkle",
+   -8,
+   -0.2,
+   "NO!! — star eyes"
+  ],
+  [
+   148.32,
+   "music_box",
+   -12,
+   0,
+   "the shoe-box bed"
+  ],
+  [
+   150.03,
+   "pop",
+   -6,
+   -0.5,
+   "BOX → arrow"
+  ],
+  [
+   151.65,
+   "pop",
+   -6,
+   0.5,
+   "BOX → arrow"
+  ],
+  [
+   152.84,
+   "blush",
+   -8,
+   0.6,
+   "Lulu peeks in, heart eyes"
+  ],
+  [
+   153.58,
+   "whoosh",
+   -8,
+   0,
+   "to school"
+  ],
+  [
+   153.98,
+   "bell",
+   -18,
+   0.5,
+   "school bell (far)"
+  ],
+  [
+   155.22,
+   "camera_flash",
+   -2,
+   0,
+   "FREEZE: Mia"
+  ],
+  [
+   155.32,
+   "ui_pop",
+   -6,
+   0,
+   "NEW CHARACTER!"
+  ],
+  [
+   155.42,
+   "whoosh_up",
+   -8,
+   0.5,
+   "MIA · EPIC · HATES BRAINROTS"
+  ],
+  [
+   156.9,
+   "whoosh",
+   -8,
+   0,
+   "unfreeze"
+  ],
+  [
+   158.51,
+   "swish",
+   -10,
+   -0.4,
+   "Mia rolls her eyes"
+  ],
+  [
+   159.56,
+   "slap",
+   -6,
+   -0.4,
+   "SNAP! — the book shuts"
+  ],
+  [
+   160.44,
+   "whoosh",
+   -8,
+   0,
+   "smash to the banana-with-legs"
+  ],
+  [
+   160.59,
+   "sparkle",
+   -8,
+   -0.2,
+   "BANANINI GAMBINI"
+  ],
+  [
+   160.74,
+   "squeak",
+   -14,
+   -0.2,
+   "the keychain swings"
+  ],
+  [
+   161.82,
+   "zoom_in",
+   -10,
+   -0.3,
+   "Mia deadpan close-up"
+  ],
+  [
+   163.95,
+   "blink",
+   -8,
+   -0.3,
+   "her eyes slide to the locker"
+  ],
+  [
+   164.92,
+   "door_open",
+   -6,
+   0,
+   "the locker creaks open"
+  ],
+  [
+   165.22,
+   "coins",
+   -16,
+   0,
+   "eleven keychains jingle"
+  ],
+  [
+   165.3,
+   "money_counter",
+   -12,
+   0.6,
+   "×1 → ×11"
+  ],
+  [
+   165.4,
+   "swish",
+   -8,
+   -0.6,
+   "her card flips"
+  ],
+  [
+   165.7,
+   "level_up",
+   -10,
+   -0.6,
+   "OWNS 11 — NEW!"
+  ],
+  [
+   167.14,
+   "door_close",
+   2,
+   0,
+   "SLAM!"
+  ],
+  [
+   167.16,
+   "metal_hit",
+   -4,
+   0,
+   "locker metal"
+  ],
+  [
+   167.28,
+   "cricket",
+   -12,
+   0.4,
+   "she stares at us"
+  ],
+  [
+   168.02,
+   "skate_roll",
+   -4,
+   0.6,
+   "Chase skates in"
+  ],
+  [
+   169.1,
+   "skid",
+   -4,
+   0.1,
+   "skid stop"
+  ],
+  [
+   169.44,
+   "camera_flash",
+   -2,
+   0,
+   "FREEZE: Chase"
+  ],
+  [
+   169.59,
+   "whoosh_down",
+   -6,
+   0.5,
+   "the WANTED poster slams"
+  ],
+  [
+   169.84,
+   "thud",
+   -8,
+   0.5,
+   "nailed to the wall"
+  ],
+  [
+   171.39,
+   "stamp",
+   -2,
+   0.5,
+   "EVERY SERVER"
+  ],
+  [
+   172.42,
+   "whoosh",
+   -8,
+   0,
+   "unfreeze"
+  ],
+  [
+   172.66,
+   "whoosh",
+   -8,
+   0,
+   "into the game: the open gate"
+  ],
+  [
+   173.6,
+   "alarm_beep",
+   -6,
+   0,
+   "OPEN!"
+  ],
+  [
+   174.24,
+   "step",
+   -14,
+   0.6,
+   "chibi Chase dashes in"
+  ],
+  [
+   174.84,
+   "dramatic",
+   -4,
+   0.3,
+   "it's his. (red flash)"
+  ],
+  [
+   175.38,
+   "siren",
+   -4,
+   0,
+   "YOUR BASE IS BEING STOLEN!"
+  ],
+  [
+   175.43,
+   "alarm",
+   -8,
+   0,
+   "base alarm"
+  ],
+  [
+   175.83,
+   "whoosh_up",
+   -8,
+   0.4,
+   "he grabs the Mythic"
+  ],
+  [
+   175.88,
+   "electric",
+   -12,
+   0.4,
+   "the bulb-snail flickers"
+  ],
+  [
+   177.23,
+   "skid",
+   -10,
+   0,
+   "stops at the gate, turns"
+  ],
+  [
+   179.1,
+   "pop",
+   -6,
+   0,
+   "a gift bow"
+  ],
+  [
+   179.2,
+   "sparkle",
+   -10,
+   0,
+   "gift sparkle"
+  ],
+  [
+   180.19,
+   "impact",
+   2,
+   0.3,
+   "W stamp (shake)"
+  ],
+  [
+   180.24,
+   "crowd_cheer",
+   -18,
+   0.3,
+   "the server cheers"
+  ],
+  [
+   180.69,
+   "whoosh",
+   -10,
+   0,
+   "Chase vanishes through the gate"
+  ],
+  [
+   181.06,
+   "shock",
+   -6,
+   0,
+   "the hero: silent scream"
+  ],
+  [
+   181.11,
+   "boom",
+   -4,
+   0,
+   "NOOO!"
+  ],
+  [
+   182.69,
+   "pixel_wipe",
+   -10,
+   0,
+   "into the split-screen call"
+  ],
+  [
+   182.84,
+   "notify",
+   -8,
+   0,
+   "VOICE CHAT connects"
+  ],
+  [
+   183.67,
+   "chat_pop",
+   -6,
+   0.5,
+   "SCATOLINO GATTOLINO plate"
+  ],
+  [
+   184.02,
+   "boing",
+   -12,
+   0.8,
+   "?"
+  ],
+  [
+   185.61,
+   "pop",
+   -10,
+   0.2,
+   "HA #1"
+  ],
+  [
+   185.61,
+   "kids_laugh",
+   -12,
+   0.5,
+   "Chase laughs"
+  ],
+  [
+   185.79,
+   "pop",
+   -10,
+   0.45,
+   "HA #2"
+  ],
+  [
+   185.97,
+   "pop",
+   -10,
+   0.7,
+   "HA #3"
+  ],
+  [
+   187.43,
+   "buzzer_wrong",
+   -4,
+   -0.3,
+   "L stamp"
+  ],
+  [
+   189.51,
+   "impact",
+   2,
+   0,
+   "the HUGE L crushes everything"
+  ],
+  [
+   189.56,
+   "sad_trombone",
+   -8,
+   0,
+   "huge L"
+  ],
+  [
+   190.06,
+   "zoom_in",
+   -6,
+   -0.1,
+   "punch-in"
+  ],
+  [
+   190.68,
+   "slap",
+   -10,
+   0,
+   "he slams the desk"
+  ],
+  [
+   190.73,
+   "zoom_in",
+   -6,
+   -0.1,
+   "punch-in again"
+  ],
+  [
+   192.2,
+   "whoosh",
+   -10,
+   0.4,
+   "Chase close-up"
+  ],
+  [
+   192.92,
+   "ui_pop",
+   -4,
+   0.6,
+   "SELL button"
+  ],
+  [
+   193.46,
+   "tv_off",
+   -4,
+   0,
+   "CALL ENDED"
+  ],
+  [
+   193.96,
+   "wind_gust",
+   -18,
+   0,
+   "the house at night"
+  ],
+  [
+   194.36,
+   "dog_bark",
+   -24,
+   -0.6,
+   "a dog far away"
+  ],
+  [
+   194.6,
+   "beep",
+   -10,
+   -0.4,
+   "desk clock 23:41"
+  ],
+  [
+   194.84,
+   "ui_pop",
+   -10,
+   0.3,
+   "MIDNIGHT = 00:00"
+  ],
+  [
+   195.64,
+   "whoosh",
+   -10,
+   0,
+   "push into the monitor"
+  ],
+  [
+   195.74,
+   "notify",
+   -10,
+   0,
+   "LUCKY HOUR STARTS IN 19:00"
+  ],
+  [
+   196.9,
+   "impact",
+   0,
+   0,
+   "LUCKY HOUR slams"
+  ],
+  [
+   196.95,
+   "harp_up",
+   -6,
+   0,
+   "magic"
+  ],
+  [
+   198.42,
+   "whoosh_up",
+   -6,
+   0,
+   "LUCK ×1000 chip"
+  ],
+  [
+   198.52,
+   "achievement",
+   -4,
+   0,
+   "LUCK ×1000"
+  ],
+  [
+   198.72,
+   "sparkle",
+   -8,
+   0,
+   "clovers rain"
+  ],
+  [
+   199.72,
+   "magic",
+   -8,
+   0,
+   "rainbow burst"
+  ],
+  [
+   200.704,
+   "whoosh",
+   -10,
+   0,
+   "cut to the hero in pajamas"
+  ],
+  [
+   200.924,
+   "equip",
+   -6,
+   -0.1,
+   "the headset goes on"
+  ],
+  [
+   201.48,
+   "riser",
+   -12,
+   0,
+   "push into his eyes"
+  ],
+  [
+   202.25,
+   "shine",
+   -4,
+   -0.1,
+   "rainbow glint in his eyes"
+  ],
+  [
+   203.44,
+   "typing",
+   -16,
+   0,
+   "he starts playing"
+  ],
+  [
+   204.54,
+   "countdown_tick",
+   -18,
+   0,
+   "the clock ticks to 23:59"
+  ]
+ ]
+}

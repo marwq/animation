@@ -150,7 +150,7 @@ function shDive(t) {
   const face = t < BT.yank ? 'scream' : { name: 'shocked', fx: ['sweat'] };
   let hero = '';
   // slow-motion ghosts behind him
-  if (t > BT.launch && t < BT.land) for (let i = 3; i >= 1; i--) hero += S.g(actor('you', t - i * 0.09, { ...divePose(t - i * 0.09), face }, { arms: false }), null, { opacity: f(0.12 * (4 - i)) });
+  if (t > BT.launch && t < BT.land) for (let i = 2; i >= 1; i--) hero += S.g(actor('you', t - i * 0.11, { ...divePose(t - i * 0.11), face, volume: false, shadow: false }, { arms: false }), null, { opacity: f(0.16 * (3 - i)) });
   hero += actor('you', t, { ...p, face }, { arms: false });
   // the plug: in the socket until the yank, then in his fist
   const hand = CAST.handPos('you', p, -1);
@@ -194,7 +194,7 @@ function spagFlight(t) {
   return { x: lerp(x0, x1, u), y: lerp(y0, y1, u) - 260 * Math.sin(u * Math.PI), rot: lerp(-30, 200, u), u };
 }
 function shPop(t) {
-  const cam = keys(t, [[CUT.pop, camAt(960, 470, 1.62)], [BT.splash, camAt(940, 520, 1.85)], [CUT.mug, camAt(930, 560, 2.0)]], ease.inOut);
+  const cam = keys(t, [[CUT.pop, camAt(1010, 470, 1.6)], [BT.splash, camAt(990, 520, 1.82)], [CUT.mug, camAt(970, 560, 1.98)]], ease.inOut);
   const dface = t < BT.blip + 0.3 ? 'deadpan' : t < BT.splash ? { name: 'shocked', eyes: { look: [0.6, -0.6] } } : { name: 'amazed', eyes: { look: [0.1, 0.8] } };
   const dad = actor('dad', t, dadPose({ turn: -0.1, face: dface }), { arms: false });
   let over = '';
@@ -211,7 +211,7 @@ function shPop(t) {
   }
   const hs = heroSit(t, { face: 'shocked', armR: 60, bendR: 30 });
   let o = room(t, cam, { monitor: 'off', plug: false, glow: 0 }, dad, actor('you', t, hs, { arms: false }) + heldPlug(hs), over);
-  if (t >= BT.splash && t < BT.splash + 0.6) { const [mx, my] = toScr(cam, MUG[0], MUG[1]); o += E.burstWord('SPLOOSH!', mx + 230, my - 150, seg(t, BT.splash, BT.splash + 0.08) * (1 - seg(t, BT.splash + 0.45, BT.splash + 0.6)), { size: 70, bg: '#8A5A3A', col: '#FFFFFF', rot: 8 }); }
+  if (t >= BT.splash && t < BT.splash + 0.6) { const [mx, my] = toScr(cam, MUG[0], MUG[1]); o += E.burstWord('SPLOOSH!', mx - 300, my - 60, seg(t, BT.splash, BT.splash + 0.08) * (1 - seg(t, BT.splash + 0.45, BT.splash + 0.6)), { size: 70, bg: '#8A5A3A', col: '#FFFFFF', rot: 8 }); }
   const [cx, cy] = toScr(cam, MUG[0], MUG[1]);
   o += B.chant({ line: A(2), rarity: 'secret', t, style: 'tiny', x: clamp(cx + 430, 300, 1600), y: cy - 120, s: 1.0, rays: false });
   return o;

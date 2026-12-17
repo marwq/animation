@@ -1,0 +1,1031 @@
+{
+ "scene": "SC 05",
+ "start": 346.6,
+ "end": 404.56,
+ "music": [
+  {
+   "start": 346.6,
+   "end": 350.52,
+   "mood": "rich",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 350.52,
+   "end": 357.823,
+   "mood": "brainrot",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 357.823,
+   "end": 367.22,
+   "mood": "tycoon",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 367.22,
+   "end": 374.24,
+   "mood": "montage",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 374.24,
+   "end": 386.277,
+   "mood": "playful",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 386.277,
+   "end": 388.92,
+   "mood": "tarantella",
+   "energy": 0.7,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 388.92,
+   "end": 390.8,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 390.8,
+   "end": 392.82,
+   "mood": "glitch_build",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 392.82,
+   "end": 404.56,
+   "mood": "heist",
+   "energy": 0.5,
+   "in": "fade",
+   "out": "sting"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 346.6,
+   "end": 350.52,
+   "name": "crowd",
+   "gain_db": -22
+  },
+  {
+   "start": 350.52,
+   "end": 357.823,
+   "name": "crowd",
+   "gain_db": -12
+  },
+  {
+   "start": 357.823,
+   "end": 374.24,
+   "name": "crowd",
+   "gain_db": -20
+  },
+  {
+   "start": 374.24,
+   "end": 386.277,
+   "name": "crowd",
+   "gain_db": -20
+  },
+  {
+   "start": 386.277,
+   "end": 388.92,
+   "name": "town",
+   "gain_db": -16
+  },
+  {
+   "start": 386.277,
+   "end": 388.92,
+   "name": "conveyor",
+   "gain_db": -16
+  },
+  {
+   "start": 386.277,
+   "end": 388.92,
+   "name": "birds",
+   "gain_db": -20
+  },
+  {
+   "start": 388.92,
+   "end": 404.56,
+   "name": "crowd",
+   "gain_db": -22
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 346.6,
+   "end": 347.94,
+   "interval": 0.349,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": 0
+  },
+  {
+   "start": 347.94,
+   "end": 350.52,
+   "interval": 0.628,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": 0
+  }
+ ],
+ "sfx": [
+  [
+   346.6,
+   "whoosh",
+   -8,
+   -0.4,
+   "in from the whip: the school hallway"
+  ],
+  [
+   346.6,
+   "coin",
+   -16,
+   0.4,
+   "duckling +$25"
+  ],
+  [
+   346.75,
+   "coins",
+   -12,
+   0.2,
+   "coins tumbling out of his backpack"
+  ],
+  [
+   346.9,
+   "squeak",
+   -16,
+   0.4,
+   "the pancake penguin waddling behind"
+  ],
+  [
+   346.95,
+   "coin",
+   -18,
+   0.3,
+   "a coin drops on the floor (trail)"
+  ],
+  [
+   347.02,
+   "coin",
+   -18,
+   0.6,
+   "duckling +$2"
+  ],
+  [
+   347.31,
+   "coin",
+   -18,
+   0.3,
+   "a coin drops on the floor (trail)"
+  ],
+  [
+   347.4,
+   "chick_peep",
+   -16,
+   0.6,
+   "the pizza chicken"
+  ],
+  [
+   347.6,
+   "coin",
+   -16,
+   0.4,
+   "duckling +$25"
+  ],
+  [
+   347.67,
+   "coin",
+   -18,
+   0.3,
+   "a coin drops on the floor (trail)"
+  ],
+  [
+   348.03,
+   "coin",
+   -18,
+   0.3,
+   "a coin drops on the floor (trail)"
+  ],
+  [
+   348.31,
+   "shine",
+   -2,
+   0,
+   "coin eyes"
+  ],
+  [
+   348.36,
+   "ka_ching",
+   -4,
+   0,
+   "\"rich.\""
+  ],
+  [
+   348.39,
+   "stamp",
+   -8,
+   -0.4,
+   "RICH. stamp"
+  ],
+  [
+   348.42,
+   "crowd_gasp",
+   -10,
+   0,
+   "the kids gasp"
+  ],
+  [
+   348.46,
+   "coins",
+   -10,
+   -0.1,
+   "coin fountain"
+  ],
+  [
+   348.66,
+   "alarm_beep",
+   -12,
+   0.7,
+   "RICH METER overflows: TOO RICH!"
+  ],
+  [
+   350.52,
+   "whoosh",
+   -10,
+   0,
+   "cut to the cafeteria"
+  ],
+  [
+   351.52,
+   "metal_clank",
+   -6,
+   0,
+   "the ceiling hatches clank open"
+  ],
+  [
+   351.62,
+   "whoosh_down",
+   -8,
+   0,
+   "pizzas rain"
+  ],
+  [
+   351.67,
+   "tada",
+   -8,
+   0.4,
+   "PIZZA PARTY!"
+  ],
+  [
+   352.49,
+   "splat",
+   -14,
+   -0.5,
+   "a pizza lands on a table"
+  ],
+  [
+   352.7,
+   "crowd_cheer",
+   -6,
+   0,
+   "\"On me!\""
+  ],
+  [
+   352.97,
+   "splat",
+   -18,
+   -0.3,
+   "a pizza lands on a table"
+  ],
+  [
+   353.45,
+   "splat",
+   -14,
+   -0.1,
+   "a pizza lands on a table"
+  ],
+  [
+   353.52,
+   "zoom_in",
+   -8,
+   0.2,
+   "the hype kid"
+  ],
+  [
+   353.67,
+   "splat",
+   -12,
+   0.2,
+   "he catches a slice"
+  ],
+  [
+   353.93,
+   "splat",
+   -18,
+   0.1,
+   "a pizza lands on a table"
+  ],
+  [
+   354.18,
+   "orch_hit",
+   -6,
+   0.3,
+   "GOAT!"
+  ],
+  [
+   354.2,
+   "stamp",
+   -8,
+   0.4,
+   "GOAT! stamp"
+  ],
+  [
+   354.41,
+   "splat",
+   -14,
+   0.3,
+   "a pizza lands on a table"
+  ],
+  [
+   354.86,
+   "crowd_cheer",
+   0,
+   0,
+   "the whole cafeteria chants"
+  ],
+  [
+   354.89,
+   "splat",
+   -18,
+   0.5,
+   "a pizza lands on a table"
+  ],
+  [
+   354.96,
+   "coins",
+   -6,
+   0,
+   "he throws coins into the crowd"
+  ],
+  [
+   355.06,
+   "chat_pop",
+   -14,
+   -0.6,
+   "GOAT! / LEGEND / W bubbles"
+  ],
+  [
+   355.16,
+   "applause",
+   -8,
+   0,
+   "applause"
+  ],
+  [
+   355.61,
+   "chat_pop",
+   -14,
+   -0.3,
+   "GOAT! / LEGEND / W bubbles"
+  ],
+  [
+   356.06,
+   "coins",
+   -10,
+   0,
+   "more coins"
+  ],
+  [
+   356.16,
+   "chat_pop",
+   -14,
+   0,
+   "GOAT! / LEGEND / W bubbles"
+  ],
+  [
+   356.71,
+   "chat_pop",
+   -14,
+   0.3,
+   "GOAT! / LEGEND / W bubbles"
+  ],
+  [
+   357.26,
+   "chat_pop",
+   -14,
+   0.6,
+   "GOAT! / LEGEND / W bubbles"
+  ],
+  [
+   357.823,
+   "whoosh",
+   -10,
+   0.3,
+   "cut to the hallway stall"
+  ],
+  [
+   358.023,
+   "paper",
+   -16,
+   0.5,
+   "the queue waving dollar bills"
+  ],
+  [
+   358.223,
+   "kids_laugh",
+   -18,
+   0.5,
+   "excited queue"
+  ],
+  [
+   360.78,
+   "stamp",
+   -4,
+   0.3,
+   "$50 tag"
+  ],
+  [
+   361.32,
+   "swish",
+   -10,
+   0.4,
+   "the bill flies to the table"
+  ],
+  [
+   361.67,
+   "paper",
+   -10,
+   0.1,
+   "the bill lands"
+  ],
+  [
+   361.82,
+   "ka_ching",
+   0,
+   0.2,
+   "SOLD!"
+  ],
+  [
+   361.84,
+   "stamp",
+   -4,
+   0.4,
+   "SOLD! stamp"
+  ],
+  [
+   361.87,
+   "whoosh_up",
+   -12,
+   0.4,
+   "the toaster tiger handed over"
+  ],
+  [
+   362.3,
+   "whoosh",
+   -6,
+   0.6,
+   "\"Next!\" — kid 1 swept out, whip"
+  ],
+  [
+   362.72,
+   "paper",
+   -10,
+   0.4,
+   "the homework sheet held up"
+  ],
+  [
+   364.35,
+   "boom",
+   -8,
+   0,
+   "\"No.\""
+  ],
+  [
+   365.26,
+   "swish",
+   -14,
+   0,
+   "one eyebrow up"
+  ],
+  [
+   365.8,
+   "paper",
+   -8,
+   0.4,
+   "the sheet snatched"
+  ],
+  [
+   365.9,
+   "chomp",
+   0,
+   0.3,
+   "CHOMP! into the toaster slots"
+  ],
+  [
+   366,
+   "metal_clank",
+   -12,
+   0.3,
+   "the toaster rattles"
+  ],
+  [
+   366.55,
+   "boing",
+   -4,
+   0.3,
+   "homework toast pops up"
+  ],
+  [
+   366.9,
+   "ka_ching",
+   -4,
+   0.4,
+   "sold again"
+  ],
+  [
+   366.92,
+   "stamp",
+   -6,
+   0.5,
+   "SOLD! stamp"
+  ],
+  [
+   367.4,
+   "bell",
+   -4,
+   0,
+   "2ND PERIOD bell"
+  ],
+  [
+   368.22,
+   "coin",
+   -16,
+   -0.5,
+   "the HAVE half pops coins"
+  ],
+  [
+   368.62,
+   "stamp",
+   -4,
+   0,
+   "the divider slams down the middle"
+  ],
+  [
+   368.64,
+   "whoosh_down",
+   -8,
+   0,
+   "divider"
+  ],
+  [
+   369.22,
+   "coin",
+   -16,
+   -0.5,
+   "the HAVE half pops coins"
+  ],
+  [
+   369.5,
+   "ui_pop",
+   -8,
+   -0.5,
+   "HALF: HAS ONE ✓"
+  ],
+  [
+   370.22,
+   "coin",
+   -16,
+   -0.5,
+   "the HAVE half pops coins"
+  ],
+  [
+   371.22,
+   "coin",
+   -16,
+   -0.5,
+   "the HAVE half pops coins"
+  ],
+  [
+   371.24,
+   "ui_pop",
+   -10,
+   0.5,
+   "the grey lifts off the other half"
+  ],
+  [
+   371.9,
+   "ui_pop",
+   -6,
+   0.5,
+   "OTHER HALF: WANTS ONE"
+  ],
+  [
+   372,
+   "crowd_gasp",
+   -12,
+   0.5,
+   "they reach for the brainrots"
+  ],
+  [
+   372.22,
+   "coin",
+   -16,
+   -0.5,
+   "the HAVE half pops coins"
+  ],
+  [
+   372.59,
+   "whoosh_long",
+   -10,
+   0,
+   "pull back down the hall"
+  ],
+  [
+   372.69,
+   "ka_ching",
+   -8,
+   -0.6,
+   "CASH counter"
+  ],
+  [
+   372.89,
+   "money_counter",
+   -10,
+   -0.6,
+   "CASH rolling"
+  ],
+  [
+   372.99,
+   "kids_laugh",
+   -18,
+   0.3,
+   "the queue"
+  ],
+  [
+   374.24,
+   "whoosh",
+   -12,
+   0,
+   "back to the cafeteria table"
+  ],
+  [
+   375.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   376.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   377.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   377.36,
+   "sparkle",
+   -8,
+   0.2,
+   "\"incredible\" — her eyes go wide"
+  ],
+  [
+   378.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   378.847,
+   "swish",
+   -14,
+   0.2,
+   "she pushes her glasses up"
+  ],
+  [
+   379.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   380.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   381.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   381.88,
+   "cloth",
+   -14,
+   -0.2,
+   "arms wide"
+  ],
+  [
+   382.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   383.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   383.3,
+   "coins",
+   -6,
+   0.1,
+   "coin fountain"
+  ],
+  [
+   383.6,
+   "robux",
+   -10,
+   0,
+   "\"best part\""
+  ],
+  [
+   384.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   385.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   386,
+   "gulp",
+   -10,
+   -0.3,
+   "his grin freezes"
+  ],
+  [
+   386.277,
+   "whoosh",
+   -8,
+   -0.5,
+   "cutaway: the hero's window"
+  ],
+  [
+   386.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   386.52,
+   "pop",
+   -10,
+   0.1,
+   "a rider comes out of the window"
+  ],
+  [
+   387.14,
+   "whoosh_long",
+   -6,
+   0,
+   "pull back: belts everywhere"
+  ],
+  [
+   387.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   388.22,
+   "chick_peep",
+   -16,
+   0.4,
+   "brainrots everywhere"
+  ],
+  [
+   388.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   388.52,
+   "squeak",
+   -18,
+   -0.4,
+   "brainrots everywhere"
+  ],
+  [
+   388.92,
+   "whoosh",
+   -12,
+   0.3,
+   "back to Mia"
+  ],
+  [
+   389.29,
+   "coin",
+   -12,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   390.12,
+   "slap",
+   -8,
+   0.3,
+   "SNAP!"
+  ],
+  [
+   390.29,
+   "coin",
+   -15,
+   0.15,
+   "+$25 lands on her notebook"
+  ],
+  [
+   390.44,
+   "riser",
+   -10,
+   0,
+   "into the DISASTER timer"
+  ],
+  [
+   392.44,
+   "alarm_beep",
+   -4,
+   -0.1,
+   "DISASTER IN 0:59 slams down"
+  ],
+  [
+   392.59,
+   "coin",
+   -12,
+   0.3,
+   "a coin rolls off the table"
+  ],
+  [
+   392.74,
+   "gulp",
+   -8,
+   -0.2,
+   "his grin melts"
+  ],
+  [
+   392.82,
+   "whoosh",
+   -10,
+   0.5,
+   "across the cafeteria"
+  ],
+  [
+   393.44,
+   "countdown_tick",
+   -10,
+   -0.1,
+   "0:58"
+  ],
+  [
+   393.47,
+   "tap",
+   -12,
+   0.3,
+   "the coin bumps his sneaker"
+  ],
+  [
+   393.52,
+   "coin",
+   -14,
+   0.3,
+   "it falls flat"
+  ],
+  [
+   393.85,
+   "cloth",
+   -14,
+   0.3,
+   "he picks it up"
+  ],
+  [
+   395.96,
+   "chomp",
+   -8,
+   0.3,
+   "he bites the coin"
+  ],
+  [
+   396.01,
+   "shine",
+   -4,
+   0.4,
+   "ting!"
+  ],
+  [
+   398.42,
+   "ui_pop",
+   -6,
+   0.5,
+   "the base sign pops up"
+  ],
+  [
+   398.57,
+   "alarm_beep",
+   -10,
+   0.5,
+   "OPEN!"
+  ],
+  [
+   400.08,
+   "heartbeat",
+   -8,
+   0,
+   "extreme close-up"
+  ],
+  [
+   401.16,
+   "dramatic",
+   -2,
+   0,
+   "\"stolen.\""
+  ],
+  [
+   401.18,
+   "sub_drop",
+   -6,
+   0,
+   "red slam"
+  ],
+  [
+   402.46,
+   "whoosh_up",
+   -8,
+   0.2,
+   "he flips the coin"
+  ],
+  [
+   402.51,
+   "shine",
+   -10,
+   0.2,
+   "coin glint"
+  ],
+  [
+   403.06,
+   "coin",
+   -6,
+   0,
+   "the coin spinning toward the lens"
+  ],
+  [
+   404.42,
+   "impact",
+   -4,
+   0,
+   "gold-out into SC 06"
+  ]
+ ]
+}

@@ -497,7 +497,7 @@ const scaOnHead = (lp, t, o = {}) => BR.scatolino({ x: lp.x - 4 + (o.dx || 0), y
 function heroChair(t, o = {}) { return actor('you', t, H.seatPose(BD.chair, 1, { t, pajamas: true, ...o })); }
 function shLulu(t) {
   const cam = camKeys(t, [[CUT.lulu, camAt(330, 560, 1.3)], [A[9].a + 0.5, camAt(250, 565, 1.36)], [tSca9 - 0.25, camAt(-190, 560, 2.3)], [CUT.notnow, camAt(-200, 548, 2.5)]], ease.inOut);
-  const lp = { ...LULU_D, t, teaset: true, face: t < A[9].a ? 'cute' : undefined };
+  const lp = { ...LULU_D, t, teaset: true, ...NV, face: t < A[9].a ? 'cute' : undefined };
   const wave = t > tSca9 - 0.1 && t < tSca9 + 1.0;
   const sca = scaOnHead(lp, t, { pose: wave ? 'wave' : 'sit', face: wave ? 'joy' : 'happy', turn: 0.3, look: [0.6, 0] });
   return room(H.bedroom, t, cam, { time: 'evening', door: 1, defense: 1, chair: 'back', screen: E.cctvGrid(t) }, { mid: heroChair(t), front: actor('lulu', t, lp, { energy: 1.2 }) + sca });
@@ -525,8 +525,8 @@ function shLeave(t) {
   const walkU = seg(t, tWalk, CUT.protect + 0.6);
   const turned = t > tTurn;
   const lp = turned
-    ? { x: lerp(-225, -250, walkU), y: lerp(790, 742, walkU), s: lerp(0.46, 0.36, walkU), t, view: 'back', teaset: true, ...AC.walkFront((t - tWalk) * 6, 0.6 * (t > tWalk ? 1 : 0)) }
-    : { ...LULU_D, t, teaset: true, crying: 0.35 * seg(t, CUT.leave, CUT.leave + 0.5), face: { name: 'sad', eyes: { look: [0.8, 0.3] } } };
+    ? { x: lerp(-225, -250, walkU), y: lerp(790, 742, walkU), s: lerp(0.46, 0.36, walkU), t, view: 'back', teaset: true, ...NV, ...AC.walkFront((t - tWalk) * 6, 0.6 * (t > tWalk ? 1 : 0)) }
+    : { ...LULU_D, t, teaset: true, ...NV, crying: 0.35 * seg(t, CUT.leave, CUT.leave + 0.5), face: { name: 'sad', eyes: { look: [0.8, 0.3] } } };
   const scaFace = turned ? { name: 'sad', eye: { look: [0.25, 0] }, ears: 0.8 } : 'sad';
   const sca = scaOnHead(lp, t, { face: scaFace, turn: turned ? 0.15 : 0.3, talk: false, dy: turned ? -6 : 0 });
   const Ls = H.bedroom.layers(t, { time: 'evening', door: 1, defense: 1, chair: 'back' });

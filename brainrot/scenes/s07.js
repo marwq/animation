@@ -389,7 +389,11 @@ function shAway(t) {
   const sp = { x: 1700 + 220 * u, y: 790, s: 0.3, t, flip: true, glow: 0, face: 'smug', pose: 'glide' };
   const hero = { x: lerp(700, 1050, seg(t, CUT.away, CUT.L1)), y: 980, s: 0.5, t, view: 'side', flip: true, ...AC.run(u * 11, 0.8), armR: 120, bendR: 10, face: 'shocked' };
   const road = BR.slimeTrail([[900, 792], [sp.x - 300, 792]], { w: 200, s: 0.3, k: 1 }) + BR.lampadina(sp) + rental(t, sp, 0.8);
-  return ST.street.compose(t, cam, { time: 'evening', crowd: 0 }, { road, after: actor('you', t, hero, { arms: false }) });
+  // Chase waiting at the far end of the street, waving it home (Scatolino under his arm)
+  const ch = { x: 2950, y: 712, s: 0.294, t, turn: -0.5, armR: 150 + 20 * Math.sin(t * 9), bendR: 20, armL: 30, bendL: 70, face: 'smug' };
+  const hc = CAST.handPos('chase', ch, -1);
+  const back = actor('chase', t, ch, { arms: false }) + BR.scatolino({ x: hc[0], y: hc[1] + 30, s: 0.294, t, pose: 'held', face: 'sad', talk: false });
+  return ST.street.compose(t, cam, { time: 'evening', crowd: 0, van: false }, { back, road, after: actor('you', t, hero, { arms: false }) });
 }
 // ---- 25. "That's an L." — the hero on the sidewalk, stunned; a red L stamp
 const HERO_SW = { x: 1000, y: 930, s: 0.22 };
