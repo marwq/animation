@@ -1,0 +1,995 @@
+{
+ "scene": "SC 11",
+ "start": 714.78,
+ "end": 776.8,
+ "music": [
+  {
+   "start": 714.78,
+   "end": 719.74,
+   "mood": "homey",
+   "energy": 0.4,
+   "in": "swell",
+   "out": "cut"
+  },
+  {
+   "start": 719.74,
+   "end": 721.108,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 721.108,
+   "end": 726.44,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 726.44,
+   "end": 733.7,
+   "mood": "sad",
+   "energy": 0.25,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 733.7,
+   "end": 738.22,
+   "mood": "tender",
+   "energy": 0.3,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 738.22,
+   "end": 742.344,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 742.344,
+   "end": 746.98,
+   "mood": "brainrot",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 746.98,
+   "end": 751.83,
+   "mood": "levelup",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 751.83,
+   "end": 752.38,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 752.38,
+   "end": 754.873,
+   "mood": "wonder",
+   "energy": 0.35,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 754.873,
+   "end": 759,
+   "mood": "brainrot",
+   "energy": 0.65,
+   "in": "swell",
+   "out": "fade"
+  },
+  {
+   "start": 759,
+   "end": 765,
+   "mood": "tender",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 765,
+   "end": 776.8,
+   "mood": "homey",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 714.78,
+   "end": 716.58,
+   "name": "birds",
+   "gain_db": -14
+  },
+  {
+   "start": 716.58,
+   "end": 718.92,
+   "name": "kitchen",
+   "gain_db": -20
+  },
+  {
+   "start": 716.58,
+   "end": 718.92,
+   "name": "birds",
+   "gain_db": -22
+  },
+  {
+   "start": 718.92,
+   "end": 726.44,
+   "name": "town",
+   "gain_db": -16
+  },
+  {
+   "start": 718.92,
+   "end": 726.44,
+   "name": "birds",
+   "gain_db": -14
+  },
+  {
+   "start": 726.44,
+   "end": 746.98,
+   "name": "crowd",
+   "gain_db": -18
+  },
+  {
+   "start": 746.98,
+   "end": 751.83,
+   "name": "room",
+   "gain_db": -20
+  },
+  {
+   "start": 751.83,
+   "end": 776.8,
+   "name": "room",
+   "gain_db": -22
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 718.92,
+   "end": 719.74,
+   "interval": 0.419,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": -0.2
+  },
+  {
+   "start": 738.22,
+   "end": 739.07,
+   "interval": 0.483,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": 0.4
+  },
+  {
+   "start": 755.79,
+   "end": 756.113,
+   "interval": 0.224,
+   "surface": "soft",
+   "gain_db": -14,
+   "pan": 0.1
+  },
+  {
+   "start": 757.64,
+   "end": 758.09,
+   "interval": 0.224,
+   "surface": "wood",
+   "gain_db": -10,
+   "pan": -0.5
+  }
+ ],
+ "sfx": [
+  [
+   714.83,
+   "harp_up",
+   -10,
+   0.3,
+   "fade up from black: the sun comes up on a town that is fine"
+  ],
+  [
+   715.38,
+   "chime",
+   -16,
+   0.6,
+   "sun rays sparkle"
+  ],
+  [
+   716.58,
+   "whoosh",
+   -14,
+   -0.3,
+   "whip to the fridge"
+  ],
+  [
+   716.83,
+   "chomp",
+   -14,
+   0.2,
+   "echo of the bite (the tooth marks)"
+  ],
+  [
+   717.2,
+   "whoosh",
+   -14,
+   0.3,
+   "whip to Dad"
+  ],
+  [
+   717.77,
+   "harp_up",
+   -8,
+   -0.4,
+   "memory bubble: the fridge-rex"
+  ],
+  [
+   717.92,
+   "magic",
+   -12,
+   -0.4,
+   "bubble shimmer"
+  ],
+  [
+   718.12,
+   "chomp",
+   -16,
+   -0.4,
+   "the rex in the bubble chomps"
+  ],
+  [
+   718.17,
+   "heart_pop",
+   -14,
+   0.1,
+   "little hearts over Dad"
+  ],
+  [
+   718.92,
+   "whoosh",
+   -12,
+   0.4,
+   "whip to the street"
+  ],
+  [
+   719,
+   "gulp",
+   -10,
+   0.05,
+   "Dad: a fond sip"
+  ],
+  [
+   719.22,
+   "boing",
+   -8,
+   0.2,
+   "Grubb pops up over his petunias"
+  ],
+  [
+   719.74,
+   "shock",
+   -8,
+   -0.1,
+   "the hero freezes (\"!\")"
+  ],
+  [
+   719.99,
+   "gulp",
+   -10,
+   -0.1,
+   "gulp"
+  ],
+  [
+   721.108,
+   "whoosh_up",
+   -10,
+   0,
+   "low on the petunias, tilt up to Grubb"
+  ],
+  [
+   722.89,
+   "sparkle",
+   -6,
+   0,
+   "the enormous blooms sparkle"
+  ],
+  [
+   723.04,
+   "shine",
+   -10,
+   0.2,
+   "shine"
+  ],
+  [
+   723.86,
+   "whoosh",
+   -12,
+   0.3,
+   "two-shot"
+  ],
+  [
+   724.09,
+   "blink",
+   -14,
+   0.2,
+   "Grubb sniffs a bloom"
+  ],
+  [
+   724.44,
+   "poof",
+   -6,
+   0.2,
+   "a puff of parmesan out of the flower"
+  ],
+  [
+   724.74,
+   "sizzle",
+   -18,
+   0.2,
+   "parmesan flakes falling"
+  ],
+  [
+   725.84,
+   "chime",
+   -10,
+   -0.4,
+   "relief: the hero grins and waves"
+  ],
+  [
+   726.44,
+   "whoosh",
+   -10,
+   0.4,
+   "whip to the school hallway"
+  ],
+  [
+   727.72,
+   "tap",
+   -10,
+   0,
+   "the phone fills the frame"
+  ],
+  [
+   727.86,
+   "buzzer_wrong",
+   -8,
+   -0.5,
+   "CASH $0 ringed in red"
+  ],
+  [
+   728.18,
+   "stamp",
+   -6,
+   -0.4,
+   "BROKE stamp"
+  ],
+  [
+   729.26,
+   "wind_gust",
+   -8,
+   -0.3,
+   "the camera glides over the empty pedestals"
+  ],
+  [
+   729.41,
+   "cricket",
+   -16,
+   0.3,
+   "nothing here"
+  ],
+  [
+   729.46,
+   "swish",
+   -14,
+   -0.2,
+   "a tumbleweed rolls across the base"
+  ],
+  [
+   730.25,
+   "ui_pop",
+   -8,
+   0.5,
+   "SECRET badge pops behind Mia"
+  ],
+  [
+   730.75,
+   "error",
+   -8,
+   0.5,
+   "red X over it"
+  ],
+  [
+   732.93,
+   "stamp",
+   -10,
+   -0.6,
+   "a soft red L stamp"
+  ],
+  [
+   733.08,
+   "sad_trombone",
+   -14,
+   -0.5,
+   "\"Total L.\""
+  ],
+  [
+   733.719,
+   "cloth",
+   -12,
+   -0.3,
+   "Mia digs in her hoodie pocket"
+  ],
+  [
+   734.06,
+   "chime",
+   -10,
+   -0.1,
+   "the box-cat keychain jingles out"
+  ],
+  [
+   734.56,
+   "whoosh",
+   -16,
+   0,
+   "insert: hands"
+  ],
+  [
+   735.08,
+   "tap",
+   -8,
+   0.1,
+   "it lands in his palm"
+  ],
+  [
+   735.1,
+   "sparkle",
+   -10,
+   0.1,
+   "tiny sparkle"
+  ],
+  [
+   737.82,
+   "heart_pop",
+   -12,
+   0.1,
+   "a little heart"
+  ],
+  [
+   738.22,
+   "whoosh",
+   -12,
+   0.6,
+   "Chase walks up"
+  ],
+  [
+   739.07,
+   "skid",
+   -14,
+   0.4,
+   "Chase stops, cap in his hands"
+  ],
+  [
+   740.067,
+   "whoosh",
+   -12,
+   0.2,
+   "close on Chase"
+  ],
+  [
+   740.52,
+   "zoom_in",
+   -6,
+   0.2,
+   "smash-zoom"
+  ],
+  [
+   740.56,
+   "orch_hit",
+   -2,
+   0.2,
+   "SECRET!? rainbow burst"
+  ],
+  [
+   740.61,
+   "shine",
+   -8,
+   0.6,
+   "SECRET badge"
+  ],
+  [
+   742.344,
+   "whoosh",
+   -12,
+   -0.2,
+   "Chase between L and W"
+  ],
+  [
+   743.85,
+   "slide_down",
+   -12,
+   -0.5,
+   "the left half goes red"
+  ],
+  [
+   744,
+   "stamp",
+   -4,
+   -0.5,
+   "the biggest L"
+  ],
+  [
+   744.1,
+   "buzzer_wrong",
+   -12,
+   -0.5,
+   "L"
+  ],
+  [
+   744.59,
+   "ui_pop",
+   -10,
+   -0.5,
+   "BIGGEST L IN HISTORY plaque"
+  ],
+  [
+   745.2,
+   "slide_up",
+   -12,
+   0.5,
+   "the right half goes green"
+  ],
+  [
+   746.4,
+   "stamp",
+   -2,
+   0.5,
+   "the biggest W"
+  ],
+  [
+   746.48,
+   "level_up",
+   -6,
+   0.5,
+   "W!"
+  ],
+  [
+   746.7,
+   "sparkle",
+   -8,
+   0.5,
+   "sparkles"
+  ],
+  [
+   746.73,
+   "pixel_wipe",
+   -6,
+   0,
+   "pixel wipe -> the bedroom, evening"
+  ],
+  [
+   746.99,
+   "notify",
+   -6,
+   0,
+   "SYSTEM: Rebirth reward."
+  ],
+  [
+   747.09,
+   "ui_pop",
+   -8,
+   0,
+   "REBIRTH REWARD card on the monitor"
+  ],
+  [
+   748.36,
+   "zoom_in",
+   -10,
+   0,
+   "the monitor fills the frame"
+  ],
+  [
+   748.52,
+   "drumroll",
+   -10,
+   0,
+   "the gift box shakes"
+  ],
+  [
+   749.12,
+   "pop",
+   -4,
+   0,
+   "the gift box pops open"
+  ],
+  [
+   749.17,
+   "confetti",
+   -6,
+   0,
+   "confetti"
+  ],
+  [
+   749.52,
+   "tada",
+   -6,
+   0,
+   "Scatolino revealed"
+  ],
+  [
+   750.48,
+   "whoosh_down",
+   -8,
+   0,
+   "he drops onto pedestal #1"
+  ],
+  [
+   750.8,
+   "land",
+   -6,
+   0,
+   "lands"
+  ],
+  [
+   750.85,
+   "sparkle",
+   -8,
+   0,
+   "landing sparkle ring"
+  ],
+  [
+   750.9,
+   "ui_pop",
+   -8,
+   0,
+   "SCATOLINO · COMMON · $1/s"
+  ],
+  [
+   751.33,
+   "coin",
+   -8,
+   0.05,
+   "+$1, CASH $0 -> $1"
+  ],
+  [
+   751.83,
+   "whoosh",
+   -14,
+   -0.3,
+   "whip to Lulu's room"
+  ],
+  [
+   752.03,
+   "cloth",
+   -6,
+   -0.2,
+   "shk — the towel twitches"
+  ],
+  [
+   752.15,
+   "paper",
+   -10,
+   -0.1,
+   "shk"
+  ],
+  [
+   752.48,
+   "blink",
+   -10,
+   0.1,
+   "two cardboard ears pop up"
+  ],
+  [
+   752.68,
+   "squeak",
+   -14,
+   0.1,
+   "his eyes peek over the towel"
+  ],
+  [
+   753,
+   "cloth",
+   -10,
+   0.1,
+   "he sits up, the towel slides off"
+  ],
+  [
+   753.05,
+   "sparkle",
+   -10,
+   0.1,
+   "sparkles"
+  ],
+  [
+   754,
+   "boing",
+   -8,
+   0,
+   "\"...NO!\" he hops out of bed"
+  ],
+  [
+   754.55,
+   "land",
+   -12,
+   -0.1,
+   "lands on the rug"
+  ],
+  [
+   754.6,
+   "heart_pop",
+   -10,
+   -0.1,
+   "hearts"
+  ],
+  [
+   754.913,
+   "crowd_gasp",
+   -18,
+   0.3,
+   "Lulu gasps (tiny)"
+  ],
+  [
+   755.09,
+   "sparkle",
+   -8,
+   0.1,
+   "the twirl"
+  ],
+  [
+   755.213,
+   "paper",
+   -12,
+   0.4,
+   "the crayon drawing flutters down"
+  ],
+  [
+   755.24,
+   "whoosh_up",
+   -8,
+   0.2,
+   "she leaps off the bed"
+  ],
+  [
+   755.44,
+   "blush",
+   -12,
+   0.1,
+   "hug"
+  ],
+  [
+   755.79,
+   "land",
+   -10,
+   0.1,
+   "lands"
+  ],
+  [
+   756.113,
+   "heart_pop",
+   -6,
+   0.1,
+   "she scoops him up"
+  ],
+  [
+   757.64,
+   "whoosh",
+   -12,
+   -0.5,
+   "the hero runs into the doorway"
+  ],
+  [
+   758.04,
+   "skid",
+   -10,
+   -0.6,
+   "he skids to a stop in the doorway"
+  ],
+  [
+   759.53,
+   "ui_pop",
+   -10,
+   0.4,
+   "COMMON badge"
+  ],
+  [
+   760.48,
+   "robux",
+   -8,
+   0.5,
+   "$1/s counter"
+  ],
+  [
+   761.15,
+   "coin",
+   -6,
+   0.3,
+   "one coin pops out of him"
+  ],
+  [
+   762.15,
+   "splash",
+   -10,
+   -0.1,
+   "plink! into the teacup"
+  ],
+  [
+   762.2,
+   "chime",
+   -14,
+   -0.1,
+   "plink"
+  ],
+  [
+   762.55,
+   "giggle",
+   -12,
+   0.3,
+   "Lulu giggles"
+  ],
+  [
+   762.6,
+   "shine",
+   -6,
+   0,
+   "the golden balance"
+  ],
+  [
+   762.7,
+   "harp_up",
+   -10,
+   0,
+   ""
+  ],
+  [
+   763.2,
+   "metal_clank",
+   -6,
+   0.2,
+   "it tips toward the tiny box"
+  ],
+  [
+   763.25,
+   "whoosh",
+   -10,
+   0,
+   "the beam swings"
+  ],
+  [
+   763.35,
+   "coins",
+   -10,
+   -0.4,
+   "coins fly off the gold pan"
+  ],
+  [
+   764.16,
+   "heart_pop",
+   -6,
+   0.4,
+   "hearts on \"all of it\""
+  ],
+  [
+   764.26,
+   "magic",
+   -10,
+   0.4,
+   "warm glow"
+  ],
+  [
+   765,
+   "whoosh",
+   -14,
+   -0.3,
+   "the tea party"
+  ],
+  [
+   765.07,
+   "door_knock",
+   -8,
+   -0.6,
+   "knock"
+  ],
+  [
+   765.36,
+   "door_knock",
+   -10,
+   -0.6,
+   "knock"
+  ],
+  [
+   768.5,
+   "heart_pop",
+   -10,
+   0.2,
+   "a soft pink heart on \"one more\""
+  ],
+  [
+   769.48,
+   "blink",
+   -14,
+   -0.2,
+   "Lulu considers"
+  ],
+  [
+   770.38,
+   "sparkle",
+   -8,
+   0.1,
+   "she holds up the tiny hat"
+  ],
+  [
+   771.22,
+   "whoosh",
+   -14,
+   0,
+   "the tea party, three of them"
+  ],
+  [
+   771.27,
+   "pop",
+   -6,
+   0,
+   "the tiny hat pops onto his head"
+  ],
+  [
+   771.32,
+   "sparkle",
+   -10,
+   0,
+   ""
+  ],
+  [
+   771.72,
+   "music_box",
+   -14,
+   0.3,
+   "Scatolino purrs"
+  ],
+  [
+   772.12,
+   "gulp",
+   -12,
+   0,
+   "a sip of imaginary tea"
+  ],
+  [
+   774.61,
+   "level_up",
+   -6,
+   0.5,
+   "a soft green W"
+  ],
+  [
+   774.76,
+   "sparkle",
+   -8,
+   0.5,
+   ""
+  ],
+  [
+   774.96,
+   "heart_pop",
+   -12,
+   0.3,
+   "hearts"
+  ],
+  [
+   775.82,
+   "harp_up",
+   -12,
+   0,
+   "crane back over the tea party"
+  ]
+ ]
+}
