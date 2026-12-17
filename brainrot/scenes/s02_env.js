@@ -150,7 +150,7 @@ function freezeIntro(t, tf0, tu, drawFn, o = {}) {
   const dx = (side === 'right' ? -1 : 1) * (o.dx ?? 330);
   const s = lerp(1, scale, kin), rot = tilt * kin, ox = dx * kin, oy = (o.dy ?? 30) * kin;
   let g = raysBg(o.rx ?? 960 - dx * 0.6, 520, t, col2, col, 0.55, 16, 10);
-  g += dots(-20, -20, W + 20, HH + 20, 46, 7, '#000', 0.12);
+  g += dots(-20, -20, W + 20, HH + 20, 92, 12, '#000', 0.1);
   // the snapshot: shadow + white border + frame
   const ph = S.rect(-16, -16, W + 32, HH + 32, 8, { fill: '#FFFFFF', stroke: LINE, 'stroke-width': 10 });
   const cid = S.uid('s02fz');

@@ -138,8 +138,8 @@ function cashHud(t, k = 1) {
 function shRules(t) {
   const cam = camKeys(t, [[CUT.rules, camAt(1000, 520, 1.0)], [CUT.house, camAt(1010, 505, 1.12)]], ease.out);
   const fr = { x: 1420, y: 846, s: 0.19, t, face: 'happy' };
-  const pk = { x: lerp(560, 700, seg(t, T0, CUT.house)), y: 852, s: 0.19, t, pose: 'waddle', flip: true };
-  const sk = { x: 1180 + 70 * Math.sin(t * 1.3), y: 360 + 20 * Math.sin(t * 2.1), s: 0.22, t, flip: Math.cos(t * 1.3) > 0 };
+  const pk = { x: lerp(380, 520, seg(t, T0, CUT.house)), y: 812, s: 0.19, t, pose: 'waddle', flip: true };
+  const sk = { x: 820 + 90 * Math.sin(t * 1.3), y: 300 + 20 * Math.sin(t * 2.1), s: 0.24, t, flip: Math.cos(t * 1.3) > 0 };
   let wld = BR.frigorifero(fr) + BR.pancakini(pk) + BR.calzino(sk);
   wld += earn('frigorifero', fr, t, { s: 0.42 }) + earn('pancakini', pk, t, { s: 0.36, t0: 0.3 }) + earn('calzino', sk, t, { s: 0.36, t0: 0.6 });
   const lines = [

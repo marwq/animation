@@ -65,7 +65,7 @@ BT.fade = END - 0.55;
 const NV = (zoom) => (zoom >= 2 ? { volume: false } : {});
 const countdown = (t) => Math.max(0, BT.luckyAt - t);
 const gameScr = (t, extra = {}) => (w_, h_) => B.gameScreen({ t, w: w_, h: h_, center: true, detail: 'lo', event: 'luckySoon', eventSec: countdown(t), ...extra });
-const dadPose = (o = {}) => H.seatPose(SB.chairFront, 1.16, { headset: true, mug: true, ...o });
+const dadPose = (o = {}) => H.seatPose(SB.chairFront, 1.16, { headset: true, mug: true, volume: false, ...o });   // flat shading: Dad is big in every shot (the volume filter costs ~90 ms there)
 function room(t, cam, o = {}, seated = '', standing = '', over = '') {
   const Lb = H.bedroom.layers(t, { time: 'evening', chair: 'front', ...o });
   return view(cam, Lb.bg, 0.8) + view(cam, Lb.mid + (o.belt || '') + seated + Lb.front + standing + Lb.fg + Lb.light + over);
@@ -117,7 +117,7 @@ function shGlow(t) {
 function shDad(t) {
   let cam = keys(t, [[CUT.dad, camAt(-225, 470, 2.0)], [CUT.dive, camAt(-225, 450, 2.35)]], ease.out);
   cam = shakeCam(cam, t, [[BT.DAD, 0.5, 14]]);
-  const pose = { ...SB.door.stand, tinyHat: true, face: 'scream', armL: 140, armR: 140, bendL: -30, bendR: -30, ...boing(t, BT.DAD, 0.25), ...NV(cam.zoom) };
+  const pose = { ...SB.door.stand, tinyHat: true, face: 'scream', armL: 140, armR: 140, bendL: -30, bendR: -30, ...boing(t, BT.DAD, 0.25), volume: false };
   const hero = actor('you', t, pose, { arms: false });
   let o = room(t, cam, { screen: gameScr(t, { event: 'lucky' }), glow: 1, glowCol: 'rainbow', door: 1 }, '', hero);
   o += zoomLines(960, 420, 0.8 * bump(t, BT.DAD, BT.DAD + 0.6), t);
@@ -126,6 +126,7 @@ function shDad(t) {
 
 // ================================================================= 5. "UNPLUG IT!" — the slow-motion dive + the yank
 // (x, y) = the rig's foot point; flip (facing right) + rot -82 lays him flat with his head to the right
+const toScrW = (p) => [p.x, p.y - 230];             // the body centre of a dive pose (world)
 function divePose(t) {
   const u = seg(t, BT.launch, BT.land);
   const prog = u < 0.25 ? 0.45 * ease.out(u / 0.25) : u < 0.8 ? 0.45 + 0.2 * (u - 0.25) / 0.55 : 0.65 + 0.35 * ease.in((u - 0.8) / 0.2);   // burst, slow-mo float, drop
@@ -150,8 +151,12 @@ function shDive(t) {
   const face = t < BT.yank ? 'scream' : { name: 'shocked', fx: ['sweat'] };
   let hero = '';
   // slow-motion ghosts behind him
-  if (t > BT.launch && t < BT.land) for (let i = 2; i >= 1; i--) hero += S.g(actor('you', t - i * 0.11, { ...divePose(t - i * 0.11), face, volume: false, shadow: false }, { arms: false }), null, { opacity: f(0.16 * (3 - i)) });
-  hero += actor('you', t, { ...p, face }, { arms: false });
+  if (t > BT.launch && t < BT.land) {
+    // slow-motion trail: speed lines streaming off his back (cheap; no translucent copies of the rig)
+    const c = toScrW(p);
+    for (let i = 0; i < 7; i++) { const yy = c[1] - 70 + i * 22, len = 160 + 120 * hash(i * 3.3); hero += S.rect(c[0] - 260 - len, yy, len, 7, 4, { fill: '#FFFFFF', opacity: 0.55 }); }
+  }
+  hero += actor('you', t, { ...p, face, volume: false }, { arms: false });
   // the plug: in the socket until the yank, then in his fist
   const hand = CAST.handPos('you', p, -1);
   let plugSvg = '';
@@ -170,7 +175,7 @@ function shDive(t) {
 // ================================================================= 6. silence — the plug in his fist, Dad sips
 const heroFloor = (t, o = {}) => ({ x: 570, y: 952 + 230, s: 0.5, view: 'side', flip: true, rot: -88, armL: 178, armR: 165, legL: -8, legR: 8, tinyHat: true, shadow: false, ...o });
 // sitting up on the rug after the dive (front view, frog legs), the plug held up in his right fist
-const heroSit = (t, o = {}) => H.seatPose({ x: 560, hip: 940, s: 0.5, pose: { legL: 90, legR: 90, kneeL: 90, kneeR: 90 } }, 1, { tinyHat: true, turn: 0.3, armR: 150, bendR: 40, armL: 20, ...o });
+const heroSit = (t, o = {}) => H.seatPose({ x: 560, hip: 940, s: 0.5, pose: { legL: 90, legR: 90, kneeL: 90, kneeR: 90 } }, 1, { tinyHat: true, turn: 0.3, armR: 150, bendR: 40, armL: 20, volume: false, ...o });
 const heldPlug = (p) => { const h = CAST.handPos('you', p, 1); return E.plug(h[0], h[1] - 18, 0.9, 10, [[h[0] + 60, h[1] + 50], [1150, 860]]); };
 const SPAG_S = 0.7;
 function shRelief(t) {
