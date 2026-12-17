@@ -148,15 +148,16 @@ Pink candy-stripe wallpaper with a lemon scallop border, mint wainscot, honey fl
 lavender door with **L U L U** bubble letters + stars (the hero stands in it in SC11). The window with pink heart curtains
 (the garden, a fruit tree; rain drops when sad). CENTRE: the **crayon wall** — SCATOLINO, MY FAMLY, a rainbow, SCATO 4
 EVER, TEA TIME, our house — over a shelf of plushies; the **tea-party table** on the rug (pink-dotted white cloth) with
-cushions behind it (Lulu's pink one, the guest's blue one, Scatolino's stack of three). RIGHT: the **shoe-box bed** (blue
-box, the lid propped up as a SCATOLINO headboard, a tiny pillow, the pink patchwork blanket), the **star night light** in
+cushions behind it (Lulu's pink one, the guest's blue one, Scatolino's stack of three). RIGHT: the **shoe-box bed** — the
+cast's own prop `X.shoeboxBed` from rig/extras.js (pink SHOES box, the lid as a heart headboard, a white pillow, the blue
+dotted dish-towel blanket), so it matches the box Lulu carries and bcreat's sleeping Scatolino —, the **star night light** in
 the socket, Lulu's white cloud-headboard bed (lilac heart duvet, ruffle, bunny, heart pillow) under a **canopy** (gold
 crown, pink tulle drapes with bows).
 
-**Options:** `time 'day'|'evening'|'night'|'morning'` (default day) · **`tea`** (the tea set: teapot with steam, two
-cups, cookies, a daisy; without it: paper + crayons) · **`empty`** (sad: the shoe box is empty — the blanket folded flat —,
-the room desaturated, rain on the window) · `rain` (override) · **`wiggle`** 0..1 (SC11: the blanket bulges and twitches —
-the ears peek out between mid and front) · `shoebox: false` (Lulu carries it: draw it yourself with `H.shoeBoxBed`) ·
+**Options:** `time 'day'|'evening'|'night'|'morning'` (default day) · **`tea`** (the cast's `X.teaSet` tray on the table:
+teapot, cups, cookies; without it: paper + crayons) · **`empty`** (sad: the shoe box is empty — the towel lies flat —, the
+room desaturated, rain on the window) · `rain` (override) · **`wiggle`** 0..1 (SC11: `occupied` — two cardboard ears peep
+out from under the towel and wiggle with t) · `shoebox: false` (Lulu carries it: `X.shoeboxBed({ x, y, s })` in her hands) ·
 `door` 0..1 (the hallway glimpse) · `nightLight` 0..1 (default on evening / night) · `lamp` 0..1.
 
 | anchor (`H.SPOTS.luluRoom`) | value | notes |
@@ -166,7 +167,7 @@ the ears peek out between mid and front) · `shoebox: false` (Lulu carries it: d
 | `.tea.lulu` / `.tea.guest` | {665 / 850, hip 846 / 842, s .5, FROG} | behind the table (before front): `H.seatPose(spot, luluSize)`; YOU in the tiny hat = guest |
 | `.tea.scatolino` | {x 1022, y 774} | bottom-centre on the cushion stack (before front) |
 | `.tea.cups` / `.teapot` | [{730, 816}, {950, 816}] / {840, 762} | |
-| **`.shoebox`** | {x 1160, y 912, s 1, sleep {1166, 882}, x0 1078, x1 1242, top 852} | the sleeper goes between mid and front (the blanket covers it) |
+| **`.shoebox`** | {x 1160, y 912, s .62, sleep {1160, 882, s .62}, x0 1086, x1 1234, top 819} | `X.shoeboxBed` at s .62; the sleeper (`BR.scatolino({ pose: 'sleep', bed: false })`) goes between mid and front at `sleep` — the towel covers it |
 | `.bed` | {x0 1290, x1 1890, top 690, floor 905, sit {1450, hip 704, s .5}, edge {1400, hip 716, FROG}} | SC08: Lulu sits holding the empty box |
 | `.door` | {x0 40, x1 290, top 236, stand {165, 790, s .46}, enter {225, 990, s .5}} | YOU in the doorway (SC11) |
 | `.nightLight` {1240, 728} · `.drawings` {x0 760, x1 1250, y0 160, y1 470, scato {830, 236}} · `.window` {380, 170, 700, 500} · `.rug` | | |
@@ -309,7 +310,8 @@ with `time: 'storm', roofHole: 1, dragonCoil: 1, coins: 1`.
 Screens & decor: `brainrotTitle(w, h, t, {lucky, dark})` (the Brainrot Base title screen for any screen box — logo, belt
 with mystery boxes, coins, PRESS START / LUCKY HOUR) · `poster(kind, x, y, w, h, tn, {rot, col, text})` (`'base'|'rarity'|
 'lucky'|'secret'|'gg'`) · `figurine(kind, x, y, s, tn)` (`'box'|'pancake'|'sock'|'bulb'|'fridge'|'noodle'|'tiger'|'trophy'`)
-· `crayonSheet(kind, x, y, w, h, rot, tn)` (`'scato'|'family'|'rainbow'|'tea'|'heart'|'house'`).
+· `crayonSheet(kind, x, y, w, h, rot, tn)` (`'scato'|'family'|'rainbow'|'tea'|'heart'|'house'`). The set's own
+`shoeBoxBed` / `teaSet` remain as fallbacks; Lulu's room uses the cast's `X.shoeboxBed` / `X.teaSet` (rig/extras.js).
 Furniture: `gamingChair(part, x, y, s, tn)` / `throneChair(part, …)` (`part 'back'|'front'|'base'`) · `hotTub(x, y, s, tn,
 {t, duck})` → {back, front} · `giantTV(x, y, w, h, tn, screen)` · `retroFridge(F, tn, {open, food, bite})` · `doorPanel(x0,
 x1, top, base, tn, {col, knob, sign})`.
