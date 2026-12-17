@@ -1806,7 +1806,7 @@ function heroHouse(x, y, s = 1, tn = tone(), o = {}) {
     h += R(-430, -26, 490, 26, 3, O('#A9B4C8', 4)) + R(-430, -26, 490, 26, 3, { fill: 'url(#shPorch)' });
     h += R(-380, -240, 110, 140, 3, O(glass(!!o.dark, '#FFE6B0'), 3.5)) + R(-392, -252, 134, 164, 5, { fill: 'none', stroke: tn.line, 'stroke-width': 4 }) + R(-392, -252, 134, 164, 5, LN(5, '#FFFFFF')) + P('M-325 -240 V-100 M-380 -170 H-270', LN(5, '#FFFFFF'));
     h += R(-222, -284, 124, 262, 6, O('#2BA59E', 5)) + CI(-160, -222, 22, O(glass(!!o.porch || !!o.dark, '#FFE6B0'), 3)) + P(dRR(-206, -180, 92, 66, 6) + dRR(-206, -104, 92, 66, 6), { fill: 'none', stroke: C('#1E7E78'), 'stroke-width': 4 }) + CI(-112, -150, 7, O('#FFD23A', 2.5));
-    h += G(R(-26, -14, 52, 28, 5, O('#FFFFFF', 3)) + TF('27', 0, 8, 18, C('#5E4C92')), 'translate(-262 -180)') + R(-80, -226, 22, 32, 6, O('#2A2D38', 3)) + R(-76, -222, 14, 22, 4, FL(o.porch || nite ? '!#FFE28A' : '#F2E2B8'));
+    h += R(-80, -226, 22, 32, 6, O('#2A2D38', 3)) + R(-76, -222, 14, 22, 4, FL(o.porch || nite ? '!#FFE28A' : '#F2E2B8'));
     h += P('M-448 -330 L84 -330 L64 -300 L-428 -300 Z', O('#5E4C92', 5)) + P('M-448 -330 L84 -330 L64 -300 L-428 -300 Z', { fill: 'url(#shShingle)' }) + R(-436, -302, 496, 16, 3, O('#FFFFFF', 4));
     h += R(-424, -288, 22, 264, 5, O('#FFFFFF', 4)) + R(24, -288, 22, 264, 5, O('#FFFFFF', 4));
     h += R(-232, 0, 144, 18, 3, O('#FFFFFF', 3.5)) + R(-246, 18, 172, 18, 3, O('#FFFFFF', 3.5));
@@ -2016,8 +2016,8 @@ frontDoor.layers = frontDoorLayers;
 //   shingles pop; coil the dragon on SPOTS.houseExterior.coil), heroWindow 'off'|'lit'|'screen'|'rainbow'|'red' (default:
 //   night 'screen'), luluWindow 'off'|'lit'|'night', belt (default false: draw the belt yourself on SPOTS..beltPath; true
 //   just opens the window), trucks 0..3, stars, smoke, birds }
-const EXH = { base: 790, s: 0.8, house: 960, walk: { y0: 880, y1: 960 }, stand: 930, road: 975 };
-const exAt = (p) => ({ x: EXH.house + p.x * EXH.s, y: EXH.base + p.y * EXH.s });
+const EXH = { base: 790, s: 0.72, house: 960, walk: { y0: 880, y1: 960 }, stand: 930, road: 975 };
+const exAt = (p) => ({ x: +f(EXH.house + p.x * EXH.s), y: +f(EXH.base + p.y * EXH.s) });
 function skyline(x0, x1, base, tn, lit, t = 0) {
   let g = '';
   for (let x = Math.floor(x0 / 900) * 900; x < x1; x += 900) {
@@ -2025,7 +2025,7 @@ function skyline(x0, x1, base, tn, lit, t = 0) {
     // a block of buildings, City Hall dome every 3rd block, a water tower, the power plant
     for (let j = 0; j < 4; j++) { const bx = x + j * 200 + 40 * hash(i * 3 + j), bw = 120 + 60 * hash(i + j * 7), bh = 140 + 200 * hash(i * 5 + j * 2); g += R(bx, base - bh, bw, bh, 4, tn.ol(mix('#7A86B8', '#5A6498', hash(j + i)), 3)); if (lit) for (let k = 0; k < 4; k++) if (hash(i * 9 + j * 3 + k) > 0.45) g += R(bx + 18 + (k % 2) * 50, base - bh + 24 + Math.floor(k / 2) * 50, 22, 26, 2, { fill: '#FFD27A', opacity: 0.85 }); }
     if (md(i, 3) === 0) g += R(x + 300, base - 230, 220, 230, 4, tn.ol('#8A94C8', 3.5)) + P(`M${x + 320} ${base - 230} Q${x + 410} ${base - 360} ${x + 500} ${base - 230} Z`, tn.ol('#A8B0D8', 3.5)) + P(`M${x + 410} ${base - 340} V${base - 390}`, tn.ln(5));
-    if (md(i, 3) === 1) g += R(x + 520, base - 160, 12, 160, 2, tn.fl('#5A6498')) + R(x + 600, base - 160, 12, 160, 2, tn.fl('#5A6498')) + E(x + 566, base - 190, 70, 40, tn.ol('#7A86B8', 3.5)) + TF('TOWN', x + 566, base - 182, 24, tn.c('#3A4478'));
+    if (md(i, 3) === 1) g += R(x + 520, base - 160, 12, 160, 2, tn.fl('#5A6498')) + R(x + 600, base - 160, 12, 160, 2, tn.fl('#5A6498')) + P(`M${x + 496} ${base - 200} L${x + 496} ${base - 160} Q${x + 566} ${base - 140} ${x + 636} ${base - 160} L${x + 636} ${base - 200} Z`, tn.ol('#7A86B8', 3.5)) + P(`M${x + 490} ${base - 198} L${x + 566} ${base - 250} L${x + 642} ${base - 198} Z`, tn.ol('#8A94C8', 3.5));
     if (md(i, 3) === 2) g += R(x + 120, base - 300, 50, 300, 4, tn.ol('#6A74A8', 3)) + R(x + 200, base - 260, 50, 260, 4, tn.ol('#6A74A8', 3)) + R(x + 80, base - 140, 260, 140, 4, tn.ol('#7A86B8', 3)) + CI(x + 145, base - 300, 6, { fill: lit ? '#FF4A4A' : '#9A4A4A' });
   }
   return g;
@@ -2034,7 +2034,7 @@ function houseExteriorLayers(t, cam = {}, o = {}) {
   cam = cam || {};
   const time = o.time || 'night', storm = time === 'storm', nite = time === 'night' || storm, eve = time === 'evening', morn = time === 'morning';
   const dark = nite || eve;
-  const tn = timeTone(time);
+  const tn = timeTone(time, nite ? (storm ? { storm: 0.62 } : { night: 0.62 }) : {});
   const C = tn.c, O = tn.ol, LN = tn.ln, FL = tn.fl;
   const coil = b01(o.dragonCoil), coins = b01(o.coins), rh = b01(o.roofHole);
   const heroWin = o.heroWindow || (storm ? 'red' : nite ? 'screen' : eve ? 'lit' : 'off');
@@ -2084,7 +2084,7 @@ function houseExteriorLayers(t, cam = {}, o = {}) {
   // path + the house + mailbox + the round tree + hedge
   m += P(dE(830, 812, 52, 11) + dE(820, 846, 58, 12) + dE(812, 874, 62, 10), O('#E8E2D4', 3.5));
   m += heroHouse(EXH.house, EXH.base, EXH.s, tn, { t, night: nite, dark, heroWin, luluWin: o.luluWindow, roofHole: rh, smoke: o.smoke, stress: coil, open: !!o.belt || heroWin !== 'off', porch: dark });
-  m += G(R(-7, -150, 14, 150, 3, O('#8A5634', 4)) + R(-44, -204, 88, 58, 16, O('#2BA59E', 4.5)) + R(38, -216, 7, 40, 2, O('#E2533F', 2.5)) + R(38, -216, 22, 14, 2, O('#E2533F', 2.5)) + TF('27', 0, -168, 18, C('#FFFFFF')), `translate(690 ${EXH.walk.y0 - 4})`);
+  m += G(R(-7, -150, 14, 150, 3, O('#8A5634', 4)) + R(-44, -204, 88, 58, 16, O('#2BA59E', 4.5)) + R(38, -216, 7, 40, 2, O('#E2533F', 2.5)) + R(38, -216, 22, 14, 2, O('#E2533F', 2.5)) + TF('27', 0, -168, 18, C('#FFFFFF')), `translate(600 ${EXH.walk.y0 - 4})`);
   m += roundTree(330, EXH.base + 60, 0.9, tn, { col: '#56B65A', fruit: !nite, sway: Math.sin(t * 0.7) * 1.2 + (coil > 0 ? Math.sin(t * 9) * 2 * coil : 0) });
   {
     let hd = '';
@@ -2250,17 +2250,17 @@ FLOOR.frontDoor = 905;
   const ex = (p, extra = {}) => ({ ...exAt(p), k: 1, ...extra });
   const hwin = exAt(HOUSE.heroWin);
   SPOTS.houseExterior = {
-    s: 0.24, k: 1, stand: EXH.stand, walk: { ...EXH.walk }, lawn: { y0: EXH.base + 10, y1: EXH.walk.y0 - 20, s: 0.2 },
+    s: 0.22, k: 1, stand: EXH.stand, walk: { ...EXH.walk }, lawn: { y0: EXH.base + 10, y1: EXH.walk.y0 - 20, s: 0.19 },
     house: { x: EXH.house, base: EXH.base, s: EXH.s, ridge: +f(EXH.base + HOUSE.ridge * EXH.s) },
-    heroWindow: { x: +f(hwin.x), y: +f(hwin.y), k: 1, sill: { x: +f(hwin.x), y: +f(EXH.base - 340 * EXH.s) }, w: 180 * EXH.s, h: 170 * EXH.s },
-    luluWindow: ex(HOUSE.luluWin, { w: 140 * EXH.s, h: 150 * EXH.s }),
-    roof: ex(HOUSE.roof, { s: 0.2 }),                                        // YOU standing on the ridge (pyjamas), between the chimney and the antenna
-    roofSit: ex({ x: 120, y: -650 }, { s: 0.2, rot: -14 }),                  // sitting on the slope (front view, rot); the window ledge is just below
-    door: ex(HOUSE.door, { s: 0.19 }), porch: ex({ x: -280, y: -24 }, { s: 0.19 }), mailbox: { x: 690, y: EXH.walk.y0 - 4, k: 1 },
+    heroWindow: { x: +f(hwin.x), y: +f(hwin.y), k: 1, sill: { x: +f(hwin.x), y: +f(EXH.base - 340 * EXH.s) }, w: +f(180 * EXH.s), h: +f(170 * EXH.s) },
+    luluWindow: ex(HOUSE.luluWin, { w: +f(140 * EXH.s), h: +f(150 * EXH.s) }),
+    roof: ex(HOUSE.roof, { s: 0.18 }),                                        // YOU standing on the ridge (pyjamas), between the chimney and the antenna
+    roofSit: ex({ x: 120, y: -650 }, { s: 0.18, rot: -14 }),                  // sitting on the slope (front view, rot); the window ledge is just below
+    door: ex(HOUSE.door, { s: 0.17 }), porch: ex({ x: -280, y: -24 }, { s: 0.17 }), mailbox: { x: 600, y: EXH.walk.y0 - 4, k: 1 },
     beltPath: [{ x: +f(hwin.x), y: +f(EXH.base - 340 * EXH.s), w: 110 }, { x: 1236, y: 640, w: 116 }, { x: 1330, y: 800, w: 124 }, { x: 1470, y: 920, w: 132 }, { x: 1640, y: 1010, w: 140 }, { x: 2600, y: 1030, w: 140 }, { x: 3600, y: 1030, w: 140 }],
     coil: { cx: EXH.house, cy: 470, rx: 640, ry: 380, k: 1 },              // the dragon coils on this ellipse: the upper arc between L.bg and L.mid, the lower arc after L.mid
     trucks: [0, 1, 2].map((i) => ({ x: 1560 + i * 520, y: 1060, s: 0.62, k: 1 })),
-    cams: { establish: { zoom: 1 }, wide: { zoom: 0.6 }, window: { zoom: 3, x: +f(hwin.x - 960), y: +f(hwin.y - 540) }, roof: { zoom: 3.2, x: -64, y: -480 }, lulu: { zoom: 3, x: +f(exAt(HOUSE.luluWin).x - 960), y: +f(exAt(HOUSE.luluWin).y - 540) }, street: { zoom: 0.8, x: 700, y: 60 } },
+    cams: { establish: { zoom: 1 }, wide: { zoom: 0.6 }, window: { zoom: 3, x: +f(hwin.x - 960), y: +f(hwin.y - 540) }, roof: { zoom: 3.2, x: +f(exAt(HOUSE.roof).x - 960), y: +f(exAt(HOUSE.roof).y - 540 - 106) }, lulu: { zoom: 3, x: +f(exAt(HOUSE.luluWin).x - 960), y: +f(exAt(HOUSE.luluWin).y - 540) }, street: { zoom: 0.8, x: 700, y: 60 } },
   };
 }
 FLOOR.houseExterior = EXH.stand;

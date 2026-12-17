@@ -192,6 +192,11 @@ area for the ripple clip), `exit = { x, y }`. `glass` 0..1 scales the water effe
 - With **rig/extras**: `const A = X.pcAnchors(pcOpts)` → `screenRect: A.screen, exit: A.beltExit`.
 - With **sets_house bedroom**: `const M = H.SPOTS.bedroom.monitor` → `screenRect: { x: M.x0, y: M.y0, w: M.w, h: M.h }`,
   `exit: M.mouth`, `path: H.SPOTS.bedroom.beltPath.map(p => ({ x: p.x, y: p.y, w: p.w / 210 }))`, `width: 110–130`.
+  Draw it after the bedroom's `L.mid` (it passes in front of the desk / dresser) and before standing characters; open the window
+  with the set option `win: 1`. The set's `w` values are its suggested total widths — the belt adds ≈ 28 px of rails to `width`.
+- **House exterior** (camera set): `H.SPOTS.houseExterior.beltPath` (w 110…140) → `path: …map(p => ({ x: p.x, y: p.y, w: p.w / 140 })), width: 100`,
+  drawn with `K.view(cam, svg, 1)` between `L.mid` and `L.fg` — out of YOUR window, down the lawn, along the street.
+- **Hallway avalanche**: `B.coinFountain({ x: 680, y: 690, t, k, power: 1300, spread: 0.5 })` at `H.SPOTS.hallway.heroDoor.mouth`.
 - With **sets_town street**: `SPOTS.street.beltPath` points carry `s` (character scale at that depth) →
   `path: beltPath.map(p => ({ x: p.x, y: p.y, w: p.s / 0.34 })), width: 100` (draw it in the street's `road` slot).
 
@@ -201,7 +206,7 @@ area for the ripple clip), `exit = { x, y }`. `glass` 0..1 scales the water effe
 
 | helper | what |
 |---|---|
-| `B.lockTimer({ x, y, value, state, k, t, s, max, change, label })` | the base lock sign over the house door: padlock in a countdown ring + **"LOCKED 0:60"** on a mint jelly plaque; **≤ 5 s** turns orange, the digits pulse + it shakes; `state: 'open'` = red **OPEN!** blinking, shackle popped, hazard trim. `change` 0..1 right after a state switch = flash + wobble. `B.timerText(sec)` → `0:60` |
+| `B.lockTimer({ x, y, value, state, k, t, s, max, change, label })` | the base lock sign over the house door: padlock in a countdown ring + **"LOCKED 0:60"** on a mint jelly plaque; **≤ 5 s** turns orange, the digits pulse + it shakes; `state: 'open'` = red **OPEN!** blinking, shackle popped, hazard trim. `change` 0..1 right after a state switch = flash + wobble. `B.timerText(sec)` → `0:60`. Front door: `H.SPOTS.frontDoor.lock = { x: 890, y: 150, w: 360 }` → `B.lockTimer({ x: 890, y: 150, s: 0.84, … })` inside `view(cam, …, 1)` (set option `lockGlow`, `lockCol: 'green'\|'red'` adds a glow behind it) |
 | `B.stolenBanner({ k, out, t, what, by, x, y, s })` | **STOLEN!** — red banner with hazard trim slams in (from 2.2×, shake), sirens spin on both sides, the creature's icon in a ring, "<NAME> was stolen!", "by xX_Chase_Xx". `what` = key or text |
 | `B.baseAlarm({ t, k, beams })` | full-frame red alarm light: pulsing red frame edges + two siren beams sweeping from the top corners (screen space, draw last) |
 | `B.laserGrid({ rect: [x, y, w, h], t, on, col, n, trip, move, pattern, emitters })` | security lasers: emitters on both sides, level + criss-cross beams (glow, core, white centre). `on` 0..1 shoots them across; `trip` 0..1 = flash white + thicken (Dad in the bathroom); `move` sweeps them; `col: '#3DFF7A'` = the night-vision montage look; `pattern: 'level'` = no diagonals |
