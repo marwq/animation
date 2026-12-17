@@ -2,7 +2,7 @@
 
 Every segment of the music map (audio/cues/partNN.json) is rendered on its own with a tempo fitted so the
 segment holds a whole number of bars, so phrase starts and endings land on the picture cuts.
-All melodies here are original: the Stats main theme (THEME, 'level up') is reused across moods (levelup, homey, quest, cold, carnival, search, tender, anthem...).
+All melodies here are original: the Brainrot main theme (THEME) is reused across moods (brainrot, tarantella, rich, journey, secret, homey, tender, anthem...).
 """
 import os, sys, math, hashlib
 import numpy as np
@@ -27,17 +27,17 @@ def chord_notes(root, mode, d, seven=False, inv=0):
 
 
 # main theme: (degree, beats); degree 0 = tonic in the lead octave; None = rest. 8 bars over I V vi IV I V IV V
-THEME = [   # "level up" theme of the Stats video (8 bars over I iii IV V vi IV I V): curious, bright, game-y, warm underneath
-    [(0, .5), (2, .5), (4, .5), (2, .5), (7, .75), (6, .25), (4, 1)],
-    [(6, .5), (4, .5), (2, .5), (4, .5), (6, 1.5), (None, .5)],
-    [(5, .5), (7, .5), (8, .5), (7, .5), (5, .5), (3, .5), (5, 1)],
-    [(4, .75), (3, .25), (2, .5), (1, .5), (4, 1.5), (None, .5)],
-    [(2, .5), (4, .5), (5, .5), (7, .5), (9, .75), (8, .25), (7, 1)],
-    [(8, .5), (7, .5), (5, .5), (3, .5), (5, 1), (None, 1)],
-    [(4, .5), (5, .5), (7, .5), (9, .5), (7, .5), (4, .5), (2, .5), (0, .5)],
-    [(1, 1), (-1, .5), (1, .5), (4, 1.5), (None, .5)],
+THEME = [   # "brainrot" theme (8 bars over I IV V I vi IV V I): bouncy, sing-song, cheeky little Italian-ish tune
+    [(4, .5), (4, .5), (5, .5), (4, .5), (2, .5), (0, .5), (2, 1)],
+    [(3, .5), (5, .5), (7, .5), (5, .5), (3, 1), (None, 1)],
+    [(4, .5), (6, .5), (8, .5), (6, .5), (4, .5), (3, .5), (1, 1)],
+    [(2, .75), (1, .25), (0, 1), (None, .5), (-3, .5), (0, 1)],
+    [(7, .5), (7, .5), (9, .5), (7, .5), (5, .5), (4, .5), (5, 1)],
+    [(3, .5), (5, .5), (7, .5), (8, .5), (7, 1), (None, 1)],
+    [(8, .5), (7, .5), (6, .5), (5, .5), (4, .5), (6, .5), (8, 1)],
+    [(7, 1.5), (4, .5), (7, 1), (None, 1)],
 ]
-THEME_PROG = [0, 2, 3, 4, 5, 3, 0, 4]
+THEME_PROG = [0, 3, 4, 0, 5, 3, 4, 0]
 # Nova's motif (dorian), 4 bars over i7 IV9 i7 IV9
 NOVA = [
     [(0, .75), (2, .75), (3, .5), (4, .5), (6, .25), (4, .25), (3, 1)],
@@ -1225,6 +1225,124 @@ def _(s, nb, e, r):
     return {0: 61, 1: 48, 2: 33, 3: 49, 4: 52}
 
 
+# ---------------------------------------------------------------- Brainrot video moods
+@style('brainrot', 132)
+def _(s, nb, e, r):
+    root, mode = 67, 'major'  # G major: MAIN theme - cheeky oom-pah (tuba, accordion off-beats, tambourine, claps, glock + accordion lead)
+    prog = THEME_PROG
+    for b, d in enumerate(prog_loop(prog, nb)):
+        bs = deg(43, mode, d)
+        s.n(b * 4, 0.7, bs - 12, 96, 2)
+        s.n(b * 4 + 1, 0.7, bs - 5, 84, 2)
+        s.n(b * 4 + 2, 0.7, bs - 12, 92, 2)
+        s.n(b * 4 + 3, 0.7, bs - 5, 82, 2)
+        for t0 in (0.5, 1.5, 2.5, 3.5):
+            for nn in chord_notes(55, mode, d):
+                s.n(b * 4 + t0, 0.35, nn + 12, 60 + 12 * e, 1)
+        s.drums(b, 'x.......x.......', 36, 84)
+        if e > 0.35:
+            s.drums(b, '..x...x...x...x.', 54, 60 + 10 * e)
+            s.drums(b, '....X.......X...', 39, 78)
+    if e > 0.5:
+        melody(s, THEME, 0, nb, 79, mode, 0, 84 + 8 * e, 0, 0.8, 3, 301)
+        melody(s, THEME, 0, nb, 91, mode, 5, 40, 0, 0.4, 2, 302)
+    else:
+        for b in range(1, nb, 2):
+            for i, dd in enumerate((4, 5, 4, 2)):
+                s.n(b * 4 + 2 + i * 0.5, 0.4, deg(79, mode, dd), 54, 5)
+    if e > 0.5:
+        crash_phrases(s, nb, 8, 78)
+    return {0: 21, 1: 21, 2: 58, 5: 9}
+
+
+@style('tarantella', 168)
+def _(s, nb, e, r):
+    root, mode = 57, 'harmonic'  # A harmonic minor: brainrot chaos - galloping triplets, tambourine, mandolin-ish tremolo, accordion, tuba
+    prog = [0, 0, 4, 4, 0, 3, 4, 0]
+    for b, d in enumerate(prog_loop(prog, nb)):
+        bs = deg(45, mode, d)
+        for i in range(4):
+            s.n(b * 4 + i, 0.3, bs - 12 + (7 if i % 2 else 0), 92 if i % 2 == 0 else 78, 2)
+        ch = chord_notes(57, mode, d)
+        for i in range(12):
+            s.n(b * 4 + i / 3, 0.25, ch[i % 3] + 12, 52 + 14 * e, 1)
+        for i in range(12):
+            if i % 3 != 1:
+                s.n(b * 4 + i / 3, 0.1, 54, 50 + 30 * e, 9)
+        s.drums(b, 'X...x...X...x...', 36, 90)
+        if e > 0.5:
+            s.drums(b, '....X.......X...', 38, 84)
+    if e > 0.45:
+        melody(s, THEME, 0, nb, 69, 'harmonic', 0, 88 + 8 * e, 0, 0.7, 3, 311)
+    crash_phrases(s, nb, 8, 90)
+    return {0: 21, 1: 105, 2: 58}
+
+
+@style('rich', 98)
+def _(s, nb, e, r):
+    root, mode = 65, 'mixolydian'  # F mixolydian: money montage - boom-bap swagger, synth bass, brass stabs, cash bells
+    prog = [0, 6, 3, 0]
+    for b, d in enumerate(prog_loop(prog, nb)):
+        bs = deg(41, mode, d)
+        for t0, L in ((0, .7), (.75, .2), (1.5, .4), (2.5, .7), (3.5, .3)):
+            s.n(b * 4 + t0, L, bs - 12 + (12 if t0 == .75 else 0), 96, 2)
+        for t0 in ((1, 3) if b % 2 == 0 else (1, 2.5, 3)):
+            for nn in chord_notes(65, mode, d, seven=True):
+                s.n(b * 4 + t0, 0.25, nn, 70 + 14 * e, 3)
+        s.drums(b, 'X......X..X.....', 36, 104)
+        s.drums(b, '....X.......X...', 38, 96)
+        s.drums(b, 'x.x.x.x.x.x.x.xx', 42, 58 + 12 * e)
+        if b % 2 == 1:
+            s.n(b * 4 + 3.5, 0.3, 84, 70, 4)
+            s.n(b * 4 + 3.75, 0.3, 91, 66, 4)
+    if e > 0.5:
+        melody(s, THEME, 0, nb, 77, mode, 0, 84, 0, 0.75, 3, 321)
+    crash_phrases(s, nb, 8, 86)
+    return {0: 62, 2: 38, 3: 61, 4: 14}
+
+
+@style('journey', 86)
+def _(s, nb, e, r):
+    root, mode = 62, 'major'  # D major: Scatolino walks home - brave little march (pizzicato steps, clarinet theme, strings rising)
+    prog = [0, 4, 5, 3]
+    for b, d in enumerate(prog_loop(prog, nb)):
+        build = min(1.0, (b + 1) / max(1, nb)) * (0.5 + 0.5 * e)
+        bs = deg(50, mode, d)
+        for i, o in enumerate((0, 7, 4, 7)):
+            s.n(b * 4 + i, 0.4, bs + o - 12, 70 + 10 * build, 1)
+        for nn in chord_notes(62, mode, d):
+            s.n(b * 4, 4, nn, 36 + 40 * build, 3)
+        s.n(b * 4, 4, deg(38, mode, d), 60 + 15 * build, 2)
+        if build > 0.4:
+            s.drums(b, 'x.......x...x...', 47, 44 + 30 * build)
+        if build > 0.7:
+            s.drums(b, 'o.o.o.o.o.o.o.o.', 42, 40)
+    melody(s, THEME, 0, nb, 74, mode, 0, 66 + 20 * e, 0, 0.9, 2, 331)
+    return {0: 71, 1: 45, 2: 32, 3: 48}
+
+
+@style('secret', 140)
+def _(s, nb, e, r):
+    root, mode = 50, 'harmonic'  # D harmonic minor: the SECRET dragon - low brass, choir, galloping toms, theme in minor on brass
+    prog = [0, 0, 5, 4]
+    for b, d in enumerate(prog_loop(prog, nb)):
+        for i in range(12):
+            s.n(b * 4 + i / 3, 0.25, deg(38, mode, d), 92 if i % 3 == 0 else 72, 2)
+        for nn in chord_notes(50, mode, d):
+            s.n(b * 4, 4, nn, 62 + 20 * e, 3)
+            s.n(b * 4, 2, nn + 12, 64 + 20 * e, 4)
+        s.drums(b, 'X..X..X.X..X..X.', 36, 110)
+        s.drums(b, '....X.......X...', 38, 100)
+        if e > 0.5:
+            for i in range(12):
+                if i % 3 == 0 or i % 3 == 2:
+                    s.n(b * 4 + i / 3, 0.1, 47 if i < 6 else 45, 90, 9)
+    if e > 0.55:
+        melody(s, THEME, 0, nb, 62, 'harmonic', 0, 96, 0, 0.92, 3, 341)
+    crash_phrases(s, nb, 4, 104)
+    return {0: 61, 2: 58, 3: 52, 4: 48}
+
+
 # ---------------------------------------------------------------- render a segment
 STING_PROGS = {}
 
@@ -1305,7 +1423,7 @@ def render_segment(mood, dur, energy=0.6, sting=False, seed=0):
         mode_root = {'cool': (57, 'dorian'), 'mystery': (62, 'minor'), 'epic': (60, 'minor'), 'heist': (64, 'minor'),
                      'climax': (62, 'minor'), 'action': (57, 'minor'), 'chase': (64, 'minor'), 'glitch_build': (53, 'minor'),
                      'playful': (65, 'major'), 'romance': (65, 'major'), 'adventure': (62, 'major'), 'commentator': (67, 'major'),
-                     'montage': (67, 'major'), 'warm': (67, 'major'), 'wonder': (64, 'major'), 'sad': (60, 'major'), 'luxury': (62, 'dorian'), 'news': (60, 'major'), 'explainer': (65, 'major'), 'countdown': (57, 'minor'), 'roadtrip': (55, 'major'), 'tender': (60, 'major'), 'power': (62, 'major'), 'chaos': (65, 'major'), 'mystic': (62, 'minor'), 'respawn': (67, 'major'), 'tutorial': (65, 'major'), 'perfect': (69, 'major'), 'loop': (64, 'major'), 'lag': (67, 'major'), 'corrupt': (62, 'minor'), 'showtime': (70, 'major'), 'foam': (62, 'dorian'), 'family': (65, 'major'), 'lobby': (62, 'dorian'), 'arena': (64, 'minor'), 'tycoon': (67, 'major'), 'boss': (62, 'minor'), 'anthem': (65, 'major'), 'levelup': (67, 'major'), 'homey': (62, 'major'), 'install': (57, 'major'), 'quest': (65, 'major'), 'cold': (62, 'minor'), 'carnival': (70, 'major'), 'overload': (62, 'minor'), 'search': (62, 'major')}.get(mood, (60, 'major'))
+                     'montage': (67, 'major'), 'warm': (67, 'major'), 'wonder': (64, 'major'), 'sad': (60, 'major'), 'luxury': (62, 'dorian'), 'news': (60, 'major'), 'explainer': (65, 'major'), 'countdown': (57, 'minor'), 'roadtrip': (55, 'major'), 'tender': (60, 'major'), 'power': (62, 'major'), 'chaos': (65, 'major'), 'mystic': (62, 'minor'), 'respawn': (67, 'major'), 'tutorial': (65, 'major'), 'perfect': (69, 'major'), 'loop': (64, 'major'), 'lag': (67, 'major'), 'corrupt': (62, 'minor'), 'showtime': (70, 'major'), 'foam': (62, 'dorian'), 'family': (65, 'major'), 'lobby': (62, 'dorian'), 'arena': (64, 'minor'), 'tycoon': (67, 'major'), 'boss': (62, 'minor'), 'anthem': (65, 'major'), 'levelup': (67, 'major'), 'homey': (62, 'major'), 'install': (57, 'major'), 'quest': (65, 'major'), 'cold': (62, 'minor'), 'carnival': (70, 'major'), 'overload': (62, 'minor'), 'search': (62, 'major'), 'brainrot': (67, 'major'), 'tarantella': (57, 'minor'), 'rich': (65, 'major'), 'journey': (62, 'major'), 'secret': (62, 'minor')}.get(mood, (60, 'major'))
         rt, md = mode_root
         b = end_beat
         for chn in [c for c in lastprog if c != 9][:3]:
