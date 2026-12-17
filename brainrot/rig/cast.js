@@ -354,7 +354,8 @@ function hoodPocket(pose = {}) {
   return toScreen('you', pose, v === 'side' ? [80, -606] : v === 'back' ? [0, -590] : [turnOf(pose) * 30 - 110, -600]);
 }
 
-// LULU — options: shoebox: true (carries Scatolino's shoe-box bed in both hands; occupied: true|0..1 shows his ears), teaset: true
+// LULU — options: shoebox: true (carries Scatolino's shoe-box bed in both hands; occupied: true|0..1 shows his ears, or occupant:
+// (x, y, s) => BR.scatolino({ x, y, s, ... }) puts the real one in it — blanket: false for his own 'sleep' blanket), teaset: true
 // (teapot in her right hand — pour: true tilts it —, a cup + saucer in her left), drawing: true (holds up her crayon drawing of
 // Scatolino), crying: true|0..1 (teary-eyed: welling tears that spill; a face is chosen unless given) | 'wail' (full crying face),
 // t (blinking shoe lights, tears)
@@ -373,7 +374,14 @@ draw.lulu = (pose = {}) => {
   if (pose.shoebox) {
     p = view === 'side' ? keep(p, { armL: 34, bendL: 60 }) : keep(p, { armL: 24, armR: 24, bendL: -96, bendR: -96 });
     const bx = view === 'side' ? -150 : turnOf(p) * 40;
-    props.push({ svg: X.shoeboxBed({ x: bx, y: -250, s: k * 0.92, occupied: pose.occupied ?? false, t: pose.t || 0 }), layer: layerFor(view) });
+    const bo = { x: bx, y: -250, s: k * 0.92, occupied: pose.occupied ?? false, t: pose.t || 0 };
+    let box;
+    if (typeof pose.occupant === 'function') {
+      // a real Scatolino (rig/brainrots.js) in the box: occupant(x, y, s) is called in Lulu's BODY space at the bed point
+      const b = X.toSpace(bo, X.SHOEBOX.bed);
+      box = X.shoeboxBed({ ...bo, part: 'back' }) + pose.occupant(b[0], b[1], bo.s) + X.shoeboxBed({ ...bo, part: 'front', occupied: false, empty: true, blanket: pose.blanket ?? true });
+    } else box = X.shoeboxBed(bo);
+    props.push({ svg: box, layer: layerFor(view) });
   }
   if (pose.teaset) {
     p = armPose(p, 1, [62, -40], [70, 10]);

@@ -51,6 +51,10 @@
 
 const S = require('../rig/svg');
 const { f, clamp, lerp } = S;
+// the cast's props (bcast, rig/extras.js): the shoe-box bed + the tea set are shared with the characters' hand props so they
+// match shot to shot; the set falls back to its own versions if extras is missing
+let XP = null;
+try { XP = require('../rig/extras'); } catch (e) { XP = null; }
 
 const LINE = '#151515';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1190,7 +1194,7 @@ const LU = {
   bed: { x0: 1290, x1: 1890, top: 690, floor: 905, head: 420 },
   canopy: { x: 1600, y: 80 },
   socket: { x: 1240, y: 728 },
-  shoebox: { x: 1160, y: 912, s: 1 },
+  shoebox: { x: 1160, y: 912, s: 1, cs: 0.62 },
   table: { x: 840, y: 812, rx: 236, hem: 958 },
   rug: { x: 840, y: 936, rx: 440, ry: 80 },
   shelf: { x0: 770, x1: 1230, y: 520 },
@@ -1299,7 +1303,10 @@ function luluRoomLayers(t, o = {}) {
     m += cu(Tb.x - 175, Tb.y + 30, '#FF9EC8') + cu(Tb.x + 10, Tb.y + 26, '#9FD8F2', 110) + cu(Tb.x + 182, Tb.y + 16, '#FFD23A', 70) + cu(Tb.x + 182, Tb.y - 6, '#B6EAD6', 64) + cu(Tb.x + 182, Tb.y - 26, '#C9A8F0', 58);
   }
   // the shoe-box bed (back part)
-  const sb = o.shoebox === false ? null : shoeBoxBed(LU.shoebox.x, LU.shoebox.y, LU.shoebox.s, tn, { empty, wiggle: o.wiggle, t });
+  const SB = LU.shoebox;
+  const sb = o.shoebox === false ? null : XP && XP.shoeboxBed
+    ? { back: XP.shoeboxBed({ x: SB.x, y: SB.y, s: SB.cs, part: 'back', t }), front: XP.shoeboxBed({ x: SB.x, y: SB.y, s: SB.cs, part: 'front', empty, occupied: empty ? 0 : b01(o.wiggle), t }) }
+    : shoeBoxBed(SB.x, SB.y, SB.s, tn, { empty, wiggle: o.wiggle, t });
   if (sb) m += sb.back;
   // ---------------- front: bed front (duvet), the tea table, the shoe-box front
   let fr = '';
@@ -1324,7 +1331,7 @@ function luluRoomLayers(t, o = {}) {
     let dots = '';
     for (let i = 0; i < 16; i++) dots += dC(x - rx + 30 + (i % 8) * ((2 * rx - 60) / 7), y + 40 + Math.floor(i / 8) * 46, 7);
     tb += P(dots, FL('#FF9EC8')) + E(x, y + 6, rx + 6, 30, O('#FFE0F0', 4.5)) + E(x, y, rx, 26, O('#FFFFFF', 4));
-    if (tea) tb += teaSet(x, y + 6, 1, tn, { t });
+    if (tea) tb += XP && XP.teaSet ? XP.teaSet({ x, y: y + 4, s: 0.55, t }) : teaSet(x, y + 6, 1, tn, { t });
     else tb += G(R(-60, -6, 80, 52, 4, O('#FFFDF6', 3)) + P('M-50 8 q20 -10 40 4 M-48 24 q14 6 30 -4', LN(4, '#3AA8FF')) + R(40, -2, 10, 50, 3, O('#FF4F6E', 2.5)) + R(56, 2, 10, 46, 3, O('#4AE07A', 2.5)) + R(72, -4, 10, 52, 3, O('#FFD23A', 2.5)), `translate(${x - 30} ${y - 22}) scale(1 0.4)`);
     fr += tb;
   }
@@ -2202,7 +2209,7 @@ SPOTS.luluRoom = {
     guest: { x: LU.table.x + 10, hip: 842, s: 0.5, pose: FROG },             // YOU in the tiny hat, behind the table (knees up — hidden by the cloth)
     scatolino: { x: LU.table.x + 182, y: LU.table.y - 38 },                 // bottom-centre on top of the cushion stack (a brainrot: draw before front)
     cups: [{ x: LU.table.x - 110, y: LU.table.y + 4 }, { x: LU.table.x + 110, y: LU.table.y + 4 }], teapot: { x: LU.table.x, y: LU.table.y - 50 } },
-  shoebox: { x: LU.shoebox.x, y: LU.shoebox.y, s: LU.shoebox.s, sleep: { x: LU.shoebox.x + 6, y: LU.shoebox.y - 30 }, x0: LU.shoebox.x - 82, x1: LU.shoebox.x + 82, top: LU.shoebox.y - 60 },   // the sleeper (bottom-centre) goes between mid and front: the blanket covers it
+  shoebox: { x: LU.shoebox.x, y: LU.shoebox.y, s: LU.shoebox.cs, sleep: { x: LU.shoebox.x, y: +f(LU.shoebox.y - 48 * LU.shoebox.cs), s: LU.shoebox.cs }, x0: +f(LU.shoebox.x - 120 * LU.shoebox.cs), x1: +f(LU.shoebox.x + 120 * LU.shoebox.cs), top: +f(LU.shoebox.y - 150 * LU.shoebox.cs) },   // the sleeper (bottom-centre) goes between mid and front: the blanket covers it
   bed: { x0: LU.bed.x0, x1: LU.bed.x1, top: LU.bed.top, floor: LU.bed.floor, sit: { x: 1450, hip: 704, s: 0.5 }, edge: { x: 1400, hip: 716, s: 0.5, pose: FROG } },
   nightLight: { x: LU.socket.x, y: LU.socket.y }, drawings: { x0: 760, x1: 1250, y0: 160, y1: 470, scato: { x: 830, y: 236 } },
   window: { ...LU.win }, door: { x0: LU.door.x0, x1: LU.door.x1, top: LU.door.top, stand: { x: (LU.door.x0 + LU.door.x1) / 2, y: 790, s: 0.46 }, enter: { x: (LU.door.x0 + LU.door.x1) / 2 + 60, y: 990, s: 0.5 } },
