@@ -1,0 +1,959 @@
+{
+ "duration": 67.95,
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "01.0",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 0,
+   "speaker": "NARRATOR",
+   "raw": "[excited, fast] One dollar a second... or ONE MILLION dollars a second? [pause] For sixty seconds.",
+   "text": "One dollar a second... or ONE MILLION dollars a second? For sixty seconds.",
+   "clip": [
+    0.0,
+    5.689000000000001
+   ],
+   "start": 0.35,
+   "end": 6.039,
+   "speechStart": 0.59,
+   "speechEnd": 6.039,
+   "words": [
+    [
+     "One",
+     0.59,
+     0.75
+    ],
+    [
+     "dollar",
+     0.83,
+     1.07
+    ],
+    [
+     "a",
+     1.15,
+     1.23
+    ],
+    [
+     "second...",
+     1.31,
+     2.03
+    ],
+    [
+     "or",
+     2.11,
+     2.35
+    ],
+    [
+     "ONE",
+     2.51,
+     2.59
+    ],
+    [
+     "MILLION",
+     2.83,
+     3.15
+    ],
+    [
+     "dollars",
+     3.23,
+     3.47
+    ],
+    [
+     "a",
+     3.55,
+     3.59
+    ],
+    [
+     "second?",
+     3.63,
+     4.27
+    ],
+    [
+     "For",
+     4.59,
+     4.75
+    ],
+    [
+     "sixty",
+     4.87,
+     5.07
+    ],
+    [
+     "seconds.",
+     5.23,
+     6.039
+    ]
+   ]
+  },
+  {
+   "id": "01.1",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 1,
+   "speaker": "YOU",
+   "raw": "[confident, warm] I'll take the box.",
+   "text": "I'll take the box.",
+   "clip": [
+    5.689000000000001,
+    7.406000000000001
+   ],
+   "start": 6.039,
+   "end": 7.756,
+   "speechStart": 6.11,
+   "speechEnd": 7.756,
+   "words": [
+    [
+     "I'll",
+     6.11,
+     6.35
+    ],
+    [
+     "take",
+     6.47,
+     6.59
+    ],
+    [
+     "the",
+     6.71,
+     6.83
+    ],
+    [
+     "box.",
+     7.27,
+     7.756
+    ]
+   ]
+  },
+  {
+   "id": "01.2",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 2,
+   "speaker": "CHASE",
+   "raw": "[smug] Bro took the BOX. [pause] I'm taking the DRAGON. W.",
+   "text": "Bro took the BOX. I'm taking the DRAGON. W.",
+   "clip": [
+    7.406000000000001,
+    11.68
+   ],
+   "start": 7.756,
+   "end": 12.03,
+   "speechStart": 7.984,
+   "speechEnd": 12.03,
+   "words": [
+    [
+     "Bro",
+     7.984,
+     8.03
+    ],
+    [
+     "took",
+     8.11,
+     8.35
+    ],
+    [
+     "the",
+     8.47,
+     8.59
+    ],
+    [
+     "BOX.",
+     8.67,
+     9.51
+    ],
+    [
+     "I'm",
+     9.854,
+     9.95
+    ],
+    [
+     "taking",
+     10.11,
+     10.27
+    ],
+    [
+     "the",
+     10.31,
+     10.35
+    ],
+    [
+     "DRAGON.",
+     10.43,
+     11.23
+    ],
+    [
+     "W.",
+     11.31,
+     12.03
+    ]
+   ]
+  },
+  {
+   "id": "01.3",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 3,
+   "speaker": "CHANT",
+   "raw": "[huge, dramatic] Spaghettone... DRAGONE!",
+   "text": "Spaghettone... DRAGONE!",
+   "clip": [
+    11.68,
+    14.64
+   ],
+   "start": 12.03,
+   "end": 14.99,
+   "speechStart": 12.19,
+   "speechEnd": 14.99,
+   "words": [
+    [
+     "Spaghettone...",
+     12.19,
+     13.55
+    ],
+    [
+     "DRAGONE!",
+     13.67,
+     14.99
+    ]
+   ]
+  },
+  {
+   "id": "01.4",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 4,
+   "speaker": "YOU",
+   "raw": "[happy] Ten bucks! Candy money!",
+   "text": "Ten bucks! Candy money!",
+   "clip": [
+    14.64,
+    16.64
+   ],
+   "start": 14.99,
+   "end": 16.99,
+   "speechStart": 15.182,
+   "speechEnd": 16.99,
+   "words": [
+    [
+     "Ten",
+     15.182,
+     15.23
+    ],
+    [
+     "bucks!",
+     15.39,
+     15.91
+    ],
+    [
+     "Candy",
+     16.03,
+     16.35
+    ],
+    [
+     "money!",
+     16.43,
+     16.99
+    ]
+   ]
+  },
+  {
+   "id": "01.5",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 5,
+   "speaker": "CHASE",
+   "raw": "[hyped] Ten MILLION! I just bought a MANSION!",
+   "text": "Ten MILLION! I just bought a MANSION!",
+   "clip": [
+    16.64,
+    19.76
+   ],
+   "start": 16.99,
+   "end": 20.11,
+   "speechStart": 17.07,
+   "speechEnd": 20.11,
+   "words": [
+    [
+     "Ten",
+     17.07,
+     17.23
+    ],
+    [
+     "MILLION!",
+     17.55,
+     18.23
+    ],
+    [
+     "I",
+     18.43,
+     18.51
+    ],
+    [
+     "just",
+     18.59,
+     18.75
+    ],
+    [
+     "bought",
+     18.79,
+     18.91
+    ],
+    [
+     "a",
+     18.99,
+     19.07
+    ],
+    [
+     "MANSION!",
+     19.23,
+     20.11
+    ]
+   ],
+   "beatAfter": 1.6
+  },
+  {
+   "id": "01.6",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 6,
+   "speaker": "NARRATOR",
+   "raw": "[playful] Twenty seconds in, Chase's mansion was... [pause] somewhere under the coins.",
+   "text": "Twenty seconds in, Chase's mansion was... somewhere under the coins.",
+   "clip": [
+    19.76,
+    24.720000000000002
+   ],
+   "start": 21.71,
+   "end": 26.67,
+   "speechStart": 21.977,
+   "speechEnd": 26.67,
+   "words": [
+    [
+     "Twenty",
+     21.977,
+     22.03
+    ],
+    [
+     "seconds",
+     22.11,
+     22.43
+    ],
+    [
+     "in,",
+     22.59,
+     22.99
+    ],
+    [
+     "Chase's",
+     23.07,
+     23.47
+    ],
+    [
+     "mansion",
+     23.55,
+     23.95
+    ],
+    [
+     "was...",
+     24.03,
+     24.91
+    ],
+    [
+     "somewhere",
+     24.99,
+     25.31
+    ],
+    [
+     "under",
+     25.39,
+     25.55
+    ],
+    [
+     "the",
+     25.63,
+     25.71
+    ],
+    [
+     "coins.",
+     25.79,
+     26.67
+    ]
+   ]
+  },
+  {
+   "id": "01.7",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 7,
+   "speaker": "CHASE",
+   "raw": "[muffled, confused] Bro. I can't find my house.",
+   "text": "Bro. I can't find my house.",
+   "clip": [
+    24.720000000000002,
+    27.360000000000003
+   ],
+   "start": 26.67,
+   "end": 29.31,
+   "speechStart": 26.75,
+   "speechEnd": 29.31,
+   "words": [
+    [
+     "Bro.",
+     26.75,
+     27.23
+    ],
+    [
+     "I",
+     27.63,
+     27.71
+    ],
+    [
+     "can't",
+     27.79,
+     28.03
+    ],
+    [
+     "find",
+     28.11,
+     28.19
+    ],
+    [
+     "my",
+     28.27,
+     28.43
+    ],
+    [
+     "house.",
+     28.71,
+     29.31
+    ]
+   ]
+  },
+  {
+   "id": "01.8",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 8,
+   "speaker": "NARRATOR",
+   "raw": "[building] Coins were raining on the whole town. [pause] So EVERYBODY got rich.",
+   "text": "Coins were raining on the whole town. So EVERYBODY got rich.",
+   "clip": [
+    27.360000000000003,
+    32.16
+   ],
+   "start": 29.31,
+   "end": 34.11,
+   "speechStart": 29.39,
+   "speechEnd": 34.11,
+   "words": [
+    [
+     "Coins",
+     29.39,
+     29.79
+    ],
+    [
+     "were",
+     29.87,
+     30.03
+    ],
+    [
+     "raining",
+     30.07,
+     30.43
+    ],
+    [
+     "on",
+     30.51,
+     30.59
+    ],
+    [
+     "the",
+     30.67,
+     30.75
+    ],
+    [
+     "whole",
+     30.83,
+     31.07
+    ],
+    [
+     "town.",
+     31.15,
+     31.87
+    ],
+    [
+     "So",
+     32.382,
+     32.43
+    ],
+    [
+     "EVERYBODY",
+     32.59,
+     32.99
+    ],
+    [
+     "got",
+     33.15,
+     33.31
+    ],
+    [
+     "rich.",
+     33.39,
+     34.11
+    ]
+   ],
+   "beatAfter": 2.0
+  },
+  {
+   "id": "01.9",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 9,
+   "speaker": "SHOPKEEPER",
+   "raw": "[friendly] That's a dollar fifty, kid.",
+   "text": "That's a dollar fifty, kid.",
+   "clip": [
+    32.16,
+    34.08
+   ],
+   "start": 36.11,
+   "end": 38.03,
+   "speechStart": 36.19,
+   "speechEnd": 38.03,
+   "words": [
+    [
+     "That's",
+     36.19,
+     36.35
+    ],
+    [
+     "a",
+     36.39,
+     36.43
+    ],
+    [
+     "dollar",
+     36.51,
+     36.67
+    ],
+    [
+     "fifty,",
+     36.83,
+     37.11
+    ],
+    [
+     "kid.",
+     37.15,
+     38.03
+    ]
+   ]
+  },
+  {
+   "id": "01.10",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 10,
+   "speaker": "SHOPKEEPER",
+   "raw": "[bored] Candy bar? [pause] That'll be one million dollars.",
+   "text": "Candy bar? That'll be one million dollars.",
+   "clip": [
+    34.08,
+    37.599999999999994
+   ],
+   "start": 38.03,
+   "end": 41.55,
+   "speechStart": 38.094,
+   "speechEnd": 41.55,
+   "words": [
+    [
+     "Candy",
+     38.094,
+     38.27
+    ],
+    [
+     "bar?",
+     38.35,
+     39.11
+    ],
+    [
+     "That'll",
+     39.678,
+     39.79
+    ],
+    [
+     "be",
+     39.91,
+     40.03
+    ],
+    [
+     "one",
+     40.11,
+     40.19
+    ],
+    [
+     "million",
+     40.35,
+     40.67
+    ],
+    [
+     "dollars.",
+     40.75,
+     41.55
+    ]
+   ]
+  },
+  {
+   "id": "01.11",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 11,
+   "speaker": "CHASE",
+   "raw": "[shocked] ONE MILLION?!",
+   "text": "ONE MILLION?!",
+   "clip": [
+    37.599999999999994,
+    39.04
+   ],
+   "start": 41.55,
+   "end": 42.99,
+   "speechStart": 41.71,
+   "speechEnd": 42.99,
+   "words": [
+    [
+     "ONE",
+     41.71,
+     41.87
+    ],
+    [
+     "MILLION?!",
+     42.19,
+     42.99
+    ]
+   ],
+   "beatAfter": 1.5
+  },
+  {
+   "id": "01.12",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 12,
+   "speaker": "NARRATOR",
+   "raw": "[knowing] When everybody has a million... [pause] a million buys you a candy bar.",
+   "text": "When everybody has a million... a million buys you a candy bar.",
+   "clip": [
+    39.04,
+    43.44
+   ],
+   "start": 44.49,
+   "end": 48.89,
+   "speechStart": 44.73,
+   "speechEnd": 48.89,
+   "words": [
+    [
+     "When",
+     44.73,
+     44.89
+    ],
+    [
+     "everybody",
+     44.97,
+     45.45
+    ],
+    [
+     "has",
+     45.53,
+     45.61
+    ],
+    [
+     "a",
+     45.69,
+     45.77
+    ],
+    [
+     "million...",
+     45.85,
+     46.73
+    ],
+    [
+     "a",
+     46.81,
+     46.89
+    ],
+    [
+     "million",
+     46.97,
+     47.37
+    ],
+    [
+     "buys",
+     47.45,
+     47.69
+    ],
+    [
+     "you",
+     47.73,
+     47.77
+    ],
+    [
+     "a",
+     47.85,
+     47.89
+    ],
+    [
+     "candy",
+     47.93,
+     48.25
+    ],
+    [
+     "bar.",
+     48.37,
+     48.89
+    ]
+   ],
+   "beatAfter": 2.5
+  },
+  {
+   "id": "01.13",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 13,
+   "speaker": "SYSTEM",
+   "raw": "[booming] Time!",
+   "text": "Time!",
+   "clip": [
+    43.44,
+    44.559999999999995
+   ],
+   "start": 51.39,
+   "end": 52.51,
+   "speechStart": 51.47,
+   "speechEnd": 52.51,
+   "words": [
+    [
+     "Time!",
+     51.47,
+     52.51
+    ]
+   ],
+   "beatAfter": 1.0
+  },
+  {
+   "id": "01.14",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 14,
+   "speaker": "NARRATOR",
+   "raw": "[warm] Sixty dollars... and pizza with your best friend. [pause] Sixty million... and one candy bar.",
+   "text": "Sixty dollars... and pizza with your best friend. Sixty million... and one candy bar.",
+   "clip": [
+    44.559999999999995,
+    51.11999999999999
+   ],
+   "start": 53.51,
+   "end": 60.07,
+   "speechStart": 53.59,
+   "speechEnd": 60.07,
+   "words": [
+    [
+     "Sixty",
+     53.59,
+     53.91
+    ],
+    [
+     "dollars...",
+     53.99,
+     54.71
+    ],
+    [
+     "and",
+     54.79,
+     54.87
+    ],
+    [
+     "pizza",
+     54.95,
+     55.35
+    ],
+    [
+     "with",
+     55.43,
+     55.51
+    ],
+    [
+     "your",
+     55.59,
+     55.75
+    ],
+    [
+     "best",
+     55.87,
+     55.99
+    ],
+    [
+     "friend.",
+     56.07,
+     57.11
+    ],
+    [
+     "Sixty",
+     57.462,
+     57.59
+    ],
+    [
+     "million...",
+     57.75,
+     58.55
+    ],
+    [
+     "and",
+     58.63,
+     58.71
+    ],
+    [
+     "one",
+     58.79,
+     59.03
+    ],
+    [
+     "candy",
+     59.07,
+     59.35
+    ],
+    [
+     "bar.",
+     59.43,
+     60.07
+    ]
+   ]
+  },
+  {
+   "id": "01.15",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 15,
+   "speaker": "CHASE",
+   "raw": "[small, hungry] ...Can I have a slice?",
+   "text": "...Can I have a slice?",
+   "clip": [
+    51.11999999999999,
+    52.79999999999999
+   ],
+   "start": 60.07,
+   "end": 61.75,
+   "speechStart": 60.141,
+   "speechEnd": 61.75,
+   "words": [
+    [
+     "...Can",
+     60.141,
+     60.23
+    ],
+    [
+     "I",
+     60.31,
+     60.39
+    ],
+    [
+     "have",
+     60.47,
+     60.55
+    ],
+    [
+     "a",
+     60.63,
+     60.71
+    ],
+    [
+     "slice?",
+     60.95,
+     61.75
+    ]
+   ]
+  },
+  {
+   "id": "01.16",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 16,
+   "speaker": "SCATOLINO",
+   "raw": "[tiny, squeaky, firm] Sca-to-li-NO!",
+   "text": "Sca-to-li-NO!",
+   "clip": [
+    52.79999999999999,
+    54.74699999999999
+   ],
+   "start": 61.75,
+   "end": 63.697,
+   "speechStart": 61.937,
+   "speechEnd": 63.697,
+   "words": [
+    [
+     "Sca-to-li-NO!",
+     61.937,
+     63.697
+    ]
+   ]
+  },
+  {
+   "id": "01.17",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 17,
+   "speaker": "NARRATOR",
+   "raw": "[playful] Which one would YOU pick?",
+   "text": "Which one would YOU pick?",
+   "clip": [
+    54.74699999999999,
+    56.39999999999999
+   ],
+   "start": 63.697,
+   "end": 65.35,
+   "speechStart": 63.83,
+   "speechEnd": 65.35,
+   "words": [
+    [
+     "Which",
+     63.83,
+     63.99
+    ],
+    [
+     "one",
+     64.07,
+     64.23
+    ],
+    [
+     "would",
+     64.35,
+     64.47
+    ],
+    [
+     "YOU",
+     64.55,
+     64.71
+    ],
+    [
+     "pick?",
+     64.87,
+     65.35
+    ]
+   ],
+   "beatAfter": 1.0
+  }
+ ],
+ "takes": [
+  {
+   "id": "01",
+   "scene": "SC 01",
+   "start": 0.35,
+   "end": 66.35,
+   "file": "voice/takes/take01.mp3"
+  }
+ ],
+ "scenes": {
+  "SC 01": {
+   "start": 0.35,
+   "end": 66.35
+  }
+ }
+}

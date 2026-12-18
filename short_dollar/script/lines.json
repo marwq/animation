@@ -1,0 +1,128 @@
+[
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[excited, fast] One dollar a second... or ONE MILLION dollars a second? [pause] For sixty seconds.",
+  "estStart": 0,
+  "estDur": 5.83
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "YOU",
+  "text": "[confident, warm] I'll take the box.",
+  "estStart": 5.83,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHASE",
+  "text": "[smug] Bro took the BOX. [pause] I'm taking the DRAGON. W.",
+  "estStart": 7.58,
+  "estDur": 4.07
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHANT",
+  "text": "[huge, dramatic] Spaghettone... DRAGONE!",
+  "estStart": 11.65,
+  "estDur": 1.33
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "YOU",
+  "text": "[happy] Ten bucks! Candy money!",
+  "estStart": 12.98,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHASE",
+  "text": "[hyped] Ten MILLION! I just bought a MANSION!",
+  "estStart": 14.74,
+  "estDur": 2.85
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[playful] Twenty seconds in, Chase's mansion was... [pause] somewhere under the coins.",
+  "estStart": 17.58,
+  "estDur": 4.74
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHASE",
+  "text": "[muffled, confused] Bro. I can't find my house.",
+  "estStart": 22.32,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[building] Coins were raining on the whole town. [pause] So EVERYBODY got rich.",
+  "estStart": 24.8,
+  "estDur": 4.8
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SHOPKEEPER",
+  "text": "[friendly] That's a dollar fifty, kid.",
+  "estStart": 29.6,
+  "estDur": 2.12
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SHOPKEEPER",
+  "text": "[bored] Candy bar? [pause] That'll be one million dollars.",
+  "estStart": 31.72,
+  "estDur": 3.35
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHASE",
+  "text": "[shocked] ONE MILLION?!",
+  "estStart": 35.06,
+  "estDur": 1.03
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[knowing] When everybody has a million... [pause] a million buys you a candy bar.",
+  "estStart": 36.09,
+  "estDur": 5.46
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SYSTEM",
+  "text": "[booming] Time!",
+  "estStart": 41.55,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[warm] Sixty dollars... and pizza with your best friend. [pause] Sixty million... and one candy bar.",
+  "estStart": 42.22,
+  "estDur": 6.49
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHASE",
+  "text": "[small, hungry] ...Can I have a slice?",
+  "estStart": 48.71,
+  "estDur": 2.42
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, squeaky, firm] Sca-to-li-NO!",
+  "estStart": 51.13,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[playful] Which one would YOU pick?",
+  "estStart": 51.79,
+  "estDur": 2.12
+ }
+]

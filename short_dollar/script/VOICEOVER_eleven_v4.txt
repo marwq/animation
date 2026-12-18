@@ -1,0 +1,47 @@
+$1 A SECOND vs $1,000,000 A SECOND (SHORT)
+ElevenLabs Eleven v4 · Text to Dialogue · voice-over script
+Generated from script/SCRIPT.md — edit the script, then run: node tools/build_vo.js
+Spoken words: 118 · characters: 943 · estimated runtime: ~0:55 (incl. silent visual beats)
+==============================================================================
+
+HOW TO USE (по-русски)
+- Модель: Eleven v4. Режим Text to Dialogue: каждая строка "SPEAKER: текст" = отдельный блок
+  с голосом этого персонажа (список голосов ниже). Имя спикера и двоеточие НЕ вставлять, только текст.
+- Теги в [квадратных скобках] оставляем — это интонация, они не произносятся.
+  КАПС = ударение, "..." и [pause] = паузы, тире "—" = оборванная фраза.
+- Один дубль (TAKE) = одна генерация. Файлы называть take01.mp3, take02a.mp3 ...
+- Проще всего: дать ключ API через форму (как в прошлый раз) — я сгенерирую всё сам и с таймингом слов.
+
+CAST
+  NARRATOR  ( 6 lines)  George · warm, playful storyteller, talks to the viewer as "you"
+  YOU       ( 2 lines)  Liam · the hero, 12 — happy with his tiny box-cat
+  CHASE     ( 5 lines)  Drew · smug rich kid, "W", then broke and hungry
+  CHANT     ( 1 lines)  Titan · dramatic sing-song brainrot name announcer
+  SHOPKEEPER ( 2 lines)  Roger · Mo from the corner shop — friendly, then bored
+  SYSTEM    ( 1 lines)  River · game announcer
+  SCATOLINO ( 1 lines)  Lily · tiny box-cat brainrot — squeaky, only says its name
+
+==============================================================================
+
+=== TAKE 01 · SC 01 SHORT · ~0:00–0:55 · 18 lines · 943 chars ===
+
+NARRATOR: [excited, fast] One dollar a second... or ONE MILLION dollars a second? [pause] For sixty seconds.
+YOU: [confident, warm] I'll take the box.
+CHASE: [smug] Bro took the BOX. [pause] I'm taking the DRAGON. W.
+CHANT: [huge, dramatic] Spaghettone... DRAGONE!
+YOU: [happy] Ten bucks! Candy money!
+CHASE: [hyped] Ten MILLION! I just bought a MANSION!
+NARRATOR: [playful] Twenty seconds in, Chase's mansion was... [pause] somewhere under the coins.
+CHASE: [muffled, confused] Bro. I can't find my house.
+NARRATOR: [building] Coins were raining on the whole town. [pause] So EVERYBODY got rich.
+SHOPKEEPER: [friendly] That's a dollar fifty, kid.
+SHOPKEEPER: [bored] Candy bar? [pause] That'll be one million dollars.
+CHASE: [shocked] ONE MILLION?!
+NARRATOR: [knowing] When everybody has a million... [pause] a million buys you a candy bar.
+SYSTEM: [booming] Time!
+NARRATOR: [warm] Sixty dollars... and pizza with your best friend. [pause] Sixty million... and one candy bar.
+CHASE: [small, hungry] ...Can I have a slice?
+SCATOLINO: [tiny, squeaky, firm] Sca-to-li-NO!
+NARRATOR: [playful] Which one would YOU pick?
+
+=== END ===

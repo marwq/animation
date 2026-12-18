@@ -1,0 +1,44 @@
+[
+ {
+  "role": "NARRATOR",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "name": "George",
+  "source": "premade"
+ },
+ {
+  "role": "YOU",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "name": "Liam",
+  "source": "premade"
+ },
+ {
+  "role": "CHASE",
+  "voice_id": "q0IMILNRPxOgtBTS4taI",
+  "name": "Drew",
+  "source": "premade"
+ },
+ {
+  "role": "SHOPKEEPER",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "name": "Roger",
+  "source": "premade"
+ },
+ {
+  "role": "CHANT",
+  "voice_id": "dtSEyYGNJqjrtBArPCVZ",
+  "name": "Titan",
+  "source": "premade"
+ },
+ {
+  "role": "SCATOLINO",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+  "name": "Lily",
+  "source": "premade"
+ },
+ {
+  "role": "SYSTEM",
+  "voice_id": "SAz9YHcvj6GT2YYXdXww",
+  "name": "River",
+  "source": "premade"
+ }
+]
