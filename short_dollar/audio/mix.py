@@ -26,7 +26,7 @@ VO_LUFS = -10.0          # voice level inside the mix (before the final loudness
 
 AMB_REF_DB = -22.0      # ambience gain_db 0 -> this RMS level
 MUSIC_BUS_DB = 2.0
-SFX_BUS_DB = 2.5
+SFX_BUS_DB = 0.5
 AMB_BUS_DB = 0.0
 
 _cache = {}
