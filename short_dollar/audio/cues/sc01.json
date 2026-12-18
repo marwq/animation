@@ -1,0 +1,2106 @@
+{
+ "scene": "SC 01",
+ "start": 0,
+ "end": 67.95,
+ "music": [
+  {
+   "start": 0,
+   "end": 5.96,
+   "mood": "brainrot",
+   "energy": 0.75,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 5.96,
+   "end": 12.09,
+   "mood": "brainrot",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 12.09,
+   "end": 15.062,
+   "mood": "secret",
+   "energy": 1,
+   "in": "swell",
+   "out": "sting"
+  },
+  {
+   "start": 15.062,
+   "end": 21.677,
+   "mood": "rich",
+   "energy": 0.65,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 21.677,
+   "end": 26.65,
+   "mood": "tarantella",
+   "energy": 0.75,
+   "in": "cut",
+   "out": "tapestop"
+  },
+  {
+   "start": 26.65,
+   "end": 29.29,
+   "mood": "playful",
+   "energy": 0.3,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 29.29,
+   "end": 35.89,
+   "mood": "rich",
+   "energy": 0.85,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 35.89,
+   "end": 41.61,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 41.61,
+   "end": 43.14,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 43.14,
+   "end": 44.48,
+   "mood": "chaos",
+   "energy": 0.7,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 44.48,
+   "end": 48.446,
+   "mood": "homey",
+   "energy": 0.4,
+   "in": "cut",
+   "out": "fade"
+  },
+  {
+   "start": 48.446,
+   "end": 51.39,
+   "mood": "climax",
+   "energy": 0.8,
+   "in": "swell",
+   "out": "sting"
+  },
+  {
+   "start": 51.39,
+   "end": 53.49,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 53.49,
+   "end": 60.021,
+   "mood": "tender",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 60.021,
+   "end": 61.817,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 61.817,
+   "end": 63.71,
+   "mood": "brainrot",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 63.71,
+   "end": 67.95,
+   "mood": "brainrot",
+   "energy": 0.8,
+   "in": "cut",
+   "out": "cut"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 5.96,
+   "end": 35.89,
+   "name": "birds",
+   "gain_db": -14
+  },
+  {
+   "start": 5.96,
+   "end": 15.062,
+   "name": "crowd",
+   "gain_db": -14
+  },
+  {
+   "start": 5.96,
+   "end": 15.062,
+   "name": "portal_hum",
+   "gain_db": -12
+  },
+  {
+   "start": 15.062,
+   "end": 18.31,
+   "name": "crowd",
+   "gain_db": -16
+  },
+  {
+   "start": 18.31,
+   "end": 26.65,
+   "name": "wind",
+   "gain_db": -16
+  },
+  {
+   "start": 29.29,
+   "end": 35.89,
+   "name": "town",
+   "gain_db": -10
+  },
+  {
+   "start": 35.89,
+   "end": 44.48,
+   "name": "room",
+   "gain_db": -14
+  },
+  {
+   "start": 44.48,
+   "end": 63.71,
+   "name": "town",
+   "gain_db": -16
+  },
+  {
+   "start": 44.48,
+   "end": 63.71,
+   "name": "birds",
+   "gain_db": -18
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 29.29,
+   "end": 32.182,
+   "interval": 0.436,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": -0.1
+  },
+  {
+   "start": 32.182,
+   "end": 35.89,
+   "interval": 0.436,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": -0.1
+  },
+  {
+   "start": 34.26,
+   "end": 35.89,
+   "interval": 0.449,
+   "surface": "soft",
+   "gain_db": -12,
+   "pan": 0.1
+  },
+  {
+   "start": 41.61,
+   "end": 43.41,
+   "interval": 0.436,
+   "surface": "hard",
+   "gain_db": -14,
+   "pan": -0.3
+  },
+  {
+   "start": 43.14,
+   "end": 43.84,
+   "interval": 0.224,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": -0.4
+  },
+  {
+   "start": 44.48,
+   "end": 47,
+   "interval": 0.628,
+   "surface": "hard",
+   "gain_db": -8,
+   "pan": -0.2
+  }
+ ],
+ "sfx": [
+  [
+   0.02,
+   "impact",
+   -2,
+   0,
+   "cover: both cards punch in"
+  ],
+  [
+   0.05,
+   "ui_pop",
+   -6,
+   -0.3,
+   "Scatolino card"
+  ],
+  [
+   0.12,
+   "ui_pop",
+   -6,
+   0.3,
+   "SECRET dragon card"
+  ],
+  [
+   0.8,
+   "coin",
+   -4,
+   0.324,
+   "\"$1\" pulses, Scatolino pops +$1"
+  ],
+  [
+   0.88,
+   "chime",
+   -10,
+   0.324,
+   "+$1 ting"
+  ],
+  [
+   2.78,
+   "ka_ching",
+   0,
+   0,
+   "\"$1,000,000\" slams"
+  ],
+  [
+   2.83,
+   "coins",
+   -2,
+   0,
+   "coin burst out of the number"
+  ],
+  [
+   2.88,
+   "impact",
+   -6,
+   0,
+   "shake"
+  ],
+  [
+   2.98,
+   "monster_roar",
+   -12,
+   0.311,
+   "the dragon on the cover roars"
+  ],
+  [
+   4.77,
+   "ui_pop",
+   -4,
+   0,
+   "\"60 SECONDS\" tab pops under the timer"
+  ],
+  [
+   4.97,
+   "countdown_tick",
+   -6,
+   0,
+   "the timer pulses"
+  ],
+  [
+   5.96,
+   "whoosh",
+   -4,
+   0,
+   "whip into the two worlds"
+  ],
+  [
+   6.06,
+   "portal_open",
+   -8,
+   0.467,
+   "the SECRET portal spins open in the plaza"
+  ],
+  [
+   6.11,
+   "whistle",
+   -2,
+   0,
+   "start whistle — TIMER GO!"
+  ],
+  [
+   6.13,
+   "level_up",
+   -8,
+   0.441,
+   "\"GO!\""
+  ],
+  [
+   6.31,
+   "boing",
+   -10,
+   0.143,
+   "Scatolino hops into his arms"
+  ],
+  [
+   6.86,
+   "heart_pop",
+   -8,
+   0,
+   "held — a little heart"
+  ],
+  [
+   6.866,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:01"
+  ],
+  [
+   6.886,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #1 (top)"
+  ],
+  [
+   6.96,
+   "squeak",
+   -12,
+   0,
+   "happy squeak"
+  ],
+  [
+   7.622,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:02"
+  ],
+  [
+   7.642,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #2 (top)"
+  ],
+  [
+   8.378,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:03"
+  ],
+  [
+   8.398,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #3 (top)"
+  ],
+  [
+   8.67,
+   "giggle",
+   -10,
+   -0.311,
+   "\"Bro took the BOX.\" — Chase snickers, points up"
+  ],
+  [
+   8.87,
+   "squeak",
+   -12,
+   0,
+   "Scatolino, offended (top)"
+  ],
+  [
+   9.134,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:04"
+  ],
+  [
+   9.154,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #4 (top)"
+  ],
+  [
+   9.754,
+   "reverse_swell",
+   -8,
+   0.467,
+   "\"I'm taking the DRAGON.\" — the portal grows"
+  ],
+  [
+   9.89,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:05"
+  ],
+  [
+   9.904,
+   "portal_open",
+   -4,
+   0.467,
+   "the portal flares"
+  ],
+  [
+   9.91,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #5 (top)"
+  ],
+  [
+   10.646,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:06"
+  ],
+  [
+   10.666,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #6 (top)"
+  ],
+  [
+   11.31,
+   "stamp",
+   0,
+   0.35,
+   "the giant \"W\" stamp"
+  ],
+  [
+   11.36,
+   "crowd_cheer",
+   -12,
+   0,
+   "the plaza crowd"
+  ],
+  [
+   11.402,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:07"
+  ],
+  [
+   11.422,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #7 (top)"
+  ],
+  [
+   12.158,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:08"
+  ],
+  [
+   12.178,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #8 (top)"
+  ],
+  [
+   12.19,
+   "dramatic",
+   0,
+   0,
+   "CHANT banner: \"Spaghettone...\""
+  ],
+  [
+   12.29,
+   "rumble",
+   -4,
+   0.467,
+   "the portal shudders"
+  ],
+  [
+   12.44,
+   "monster_growl",
+   -6,
+   0.467,
+   "noodle coils pour out of the portal"
+  ],
+  [
+   12.79,
+   "whoosh_up",
+   -8,
+   0.207,
+   "it rises over Chase"
+  ],
+  [
+   12.914,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:09"
+  ],
+  [
+   12.934,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #9 (top)"
+  ],
+  [
+   13.65,
+   "orch_hit",
+   3,
+   0,
+   "CHANT payoff: DRAGONE! (rainbow detonation)"
+  ],
+  [
+   13.67,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:10"
+  ],
+  [
+   13.69,
+   "monster_roar",
+   0,
+   0.207,
+   "the dragon roars"
+  ],
+  [
+   13.72,
+   "coins",
+   0,
+   0.207,
+   "coin burst from its jaws"
+  ],
+  [
+   13.77,
+   "crowd_gasp",
+   -8,
+   0,
+   "the plaza looks up"
+  ],
+  [
+   13.77,
+   "shine",
+   -10,
+   0,
+   "rainbow flash across the top world"
+  ],
+  [
+   13.87,
+   "ka_ching",
+   -4,
+   0.285,
+   "$1,000,000/s counter pops in"
+  ],
+  [
+   14.426,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:11"
+  ],
+  [
+   14.446,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #11 (top)"
+  ],
+  [
+   15.062,
+   "whoosh",
+   -6,
+   0,
+   "cut"
+  ],
+  [
+   15.182,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:12"
+  ],
+  [
+   15.262,
+   "whoosh_long",
+   -8,
+   0.4,
+   "the dragon flies across the plaza"
+  ],
+  [
+   15.362,
+   "money_counter",
+   -10,
+   0,
+   "the bottom counter spins up"
+  ],
+  [
+   15.938,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:13"
+  ],
+  [
+   15.95,
+   "pop",
+   -6,
+   0.35,
+   "the candy dream bubble"
+  ],
+  [
+   15.958,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #13 (top)"
+  ],
+  [
+   16.08,
+   "heart_pop",
+   -8,
+   -0.052,
+   "heart eyes"
+  ],
+  [
+   16.23,
+   "sparkle",
+   -12,
+   0.35,
+   "candy sparkle"
+  ],
+  [
+   16.694,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:14"
+  ],
+  [
+   16.714,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #14 (top)"
+  ],
+  [
+   16.97,
+   "zoom_in",
+   -8,
+   0,
+   "push in on Chase"
+  ],
+  [
+   17.45,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:15"
+  ],
+  [
+   17.52,
+   "ka_ching",
+   2,
+   0,
+   "TEN MILLION — the chain drops on"
+  ],
+  [
+   17.6,
+   "shine",
+   -6,
+   0,
+   "gold chain bling"
+  ],
+  [
+   17.87,
+   "equip",
+   -6,
+   0,
+   "shades on"
+  ],
+  [
+   18,
+   "sparkle",
+   -12,
+   0.2,
+   "bling"
+  ],
+  [
+   18.206,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:16"
+  ],
+  [
+   18.226,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #16 (top)"
+  ],
+  [
+   18.27,
+   "swish",
+   -14,
+   -0.1,
+   "the hero tosses a coin"
+  ],
+  [
+   18.31,
+   "whoosh",
+   -4,
+   -0.3,
+   "whip to the mansion"
+  ],
+  [
+   18.62,
+   "jump",
+   -14,
+   0.1,
+   "Scatolino hops"
+  ],
+  [
+   18.962,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:17"
+  ],
+  [
+   18.97,
+   "coin",
+   -8,
+   0.1,
+   "caught — on his head!"
+  ],
+  [
+   19.18,
+   "stamp",
+   2,
+   0.337,
+   "SOLD! slams across the sign"
+  ],
+  [
+   19.23,
+   "ka_ching",
+   -2,
+   0,
+   "bought"
+  ],
+  [
+   19.33,
+   "tada",
+   -8,
+   0,
+   "Chase poses"
+  ],
+  [
+   19.718,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:18"
+  ],
+  [
+   19.738,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #18 (top)"
+  ],
+  [
+   20.41,
+   "whoosh_long",
+   -10,
+   -0.4,
+   "the dragon loops over the roof"
+  ],
+  [
+   20.474,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:19"
+  ],
+  [
+   20.51,
+   "coins",
+   -10,
+   0,
+   "coins rain on the lawn"
+  ],
+  [
+   20.67,
+   "swish",
+   -14,
+   -0.1,
+   "the hero tosses a coin"
+  ],
+  [
+   21.02,
+   "jump",
+   -14,
+   0.1,
+   "Scatolino hops"
+  ],
+  [
+   21.23,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:20"
+  ],
+  [
+   21.37,
+   "coin",
+   -8,
+   0.1,
+   "caught — on his head!"
+  ],
+  [
+   21.677,
+   "whoosh_long",
+   -4,
+   0.4,
+   "the dragon swoops in over the mansion"
+  ],
+  [
+   21.986,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:21"
+  ],
+  [
+   22.077,
+   "monster_roar",
+   -6,
+   0.3,
+   "jaws wide"
+  ],
+  [
+   22.177,
+   "coins",
+   0,
+   0.2,
+   "a river of gold pours out of its mouth"
+  ],
+  [
+   22.277,
+   "splash",
+   -6,
+   0.2,
+   "gold splashes on the roof"
+  ],
+  [
+   22.677,
+   "rumble",
+   -6,
+   0,
+   "the coin flood rises"
+  ],
+  [
+   22.742,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:22"
+  ],
+  [
+   22.762,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #22 (top)"
+  ],
+  [
+   22.777,
+   "slide_up",
+   -10,
+   -0.3,
+   "Chase is lifted by the coins"
+  ],
+  [
+   23.07,
+   "swish",
+   -14,
+   -0.1,
+   "the hero tosses a coin"
+  ],
+  [
+   23.42,
+   "jump",
+   -14,
+   0.1,
+   "Scatolino hops"
+  ],
+  [
+   23.477,
+   "splash",
+   -8,
+   0,
+   "splash"
+  ],
+  [
+   23.498,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:23"
+  ],
+  [
+   23.518,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #23 (top)"
+  ],
+  [
+   23.77,
+   "coin",
+   -8,
+   0.1,
+   "caught — on his head!"
+  ],
+  [
+   24.254,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:24"
+  ],
+  [
+   24.274,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #24 (top)"
+  ],
+  [
+   24.477,
+   "splash",
+   -8,
+   0.1,
+   "splash"
+  ],
+  [
+   25.01,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:25"
+  ],
+  [
+   25.03,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #25 (top)"
+  ],
+  [
+   25.39,
+   "big_splash",
+   -2,
+   0,
+   "\"under\" — the mansion goes under"
+  ],
+  [
+   25.47,
+   "swish",
+   -14,
+   -0.1,
+   "the hero tosses a coin"
+  ],
+  [
+   25.766,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:26"
+  ],
+  [
+   25.79,
+   "coins",
+   2,
+   0,
+   "\"the coins.\" — only the flag sticks out"
+  ],
+  [
+   25.82,
+   "jump",
+   -14,
+   0.1,
+   "Scatolino hops"
+  ],
+  [
+   25.84,
+   "impact",
+   -6,
+   0,
+   "shake"
+  ],
+  [
+   26.17,
+   "coin",
+   -8,
+   0.1,
+   "caught — on his head!"
+  ],
+  [
+   26.522,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:27"
+  ],
+  [
+   26.542,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #27 (top)"
+  ],
+  [
+   26.65,
+   "pop",
+   -8,
+   0,
+   "cut: Chase stuck in the coin mountain"
+  ],
+  [
+   26.85,
+   "coins",
+   -14,
+   0.2,
+   "coins trickling down the mountain"
+  ],
+  [
+   27.278,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:28"
+  ],
+  [
+   27.298,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #28 (top)"
+  ],
+  [
+   27.87,
+   "swish",
+   -14,
+   -0.1,
+   "the hero tosses a coin"
+  ],
+  [
+   28.01,
+   "giggle",
+   -8,
+   -0.2,
+   "the hero snickers (top close-up)"
+  ],
+  [
+   28.034,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:29"
+  ],
+  [
+   28.054,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #29 (top)"
+  ],
+  [
+   28.22,
+   "jump",
+   -14,
+   0.1,
+   "Scatolino hops"
+  ],
+  [
+   28.57,
+   "coin",
+   -8,
+   0.1,
+   "caught — on his head!"
+  ],
+  [
+   28.79,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:30"
+  ],
+  [
+   28.84,
+   "coins",
+   -16,
+   0.15,
+   "+$1M shower (bottom)"
+  ],
+  [
+   29.29,
+   "whoosh",
+   -6,
+   0,
+   "cut to the drowned street"
+  ],
+  [
+   29.34,
+   "coins",
+   -2,
+   0,
+   "coin rain over the whole town"
+  ],
+  [
+   29.41,
+   "cricket",
+   -10,
+   0.3,
+   "lonely cricket"
+  ],
+  [
+   29.546,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:31"
+  ],
+  [
+   29.59,
+   "money_counter",
+   -10,
+   0,
+   "the counter spins"
+  ],
+  [
+   29.89,
+   "swish",
+   -14,
+   0.3,
+   "shovels scooping coins into sacks"
+  ],
+  [
+   30.302,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:32"
+  ],
+  [
+   30.322,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #32 (top)"
+  ],
+  [
+   30.64,
+   "metal_clank",
+   -14,
+   -0.2,
+   "shovels scooping coins into sacks"
+  ],
+  [
+   31.058,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:33"
+  ],
+  [
+   31.078,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #33 (top)"
+  ],
+  [
+   31.39,
+   "swish",
+   -14,
+   0.3,
+   "shovels scooping coins into sacks"
+  ],
+  [
+   31.814,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:34"
+  ],
+  [
+   31.834,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #34 (top)"
+  ],
+  [
+   32.14,
+   "metal_clank",
+   -14,
+   -0.2,
+   "shovels scooping coins into sacks"
+  ],
+  [
+   32.182,
+   "whoosh",
+   -8,
+   0,
+   "top: whip ahead to Mo's Mart"
+  ],
+  [
+   32.54,
+   "crowd_cheer",
+   0,
+   0,
+   "\"EVERYBODY\" — the street jumps with their sacks"
+  ],
+  [
+   32.57,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:35"
+  ],
+  [
+   32.59,
+   "tada",
+   -4,
+   0,
+   "EVERYBODY GOT RICH! banner"
+  ],
+  [
+   32.64,
+   "ka_ching",
+   -6,
+   0,
+   "sacks up"
+  ],
+  [
+   33.326,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:36"
+  ],
+  [
+   33.346,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #36 (top)"
+  ],
+  [
+   34.082,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:37"
+  ],
+  [
+   34.102,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #37 (top)"
+  ],
+  [
+   34.26,
+   "whoosh",
+   -8,
+   0,
+   "bottom: whip — Chase drags his sack"
+  ],
+  [
+   34.46,
+   "cloth",
+   -12,
+   -0.2,
+   "the sack scraping through the coins"
+  ],
+  [
+   34.838,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:38"
+  ],
+  [
+   34.858,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #38 (top)"
+  ],
+  [
+   35.594,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:39"
+  ],
+  [
+   35.614,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #39 (top)"
+  ],
+  [
+   35.89,
+   "bell",
+   -6,
+   0,
+   "the shop door bell"
+  ],
+  [
+   35.94,
+   "door_open",
+   -10,
+   0,
+   "inside Mo's Mart"
+  ],
+  [
+   36.29,
+   "thud",
+   -10,
+   -0.285,
+   "Chase's sack on the counter (bottom)"
+  ],
+  [
+   36.35,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:40"
+  ],
+  [
+   36.48,
+   "coin",
+   -6,
+   -0.181,
+   "two coins on the counter (top)"
+  ],
+  [
+   36.63,
+   "coin",
+   -8,
+   -0.156,
+   "coin"
+  ],
+  [
+   37.106,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:41"
+  ],
+  [
+   37.25,
+   "ka_ching",
+   -4,
+   0.207,
+   "the register (top)"
+  ],
+  [
+   37.35,
+   "slide_up",
+   -10,
+   -0.052,
+   "the candy bar slides to him"
+  ],
+  [
+   37.5,
+   "squeak",
+   -10,
+   -0.078,
+   "Scatolino hops on the counter"
+  ],
+  [
+   37.862,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:42"
+  ],
+  [
+   37.882,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #42 (top)"
+  ],
+  [
+   38.618,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:43"
+  ],
+  [
+   38.638,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #43 (top)"
+  ],
+  [
+   39.094,
+   "swish",
+   -10,
+   -0.052,
+   "top: a pizza box slides across"
+  ],
+  [
+   39.19,
+   "ui_pop",
+   -4,
+   -0.117,
+   "the tag spins: $15"
+  ],
+  [
+   39.194,
+   "ka_ching",
+   -10,
+   0.207,
+   "top: pizza bought"
+  ],
+  [
+   39.21,
+   "swish",
+   -10,
+   -0.117,
+   "spin"
+  ],
+  [
+   39.374,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:44"
+  ],
+  [
+   39.678,
+   "ui_pop",
+   -2,
+   -0.117,
+   "the tag spins: $1,500"
+  ],
+  [
+   39.698,
+   "swish",
+   -8,
+   -0.117,
+   "spin"
+  ],
+  [
+   40.13,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:45"
+  ],
+  [
+   40.15,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #45 (top)"
+  ],
+  [
+   40.32,
+   "dramatic",
+   -2,
+   -0.117,
+   "the tag: $1,000,000"
+  ],
+  [
+   40.35,
+   "impact",
+   -4,
+   0,
+   "shake"
+  ],
+  [
+   40.5,
+   "beep",
+   -12,
+   0.207,
+   "the register reads $1M"
+  ],
+  [
+   40.886,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:46"
+  ],
+  [
+   40.906,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #46 (top)"
+  ],
+  [
+   41.59,
+   "record_scratch",
+   0,
+   0,
+   "record scratch — the music stops"
+  ],
+  [
+   41.63,
+   "zoom_in",
+   -2,
+   0,
+   "smash zoom on Chase"
+  ],
+  [
+   41.642,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:47"
+  ],
+  [
+   41.662,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #47 (top)"
+  ],
+  [
+   41.69,
+   "shock",
+   -6,
+   0,
+   "shocked boing"
+  ],
+  [
+   41.91,
+   "bell",
+   -12,
+   -0.3,
+   "top: the hero leaves with candy + pizza"
+  ],
+  [
+   42.398,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:48"
+  ],
+  [
+   42.418,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #48 (top)"
+  ],
+  [
+   43.14,
+   "whoosh",
+   -6,
+   -0.4,
+   "Chase bolts out of the shop"
+  ],
+  [
+   43.154,
+   "countdown_tick",
+   -19,
+   0,
+   "timer 0:49"
+  ],
+  [
+   43.174,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #49 (top)"
+  ],
+  [
+   43.19,
+   "skid",
+   -8,
+   -0.4,
+   "skid"
+  ],
+  [
+   43.91,
+   "countdown_tick",
+   -8,
+   0,
+   "timer 0:50 (hot)"
+  ],
+  [
+   43.93,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #50 (top)"
+  ],
+  [
+   44.48,
+   "whoosh",
+   -8,
+   0,
+   "whip — Chase drags in a GIANT sack"
+  ],
+  [
+   44.58,
+   "pop",
+   -10,
+   0,
+   "top: pizza on the bench"
+  ],
+  [
+   44.666,
+   "countdown_tick",
+   -8,
+   0,
+   "timer 0:51 (hot)"
+  ],
+  [
+   44.686,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #51 (top)"
+  ],
+  [
+   45.08,
+   "cloth",
+   -10,
+   -0.3,
+   "the giant sack scraping"
+  ],
+  [
+   45.422,
+   "countdown_tick",
+   -8,
+   0,
+   "timer 0:52 (hot)"
+  ],
+  [
+   45.442,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #52 (top)"
+  ],
+  [
+   46.08,
+   "chomp",
+   -16,
+   0.1,
+   "Scatolino nibbles his slice (top)"
+  ],
+  [
+   46.178,
+   "countdown_tick",
+   -8,
+   0,
+   "timer 0:53 (hot)"
+  ],
+  [
+   46.198,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #53 (top)"
+  ],
+  [
+   46.934,
+   "countdown_tick",
+   -8,
+   0,
+   "timer 0:54 (hot)"
+  ],
+  [
+   46.954,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #54 (top)"
+  ],
+  [
+   47,
+   "whoosh_up",
+   -6,
+   0,
+   "he heaves it onto the counter"
+  ],
+  [
+   47.45,
+   "thud",
+   0,
+   0.1,
+   "THUD — \"buys\""
+  ],
+  [
+   47.47,
+   "coins",
+   2,
+   0.2,
+   "the sack bursts: a coin avalanche over the counter"
+  ],
+  [
+   47.55,
+   "money_counter",
+   -6,
+   0.2,
+   "avalanche"
+  ],
+  [
+   47.69,
+   "countdown_tick",
+   -8,
+   0,
+   "timer 0:55 (hot)"
+  ],
+  [
+   47.83,
+   "slide_up",
+   -6,
+   0.2,
+   "ONE candy bar slides back over the mountain"
+  ],
+  [
+   47.88,
+   "chomp",
+   -16,
+   0.1,
+   "nibble"
+  ],
+  [
+   48.33,
+   "ui_pop",
+   -6,
+   -0.1,
+   "\"x1\""
+  ],
+  [
+   48.446,
+   "countdown_tick",
+   -8,
+   0,
+   "timer 0:56 (hot)"
+  ],
+  [
+   48.466,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #56 (top)"
+  ],
+  [
+   48.58,
+   "sad_trombone",
+   -6,
+   -0.1,
+   "Chase and his one candy bar"
+  ],
+  [
+   49.202,
+   "countdown_final",
+   -3,
+   0,
+   "timer 0:57 — final seconds, red pulse"
+  ],
+  [
+   49.222,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #57 (top)"
+  ],
+  [
+   49.958,
+   "countdown_final",
+   -3,
+   0,
+   "timer 0:58 — final seconds, red pulse"
+  ],
+  [
+   49.978,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #58 (top)"
+  ],
+  [
+   50.714,
+   "countdown_final",
+   -3,
+   0,
+   "timer 0:59 — final seconds, red pulse"
+  ],
+  [
+   50.734,
+   "coin",
+   -15,
+   -0.15,
+   "+$1 pop #59 (top)"
+  ],
+  [
+   51.45,
+   "whistle",
+   -2,
+   0,
+   "end whistle"
+  ],
+  [
+   51.47,
+   "orch_hit",
+   3,
+   0,
+   "TIME! — the timer explodes"
+  ],
+  [
+   51.49,
+   "explosion_small",
+   -2,
+   0,
+   "shards + coin burst over the seam"
+  ],
+  [
+   51.52,
+   "coins",
+   -4,
+   0,
+   "coin burst"
+  ],
+  [
+   51.62,
+   "confetti",
+   -8,
+   0,
+   "TIME! banner"
+  ],
+  [
+   53.49,
+   "whoosh",
+   -8,
+   0,
+   "flash to the scoreboard"
+  ],
+  [
+   53.59,
+   "ka_ching",
+   -4,
+   -0.3,
+   "\"$60\" slams"
+  ],
+  [
+   53.99,
+   "pop",
+   -8,
+   -0.1,
+   "CANDY tile"
+  ],
+  [
+   54.95,
+   "pop",
+   -8,
+   0.15,
+   "PIZZA tile"
+  ],
+  [
+   56.07,
+   "heart_pop",
+   -4,
+   0.4,
+   "BEST FRIEND tile"
+  ],
+  [
+   57.362,
+   "ka_ching",
+   -4,
+   0,
+   "\"$60,000,000\" slams"
+  ],
+  [
+   57.462,
+   "money_counter",
+   -12,
+   0,
+   "…"
+  ],
+  [
+   59.07,
+   "buzzer_wrong",
+   -6,
+   -0.2,
+   "\"1 CANDY BAR\""
+  ],
+  [
+   59.47,
+   "pop",
+   -10,
+   0.3,
+   "\"HOUSE UNDER COINS\""
+  ],
+  [
+   59.921,
+   "whoosh_up",
+   -6,
+   0.3,
+   "Chase scrambles up out of his half"
+  ],
+  [
+   60.321,
+   "thud",
+   -8,
+   0.3,
+   "hands slap the seam"
+  ],
+  [
+   60.471,
+   "boing",
+   -12,
+   0.3,
+   "his head pops over the ledge"
+  ],
+  [
+   61.65,
+   "blush",
+   -10,
+   0.3,
+   "puppy eyes"
+  ],
+  [
+   61.817,
+   "zoom_in",
+   -6,
+   0,
+   "smash in on Scatolino guarding the pizza"
+  ],
+  [
+   61.917,
+   "squeak",
+   -10,
+   0,
+   "angry squeak"
+  ],
+  [
+   63.104,
+   "stamp",
+   2,
+   0,
+   "NO! stamp"
+  ],
+  [
+   63.184,
+   "fall_whistle",
+   -6,
+   0.3,
+   "Chase lets go and drops"
+  ],
+  [
+   63.584,
+   "coins",
+   -6,
+   0.3,
+   "splash into the coin mountain"
+  ],
+  [
+   63.71,
+   "whoosh",
+   -6,
+   0,
+   "whip to both worlds"
+  ],
+  [
+   63.747,
+   "rimshot",
+   0,
+   0,
+   "the button"
+  ],
+  [
+   63.81,
+   "ui_pop",
+   -4,
+   0,
+   "YOU PICK?"
+  ],
+  [
+   64.5,
+   "boing",
+   -8,
+   0,
+   "\"YOU\" — the sign bumps"
+  ],
+  [
+   64.85,
+   "sparkle",
+   -12,
+   0,
+   "arrows up / down"
+  ],
+  [
+   65.01,
+   "coin",
+   -12,
+   -0.2,
+   "Scatolino +$1 (top)"
+  ],
+  [
+   65.91,
+   "coins",
+   -12,
+   0.2,
+   "dragon coin shower (bottom)"
+  ],
+  [
+   67.4,
+   "whoosh",
+   -4,
+   0,
+   "flash back to the cover"
+  ],
+  [
+   67.47,
+   "impact",
+   -6,
+   0,
+   "the cover — loops to frame 0"
+  ]
+ ]
+}
