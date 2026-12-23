@@ -18,6 +18,7 @@ const L6 = require('./looks6');
 const L7 = require('./looks7');
 const L8 = require('./looks8');
 const X = require('./extras');
+const TH = require('./looks_thieves');   // the Scatolino short's thieves: SNEAK + BRUTE (designs, sack, torch)
 const { f, clamp } = S;
 
 const D = {};
@@ -146,6 +147,15 @@ D.mailman = design({
   brows: { L: [0, 0], R: [0, 0] }, neutralMouth: 'smile',
   col: { skin: '#E0A878', skinShade: '#C98D6A', hair: '#3A2414', hairShade: '#24140C', brow: '#3A2414', cap: '#2E4A7A', capShade: '#1E3460', capBrim: '#1E3460', top: '#8EC0E8', topShade: '#6EA0CC', sleeve: '#8EC0E8', collar: '#8EC0E8', pants: '#2E4A7A', pantsShade: '#1E3460', toe: '#1E1E26', sole: '#1E1E26', soleShade: '#101014' },
 });
+
+// ================================================================= THE THIEVES (the Scatolino short) — looks in rig/looks_thieves.js
+// SNEAK — the small cheeky thief kid: charcoal hoodie with the hood up, a black domino mask (its top edge = his brows), big eyes, a
+// gap-tooth grin as his neutral, chestnut strands, striped cuffs + fingerless gloves, joggers, black sneakers with white soles.
+// BRUTE — the huge gruff thief with a soft heart: navy watch-cap beanie, small kind dot eyes under heavy brows, a big round nose,
+// stubble, a black-and-white striped sweater over a soft belly, work trousers with a knee patch, work boots, thick black mitts.
+D.sneak = TH.D.sneak;
+D.sneakNoHood = TH.D.sneakNoHood;
+D.brute = TH.D.brute;
 
 // ================================================================= CROWDS: flat lite humans (no clips, no filters)
 const hashK = (i, k) => { const v = Math.sin((i + 1) * 57.3 + k * 17.9) * 43758.5453; return v - Math.floor(v); };
@@ -659,13 +669,157 @@ function lite(dsgFn, specFn) {
 draw.kid = lite(kidDesign, kidSpec);
 draw.adult = lite(adultDesign, adultSpec);
 
+// ================================================================= THE THIEVES: draw functions, options, anchors
+// a body-space layer drawn BEHIND the whole character (a sack on the back in every view) in the torso frame of the same pose
+function behindLayer(dsg, pose, svg) {
+  const p = { ...BASE_DEFAULTS, ...(dsg.defaults || {}), ...pose };
+  const Z = (dsg.dims && dsg.dims.size) || 1, fs = p.flip ? -1 : 1;
+  const tf = `translate(${f(p.x)} ${f(p.y - p.lift)}) scale(${f(fs * p.s * Z)} ${f(p.s * Z)}) rotate(${f(p.rot)} 0 ${f(p.rotY)}) scale(${f(p.sx)} ${f(p.sy)})`;
+  return S.g(S.g(svg, `translate(0 ${f(p.bodyY)}) rotate(${f(p.lean)} 0 -306)`), tf);
+}
+// the floor shadow exactly as body.js draws it (drawn first, then whatever goes behind the body, then the body without its shadow)
+function floorShadow(dsg, pose) {
+  const p = { ...BASE_DEFAULTS, ...(dsg.defaults || {}), ...pose };
+  if (!p.shadow) return '';
+  const Z = (dsg.dims && dsg.dims.size) || 1, r = (dsg.dims && dsg.dims.shadowR) || 175, k = Math.max(0.35, 1 - p.lift / 900);
+  return S.ellipse(p.x, p.y, r * p.s * Z * k * Math.max(p.sx, 0.6), 24 * p.s * Z * k, { fill: 'rgba(0,0,0,0.16)' });
+}
+const withTH = (st, fn) => { const p0 = { ...TH.STATE }; Object.assign(TH.STATE, st); try { return fn(); } finally { Object.assign(TH.STATE, p0); } };
+
+// ---------------------------------------------------------------- SNEAK
+// options: hood: false (messy chestnut mop, the hood lies round his neck), flashlight: true|0..1 (a torch in his left hand along the
+// forearm; the number = beam strength; beamLen), sack: true|'full' (a little loot bag on his back, cord across the chest), carry:
+// (x, y, s) => svg (holds something — called in his BODY space at its bottom-centre with s = the scene's scale; carryHold: 'hug'
+// (default: in both arms in front of his chest) | 'arm' (tucked under his right arm)), tiptoe: true|0..1 (on
+// his toes; default lean / crouch / dangling hands that your pose overrides — sneakWalk(phase) is a full sneaking cycle), t
+const SNEAK_CARRY = {
+  front: { hug: { armL: 24, armR: 24, bendL: -104, bendR: -104 }, arm: { armR: 10, bendR: -30 } },
+  side: { hug: { armL: 22, bendL: 76, armR: 30, bendR: 64 }, arm: { armL: 6, bendL: -20 } },
+};
+const TORCH_ARMS = { front: { armL: 30, bendL: 10 }, side: { armL: 62, bendL: 12 }, far: { armR: 70, bendR: 10 } };
+const TIPTOE = { front: { bodyY: 20, armL: 40, bendL: -116, armR: 40, bendR: -116, headY: 6 }, side: { lean: -12, bodyY: 28, armL: 78, bendL: -104, armR: 64, bendR: -96 } };
+const carryHold = (p) => (typeof p.carry === 'function' ? (p.carryHold === 'arm' ? 'arm' : 'hug') : null);
+const torchSide = (p) => (viewOf(p) === 'side' && carryHold(p) ? 1 : -1);
+function sneakPose(pose = {}) {
+  const view = viewOf(pose), sv = view === 'side';
+  let p = pose;
+  if (pose.tiptoe) p = { ...TIPTOE[sv ? 'side' : 'front'], ...p };
+  const cm = carryHold(pose);
+  if (cm) p = keep(p, SNEAK_CARRY[sv ? 'side' : 'front'][cm]);
+  if (pose.flashlight !== undefined && pose.flashlight !== false && !(cm === 'hug' && !sv)) p = keep(p, sv ? (cm ? TORCH_ARMS.far : TORCH_ARMS.side) : TORCH_ARMS.front);
+  return p;
+}
+// where the carried thing goes (body space): its bottom-centre + the layer
+function carrySpot(d, p) {
+  const view = viewOf(p), sv = view === 'side', cm = carryHold(p);
+  const a = handAt(d, p, -1), b = handAt(d, p, 1);
+  if (cm === 'arm') return sv ? { x: 26, y: -292, layer: 'mid' } : { x: (d.dims.shoulderX || 100) + 30, y: -290, layer: view === 'back' ? 'back' : 'mid' };
+  return sv ? { x: a[0] - 34, y: a[1] + 34, layer: 'front' } : { x: (a[0] + b[0]) / 2, y: Math.max(a[1], b[1]) + 22, layer: view === 'back' ? 'back' : 'front' };
+}
+function torchOpts(d, p) {
+  const side = torchSide(p), k = inv(d);
+  const h = handAt(d, p, side, 232);
+  const beam = p.flashlight === true ? 1 : clamp(+p.flashlight || 0, 0, 1);
+  return { side, o: { x: h[0], y: h[1], s: 0.72 * k, rot: forearmAngle(p, side), k: beam, len: (p.beamLen ?? 760) / 0.72, t: p.t || 0 } };
+}
+draw.sneak = (pose = {}) => {
+  const view = viewOf(pose), sv = view === 'side';
+  const d = pose.hood === false ? D.sneakNoHood : D.sneak, k = inv(d), t = pose.t || 0;
+  const p = sneakPose(pose);
+  const props = [];
+  let behind = '';
+  if (pose.sack) {
+    const full = pose.sack === 'full';
+    const mir = !!p.flip;
+    if (view === 'front') props.push({ svg: TH.lootBag('front', turnOf(p), full, 'bag', t, mir), layer: 'back' }, { svg: TH.lootBag('front', turnOf(p), full, 'cord', t), layer: 'mid' });
+    else if (sv) { behind = TH.lootBag('side', 0, full, 'bag', t, mir); props.push({ svg: TH.lootBag('side', 0, full, 'cord', t), layer: 'mid' }); }
+    else props.push({ svg: TH.lootBag('back', 0, full, 'cord', t), layer: 'mid' }, { svg: TH.lootBag('back', 0, full, 'bag', t, mir), layer: 'mid' });
+  }
+  if (carryHold(p)) { const c = carrySpot(d, p); props.push({ svg: p.carry(c.x, c.y, k), layer: c.layer }); }
+  if (pose.flashlight !== undefined && pose.flashlight !== false) {
+    const { side, o } = torchOpts(d, p);
+    props.push({ svg: TH.torch(o), layer: view === 'back' || (sv && side > 0) ? 'back' : 'front' });
+  }
+  return withState({ t }, () => withTH({ t, face: p.face || 'neutral', tiptoe: pose.tiptoe === true ? 1 : clamp(+pose.tiptoe || 0, 0, 1) }, () =>
+    (behind ? floorShadow(d, p) + behindLayer(d, p, behind) + drawWith(d, { ...p, shadow: false }, props) : drawWith(d, p, props))));
+};
+// a side-view sneaking cycle on tiptoe (spread it into a sneak pose; phase in radians, like acting.walk)
+function sneakWalk(ph, amp = 1) {
+  const s = Math.sin(ph), c = Math.cos(ph);
+  return {
+    view: 'side', tiptoe: true, lean: -10, bodyY: 22 + 6 * Math.abs(c) * amp,
+    legL: 22 * amp * s, kneeL: 14 + 30 * Math.max(0, -s) * amp, legR: -22 * amp * s, kneeR: 14 + 30 * Math.max(0, s) * amp,
+    armL: 78 + 6 * s * amp, bendL: -104, armR: 64 - 6 * s * amp, bendR: -96, headY: 3 * Math.abs(c),
+  };
+}
+
+// ---------------------------------------------------------------- BRUTE
+// options: sack: 'shoulder' (default — the loot sack slung over his right shoulder, behind his back) | 'open' (held open in front of
+// him in both hands, the mouth up) | 'held' (dangling from his right hand) | false; occupant: (x, y, s) => svg (something in / peeking
+// out of the sack mouth: called in the SACK's frame at the mouth centre, s = the scene's scale — e.g. (x, y, s) => BR.scatolino({ x,
+// y: y + 40 * s, s, t })); wiggle: 0..1 (the sack bulges and jiggles with t: something alive inside); t
+const SACK_ARMS = {
+  front: { shoulder: { armR: 92, bendR: 100 }, open: { armL: 24, armR: 24, bendL: -66, bendR: -66 }, held: { armR: 12, bendR: 0 } },
+  side: { shoulder: { armR: -140, bendR: 110 }, open: { armL: 46, bendL: 36, armR: 54, bendR: 30 }, held: { armL: 22, bendL: 8 } },
+};
+const sackMode = (p) => (p.sack === false ? null : p.sack === undefined || p.sack === true ? 'shoulder' : p.sack);
+function brutePose(pose = {}) {
+  const m = sackMode(pose);
+  return m && SACK_ARMS.front[m] ? keep(pose, SACK_ARMS[viewOf(pose) === 'side' ? 'side' : 'front'][m]) : pose;
+}
+// the sack's placement (body space) for a pose that already has its preset applied: { o: lootSack options, layer }
+function sackPlace(d, p) {
+  const view = viewOf(p), sv = view === 'side', m = sackMode(p), k = inv(d), t = p.t || 0;
+  const base = { t, wiggle: p.wiggle || 0, seed: 1.7 };
+  if (m === 'open') {
+    const a = handAt(d, p, -1), b = handAt(d, p, 1);
+    if (sv) return { o: { ...base, mode: 'open', x: Math.min(a[0], b[0]) - 40 * k, y: Math.min(a[1], b[1]) + 10, s: 1.15 * k }, layer: 'front' };
+    return { o: { ...base, mode: 'open', x: (a[0] + b[0]) / 2, y: Math.min(a[1], b[1]) + 6, s: 1.2 * k, w: Math.max(0.8, Math.min(1.15, Math.abs(b[0] - a[0]) / (300 * k * 1.2))) }, layer: view === 'back' ? 'back' : 'front' };
+  }
+  const side = sv && m === 'held' ? -1 : 1;
+  const h = handAt(d, p, side, 236);
+  if (m === 'held') {
+    const sway = Math.sin(t * 2.2) * 5;
+    return { o: { ...base, mode: 'hang', x: h[0], y: h[1] + 10 * k, s: 0.95 * k, rot: forearmAngle(p, side) * 0.25 + sway, openNeck: !!p.occupant }, layer: view === 'back' ? 'back' : 'front' };
+  }
+  // shoulder: the neck pokes up out of the fist, the body hangs down his back (behind him)
+  const rot = sv ? -12 : view === 'back' ? 14 : 14, r = rad(rot);
+  const up = (p.occupant ? 96 : 46) * k;
+  return { o: { ...base, mode: 'hang', x: h[0] + Math.sin(r) * up, y: h[1] - Math.cos(r) * up, s: 1.4 * k, rot, flip: view === 'back', openNeck: !!p.occupant }, layer: view === 'back' ? 'mid' : 'behind' };
+}
+// the sack's mouth (where the occupant sits) in body space
+function sackMouthAt(d, p) { const sp = sackPlace(d, p); return TH.sackMouth(sp.o); }
+draw.brute = (pose = {}) => {
+  const d = D.brute, t = pose.t || 0;
+  const p = brutePose(pose);
+  const props = [];
+  let behind = '';
+  const m = sackMode(p);
+  if (m) {
+    const sp = sackPlace(d, p);
+    const occ = typeof p.occupant === 'function' ? (x, y) => p.occupant(x, y, 1 / (sp.o.s / inv(d))) : undefined;
+    const svg = TH.lootSack({ ...sp.o, occupant: occ, mirror: !!p.flip });
+    if (sp.layer === 'behind') behind = svg; else props.push({ svg, layer: sp.layer });
+    // open: the mitts grip the rim over the sack's front lip
+    if (m === 'open' && viewOf(p) !== 'back') {
+      for (const sd of viewOf(p) === 'side' ? [-1] : [-1, 1]) { const h = handAt(d, p, sd, 250); props.push({ svg: S.g(S.path('M-40 -26 Q0 -40 40 -26 Q52 6 30 30 Q0 40 -30 30 Q-52 6 -40 -26 Z', { fill: TH.BRUTE_COL.glove, stroke: '#151515', 'stroke-width': 6.5, 'stroke-linejoin': 'round' }) + S.path('M-18 -18 Q-26 0 -14 20', { fill: 'none', stroke: TH.BRUTE_COL.gloveHi, 'stroke-width': 8, 'stroke-linecap': 'round' }), `translate(${f(h[0])} ${f(h[1])}) scale(${f(inv(d) * 1.2)})`), layer: 'front' }); }
+    }
+  }
+  return withState({ t }, () => withTH({ t, face: p.face || 'neutral' }, () =>
+    (behind ? floorShadow(d, p) + behindLayer(d, p, behind) + drawWith(d, { ...p, shadow: false }, props) : drawWith(d, p, props))));
+};
+
 const NAMES = {
   you: 'YOU', lulu: 'Lulu', dad: 'Dad', mia: 'Mia', chase: 'Chase', neighbor: 'Mr. Grubb', anchor: 'News anchor',
   deliveryGuy: 'Delivery guy', jogger: 'Jogger', mailman: 'Mail carrier', kid: 'Kid', adult: 'Adult',
 };
+NAMES.sneak = 'Sneak';
+NAMES.brute = 'Brute';
 
 // the pose a draw function really uses for its options (arm presets etc.) — for anchors (handPos, rodTipAt)
 function presetPose(key, pose = {}) {
+  if (key === 'sneak') return sneakPose(pose);
+  if (key === 'brute') return brutePose(pose);
   const pr = { ...pose };
   const view = viewOf(pose);
   if (key === 'dad' && pose.mug) return pose.mug === 'sip' ? armPose(pr, 1, [140, 176], [120, 120]) : armPose(pr, 1, [22, -126], [30, 80]);
@@ -686,6 +840,10 @@ function presetPose(key, pose = {}) {
 function anchor(key, pose = {}, name) {
   const p = presetPose(key, pose), view = viewOf(p);
   const dsg = D[key] || D.you, k = inv(dsg);
+  if ((key === 'sneak' || key === 'brute') && (name === 'handL' || name === 'handR')) return toScreen(key, p, handAt(key === 'sneak' && pose.hood === false ? D.sneakNoHood : dsg, p, name === 'handL' ? -1 : 1));
+  if (key === 'sneak' && name === 'carry') { if (!carryHold(p)) throw new Error('cast.anchor: sneak.carry needs a carry function in the pose'); const c = carrySpot(dsg, p); return toScreen(key, p, [c.x, c.y]); }
+  if (key === 'sneak' && name === 'torch') return toScreen(key, p, TH.torchLens(torchOpts(dsg, { ...p, flashlight: p.flashlight ?? true }).o));
+  if (key === 'brute' && name === 'sackMouth') { if (!sackMode(p)) throw new Error('cast.anchor: brute.sackMouth needs a sack'); return toScreen(key, p, sackMouthAt(dsg, p)); }
   if (key === 'you' && name === 'hoodPocket') return hoodPocket(pose);
   if (key === 'chase' && (name === 'rodTip' || name === 'rodHook')) return rodTipAt(pose, name === 'rodTip' ? 'tip' : 'hook');
   if (key === 'dad' && name === 'mugRim') { const sip = pose.mug === 'sip', h = handAt(dsg, p, handSide(p, 1), 250); return toScreen('dad', p, X.mugRim({ x: h[0] + (sip ? -14 : 0), y: h[1] - 50 * k, s: 0.66 * k })); }
@@ -702,6 +860,7 @@ const HEAD_TOP = {
   lulu: 728, dad: 1140, dadHeadset: 1140, mia: 1024, chase: 1035, chaseNoCap: 1044, chasePizza: 1060, chaseWindow: 1029, chasePlumber: 1043,
   neighbor: 1038, anchor: 1158, deliveryGuy: 1143, deliveryGuy2: 1081, jogger: 1032, mailman: 1101, kid: 840, adult: 1080,
 };
+Object.assign(HEAD_TOP, { sneak: 893, sneakNoHood: 905, brute: 1323 });   // the thieves (measured: node tools/thieves_sheet.js measure)
 function headTop(key, pose = {}) {
   const s = pose.s ?? 1;
   let top = HEAD_TOP[key] ?? 951;
@@ -712,6 +871,7 @@ function headTop(key, pose = {}) {
   if (key === 'chase' && pose.disguise) top = HEAD_TOP['chase' + pose.disguise[0].toUpperCase() + pose.disguise.slice(1)] || top;
   else if (key === 'chase' && pose.capInHands) top = HEAD_TOP.chaseNoCap;
   if (key === 'deliveryGuy' && pose.i) top = HEAD_TOP.deliveryGuy2;
+  if (key === 'sneak' && pose.hood === false) top = HEAD_TOP.sneakNoHood;
   if (key === 'kid' || key === 'adult') { const dd = (key === 'kid' ? kidDesign : adultDesign)(pose.i || 0); top = dd.dims.top * dd.dims.size; }
   const Z = key === 'kid' || key === 'adult' ? 1 : sizeOf(key);
   const bob = ((pose.bodyY || 0) + (pose.headY || 0)) * Z;
@@ -722,4 +882,5 @@ function headTop(key, pose = {}) {
 module.exports = {
   D, draw, NAMES, kidDesign, adultDesign, kidSpec, adultSpec, handAt, handPos, toScreen, forearmAngle, armPose, presetPose, anchor, hoodPocket, rodTipAt,
   headTop, HEAD_TOP, withOver, withUnder, extras: X, looks: L8,
+  sneakWalk, sneakPose, brutePose, thieves: TH,
 };

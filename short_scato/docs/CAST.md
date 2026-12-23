@@ -214,3 +214,63 @@ JS time is ≈ 0.3–1.1 ms per character. A family of four at s 0.5 ≈ 45 ms.
 ## Note for scene writers: the bedroom PC
 
 In the hero's bedroom the conveyor belt comes out of the **house set's built-in monitor** (`H.SPOTS.bedroom.monitor` / `beltPath`, see docs/SETS_HOUSE.md and docs/BRKIT.md), not `X.gamingPC`. `X.pcAnchors` only applies where a scene draws `X.gamingPC` itself.
+
+## Thieves (short)
+
+The two night thieves of the Scatolino short (`script/SCRIPT.md`). Looks in `rig/looks_thieves.js` (designs, the hood / beanie /
+mask, outfits, arms, legs, shoes, the loot sack, the torch), draw functions + options + anchors in `rig/cast.js`. Sheet:
+`concept/thieves.png` (`node tools/thieves_sheet.js` · `measure` = head tops · `perf`). Voices: `actor('sneak', …)` lip-syncs the
+SNEAK lines, `actor('brute', …)` the BRUTE lines (kit.js SPEAKER), with blinks + auto-acting like everyone else. Every pose field,
+view, `turn`, `flip`, `lean`, `lift`, `sx/sy`, `rot`, `props`, `shadow`, `volume: false`, the `acting` cycles and all ENGINE.md
+faces work.
+
+| key | look | height @ s 1 | size | shoulders |
+|---|---|---|---|---|
+| `sneak` | small cheeky thief kid (0.94 × the hero): charcoal pullover hoodie with the **hood up** (drawstrings, kangaroo pocket, a tiny paw-print), a black **domino mask** with eye holes — its top edge *is* his brows, so every expression reads through it —, big brown eyes, **gap-tooth grin as his neutral**, chestnut strands under the hood, grey/black striped cuffs + **fingerless gloves**, slate joggers with ribbed cuffs, black sneakers with white soles | **893** (`hood: false` **905**) | 0.85 (head 1.03) | ±94 |
+| `brute` | HUGE soft-bellied thief (1.39 × the hero, much wider): navy watch-cap **beanie** with a rolled cuff + label, small kind **dot eyes** under heavy dark brows (gruff neutral: flat mouth), a big round nose, dark **stubble** + sideburns, black-and-white wide-**striped sweater**, work trousers with a knee patch, big laced **work boots**, thick black **mitts** | **1323** | 1.36 (head 0.86) | ±134 |
+
+**Sneak options**
+* `hood: false` — a messy chestnut mop, the mask knot shows, the hood lies round his neck (drawstrings on the chest).
+* `flashlight: true | 0..1` — a yellow torch in his **left** hand along the forearm; the number = beam strength (a cheap pale cone, no
+  filters; `beamLen` body units, default 760). Aim it with the arm (`armL / bendL`); the preset arm is `armL 30, bendL 10` (side: `armL 62`).
+* `sack: true | 'full'` — a little burlap loot bag on his back on a cord across the chest (`'full'`: bulging, a coin + a gem peek out).
+* `carry: (x, y, s) => svg` — he holds something. Called in his **BODY space** at the thing's **bottom-centre**, `s` = the scene's scale
+  (`BR.<creature>({ x, y, s })` comes out at the cast's size — multiply `s` for a smaller one; **the light-bulb snail is 2048 tall at
+  s 1 → use `s * 0.08…0.12`, `shadow: false`**). `carryHold: 'hug'` (default — both arms, in front of his chest) `| 'arm'` (tucked
+  under his right arm; combines with the torch).
+* `tiptoe: true | 0..1` — heels up + sneaking defaults (crouch, lean, dangling hands) that your pose fields override.
+  **`sneakWalk(phase, amp)`** (exported by cast.js) = a full side-view tiptoe sneaking cycle: `draw.sneak({ ...C.sneakWalk(t * 5), x, y, s })`.
+
+**Brute options**
+* `sack: 'shoulder'` (**default**; `true` = the same) — the big burlap loot sack (patches, a faded "$", a rope tie) slung over his right
+  shoulder, hanging down his back (drawn behind the body; side view: on his back, the far fist behind his neck) `| 'open'` (held open in
+  front of him in both hands, the mouth up; his mitts grip the rim) `| 'held'` (dangling from his right hand; side: the near hand) `| false`.
+* `occupant: (x, y, s) => svg` — something inside / peeking out of the sack mouth. Called in the **sack's own frame** (it tilts and
+  jiggles with the sack) at the mouth centre, `s` = the scene's scale: `occupant: (x, y, s) => BR.scatolino({ x, y: y + 40 * s, s, t })`
+  peeks his ears + eyes out (`y + 0` = he sits on the rim). With `'shoulder'` / `'held'` the neck opens (a ruffle above the fist).
+* `wiggle: 0..1` — the sack bulges and jiggles with `t` (something alive inside).
+* A gentle **pat**: normal pose fields — side view `sack: false, lean: -26, bodyY: 40, armL: 64, bendL: 34` puts the near mitt ≈ 430
+  above the floor and ≈ 360 in front of his feet (× s): right on top of a Scatolino sitting on a ~300-tall crate / pedestal. Read it
+  with `anchor('brute', pose, 'handL')`, animate `armL` ±6 for the pat. (He is too big to reach the floor: put Scatolino up on something.)
+
+**Anchors** (screen space, for the exact pose you draw — option presets are applied first; `presetPose(key, pose)` gives the arms used)
+* `anchor('sneak', pose, 'carry')` (bottom-centre of the carried thing; needs `carry` in the pose), `'torch'` (the lens / beam origin;
+  pass `flashlight` in the pose), `'handL'` / `'handR'`.
+* `anchor('brute', pose, 'sackMouth')` (the sack mouth = where the occupant sits; follows the wiggle), `'handL'` / `'handR'`.
+* `handPos('sneak' | 'brute', pose, side)` and `headTop(key, pose)` (knows `hood: false`) work as for everyone. `HEAD_TOP.sneak 893,
+  sneakNoHood 905, brute 1323`.
+
+**Option presets own their arms** (`carry`, `flashlight`, `sack` 'shoulder' / 'open' / 'held'), like the other cast props — auto-acting
+gestures move only the free arm; `freeArms: true` gives them back to you. `D.sneak / D.sneakNoHood / D.brute` are the designs; per-draw
+state goes through `require('../rig/looks_thieves').STATE` (the face for the mask brows, `t`, tiptoe) — always draw through `draw.*` /
+`actor()`. Props on their own: `cast.thieves.lootSack({ x, y, s, mode: 'hang' | 'open', t, wiggle, occupant, openNeck })`,
+`.sackMouth(o)`, `.torch({ x, y, s, rot, k })`, `.lootBag(view, turn, full, part)`.
+
+**Perf** (headless Chromium, 6 copies per 1920×1080 frame): sneak **8–13 ms** at s 0.5 (torch / bag / carry included) · brute **15–22 ms**
+at s 0.5 (he is ~2× a hero's screen area; ≈ 6 ms with `volume: false`) · close-ups at s 1.8: 33–67 ms, ≤ 22 ms with `volume: false`.
+
+```js
+actor('sneak', t, { x: 700, y: 1500, s: 0.5, carry: (x, y, s) => BR.lampadina({ x, y, s: s * 0.1, t, shadow: false }), flashlight: 0.8 });
+actor('brute', t, { x: 400, y: 1500, s: 0.5, sack: 'open', wiggle: 1, occupant: (x, y, s) => BR.scatolino({ x, y: y + 40 * s, s, t }) });
+actor('sneak', t, { x, y: 1500, s: 0.5, ...C.sneakWalk(t * 5), face: 'sneaky' });   // C = require('../rig/cast')
+```
