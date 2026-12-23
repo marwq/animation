@@ -1,25 +1,27 @@
 # YouTube Short: title, description, hashtags
 
-Vertical 1080×1920, **1:08**. The opening frame doubles as the cover (choose a frame from 0:00–0:01 in the Shorts editor).
+Vertical 1080×1920, **1:08**. Cover: `thumbs/cover.jpg` (Shorts editor → choose the cover frame from 0:00–0:01, the opening shot is built as the cover).
 
 ## Title (pick one)
 
-> $1 a Second vs $1,000,000 a Second… for 60 Seconds 💰
+> Nobody Ever Steals The $1 Brainrot… 💔📦
 
 A/B alternatives:
-- $1/s vs $1,000,000/s — Who's RICHER After 60 Seconds? 🤑
-- I Picked the $1 Brainrot… and WON 📦
+- The $1 Brainrot Nobody Wanted… Until HE Came 🥺
+- Every Thief Skips This Brainrot… 💔
+- They Threw Away The $1 Brainrot… 😢📦
 
 ## Description (copy everything below)
 
-One dollar a second… or ONE MILLION dollars a second? For sixty seconds. 💰
-Tiny Scatolino makes $1/s. The SECRET spaghetti dragon makes $1,000,000/s. But when coins rain on the whole town… a million buys you a candy bar. 🍫
+Every night, thieves break into this base… and every night, they skip HIM. 💔
+Tiny Scatolino only makes $1 a second. He jumped in the thief's bag. He wrote SECRET on himself. He even got thrown away… and still nobody took him. 📦
+Until one kid came — not for the dragon. For him. ❤️
 
-Which one would YOU pick? Comment 📦 or 🐉!
+Would YOU have stolen the $1 brainrot? Comment 📦 if yes!
 Full story: "What If Your BRAINROTS Came to Life?" on the channel 🧠
 
-#shorts #brainrot #roblox #whatif #robloxanimation #brainrotbase #stealabrainrot #money #WorL
+#shorts #brainrot #roblox #robloxanimation #stealabrainrot #brainrotbase #sad #wholesome #whatif
 
 ## Tags
 
-1 dollar vs 1 million dollars, 1 dollar a second vs 1 million a second, brainrot, roblox brainrot, brainrot shorts, roblox shorts, what if, roblox animation, secret brainrot, brainrot money, steal a brainrot, w or l
+nobody steals the 1 dollar brainrot, 1 dollar brainrot, sad brainrot, brainrot story, roblox brainrot, steal a brainrot, brainrot shorts, roblox shorts, roblox animation, roblox story, sad roblox story, wholesome roblox, scatolino, secret brainrot, what if
