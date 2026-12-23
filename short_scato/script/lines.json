@@ -1,0 +1,114 @@
+[
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[soft, mysterious] Every night, thieves break into this base. [pause] And every night... they skip HIM.",
+  "estStart": 0,
+  "estDur": 5.83
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SNEAK",
+  "text": "[snickering] One dollar a second? [pause] Nah, I'm good.",
+  "estStart": 5.83,
+  "estDur": 3.35
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[gently funny] So Scatolino tried to help. [pause] He jumped in the bag... himself.",
+  "estStart": 9.17,
+  "estDur": 5.1
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "BRUTE",
+  "text": "[gruff, kind] Wrong box, little guy.",
+  "estStart": 14.27,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SNEAK",
+  "text": "[laughing] Nice try, box!",
+  "estStart": 16.03,
+  "estDur": 1.39
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHASE",
+  "text": "[bored] Who even put a box here? [pause] Toss it.",
+  "estStart": 17.42,
+  "estDur": 3.71
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[quiet, sad] Free... [pause] and still, nobody took him.",
+  "estStart": 21.13,
+  "estDur": 3.28
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, sad whisper] Sca-to-li-no...",
+  "estStart": 24.41,
+  "estDur": 0.96
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "YOU",
+  "text": "[soft, warm] Hey, buddy. [pause] I didn't come for the dragon.",
+  "estStart": 25.37,
+  "estDur": 3.71
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "YOU",
+  "text": "[smiling] I came for you.",
+  "estStart": 29.08,
+  "estDur": 1.75
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SYSTEM",
+  "text": "[booming] Alert! A brainrot has been STOLEN!",
+  "estStart": 30.84,
+  "estDur": 2.48
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "CHASE",
+  "text": "[panicking] My DRAGON?! [pause] ...Wait. [confused] They took the BOX?",
+  "estStart": 33.32,
+  "estDur": 3.65
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[warm] Turns out... somebody wanted him all along.",
+  "estStart": 36.96,
+  "estDur": 3.15
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "YOU",
+  "text": "[happy] One dollar a second? [pause] Best deal EVER.",
+  "estStart": 40.11,
+  "estDur": 3.35
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "SCATOLINO",
+  "text": "[tiny, squeaky, overjoyed] Sca-to-li-YES!",
+  "estStart": 43.45,
+  "estDur": 0.66
+ },
+ {
+  "scene": "SC 01",
+  "speaker": "NARRATOR",
+  "text": "[soft, to the viewer] Would YOU have stolen the one-dollar brainrot?",
+  "estStart": 44.12,
+  "estDur": 2.85
+ }
+]

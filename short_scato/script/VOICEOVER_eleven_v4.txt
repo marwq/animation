@@ -1,0 +1,45 @@
+NOBODY EVER STEALS THE $1 BRAINROT (SHORT)
+ElevenLabs Eleven v4 · Text to Dialogue · voice-over script
+Generated from script/SCRIPT.md — edit the script, then run: node tools/build_vo.js
+Spoken words: 100 · characters: 855 · estimated runtime: ~0:47 (incl. silent visual beats)
+==============================================================================
+
+HOW TO USE (по-русски)
+- Модель: Eleven v4. Режим Text to Dialogue: каждая строка "SPEAKER: текст" = отдельный блок
+  с голосом этого персонажа (список голосов ниже). Имя спикера и двоеточие НЕ вставлять, только текст.
+- Теги в [квадратных скобках] оставляем — это интонация, они не произносятся.
+  КАПС = ударение, "..." и [pause] = паузы, тире "—" = оборванная фраза.
+- Один дубль (TAKE) = одна генерация. Файлы называть take01.mp3, take02a.mp3 ...
+- Проще всего: дать ключ API через форму (как в прошлый раз) — я сгенерирую всё сам и с таймингом слов.
+
+CAST
+  NARRATOR  ( 5 lines)  George · warm storyteller — soft and a little sad, talks to the viewer as "you"
+  SNEAK     ( 2 lines)  Charlie · small sneaky thief kid — snickering, cheeky
+  BRUTE     ( 1 lines)  Bill · huge gruff thief with a soft heart
+  CHASE     ( 2 lines)  Drew · smug rich kid who owns the base — bored, then panicked
+  SCATOLINO ( 2 lines)  Lily · tiny box-cat brainrot — squeaky, only says its name
+  YOU       ( 3 lines)  Liam · the hero, 12 — gentle, warm, a good kid
+  SYSTEM    ( 1 lines)  River · game announcer
+
+==============================================================================
+
+=== TAKE 01 · SC 01 SHORT · ~0:00–0:47 · 16 lines · 855 chars ===
+
+NARRATOR: [soft, mysterious] Every night, thieves break into this base. [pause] And every night... they skip HIM.
+SNEAK: [snickering] One dollar a second? [pause] Nah, I'm good.
+NARRATOR: [gently funny] So Scatolino tried to help. [pause] He jumped in the bag... himself.
+BRUTE: [gruff, kind] Wrong box, little guy.
+SNEAK: [laughing] Nice try, box!
+CHASE: [bored] Who even put a box here? [pause] Toss it.
+NARRATOR: [quiet, sad] Free... [pause] and still, nobody took him.
+SCATOLINO: [tiny, sad whisper] Sca-to-li-no...
+YOU: [soft, warm] Hey, buddy. [pause] I didn't come for the dragon.
+YOU: [smiling] I came for you.
+SYSTEM: [booming] Alert! A brainrot has been STOLEN!
+CHASE: [panicking] My DRAGON?! [pause] ...Wait. [confused] They took the BOX?
+NARRATOR: [warm] Turns out... somebody wanted him all along.
+YOU: [happy] One dollar a second? [pause] Best deal EVER.
+SCATOLINO: [tiny, squeaky, overjoyed] Sca-to-li-YES!
+NARRATOR: [soft, to the viewer] Would YOU have stolen the one-dollar brainrot?
+
+=== END ===

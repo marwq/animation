@@ -41,3 +41,7 @@ short_dollar/out/*.mp4
 short_dollar/out/audio/
 short_dollar/out/*.log
 short_dollar/out/*.txt
+short_scato/out/*.mp4
+short_scato/out/audio/
+short_scato/out/*.log
+short_scato/out/*.txt

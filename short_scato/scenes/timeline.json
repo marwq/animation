@@ -1,0 +1,840 @@
+{
+ "duration": 67.69,
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "01.0",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 0,
+   "speaker": "NARRATOR",
+   "raw": "[soft, mysterious] Every night, thieves break into this base. [pause] And every night... they skip HIM.",
+   "text": "Every night, thieves break into this base. And every night... they skip HIM.",
+   "clip": [
+    0.0,
+    6.667
+   ],
+   "start": 0.35,
+   "end": 7.017,
+   "speechStart": 0.51,
+   "speechEnd": 7.017,
+   "words": [
+    [
+     "Every",
+     0.51,
+     0.75
+    ],
+    [
+     "night,",
+     0.91,
+     1.43
+    ],
+    [
+     "thieves",
+     1.63,
+     2.11
+    ],
+    [
+     "break",
+     2.19,
+     2.43
+    ],
+    [
+     "into",
+     2.55,
+     2.67
+    ],
+    [
+     "this",
+     2.79,
+     2.91
+    ],
+    [
+     "base.",
+     3.15,
+     3.43
+    ],
+    [
+     "And",
+     4.11,
+     4.27
+    ],
+    [
+     "every",
+     4.43,
+     4.67
+    ],
+    [
+     "night...",
+     4.75,
+     5.35
+    ],
+    [
+     "they",
+     5.63,
+     5.87
+    ],
+    [
+     "skip",
+     6.03,
+     6.19
+    ],
+    [
+     "HIM.",
+     6.27,
+     7.017
+    ]
+   ],
+   "beatAfter": 0.8
+  },
+  {
+   "id": "01.1",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 1,
+   "speaker": "SNEAK",
+   "raw": "[snickering] One dollar a second? [pause] Nah, I'm good.",
+   "text": "One dollar a second? Nah, I'm good.",
+   "clip": [
+    6.667,
+    10.72
+   ],
+   "start": 7.817,
+   "end": 11.87,
+   "speechStart": 8.67,
+   "speechEnd": 11.87,
+   "words": [
+    [
+     "One",
+     8.67,
+     8.83
+    ],
+    [
+     "dollar",
+     8.91,
+     9.15
+    ],
+    [
+     "a",
+     9.23,
+     9.31
+    ],
+    [
+     "second?",
+     9.39,
+     10.11
+    ],
+    [
+     "Nah,",
+     10.494,
+     10.99
+    ],
+    [
+     "I'm",
+     11.07,
+     11.19
+    ],
+    [
+     "good.",
+     11.23,
+     11.87
+    ]
+   ],
+   "beatAfter": 1.0
+  },
+  {
+   "id": "01.2",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 2,
+   "speaker": "NARRATOR",
+   "raw": "[gently funny] So Scatolino tried to help. [pause] He jumped in the bag... himself.",
+   "text": "So Scatolino tried to help. He jumped in the bag... himself.",
+   "clip": [
+    10.72,
+    15.760000000000002
+   ],
+   "start": 12.87,
+   "end": 17.91,
+   "speechStart": 13.03,
+   "speechEnd": 17.91,
+   "words": [
+    [
+     "So",
+     13.03,
+     13.19
+    ],
+    [
+     "Scatolino",
+     13.35,
+     14.07
+    ],
+    [
+     "tried",
+     14.15,
+     14.39
+    ],
+    [
+     "to",
+     14.47,
+     14.55
+    ],
+    [
+     "help.",
+     14.75,
+     15.27
+    ],
+    [
+     "He",
+     15.67,
+     15.75
+    ],
+    [
+     "jumped",
+     15.83,
+     16.07
+    ],
+    [
+     "in",
+     16.15,
+     16.19
+    ],
+    [
+     "the",
+     16.23,
+     16.31
+    ],
+    [
+     "bag...",
+     16.39,
+     17.11
+    ],
+    [
+     "himself.",
+     17.27,
+     17.91
+    ]
+   ],
+   "beatAfter": 1.3
+  },
+  {
+   "id": "01.3",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 3,
+   "speaker": "BRUTE",
+   "raw": "[gruff, kind] Wrong box, little guy.",
+   "text": "Wrong box, little guy.",
+   "clip": [
+    15.760000000000002,
+    17.84
+   ],
+   "start": 19.21,
+   "end": 21.29,
+   "speechStart": 19.61,
+   "speechEnd": 21.29,
+   "words": [
+    [
+     "Wrong",
+     19.61,
+     19.85
+    ],
+    [
+     "box,",
+     19.93,
+     20.29
+    ],
+    [
+     "little",
+     20.33,
+     20.57
+    ],
+    [
+     "guy.",
+     20.61,
+     21.29
+    ]
+   ],
+   "beatAfter": 1.6
+  },
+  {
+   "id": "01.4",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 4,
+   "speaker": "SNEAK",
+   "raw": "[laughing] Nice try, box!",
+   "text": "Nice try, box!",
+   "clip": [
+    17.84,
+    20.240000000000002
+   ],
+   "start": 22.89,
+   "end": 25.29,
+   "speechStart": 23.85,
+   "speechEnd": 25.29,
+   "words": [
+    [
+     "Nice",
+     23.85,
+     24.09
+    ],
+    [
+     "try,",
+     24.17,
+     24.57
+    ],
+    [
+     "box!",
+     24.77,
+     25.29
+    ]
+   ],
+   "beatAfter": 1.0
+  },
+  {
+   "id": "01.5",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 5,
+   "speaker": "CHASE",
+   "raw": "[bored] Who even put a box here? [pause] Toss it.",
+   "text": "Who even put a box here? Toss it.",
+   "clip": [
+    20.240000000000002,
+    23.44
+   ],
+   "start": 26.29,
+   "end": 29.49,
+   "speechStart": 26.418,
+   "speechEnd": 29.49,
+   "words": [
+    [
+     "Who",
+     26.418,
+     26.45
+    ],
+    [
+     "even",
+     26.57,
+     26.69
+    ],
+    [
+     "put",
+     26.77,
+     26.85
+    ],
+    [
+     "a",
+     26.93,
+     27.09
+    ],
+    [
+     "box",
+     27.25,
+     27.41
+    ],
+    [
+     "here?",
+     27.49,
+     28.13
+    ],
+    [
+     "Toss",
+     28.53,
+     28.77
+    ],
+    [
+     "it.",
+     28.85,
+     29.49
+    ]
+   ],
+   "beatAfter": 1.3
+  },
+  {
+   "id": "01.6",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 6,
+   "speaker": "NARRATOR",
+   "raw": "[quiet, sad] Free... [pause] and still, nobody took him.",
+   "text": "Free... and still, nobody took him.",
+   "clip": [
+    23.44,
+    26.880000000000003
+   ],
+   "start": 30.79,
+   "end": 34.23,
+   "speechStart": 31.21,
+   "speechEnd": 34.23,
+   "words": [
+    [
+     "Free...",
+     31.21,
+     31.83
+    ],
+    [
+     "and",
+     31.91,
+     32.07
+    ],
+    [
+     "still,",
+     32.27,
+     32.87
+    ],
+    [
+     "nobody",
+     32.95,
+     33.35
+    ],
+    [
+     "took",
+     33.47,
+     33.59
+    ],
+    [
+     "him.",
+     33.71,
+     34.23
+    ]
+   ],
+   "beatAfter": 0.5
+  },
+  {
+   "id": "01.7",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 7,
+   "speaker": "SCATOLINO",
+   "raw": "[tiny, sad whisper] Sca-to-li-no...",
+   "text": "Sca-to-li-no...",
+   "clip": [
+    26.880000000000003,
+    28.107000000000003
+   ],
+   "start": 34.73,
+   "end": 35.957,
+   "speechStart": 34.81,
+   "speechEnd": 35.957,
+   "words": [
+    [
+     "Sca-to-li-no...",
+     34.81,
+     35.957
+    ]
+   ],
+   "beatAfter": 2.2
+  },
+  {
+   "id": "01.8",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 8,
+   "speaker": "YOU",
+   "raw": "[soft, warm] Hey, buddy. [pause] I didn't come for the dragon.",
+   "text": "Hey, buddy. I didn't come for the dragon.",
+   "clip": [
+    28.107000000000003,
+    30.96
+   ],
+   "start": 38.157,
+   "end": 41.01,
+   "speechStart": 38.343,
+   "speechEnd": 41.01,
+   "words": [
+    [
+     "Hey,",
+     38.343,
+     38.45
+    ],
+    [
+     "buddy.",
+     38.53,
+     39.17
+    ],
+    [
+     "I",
+     39.57,
+     39.61
+    ],
+    [
+     "didn't",
+     39.65,
+     39.89
+    ],
+    [
+     "come",
+     39.97,
+     40.05
+    ],
+    [
+     "for",
+     40.13,
+     40.21
+    ],
+    [
+     "the",
+     40.25,
+     40.29
+    ],
+    [
+     "dragon.",
+     40.53,
+     41.01
+    ]
+   ],
+   "beatAfter": 0.4
+  },
+  {
+   "id": "01.9",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 9,
+   "speaker": "YOU",
+   "raw": "[smiling] I came for you.",
+   "text": "I came for you.",
+   "clip": [
+    30.96,
+    32.413000000000004
+   ],
+   "start": 41.41,
+   "end": 42.863,
+   "speechStart": 41.73,
+   "speechEnd": 42.863,
+   "words": [
+    [
+     "I",
+     41.73,
+     41.81
+    ],
+    [
+     "came",
+     41.93,
+     42.05
+    ],
+    [
+     "for",
+     42.13,
+     42.21
+    ],
+    [
+     "you.",
+     42.29,
+     42.863
+    ]
+   ],
+   "beatAfter": 1.4
+  },
+  {
+   "id": "01.10",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 10,
+   "speaker": "SYSTEM",
+   "raw": "[booming] Alert! A brainrot has been STOLEN!",
+   "text": "Alert! A brainrot has been STOLEN!",
+   "clip": [
+    32.413000000000004,
+    35.234
+   ],
+   "start": 44.263,
+   "end": 47.084,
+   "speechStart": 44.33,
+   "speechEnd": 47.084,
+   "words": [
+    [
+     "Alert!",
+     44.33,
+     44.97
+    ],
+    [
+     "A",
+     45.13,
+     45.21
+    ],
+    [
+     "brainrot",
+     45.29,
+     45.77
+    ],
+    [
+     "has",
+     45.85,
+     46.01
+    ],
+    [
+     "been",
+     46.13,
+     46.25
+    ],
+    [
+     "STOLEN!",
+     46.33,
+     47.084
+    ]
+   ],
+   "beatAfter": 0.4
+  },
+  {
+   "id": "01.11",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 11,
+   "speaker": "CHASE",
+   "raw": "[panicking] My DRAGON?! [pause] ...Wait. [confused] They took the BOX?",
+   "text": "My DRAGON?! ...Wait. They took the BOX?",
+   "clip": [
+    35.234,
+    39.199999999999996
+   ],
+   "start": 47.484,
+   "end": 51.45,
+   "speechStart": 47.656,
+   "speechEnd": 51.45,
+   "words": [
+    [
+     "My",
+     47.656,
+     47.69
+    ],
+    [
+     "DRAGON?!",
+     47.81,
+     48.33
+    ],
+    [
+     "...Wait.",
+     49.263,
+     49.69
+    ],
+    [
+     "They",
+     50.143,
+     50.17
+    ],
+    [
+     "took",
+     50.25,
+     50.33
+    ],
+    [
+     "the",
+     50.45,
+     50.57
+    ],
+    [
+     "BOX?",
+     50.81,
+     51.45
+    ]
+   ],
+   "beatAfter": 1.3
+  },
+  {
+   "id": "01.12",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 12,
+   "speaker": "NARRATOR",
+   "raw": "[warm] Turns out... somebody wanted him all along.",
+   "text": "Turns out... somebody wanted him all along.",
+   "clip": [
+    39.199999999999996,
+    42.4
+   ],
+   "start": 52.75,
+   "end": 55.95,
+   "speechStart": 52.942,
+   "speechEnd": 55.95,
+   "words": [
+    [
+     "Turns",
+     52.942,
+     53.07
+    ],
+    [
+     "out...",
+     53.15,
+     53.79
+    ],
+    [
+     "somebody",
+     53.91,
+     54.27
+    ],
+    [
+     "wanted",
+     54.43,
+     54.59
+    ],
+    [
+     "him",
+     54.75,
+     54.91
+    ],
+    [
+     "all",
+     54.99,
+     55.07
+    ],
+    [
+     "along.",
+     55.15,
+     55.95
+    ]
+   ],
+   "beatAfter": 0.3
+  },
+  {
+   "id": "01.13",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 13,
+   "speaker": "YOU",
+   "raw": "[happy] One dollar a second? [pause] Best deal EVER.",
+   "text": "One dollar a second? Best deal EVER.",
+   "clip": [
+    42.4,
+    46.07999999999999
+   ],
+   "start": 56.25,
+   "end": 59.93,
+   "speechStart": 56.41,
+   "speechEnd": 59.93,
+   "words": [
+    [
+     "One",
+     56.41,
+     56.57
+    ],
+    [
+     "dollar",
+     56.73,
+     56.97
+    ],
+    [
+     "a",
+     57.05,
+     57.13
+    ],
+    [
+     "second?",
+     57.21,
+     57.89
+    ],
+    [
+     "Best",
+     58.426,
+     58.49
+    ],
+    [
+     "deal",
+     58.57,
+     58.89
+    ],
+    [
+     "EVER.",
+     59.13,
+     59.93
+    ]
+   ],
+   "beatAfter": 0.3
+  },
+  {
+   "id": "01.14",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 14,
+   "speaker": "SCATOLINO",
+   "raw": "[tiny, squeaky, overjoyed] Sca-to-li-YES!",
+   "text": "Sca-to-li-YES!",
+   "clip": [
+    46.07999999999999,
+    47.85799999999999
+   ],
+   "start": 60.23,
+   "end": 62.008,
+   "speechStart": 60.31,
+   "speechEnd": 62.008,
+   "words": [
+    [
+     "Sca-to-li-YES!",
+     60.31,
+     62.008
+    ]
+   ],
+   "beatAfter": 1.3
+  },
+  {
+   "id": "01.15",
+   "take": "01",
+   "scene": "SC 01",
+   "idx": 15,
+   "speaker": "NARRATOR",
+   "raw": "[soft, to the viewer] Would YOU have stolen the one-dollar brainrot?",
+   "text": "Would YOU have stolen the one-dollar brainrot?",
+   "clip": [
+    47.85799999999999,
+    50.63999999999999
+   ],
+   "start": 63.308,
+   "end": 66.09,
+   "speechStart": 63.512,
+   "speechEnd": 66.09,
+   "words": [
+    [
+     "Would",
+     63.512,
+     63.53
+    ],
+    [
+     "YOU",
+     63.61,
+     63.85
+    ],
+    [
+     "have",
+     63.93,
+     64.01
+    ],
+    [
+     "stolen",
+     64.09,
+     64.49
+    ],
+    [
+     "the",
+     64.57,
+     64.65
+    ],
+    [
+     "one-dollar",
+     64.73,
+     65.21
+    ],
+    [
+     "brainrot?",
+     65.29,
+     66.09
+    ]
+   ]
+  }
+ ],
+ "takes": [
+  {
+   "id": "01",
+   "scene": "SC 01",
+   "start": 0.35,
+   "end": 66.09,
+   "file": "voice/takes/take01.mp3"
+  }
+ ],
+ "scenes": {
+  "SC 01": {
+   "start": 0.35,
+   "end": 66.09
+  }
+ }
+}
