@@ -1,0 +1,1514 @@
+{
+ "scene": "SC 01",
+ "start": 0,
+ "end": 67.69,
+ "music": [
+  {
+   "start": 0,
+   "end": 6.22,
+   "mood": "heist",
+   "energy": 0.5,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 6.22,
+   "end": 7.417,
+   "mood": "sad",
+   "energy": 0.3,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 7.417,
+   "end": 11.92,
+   "mood": "heist",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 11.92,
+   "end": 12.83,
+   "mood": "sad",
+   "energy": 0.25,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 12.83,
+   "end": 18.21,
+   "mood": "heist",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 18.21,
+   "end": 22.74,
+   "mood": "tender",
+   "energy": 0.35,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 22.74,
+   "end": 25.41,
+   "mood": "heist",
+   "energy": 0.6,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 25.41,
+   "end": 26.168,
+   "mood": "sad",
+   "energy": 0.25,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 26.168,
+   "end": 29.54,
+   "mood": "playful",
+   "energy": 0.45,
+   "in": "cut",
+   "out": "sting"
+  },
+  {
+   "start": 29.54,
+   "end": 30.76,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 30.76,
+   "end": 37.407,
+   "mood": "sad",
+   "energy": 0.4,
+   "in": "fade",
+   "out": "cut"
+  },
+  {
+   "start": 37.407,
+   "end": 44.23,
+   "mood": "tender",
+   "energy": 0.45,
+   "in": "swell",
+   "out": "cut"
+  },
+  {
+   "start": 44.23,
+   "end": 47.536,
+   "mood": "chase",
+   "energy": 0.9,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 47.536,
+   "end": 50.69,
+   "mood": "chaos",
+   "energy": 0.55,
+   "in": "cut",
+   "out": "scratch"
+  },
+  {
+   "start": 50.69,
+   "end": 52.45,
+   "mood": "silence",
+   "energy": 0,
+   "in": "cut",
+   "out": "cut"
+  },
+  {
+   "start": 52.45,
+   "end": 60.16,
+   "mood": "homey",
+   "energy": 0.5,
+   "in": "swell",
+   "out": "cut"
+  },
+  {
+   "start": 60.16,
+   "end": 67.69,
+   "mood": "warm",
+   "energy": 0.65,
+   "in": "cut",
+   "out": "fade"
+  }
+ ],
+ "ambience": [
+  {
+   "start": 0,
+   "end": 26.168,
+   "name": "night",
+   "gain_db": -12
+  },
+  {
+   "start": 2.07,
+   "end": 3.99,
+   "name": "laser_hum",
+   "gain_db": -16
+  },
+  {
+   "start": 26.168,
+   "end": 29.54,
+   "name": "birds",
+   "gain_db": -14
+  },
+  {
+   "start": 29.54,
+   "end": 30.76,
+   "name": "town",
+   "gain_db": -16
+  },
+  {
+   "start": 30.76,
+   "end": 47.536,
+   "name": "rain",
+   "gain_db": -6
+  },
+  {
+   "start": 37.407,
+   "end": 44.23,
+   "name": "wind",
+   "gain_db": -22
+  },
+  {
+   "start": 47.536,
+   "end": 52.45,
+   "name": "night",
+   "gain_db": -16
+  },
+  {
+   "start": 52.45,
+   "end": 67.69,
+   "name": "room",
+   "gain_db": -14
+  }
+ ],
+ "footsteps": [
+  {
+   "start": 2.2,
+   "end": 3.99,
+   "interval": 0.483,
+   "surface": "soft",
+   "gain_db": -14,
+   "pan": 0.3
+  },
+  {
+   "start": 2.6,
+   "end": 3.99,
+   "interval": 0.604,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": 0.4
+  },
+  {
+   "start": 12.83,
+   "end": 14.23,
+   "interval": 0.604,
+   "surface": "hard",
+   "gain_db": -10,
+   "pan": 0.4
+  },
+  {
+   "start": 22.46,
+   "end": 22.74,
+   "interval": 0.628,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": -0.3
+  },
+  {
+   "start": 23.5,
+   "end": 24.25,
+   "interval": 0.242,
+   "surface": "hard",
+   "gain_db": -12,
+   "pan": -0.4
+  },
+  {
+   "start": 31.86,
+   "end": 34.11,
+   "interval": 0.262,
+   "surface": "soft",
+   "gain_db": -10,
+   "pan": 0
+  },
+  {
+   "start": 36.457,
+   "end": 38.163,
+   "interval": 0.425,
+   "surface": "soft",
+   "gain_db": -6,
+   "pan": 0
+  },
+  {
+   "start": 45.09,
+   "end": 47.536,
+   "interval": 0.242,
+   "surface": "soft",
+   "gain_db": -8,
+   "pan": 0
+  }
+ ],
+ "sfx": [
+  [
+   0,
+   "whoosh",
+   -10,
+   0.5,
+   "the gloved hand glides in over the row"
+  ],
+  [
+   0.15,
+   "squeak",
+   -10,
+   0.207,
+   "Scatolino perks up — hopeful squeak"
+  ],
+  [
+   0.35,
+   "sparkle",
+   -14,
+   0.207,
+   "his eyes shine"
+  ],
+  [
+   0.85,
+   "swish",
+   -8,
+   -0.2,
+   "the hand passes him… sweeps away to the glowing ones"
+  ],
+  [
+   1,
+   "glass",
+   -16,
+   0.4,
+   "the broken heart in the title cracks"
+  ],
+  [
+   1.15,
+   "sad_trombone",
+   -18,
+   0.207,
+   "tiny deflate — ears droop"
+  ],
+  [
+   1.2,
+   "blink",
+   -12,
+   0.207,
+   "the little wobble"
+  ],
+  [
+   1.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   2.07,
+   "whoosh",
+   -6,
+   0,
+   "whip to the laser gate"
+  ],
+  [
+   2.19,
+   "laser_zap",
+   -4,
+   0.4,
+   "the lasers glitch"
+  ],
+  [
+   2.31,
+   "electric",
+   -8,
+   0.4,
+   "sparks off the emitters"
+  ],
+  [
+   2.35,
+   "click",
+   -10,
+   0.2,
+   "SNEAK clicks his flashlight on"
+  ],
+  [
+   2.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   2.54,
+   "powerdown",
+   -6,
+   0.4,
+   "the lasers die — gate OPEN"
+  ],
+  [
+   3.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   3.99,
+   "whoosh_long",
+   -10,
+   -0.2,
+   "the camera glides along the glowing row"
+  ],
+  [
+   4.09,
+   "laser_sweep",
+   -16,
+   -0.3,
+   "flashlight beams sweep over the pedestals"
+  ],
+  [
+   4.39,
+   "shine",
+   -14,
+   -0.4,
+   "the SECRET dragon glitters"
+  ],
+  [
+   4.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   5.19,
+   "coin",
+   -12,
+   -0.3,
+   "the snail pops +$40K"
+  ],
+  [
+   5.69,
+   "coin",
+   -12,
+   0.1,
+   "the fridge-rex pops +$2,500"
+  ],
+  [
+   5.83,
+   "swish",
+   -10,
+   0.4,
+   "a beam flicks over the crate"
+  ],
+  [
+   6.03,
+   "squeak",
+   -12,
+   0.337,
+   "hopeful squeak"
+  ],
+  [
+   6.23,
+   "zoom_in",
+   -6,
+   0,
+   "smash-zoom on his face"
+  ],
+  [
+   6.32,
+   "impact",
+   -10,
+   0,
+   "\"HIM.\" — accent"
+  ],
+  [
+   6.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   6.57,
+   "blink",
+   -14,
+   0,
+   "ears droop, wobble"
+  ],
+  [
+   7.417,
+   "ui_pop",
+   -6,
+   -0.7,
+   "NIGHT 1 plaque"
+  ],
+  [
+   7.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   7.467,
+   "step_soft",
+   -10,
+   0.1,
+   "tiptoe"
+  ],
+  [
+   7.867,
+   "pop",
+   -2,
+   0,
+   "YOINK! — the game pick-up"
+  ],
+  [
+   7.897,
+   "sparkle",
+   -8,
+   0,
+   "the snail shrinks into his arms"
+  ],
+  [
+   7.967,
+   "powerdown",
+   -12,
+   0,
+   "the snail pedestal goes dark"
+  ],
+  [
+   8.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   8.57,
+   "click",
+   -10,
+   -0.3,
+   "flashlight on the tag"
+  ],
+  [
+   8.77,
+   "paper",
+   -14,
+   0.2,
+   "the $1/s tag swings"
+  ],
+  [
+   9.44,
+   "boing",
+   -12,
+   0.337,
+   "Scatolino bounces — pick me!"
+  ],
+  [
+   9.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   10.04,
+   "boing",
+   -14,
+   0.337,
+   "bounce"
+  ],
+  [
+   10.414,
+   "zoom_in",
+   -8,
+   0,
+   "smash-zoom: SNEAK"
+  ],
+  [
+   10.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   10.744,
+   "giggle",
+   -8,
+   0,
+   "heh heh"
+  ],
+  [
+   11.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   12.02,
+   "blink",
+   -12,
+   0,
+   "Scatolino droops"
+  ],
+  [
+   12.83,
+   "ui_pop",
+   -6,
+   -0.7,
+   "NIGHT 2 plaque"
+  ],
+  [
+   13.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   14.18,
+   "cloth",
+   -8,
+   0,
+   "BRUTE holds the sack open"
+  ],
+  [
+   14.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   14.65,
+   "pop",
+   -6,
+   0.337,
+   "the \"!\" — an idea (a tiny glowing bulb)"
+  ],
+  [
+   14.7,
+   "chime",
+   -12,
+   0.337,
+   "idea ting"
+  ],
+  [
+   15.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   15.57,
+   "jump",
+   -6,
+   0.337,
+   "he hops off the crate"
+  ],
+  [
+   15.62,
+   "whoosh_up",
+   -12,
+   0.207,
+   "arc into the sack"
+  ],
+  [
+   16.44,
+   "cloth",
+   -2,
+   -0.026,
+   "plop — into the sack"
+  ],
+  [
+   16.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   16.49,
+   "boing",
+   -10,
+   -0.026,
+   "landed"
+  ],
+  [
+   17.22,
+   "cloth",
+   -4,
+   -0.026,
+   "the sack wiggles"
+  ],
+  [
+   17.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   17.52,
+   "cloth",
+   -8,
+   -0.026,
+   "wiggle"
+  ],
+  [
+   17.77,
+   "squeak",
+   -10,
+   -0.026,
+   "muffled happy squeak inside"
+  ],
+  [
+   18.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   18.51,
+   "cloth",
+   -8,
+   0,
+   "BRUTE lifts the sack"
+  ],
+  [
+   18.76,
+   "blink",
+   -8,
+   0,
+   "he peeks in"
+  ],
+  [
+   18.81,
+   "ui_pop",
+   -10,
+   0.4,
+   "\"?\""
+  ],
+  [
+   19.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   19.86,
+   "cloth",
+   -8,
+   -0.2,
+   "lifted out between finger and thumb"
+  ],
+  [
+   19.96,
+   "squeak",
+   -12,
+   -0.2,
+   "dangling squeak"
+  ],
+  [
+   20.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   21.44,
+   "tap",
+   -8,
+   0.207,
+   "set back on the crate"
+  ],
+  [
+   21.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   21.84,
+   "tap",
+   -10,
+   0.207,
+   "pat"
+  ],
+  [
+   22.12,
+   "tap",
+   -12,
+   0.207,
+   "pat"
+  ],
+  [
+   22.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   22.46,
+   "step",
+   -8,
+   -0.3,
+   "BRUTE walks off"
+  ],
+  [
+   22.59,
+   "squeak",
+   -12,
+   0.1,
+   "marker squeak S-E-C"
+  ],
+  [
+   22.74,
+   "ui_pop",
+   -6,
+   -0.7,
+   "NIGHT 3 plaque"
+  ],
+  [
+   22.94,
+   "squeak",
+   -12,
+   0.1,
+   "marker squeak R-E-T"
+  ],
+  [
+   23.29,
+   "sparkle",
+   -8,
+   0,
+   "SECRET! — proud pose"
+  ],
+  [
+   23.34,
+   "ui_pop",
+   -8,
+   0,
+   "the black SECRET tag pops"
+  ],
+  [
+   23.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   23.55,
+   "step",
+   -10,
+   -0.5,
+   "SNEAK runs in"
+  ],
+  [
+   24.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   24.69,
+   "zoom_in",
+   -6,
+   0,
+   "smash-zoom"
+  ],
+  [
+   24.76,
+   "kids_laugh",
+   -8,
+   0,
+   "\"HA HA!\""
+  ],
+  [
+   25.56,
+   "slide_down",
+   -10,
+   0.1,
+   "a noodle slides off, the fork tips"
+  ],
+  [
+   25.61,
+   "whoosh",
+   -12,
+   0.5,
+   "SNEAK runs off"
+  ],
+  [
+   26.168,
+   "whoosh",
+   -6,
+   0,
+   "cut to morning"
+  ],
+  [
+   26.218,
+   "ui_pop",
+   -8,
+   -0.7,
+   "MORNING plaque"
+  ],
+  [
+   26.368,
+   "squeak",
+   -12,
+   -0.2,
+   "polishing the dragon's plaque"
+  ],
+  [
+   26.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   26.618,
+   "shine",
+   -10,
+   -0.2,
+   "the plaque gleams"
+  ],
+  [
+   26.97,
+   "whoosh",
+   -6,
+   0.3,
+   "whip-pan to the box"
+  ],
+  [
+   27.09,
+   "squeak",
+   -8,
+   0.2,
+   "Scatolino waves — noticed!"
+  ],
+  [
+   27.47,
+   "coin",
+   -14,
+   0.2,
+   "+$1"
+  ],
+  [
+   28.38,
+   "zoom_in",
+   -8,
+   0,
+   "smash-zoom: Chase"
+  ],
+  [
+   28.43,
+   "cloth",
+   -10,
+   0.1,
+   "Chase picks him up by the flap"
+  ],
+  [
+   28.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   28.58,
+   "whoosh",
+   -2,
+   0.6,
+   "\"Toss it.\" — the flick"
+  ],
+  [
+   28.68,
+   "squeak",
+   -8,
+   0.6,
+   "a surprised squeak"
+  ],
+  [
+   29.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   29.54,
+   "whoosh_long",
+   -6,
+   -0.3,
+   "he arcs over the gate"
+  ],
+  [
+   30.47,
+   "pan_clang",
+   0,
+   0.6,
+   "CLANG! — into the bin"
+  ],
+  [
+   30.64,
+   "metal_clank",
+   -6,
+   0.6,
+   "the lid rattles"
+  ],
+  [
+   30.76,
+   "thunder",
+   -6,
+   -0.3,
+   "rain night — distant thunder"
+  ],
+  [
+   30.94,
+   "metal_hit",
+   -12,
+   0.6,
+   "lid settles"
+  ],
+  [
+   32.11,
+   "splash",
+   -8,
+   0.4,
+   "SNEAK splashes past"
+  ],
+  [
+   32.21,
+   "squeak",
+   -14,
+   0,
+   "Scatolino hopes…"
+  ],
+  [
+   32.51,
+   "splash",
+   -10,
+   -0.2,
+   "splash"
+  ],
+  [
+   32.96,
+   "splash",
+   -6,
+   0.5,
+   "BRUTE splashes past"
+  ],
+  [
+   33.41,
+   "splash",
+   -8,
+   -0.1,
+   "splash"
+  ],
+  [
+   34.56,
+   "zoom_in",
+   -14,
+   0,
+   "slow push-in on the wet box"
+  ],
+  [
+   35.31,
+   "bubbles",
+   -20,
+   -0.2,
+   "a single tear (soft plink)"
+  ],
+  [
+   36.557,
+   "thunder",
+   -12,
+   0.3,
+   "far thunder"
+  ],
+  [
+   37.357,
+   "whoosh",
+   -12,
+   0,
+   "cut: the red jacket walks past the windows"
+  ],
+  [
+   37.807,
+   "monster_growl",
+   -24,
+   -0.5,
+   "the dragon in the window turns its eye (soft)"
+  ],
+  [
+   38.213,
+   "cloth",
+   -8,
+   0,
+   "he kneels on the wet street"
+  ],
+  [
+   38.463,
+   "sparkle",
+   -10,
+   0.207,
+   "Scatolino looks up — eyes shining"
+  ],
+  [
+   40.13,
+   "swish",
+   -12,
+   -0.4,
+   "thumb over the shoulder at the dragon"
+  ],
+  [
+   40.53,
+   "blink",
+   -12,
+   -0.6,
+   "the dragon blinks in the window"
+  ],
+  [
+   41.58,
+   "harp_up",
+   -8,
+   0,
+   "\"I came for you.\" — the warmest moment"
+  ],
+  [
+   42.39,
+   "heart_pop",
+   -6,
+   0,
+   "a heart"
+  ],
+  [
+   42.963,
+   "cloth",
+   -6,
+   0,
+   "tucked into the jacket"
+  ],
+  [
+   43.463,
+   "heart_pop",
+   -10,
+   0,
+   "hearts"
+  ],
+  [
+   43.513,
+   "squeak",
+   -12,
+   0,
+   "happy squeak from the jacket"
+  ],
+  [
+   44.23,
+   "alarm",
+   0,
+   0,
+   "the base alarm"
+  ],
+  [
+   44.28,
+   "notify",
+   -2,
+   0,
+   "the ALERT pop-up slams"
+  ],
+  [
+   44.33,
+   "siren",
+   -4,
+   0.3,
+   "siren"
+  ],
+  [
+   44.43,
+   "laser_zap",
+   -10,
+   0.3,
+   "the gate lasers flash red"
+  ],
+  [
+   45.09,
+   "whoosh",
+   -6,
+   -0.4,
+   "whip: the run"
+  ],
+  [
+   45.13,
+   "typing",
+   -12,
+   0,
+   "the alert types"
+  ],
+  [
+   45.39,
+   "splash",
+   -8,
+   0.3,
+   "running through puddles"
+  ],
+  [
+   45.59,
+   "squeak",
+   -12,
+   0,
+   "Scatolino giggles in the jacket"
+  ],
+  [
+   46.19,
+   "splash",
+   -8,
+   0,
+   "splash"
+  ],
+  [
+   46.33,
+   "alarm_beep",
+   -6,
+   0,
+   "\"STOLEN!\""
+  ],
+  [
+   46.99,
+   "splash",
+   -8,
+   -0.3,
+   "splash"
+  ],
+  [
+   47.536,
+   "door_open",
+   -4,
+   0.5,
+   "Chase bursts in"
+  ],
+  [
+   47.81,
+   "crowd_gasp",
+   -10,
+   0,
+   "MY DRAGON?! (scream accent)"
+  ],
+  [
+   48.413,
+   "whoosh",
+   -8,
+   -0.4,
+   "whip to the dragon"
+  ],
+  [
+   48.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   48.663,
+   "blink",
+   -6,
+   -0.2,
+   "blink"
+  ],
+  [
+   48.963,
+   "blink",
+   -6,
+   -0.2,
+   "blink"
+  ],
+  [
+   49.263,
+   "cricket",
+   -12,
+   0,
+   "\"...Wait.\""
+  ],
+  [
+   49.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   50.45,
+   "coin",
+   -18,
+   0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   50.69,
+   "record_scratch",
+   -2,
+   0,
+   "\"They took the BOX?\""
+  ],
+  [
+   50.74,
+   "zoom_in",
+   -6,
+   0,
+   "smash-zoom on the empty crate"
+  ],
+  [
+   50.84,
+   "stamp",
+   -2,
+   0,
+   "STOLEN! banner slams"
+  ],
+  [
+   50.99,
+   "ui_pop",
+   -10,
+   -0.3,
+   "\"?\""
+  ],
+  [
+   51.14,
+   "ui_pop",
+   -10,
+   0.3,
+   "\"?\""
+  ],
+  [
+   51.45,
+   "coin",
+   -18,
+   -0.2,
+   "money rhythm (the glowing ones)"
+  ],
+  [
+   52.45,
+   "magic",
+   -6,
+   0,
+   "warm flash — your tiny base"
+  ],
+  [
+   52.65,
+   "chime",
+   -10,
+   0.1,
+   "fairy lights twinkle"
+  ],
+  [
+   52.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#1)"
+  ],
+  [
+   53.95,
+   "music_box",
+   -16,
+   0.1,
+   "cosy"
+  ],
+  [
+   53.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#2)"
+  ],
+  [
+   54.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#3)"
+  ],
+  [
+   55.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#4)"
+  ],
+  [
+   57.11,
+   "coin",
+   -6,
+   -0.2,
+   "a coin lands in his palm"
+  ],
+  [
+   57.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#6)"
+  ],
+  [
+   58.376,
+   "whoosh_up",
+   -10,
+   -0.2,
+   "arms up"
+  ],
+  [
+   59.08,
+   "ka_ching",
+   0,
+   0,
+   "BEST DEAL EVER!"
+  ],
+  [
+   59.18,
+   "sparkle",
+   -8,
+   0,
+   "rays"
+  ],
+  [
+   59.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#8)"
+  ],
+  [
+   60.16,
+   "zoom_in",
+   -8,
+   0,
+   "close on Scatolino"
+  ],
+  [
+   60.43,
+   "boing",
+   -6,
+   0,
+   "he bounces"
+  ],
+  [
+   60.46,
+   "whoosh_up",
+   -10,
+   0.4,
+   "the blanket flies off"
+  ],
+  [
+   60.71,
+   "heart_pop",
+   -8,
+   -0.2,
+   "hearts"
+  ],
+  [
+   60.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#9)"
+  ],
+  [
+   61.11,
+   "heart_pop",
+   -10,
+   0.2,
+   "hearts"
+  ],
+  [
+   61.858,
+   "boing",
+   -8,
+   0,
+   "bounce"
+  ],
+  [
+   61.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#10)"
+  ],
+  [
+   62.108,
+   "tada",
+   -6,
+   0,
+   "pure joy"
+  ],
+  [
+   62.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#11)"
+  ],
+  [
+   63.412,
+   "ui_pop",
+   -2,
+   0,
+   "\"Would YOU steal him?\" card"
+  ],
+  [
+   63.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#12)"
+  ],
+  [
+   64.112,
+   "pop",
+   -6,
+   0,
+   "the arrow → comments"
+  ],
+  [
+   64.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#13)"
+  ],
+  [
+   65.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#14)"
+  ],
+  [
+   66.95,
+   "coin",
+   -14,
+   0.1,
+   "Scatolino's +$1 (#15)"
+  ]
+ ]
+}

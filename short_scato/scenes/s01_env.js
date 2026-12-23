@@ -378,10 +378,7 @@ function streetBase(t, mode, o = {}) {
     let ins = '';
     const rb = B.rarCol('secret', t);
     ins += S.circle(W1.x, W1.y + 60, 380, { fill: rb, opacity: rain ? 0.22 : 0.1 }) + S.circle(W1.x, W1.y + 60, 250, { fill: rb, opacity: rain ? 0.2 : 0.08 });
-    ins += BR.spaghettone({ x: W1.x - 60, y: W1.y + W1.h / 2 + 820, s: 0.34, t, pose: 'sit', face: o.dragonFace || 'grin', shadow: false, wingScale: 1.3 });
-    if (o.dragonEye) {
-      // the eye follows someone walking past: a big meatball eye peeking at the glass (drawn as part of the head pose 'peek')
-    }
+    ins += BR.spaghettone({ x: W1.x + (o.dragonX || 0), y: W1.y + 70, s: 0.42, t, pose: 'peek', headAng: o.dragonAng ?? 0, face: o.dragonFace || 'grin', shadow: false });
     g += `<clipPath id="${id}"><path d="${arch}"/></clipPath>` + S.g(ins, null, { 'clip-path': `url(#${id})` });
   }
   // mullions + frame
@@ -425,9 +422,9 @@ function streetGround(t, mode, o = {}) {
   g += S.path(dd, ln(16, rain ? '#C9B86A' : '#FFE27A', rain ? 0.5 : 0.9));
   if (rain) {
     // reflections of the glowing things on the wet street
-    g += S.rect(ST2.win.x - 200, G + 130, 400, 520, 100, { fill: B.rarCol('secret', t), opacity: 0.1 }) + S.rect(ST2.win2.x - 140, G + 130, 280, 420, 80, { fill: '#FFE27A', opacity: 0.12 });
-    g += S.rect(ST2.gate.x0, G + 130, ST2.gate.x1 - ST2.gate.x0, 380, 60, { fill: '#FF2E6E', opacity: 0.1 });
-    g += S.rect(ST2.lamp.x - 160, G + 130, 320, 700, 120, { fill: '#FFE7A8', opacity: 0.12 });
+    // reflections: wobbly vertical streaks under the glowing things
+    const refl = (x, w, len, col, op) => { let d = ''; for (let i = 0; i < 4; i++) { const xx = x + (i - 1.5) * w * 0.2 + Math.sin(t * 3 + i) * 6, y0 = G + 150 + i * 14; d += `M${f(xx)} ${f(y0)}V${f(y0 + len * (0.6 + 0.4 * hash(i + x)))}`; } return S.path(d, { ...ln(w * 0.06, col, op), 'stroke-dasharray': '26 18' }); };
+    g += refl(ST2.win.x, 360, 460, B.rarCol('secret', t), 0.22) + refl(ST2.win2.x, 260, 380, '#FFE27A', 0.25) + refl((ST2.gate.x0 + ST2.gate.x1) / 2, 240, 320, '#FF2E6E', 0.22) + refl(ST2.lamp.x - 220, 300, 640, '#FFE7A8', 0.2);
     // puddles
     for (const [px, py, pw] of [[ST2.sca.x - 120, G + 70, 360], [700, G + 300, 520], [-300, G + 200, 420], [2400, G + 260, 500], [1300, G + 640, 600]]) {
       g += S.ellipse(px, py, pw / 2, pw * 0.09, { fill: '#5C6A88', opacity: 0.55 }) + S.ellipse(px - pw * 0.12, py - pw * 0.02, pw * 0.22, pw * 0.025, { fill: '#C8D6F0', opacity: 0.35 });
@@ -573,13 +570,20 @@ function pricelessSign(x, y, s = 1, t = 0, k = 1) {
   g += heart(-200, -130, 16, '#FF5A7A', 3) + heart(196, -40, 14, '#FF5A7A', 3) + S.path(star4(196, -140, 14, 0), ol('#FFE14D', 3));
   return S.g(g, tf(x, y, s * ease.outBack(k), Math.sin(t * 1.4) * 1.5));
 }
-// a little knitted blanket draped over Scatolino's back (body space of BR.scatolino at s 1, feet 0,0): front edge drawn over him
-function blanket(s = 1) {
-  let g = S.path('M-78 -96 Q-90 -40 -72 -6 Q-20 6 30 -4 Q62 -20 70 -60 Q40 -120 -10 -126 Q-60 -120 -78 -96 Z', ol('#FF8FB8', 6));
-  g += S.path('M-70 -60 Q-10 -46 60 -66 M-74 -30 Q-10 -18 52 -30', ln(5, '#FFFFFF', 0.7));
-  for (let i = 0; i < 6; i++) g += S.circle(-62 + i * 24, -4 + (i % 2) * 4, 6, ol('#FFE14D', 3));
+// a little knitted blanket draped over Scatolino like a hood (his body space at s 1, pose 'sit', feet 0,0): back part behind him,
+// front part = the rim over his forehead + the two side flaps (his face stays free)
+function blanketBack() {
+  let g = S.path('M-60 12 L-66 -46 Q-70 -92 -30 -96 L30 -96 Q70 -92 66 -46 L60 12 Z', ol('#FF8FB8', 4));
+  g += S.path('M-62 -30 H62 M-64 -60 H64', ln(3, '#FFFFFF', 0.6));
   return g;
 }
+function blanketFront() {
+  let g = S.path('M-54 -60 Q0 -72 50 -60 L50 -49 Q0 -60 -54 -47 Z', ol('#FF8FB8', 3.5)) + S.path('M-46 -55 Q0 -65 44 -55', ln(2.4, '#FFFFFF', 0.8));
+  g += S.path('M-56 -54 L-44 -50 L-42 10 L-60 12 Z', ol('#FF8FB8', 3.5)) + S.path('M38 -52 L50 -56 L58 12 L40 10 Z', ol('#FF8FB8', 3.5));
+  for (const [x, y] of [[-51, 14], [-42, 15], [43, 14], [52, 15]]) g += S.circle(x, y, 4, ol('#FFE14D', 2));
+  return g;
+}
+const blanket = () => blanketBack() + blanketFront();
 
 // ================================================================= small props / UI
 // the thief's black glove + sleeve reaching in from the top (frame space): hand centre (x, y), angle deg, s, grab 0..1
@@ -631,34 +635,36 @@ function marker(x, y, s = 1, rot = 0) {
   g += S.g(S.rect(-12, -140, 30, 116, 10, ol('#3A6ACA', 5)) + S.rect(-12, -150, 30, 34, 8, ol('#2A3A6A', 5)) + S.path('M-4 -120 V-50', ln(4, '#FFFFFF', 0.5)), 'rotate(0)');
   return S.g(g, tf(x, y, s, rot + 35));
 }
-// the wobbly marker scribble "SECRET" across his front (Scatolino body space at s 1: the face spans ≈ x −60..60, y −120..−10)
+// the wobbly marker scribble "SECRET" across his lower front (Scatolino body space at s 1: face ≈ x −55..55, the mouth at y −55)
 function secretScribble(k = 1) {
   if (k <= 0) return '';
   const letters = 'SECRET'.split('');
   let g = '';
   const n = Math.ceil(letters.length * clamp(k, 0, 1));
-  for (let i = 0; i < n; i++) g += K.T(letters[i], -55 + i * 22, -14 + (i % 2 ? -3 : 3), 30, '#151515', { transform: `rotate(${f((i % 3 - 1) * 8)} ${-55 + i * 22} -20)` });
+  for (let i = 0; i < n; i++) g += K.T(letters[i], -33 + i * 13, -9 + (i % 2 ? -1.5 : 1.5), 14, '#151515', { transform: `rotate(${f((i % 3 - 1) * 9)} ${f(-33 + i * 13)} -13)` });
   return g;
 }
-// spaghetti strands wrapped round him like a dragon (body space at s 1), wobble with t; k 0..1 how wrapped; fork crest
+// spaghetti strands wrapped round him like a dragon (body space at s 1), wobble with t; slip 0..1 = they slide off; fork crest
 function spaghettiWrap(t, k = 1, slip = 0) {
   if (k <= 0) return '';
   let g = '';
   const strands = [
-    [[-80, -30], [-20, -50], [40, -20], [90, -60], [120, -20]],
-    [[-90, -70], [-30, -96], [30, -70], [80, -100], [110, -80]],
-    [[-70, -8], [-10, 6], [50, -12], [100, 0], [150, 30]],
+    [[-60, 0], [-30, 8], [0, 3], [30, 9], [60, 0]],
+    [[-60, -70], [-74, -44], [-58, -20]],
+    [[54, -72], [70, -46], [56, -22]],
   ];
   strands.forEach((pts, i) => {
-    if (i >= Math.ceil(3 * k)) return;
-    const d = 'M' + pts.map(([x, y], j) => `${f(x)} ${f(y + Math.sin(t * 3 + j + i) * 4 + slip * (30 + j * 20))}`).join('L');
-    g += S.path(d, ln(14, LINE)) + S.path(d, ln(8, '#F4D27A'));
+    const P_ = pts.map(([x, y], j) => `${f(x)} ${f(y + Math.sin(t * 3 + j + i) * 2 + slip * (20 + j * 16))}`);
+    const d = P_.length === 5 ? `M${P_[0]} Q${P_[1]} ${P_[2]} Q${P_[3]} ${P_[4]}` : `M${P_[0]} Q${P_[1]} ${P_[2]}`;
+    g += S.path(d, ln(9, LINE)) + S.path(d, ln(5, '#F4D27A'));
   });
-  // a tail noodle curling up behind + a fork crest on his head (the dragon cosplay)
-  g += S.path('M70 -10 Q160 0 170 -80 Q176 -140 140 -150', ln(16, LINE)) + S.path('M70 -10 Q160 0 170 -80 Q176 -140 140 -150', ln(10, '#F4D27A'));
-  g += S.g(S.rect(-6, -70, 12, 80, 4, ol('#D9DEE8', 4)) + S.path('M-18 -70 V-110 M-6 -70 V-116 M6 -70 V-116 M18 -70 V-110 M-18 -70 H18', ln(6, LINE)) + S.path('M-18 -70 V-110 M-6 -70 V-116 M6 -70 V-116 M18 -70 V-110 M-18 -70 H18', ln(3, '#D9DEE8')), `translate(20 -140) rotate(${f(12 + slip * 50)})`);
-  // two tomato-sauce dots
-  g += S.circle(-40, -40, 8, ol('#E8453C', 3)) + S.circle(36, -92, 6, ol('#E8453C', 3));
+  // a noodle "tail" curling up behind him
+  const tail = `M58 0 Q116 ${f(-12 + slip * 40)} 122 ${f(-70 + slip * 60)} Q126 -108 100 ${f(-116 + slip * 70)}`;
+  g += S.path(tail, ln(11, LINE)) + S.path(tail, ln(6, '#F4D27A'));
+  // a fork crest stuck in the tape on his head (the dragon's!)
+  g += S.g(S.rect(-4, -46, 8, 50, 3, ol('#D9DEE8', 3)) + S.path('M-12 -46 V-72 M-4 -46 V-76 M4 -46 V-76 M12 -46 V-72 M-12 -46 H12', ln(5, LINE)) + S.path('M-12 -46 V-72 M-4 -46 V-76 M4 -46 V-76 M12 -46 V-72 M-12 -46 H12', ln(2.4, '#D9DEE8')), `translate(${f(14 + slip * 30)} ${f(-118 + slip * 40)}) rotate(${f(14 + slip * 70)})`);
+  // tomato-sauce dots
+  g += S.circle(-40, 4, 5, ol('#E8453C', 2.5)) + S.circle(46, 4, 4, ol('#E8453C', 2.5));
   return g;
 }
 // a broken heart (centre x, y, r), split 0..1
@@ -693,15 +699,16 @@ function nightPlaque(label, k, t, o = {}) {
 // the big game ALERT pop-up: red jelly panel, hazard trim, blinking "!" (centre x, y)
 function alertPop(t, k, x, y, s, typed = 1, out = 0) {
   if (k <= 0 || out >= 1) return '';
-  const w = 940, h = 360;
+  const w = 860, h = 400;
   let g = B.jelly(-w / 2, -h / 2, w, h, 50, '#E8203E', { lip: 18, line: 9, stripe: true });
   g += S.rect(-w / 2 + 16, -h / 2 + 16, w - 32, 26, 10, { fill: 'url(#bkHazard)' }) + S.rect(-w / 2 + 16, h / 2 - 42, w - 32, 26, 10, { fill: 'url(#bkHazard)' });
   const bl = mod(t * 3, 1) < 0.6;
-  g += S.g(S.path('M-70 52 L0 -70 L70 52 Z', ol(bl ? '#FFE14D' : '#FFFFFF', 8)) + K.T('!', 0, 38, 96, LINE), tf(-w / 2 + 120, -10, 1 + 0.08 * (bl ? 1 : 0)));
-  g += S.g(B.chunky('ALERT!', 0, 0, 132, '#FFFFFF'), tf(70, -30, 1));
-  const txt = 'A BRAINROT HAS BEEN STOLEN!';
-  const n = Math.round(txt.length * clamp(typed, 0, 1));
-  g += K.TF(txt.slice(0, n), 70, 90, 46, '#FFE14D', stroked(8));
+  g += S.g(S.path('M-62 46 L0 -62 L62 46 Z', ol(bl ? '#FFE14D' : '#FFFFFF', 8)) + K.T('!', 0, 34, 86, LINE), tf(-w / 2 + 110, -60, 1 + 0.08 * (bl ? 1 : 0)));
+  g += S.g(B.chunky('ALERT!', 0, 0, 128, '#FFFFFF'), tf(60, -40, 1));
+  const L1 = 'A BRAINROT HAS', L2 = 'BEEN STOLEN!';
+  const n = Math.round((L1.length + L2.length) * clamp(typed, 0, 1));
+  g += K.TF(L1.slice(0, n), 0, 62, 54, '#FFE14D', stroked(9));
+  if (n > L1.length) g += S.g(B.chunky(L2.slice(0, n - L1.length), 0, 0, 70, '#FFFFFF'), tf(0, 140, 1));
   const sh = Math.sin(t * 60) * 5 * (1 - clamp(k, 0, 1) + 0.3);
   return S.g(g, tf(x + sh, y - out * 60, s * ease.outBack(clamp(k, 0, 1)) * (1 - 0.15 * out), -3), out > 0 ? { opacity: f(1 - out) } : {});
 }
@@ -749,7 +756,7 @@ module.exports = {
   LINE, FW, FH, tf, stroked, pop, sc, fade, mod, star4, twinkle, boing, shakeOf, camLerp, camPath, whip, flash, zoomLines, raysAt, heart, heartD,
   NEAR, cam3, csp, P3, poly3, groundEll, tiltAt, BASE, SCA_G, PAL, skyBase, floorBase, backFence, sideWall, cylinder, pedItem, plaque, crate, CRATE_TOP,
   tf2, lay, toF2, ST2, streetSky, streetFar, streetBase, streetGround, streetLamp, trashBin, freeSign, rainFx, splashes,
-  TB, tinyBase, homePedestal, pricelessSign, blanket,
+  TB, tinyBase, homePedestal, pricelessSign, blanket, blanketBack, blanketFront,
   glove, gloveAng, beam, sackBack, sackFront, marker, secretScribble, spaghettiWrap, brokenHeart, nightPlaque, alertPop, questionCard, downArrow, heartsRise, glowBlob, tear,
   DEFS,
 };
