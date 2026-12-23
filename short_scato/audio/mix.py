@@ -134,7 +134,7 @@ def music_track(segs, a0, a1):
             x = scratch_out(x[:n_main], min(0.32, dur / 3))
         elif out == 'sting':
             x = fade(x, 0, 0.6)
-        add(buf, x * db(MUSIC_BUS_DB), s['start'], a0)
+        add(buf, x * db(MUSIC_BUS_DB + s.get('gain_db', 0)), s['start'], a0)
     return buf
 
 

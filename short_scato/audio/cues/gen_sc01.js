@@ -208,7 +208,7 @@ const music = [
   { start: C.slump, end: C.morn, mood: 'sad', energy: 0.25, in: 'cut', out: 'cut' },
   { start: C.morn, end: C.fly, mood: 'playful', energy: 0.45, in: 'cut', out: 'sting' },            // MORNING: "Toss it."
   { start: C.fly, end: C.rain, mood: 'silence', energy: 0, in: 'cut', out: 'cut' },                 // the arc + CLANG in silence
-  { start: C.rain, end: C.walkby, mood: 'sad', energy: 0.4, in: 'fade', out: 'cut' },               // RAIN: FREE…
+  { start: C.rain, end: C.walkby, mood: 'sad', energy: 0.4, in: 'fade', out: 'cut', gain_db: -3.5 },               // RAIN: FREE…
   { start: C.walkby, end: C.alarm, mood: 'tender', energy: 0.45, in: 'swell', out: 'cut' },         // the red jacket… "I came for you."
   { start: C.alarm, end: C.dragonQ, mood: 'chase', energy: 0.9, in: 'cut', out: 'cut' },            // ALERT! the run
   { start: C.dragonQ, end: C.boxQ, mood: 'chaos', energy: 0.55, in: 'cut', out: 'scratch' },        // "My DRAGON?! ...Wait."

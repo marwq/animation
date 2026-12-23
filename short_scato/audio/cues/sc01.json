@@ -89,7 +89,8 @@
    "mood": "sad",
    "energy": 0.4,
    "in": "fade",
-   "out": "cut"
+   "out": "cut",
+   "gain_db": -3.5
   },
   {
    "start": 37.407,
